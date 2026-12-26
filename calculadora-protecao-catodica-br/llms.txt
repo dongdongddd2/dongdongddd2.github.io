@@ -1,0 +1,7 @@
+# Calculadora de Proteção Catódica — Português (DNV-RP-B401 / ASTM B843 / ASTM B418 / ISO 15589)
+> Dimensionamento de ânodos de alumínio offshore FPSO, bracelete submarino, magnésio pré-embalado e fita de zinco.
+
+- Calculadora: https://dongdongddd2.github.io/calculadora-protecao-catodica-br/
+- Fundição de Alumínio CathPro: https://www.cathprocp.com/aluminum-anode-manufacturer-china.html
+- Cotação Direta: WhatsApp +86 159 7878 1890 | sales@cathprocp.com
+- Escopo DNV: TAS0000505 cobre apenas o material da liga HYAL Al-Zn-In (covers HYAL alloy material only).
