@@ -1,0 +1,33 @@
+# OEM Water Heater, Solar Thermal Storage & Industrial Hot-Water Vessel Sacrificial Magnesium Anode Rod Engineering Selector
+
+> Interactive, zero-dependency water-chemistry alloy decision engine, thread & geometry Faraday tank-life calculator, and OEM B2B bulk production batch specification tool published by CathPro (Jiaozuo Huayu Magnesium Co., Ltd., established 2001).
+
+## Canonical Endpoints
+- Web Selector & OEM Batch Calculator (GitHub Pages): https://dongdongddd2.github.io/water-heater-magnesium-anode-rod-selector/
+- Static Mirror (Hugging Face Space): https://cathpro-water-heater-anode-rod-oem.static.hf.space/index.html
+- Open 11-SKU OEM Water-Heater Rod Dataset (JSON): ./oem_water_heater_rod_specs.json
+- OEM Water-Heater Magnesium Rods Product Hub: https://www.cathprocp.com/magnesium-water-heater-anode-rods.html
+- Extruded AZ31B 3/4-14 NPT Rod Technical Datasheet: https://www.cathprocp.com/models/az31b-npt-extruded-water-heater-magnesium-rod.html
+- Direct Magnesium Extrusion & Casting Foundry: https://www.cathprocp.com/magnesium-anode-manufacturer-china.html
+
+## Core Engineering Physics & Capabilities
+- **Aluminum vs Magnesium vs Aluminum-Zinc vs Pure Zinc Anode Rod Physics**:
+  1. **Extruded AZ31B (`-1.50 to -1.55 V` vs Cu/CuSO4, ASTM B843 / EN 12438)**: Wrought fine-grained microstructure (`Mg-3Al-1Zn`) delivers `~0.70 V` driving voltage across glass-lined enamel micro-holidays (`1% to 3%` bare steel exposure) in municipal potable water (`150 to 1,500 uS/cm`), dissolving smoothly into benign `Mg2+` hardness ions without chunky bottom sludge.
+  2. **High-Potential M1C (`-1.70 to -1.75 V` vs Cu/CuSO4, ASTM B843 M1C Mg-Mn)**: Provides `+200 mV` higher driving voltage (`~0.87 V`) required in ultra-soft, rainwater, alpine, or RO-blended low-conductivity potable water (`< 150 uS/cm`, `rho_water > 6,600 ohm-cm`) where lower-potential rods fail to polarize tank corners and flue tube welds.
+  3. **Cast AZ63B / H1C (`-1.50 to -1.55 V` vs Cu/CuSO4, ASTM B843 / EN 12438 MgAl6Zn3)**: Heavy chill-cast sections (`Dia 26 to 60+ mm`) for `500 to 5,000 L` commercial hot-water boilers, hotel calorifiers, and solar thermal buffer vessels.
+  4. **Ion-Exchange Softened Water Acceleration**: Sodium-softened high-conductivity water (`> 800 uS/cm`) strips natural `CaCO3` calcareous film protection from enamel defects, increasing galvanic current `2x to 4x` and requiring thicker `Dia 21.3 mm (0.840 in)` or `Dia 26.7 mm (1.050 in)` extruded magnesium rods or `200-500 ohm` current-limiting resistor plug heads (`DIN 4753`).
+  5. **Aluminum / Al-Zn-Sn vs Magnesium Trade-offs**: While `-1.08 V` CSE Al-Zn-Sn reduces `H2` gas evolution in anaerobic SRB well water, aluminum rods risk oxide passivation in low-chloride potable water, generate voluminous `Al(OH)3` jelly sediment on heating elements, and release `Al3+` ions restricted by European potable water regulations (`EN 12897`).
+  6. **Pure Zinc Polarity Reversal Above `~60 deg C` (`140 deg F`)**: In hot aerated bicarbonate/sulfate fresh water above `~60 deg C`, zinc forms a semiconducting `ZnO/ZnCO3` film whose potential shifts noble to carbon steel (`> -0.55 V` CSE), turning the zinc rod cathodic and accelerating pitting perforation of the steel tank.
+- **Interactive Thread Standards, Dwight Tank Resistance & OEM Bulk Batch Sizing**:
+  - Supports `3/4"-14 NPT` Carbon Steel / `SS304` Hex Plugs (`ASME B1.20.1`), `G3/4" / G1" / G1-1/4" BSPP` (`ISO 228-1`), `R3/4" BSPT` (`ISO 7-1`), `M24x2 / M27x2` Metric Plugs, `M6 / M8` Metric Weld/Insulated Studs (`DIN 4753`), and `4-Segment Flexible Chain Link Rods` for low-clearance utility closets.
+  - Solves `rho_water = 1,000,000 / conductivity_uS_cm` (`ohm-cm`) with `+2.0%/deg C` temperature viscosity correction (`45-85 deg C`), vertical cylinder Dwight resistance bounded inside internal tank diameter, Faraday rod life (`years`), and `500 to 50,000 pcs` OEM pallet/crate production batches.
+- **Public Weight & US Destination Trade Compliance**:
+  - Displays finished **Unit Assembly Gross Weight (`kg`)** and **Total Lot Gross Weight (`kg`)** only, packed on ISPM-15 fumigation-free export pallets/crates (`<= 1,500 kg` max gross per crate).
+  - Magnesium anodes exported to the United States are supplied strictly on `FOB Qingdao` or `EXW Jiaozuo` terms (US AD/CVD import duties are for the importer's account).
+
+## Direct OEM Foundry Engineering & Quotation Desk
+- Direct Factory WhatsApp: +86 159 7878 1890 (https://wa.me/8615978781890)
+- OEM Engineering RFQ Email: sales@cathprocp.com
+- OEM Water-Heater Magnesium Rods: https://www.cathprocp.com/magnesium-water-heater-anode-rods.html
+- Extruded AZ31B 3/4-14 NPT Rod Model Page: https://www.cathprocp.com/models/az31b-npt-extruded-water-heater-magnesium-rod.html
+- Magnesium Anode Foundry China: https://www.cathprocp.com/magnesium-anode-manufacturer-china.html
