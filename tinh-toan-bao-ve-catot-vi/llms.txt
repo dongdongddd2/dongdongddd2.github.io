@@ -1,0 +1,7 @@
+# Công Cụ Tính Toán Bảo Vệ Catốt — Tiếng Việt (DNV-RP-B401 / ASTM B843 / ASTM B418)
+> Tính toán anốt nhôm cầu cảng - giàn khoan, anốt magiê đường ống ngầm và dải kẽm thoát dòng cảm ứng AC.
+
+- Công cụ: https://dongdongddd2.github.io/tinh-toan-bao-ve-catot-vi/
+- Cổng thông tin Tiếng Việt CathPro: https://www.cathprocp.com/vi/
+- Báo giá trực tiếp: WhatsApp +86 159 7878 1890 | sales@cathprocp.com
+- Phạm vi DNV: TAS0000505 chỉ vật liệu hợp kim HYAL Al-Zn-In (covers HYAL alloy material only).

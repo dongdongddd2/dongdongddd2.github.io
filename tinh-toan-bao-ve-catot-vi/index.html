@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Công Cụ Tính Toán Bảo Vệ Catốt: Anốt Hy Sinh Nhôm HYAL, Magiê ASTM B843, Dải Kẽm &amp; MMO</title>
+  <meta name="description" content="Phần mềm tính toán bảo vệ chống ăn mòn điện hóa (bảo vệ catốt) theo tiêu chuẩn DNV-RP-B401, ISO 15589, ASTM B843, ASTM B418 và API RP 651. Tính khối lượng anốt nhôm giàn khoan - cầu cảng, anốt magiê đường ống ngầm, dải kẽm và điện cực so sánh Cu/CuSO4.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/tinh-toan-bao-ve-catot-vi/">
+  <meta property="og:title" content="Công Cụ Tính Toán Bảo Vệ Catốt &amp; Chọn Anốt Hy Sinh (DNV-RP-B401 / ASTM B843)">
+  <meta property="og:description" content="Tính dung lượng điện hóa Faraday, điện trở nối đất H.B. Dwight, quy đổi điện thế Cu/CuSO4 - Ag/AgCl và lập bảng khối lượng MTO báo giá trực tiếp từ nhà máy đúc.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Công Cụ Tính Toán Bảo Vệ Catốt & Lựa Chọn Anốt Hy Sinh (Tiếng Việt)",
+        "inLanguage": "vi",
+        "applicationCategory": "EngineeringApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Jiaozuo Huayu Magnesium Co., Ltd. (CathPro)",
+          "url": "https://www.cathprocp.com/vi/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "inLanguage": "vi",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Chứng chỉ DNV TAS0000505 áp dụng cho phạm vi nào của anốt nhôm CathPro?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Chứng chỉ phê duyệt kiểu DNV TAS0000505 (hiệu lực từ 2025-09-19 đến 2030-09-18) chỉ chứng nhận vật liệu hợp kim anốt hy sinh nhôm HYAL Al-Zn-In (covers HYAL alloy material only); kích thước hình học thành phẩm đúc và thiết kế lắp đặt công trình được đánh giá riêng."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Khi nào chọn anốt nhôm HYAL, anốt magiê ASTM B843 hay dải kẽm ASTM B418 Type II?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Công trình biển, giàn khoan ngoài khơi, trụ điện gió, cọc cừ thép bến cảng và vỏ tàu không chứa cadimi (IMO IHM) sử dụng anốt nhôm HYAL Al-Zn-In (2.000 Ah/kg). Đường ống dẫn dầu khí, cấp nước chôn ngầm trong đất dùng anốt magiê bọc sẵn bột đệm 75/20/5 (ASTM B843 M1C -1,72 V). Hành lang đường ống song song đường dây điện cao thế dùng dải kẽm ASTM B418 Type II để thoát dòng xoay chiều cảm ứng AC."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --navy: #0f172a;
+      --slate: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #0369a1;
+      --wa: #15803d;
+      --wa-hover: #166534;
+      --target-size: 44px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 48px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      line-height: 1.58;
+      overflow-wrap: break-word;
+    }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; line-height: 1.28; }
+    p, li { text-wrap: pretty; }
+    .num { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    header.topbar { background: var(--navy); color: #f8fafc; padding: 1.25rem 1rem; border-bottom: 3px solid var(--accent); }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 0 1rem; }
+    .brand-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+    .badge {
+      display: inline-block;
+      font-size: 0.77rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      background: #1e293b;
+      color: #7dd3fc;
+      border: 1px solid #334155;
+      border-radius: 4px;
+    }
+    .top-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .top-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.84rem;
+      padding: 0.35rem 0.65rem;
+      border: 1px solid #334155;
+      border-radius: 4px;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .top-links a:hover { background: #1e293b; color: #fff; }
+    header h1 { font-size: clamp(1.3rem, 2.5vw, 1.88rem); margin-bottom: 0.4rem; color: #fff; }
+    header p.sub { margin: 0; color: #cbd5e1; font-size: 0.94rem; max-width: 930px; }
+
+    main { padding: 1.5rem 0 3rem; }
+    .grid-main { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 960px) { .grid-main { grid-template-columns: 435px 1fr; align-items: start; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1.25rem; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); }
+    fieldset { border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.95rem; margin: 0 0 0.95rem 0; min-inline-size: 0; }
+    legend { font-weight: 700; font-size: 0.89rem; color: var(--slate); padding: 0 0.35rem; }
+    .field { display: flex; flex-direction: column; gap: 0.26rem; margin-bottom: 0.82rem; }
+    .field:last-child { margin-bottom: 0; }
+    label { font-size: 0.86rem; font-weight: 600; color: var(--slate); }
+    .hint { font-size: 0.76rem; color: var(--muted); }
+    input[type="number"], select {
+      font: inherit;
+      font-size: max(1rem, 16px);
+      padding: 0.52rem 0.68rem;
+      min-height: var(--target-size);
+      border: 1px solid #64748b;
+      border-radius: 4px;
+      background: #fff;
+      color: var(--navy);
+      width: 100%;
+    }
+    input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .btn-primary {
+      width: 100%;
+      min-height: 48px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0.75rem 1rem;
+    }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 0.75rem; margin-bottom: 1.15rem; }
+    .kpi { background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 4px; padding: 0.75rem; }
+    .kpi.gov { border-left-color: var(--wa); background: #f0fdf4; }
+    .kpi-lbl { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 1.28rem; font-weight: 800; color: var(--navy); margin-top: 0.15rem; }
+    .kpi-sub { font-size: 0.75rem; color: var(--muted); margin-top: 0.15rem; }
+
+    .cta-panel { background: #f0fdf4; border: 2px solid #16a34a; border-radius: 6px; padding: 1.1rem; margin: 1.15rem 0; }
+    .cta-panel h3 { font-size: 1.04rem; color: #14532d; margin-bottom: 0.35rem; }
+    .cta-panel p { margin: 0 0 0.8rem 0; font-size: 0.87rem; color: #166534; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+    .btn-wa, .btn-link, .btn-sec {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.65rem 1rem;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.89rem;
+      text-decoration: none;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn-wa { background: var(--wa); color: #fff; border: none; flex: 1 1 255px; }
+    .btn-wa:hover { background: var(--wa-hover); }
+    .btn-link { background: var(--navy); color: #fff; border: 1px solid var(--navy); flex: 1 1 205px; }
+    .btn-sec { background: #fff; color: var(--navy); border: 1px solid var(--border); flex: 1 1 155px; }
+
+    .table-wrapper { overflow-x: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--border); border-radius: 6px; margin-top: 0.75rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 0.58rem 0.7rem; border-bottom: 1px solid #e2e8f0; text-align: left; }
+    thead th { background: var(--slate); color: #fff; font-weight: 700; }
+    tbody tr:nth-child(even) { background: #f8fafc; }
+    @container (width < 620px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { border-bottom: 2px solid var(--border); padding: 0.45rem 0; }
+      td { border: none; padding: 0.25rem 0.7rem; }
+      td::before { content: attr(data-label) ": "; font-weight: 700; color: var(--slate); }
+    }
+    .notice-box { background: #fef9c3; border-left: 4px solid #eab308; padding: 0.75rem 0.95rem; font-size: 0.83rem; color: #713f12; border-radius: 4px; margin-top: 1rem; }
+    footer { background: var(--navy); color: #cbd5e1; padding: 2rem 1rem; font-size: 0.84rem; }
+    footer a { color: #7dd3fc; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand-row">
+        <span class="badge">DNV-RP-B401 · ISO 15589 · ASTM B843 · ASTM B418 · API RP 651</span>
+        <nav class="top-links" aria-label="Liên kết chính thức CathPro Việt Nam">
+          <a href="https://www.cathprocp.com/vi/" target="_blank" rel="noopener">CathPro Tiếng Việt</a>
+          <a href="https://www.cathprocp.com/vi/aluminum-sacrificial-anodes.html" target="_blank" rel="noopener">Anốt Nhôm Hàng Hải</a>
+          <a href="https://www.cathprocp.com/vi/applications/pipeline-cathodic-protection.html" target="_blank" rel="noopener">Bảo Vệ Đường Ống</a>
+          <a href="https://www.cathprocp.com/vi/guides/magnesium-anode-backfill-and-installation.html" target="_blank" rel="noopener">Anốt Magiê</a>
+        </nav>
+      </div>
+      <h1>Công Cụ Tính Toán Bảo Vệ Catốt &amp; Lựa Chọn Anốt Hy Sinh (Cầu Cảng, Giàn Khoan, Tàu Biển &amp; Đường Ống)</h1>
+      <p class="sub">Tính toán kép theo dung lượng điện hóa Faraday và dòng phóng cực đại H.B. Dwight cho cọc cừ thép cảng biển, chân đế điện gió ngoài khơi, vỏ tàu - két dằn IMPA 67, đường ống ngầm và bồn chứa xăng dầu (CIF Hải Phòng / Cát Lái / Vũng Tàu hoặc FOB Qingdao).</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="grid-main">
+      <section class="card" aria-labelledby="vi-form-h">
+        <h2 id="vi-form-h" style="font-size:1.13rem;margin-bottom:0.8rem;">1. Thông Số Kết Cấu Thép &amp; Môi Trường Điện Phân</h2>
+        <form id="viForm" action="#viResults" method="GET">
+          <fieldset>
+            <legend>Hạng Mục Công Trình &amp; Hệ Vật Liệu</legend>
+            <div class="field">
+              <label for="viApp">Loại Kết Cấu Cần Bảo Vệ</label>
+              <select id="viApp">
+                <option value="offshore_al" selected>Cọc Thép Cầu Cảng / Giàn Khoan / Điện Gió Biển — Anốt Nhôm HYAL (DNV-RP-B401)</option>
+                <option value="ship_hull">Vỏ Tàu Biển &amp; Két Nước Dằn — Nhôm Không Cadimi / Kẽm (IMPA 67 / MIL-18001L)</option>
+                <option value="pipeline_mg">Đường Ống Dầu Khí / Cấp Nước Ngầm — Anốt Magiê Bọc Sẵn (ASTM B843 M1C)</option>
+                <option value="ac_zinc">Thoát Dòng Cảm Ứng AC &amp; Nối Đất — Dải Kẽm Kim Cương (ASTM B418 Type II)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="viArea">Diện Tích Bề Mặt Thép Ngập Nước / Trong Đất (m²)</label>
+              <input type="number" id="viArea" value="5800" min="5" max="500000" step="10" required>
+            </div>
+            <div class="field">
+              <label for="viBreak">Hệ Số Hư Hỏng Lớp Sơn Phủ Trung Bình (%)</label>
+              <input type="number" id="viBreak" value="16" min="0.1" max="100" step="0.5" required>
+            </div>
+            <div class="field">
+              <label for="viCd">Mật Độ Dòng Bảo Vệ Thép Trần (mA/m²)</label>
+              <input type="number" id="viCd" value="75" min="2" max="250" step="1" required>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Điện Trở Suất, Tuổi Thọ &amp; Mã Anốt CathPro</legend>
+            <div class="field">
+              <label for="viRho">Điện Trở Suất Nước Biển / Bùn / Đất (Ω·cm)</label>
+              <input type="number" id="viRho" value="25" min="15" max="100000" step="5" required>
+              <span class="hint">Nước biển: ~25 Ω·cm · Cửa sông nước lợ: 150–500 Ω·cm · Đất: 1.000–15.000 Ω·cm.</span>
+            </div>
+            <div class="field">
+              <label for="viYears">Tuổi Thọ Thiết Kế (Năm)</label>
+              <input type="number" id="viYears" value="25" min="1" max="50" step="1" required>
+            </div>
+            <div class="field">
+              <label for="viSku">Model Đúc Tiêu Chuẩn CathPro</label>
+              <select id="viSku"></select>
+            </div>
+          </fieldset>
+          <button type="submit" class="btn-primary">Tính Số Lượng Anốt &amp; Xuất Bảng Khối Lượng MTO</button>
+        </form>
+      </section>
+
+      <section class="card" id="viResults" aria-live="polite">
+        <h2 style="font-size:1.17rem;margin-bottom:0.85rem;">2. Kết Quả Tính Toán &amp; Bảng Tổng Hợp Vật Tư (MTO)</h2>
+
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl">Số Lượng Thiết Kế</div>
+            <div class="kpi-val num" id="viOutQty">47 bộ</div>
+            <div class="kpi-sub" id="viOutRule">Kiểm tra kép Faraday &amp; Dwight</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Tổng Khối Lượng Cả Bì</div>
+            <div class="kpi-val num" id="viOutGross">9.517,5 kg</div>
+            <div class="kpi-sub num" id="viOutCrates">7 Kiện Gỗ Dán (≤1.500 kg/kiện)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Dòng Bảo Vệ &amp; Tổng Điện Lượng</div>
+            <div class="kpi-val num" id="viOutAmps">69,60 A</div>
+            <div class="kpi-sub num" id="viOutKah">15.242,4 kAh / 25 năm</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Điện Trở &amp; Dòng Phóng 1 Anốt</div>
+            <div class="kpi-val num" id="viOutRes">0,072 Ω</div>
+            <div class="kpi-sub num" id="viOutUnitI">3,49 A / anốt</div>
+          </div>
+        </div>
+
+        <div class="cta-panel">
+          <h3>3. Nhận Báo Giá Trực Tiếp Từ Nhà Máy CathPro (CIF Hải Phòng / Cát Lái / Vũng Tàu &amp; CO Form E)</h3>
+          <p id="viSummary">Bảng MTO: CP-AS-183 (Anốt Nhôm Hàng Hải HYAL Stand-Off) × 47 bộ (9.517,5 kg tổng trọng lượng cả bì) · DNV-RP-B401.</p>
+          <div class="cta-row">
+            <a id="viWaBtn" class="btn-wa" href="https://wa.me/8615978781890?text=Xin%20ch%C3%A0o%20CathPro" target="_blank" rel="noopener">
+              Báo Giá Nhanh WhatsApp (+86 159 7878 1890)
+            </a>
+            <a id="viPageBtn" class="btn-link" href="https://www.cathprocp.com/vi/aluminum-sacrificial-anodes.html" target="_blank" rel="noopener">
+              Xem Thông Số Kỹ Thuật Chính Hãng
+            </a>
+            <a id="viMailBtn" class="btn-sec" href="mailto:sales@cathprocp.com">
+              Gửi Yêu Cầu Qua Email
+            </a>
+            <button type="button" id="viCsvBtn" class="btn-sec">Tải File CSV MTO</button>
+          </div>
+        </div>
+
+        <h3 style="font-size:1.04rem;margin-top:1.3rem;margin-bottom:0.4rem;">4. Danh Mục Quy Cách Tiêu Chuẩn CathPro (Trọng Lượng Cả Bì Nguyên Bộ)</h3>
+        <div class="table-wrapper" tabindex="0" role="region" aria-label="Bảng thông số kỹ thuật anốt hy sinh CathPro tiếng Việt">
+          <table>
+            <thead>
+              <tr>
+                <th>Mã Model SKU</th>
+                <th>Chủng Loại &amp; Tiêu Chuẩn Quốc Tế</th>
+                <th>Kích Thước Danh Nghĩa (mm)</th>
+                <th>Trọng Lượng Cả Bì (kg)</th>
+                <th>Dung Lượng (kAh)</th>
+              </tr>
+            </thead>
+            <tbody id="viTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="notice-box">
+          <strong>Phạm Vi Chứng Chỉ DNV &amp; Đóng Gói Xuất Khẩu:</strong> Chứng chỉ phê duyệt kiểu DNV <code>TAS0000505</code> (hiệu lực từ 2025-09-19 đến 2030-09-18, <a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">tra cứu trên DNV Approval Finder</a>) <strong>chỉ chứng nhận vật liệu hợp kim anốt hy sinh nhôm HYAL Al-Zn-In</strong> (covers HYAL alloy material only); kích thước hình học thành phẩm đúc và lắp đặt công trình được đánh giá riêng. Mọi lô hàng xuất khẩu kèm chứng chỉ phân tích quang phổ Spark OES COA, EN 10204 3.1 MTC và đóng kiện gỗ dán miễn hun trùng (tối đa 1.500 kg gross/kiện).
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>CathPro</strong> — Thương Hiệu Xuất Khẩu Quốc Tế của <strong>Jiaozuo Huayu Magnesium Co., Ltd.</strong> (Thành lập năm 2001 · Jiaozuo, Hà Nam, Trung Quốc).</p>
+      <p>Phòng Kỹ Thuật &amp; Báo Giá Dự Án Việt Nam: <a href="https://wa.me/8615978781890?text=Xin%20ch%C3%A0o%20CathPro%2C%20vui%20l%C3%B2ng%20b%C3%A1o%20gi%C3%A1%20v%E1%BA%ADt%20t%C6%B0%20b%E1%BA%A3o%20v%E1%BB%87%20cat%E1%BB%91t%20cho%20d%E1%BB%B1%20%C3%A1n.">WhatsApp +86 159 7878 1890</a> · Email: <a href="mailto:sales@cathprocp.com">sales@cathprocp.com</a> · Website: <a href="https://www.cathprocp.com/vi/">https://www.cathprocp.com/vi/</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const VI_SKUS = [
+      { sku: "CP-AS-311", group: "offshore_al", name: "Anốt Nhôm HYAL Chân Đế Giàn Khoan & Điện Gió (DNV-RP-B401)", dims: "2300 × (220+240) × 230", grossKg: 336.5, kah: 622.0, lenM: 2.30, diaM: 0.29, dE: 0.25, u: 0.90, unit: "bộ", url: "https://www.cathprocp.com/vi/aluminum-sacrificial-anodes.html" },
+      { sku: "CP-AS-183", group: "offshore_al", name: "Anốt Nhôm HYAL Cầu Cảng & Công Trình Biển (DNV-RP-B401)", dims: "1600 × (200+210) × 220", grossKg: 202.5, kah: 365.2, lenM: 1.60, diaM: 0.264, dE: 0.25, u: 0.90, unit: "bộ", url: "https://www.cathprocp.com/vi/aluminum-sacrificial-anodes.html" },
+      { sku: "CP-AF-21", group: "offshore_al", name: "Anốt Nhôm Lắp Phẳng Cừ Thép & Két Dằn (ISO 15589-2)", dims: "500 × (115+135) × 130", grossKg: 23.0, kah: 41.0, lenM: 0.50, diaM: 0.16, dE: 0.25, u: 0.85, unit: "bộ", url: "https://www.cathprocp.com/vi/aluminum-sacrificial-anodes.html" },
+      { sku: "CP-AH-15", group: "ship_hull", name: "Anốt Nhôm Hàn Vỏ Tàu Không Cadimi (IMPA 673601)", dims: "800 × 140 × 60", grossKg: 17.0, kah: 30.8, lenM: 0.80, diaM: 0.12, dE: 0.25, u: 0.85, unit: "bộ", url: "https://www.cathprocp.com/vi/aluminum-sacrificial-anodes.html" },
+      { sku: "ZHS-42", group: "ship_hull", name: "Anốt Kẽm Vỏ Tàu Hàn Chân Thép (ASTM B418 Type I / MIL)", dims: "305 × 152 × 64", grossKg: 19.72, kah: 14.51, lenM: 0.305, diaM: 0.13, dE: 0.23, u: 0.85, unit: "bộ", url: "https://www.cathprocp.com/zinc-sacrificial-anodes.html" },
+      { sku: "HP-32D5-PKG", group: "pipeline_mg", name: "Anốt Magiê Điện Thế Cao M1C Bọc Sẵn 32 lb (ASTM B843)", dims: "Túi Bột Đệm 75/20/5 Ø203 × 914", grossKg: 31.8, kah: 15.97, lenM: 0.914, diaM: 0.203, dE: 0.87, u: 0.85, unit: "bộ", url: "https://www.cathprocp.com/vi/applications/pipeline-cathodic-protection.html" },
+      { sku: "HP-17D3-PKG", group: "pipeline_mg", name: "Anốt Magiê Điện Thế Cao M1C Bọc Sẵn 17 lb (ASTM B843)", dims: "Túi Bột Đệm 75/20/5 Ø160 × 710", grossKg: 19.5, kah: 8.48, lenM: 0.71, diaM: 0.16, dE: 0.87, u: 0.85, unit: "bộ", url: "https://www.cathprocp.com/vi/guides/magnesium-anode-backfill-and-installation.html" },
+      { sku: "ZR-PLS-II", group: "ac_zinc", name: "Dải Kẽm Lõi Thép Plus Cuộn 152 m (ASTM B418 Type II)", dims: "15,88 × 22,23 mm (Cuộn 152 m)", grossKg: 271.3, kah: 190.0, lenM: 152.0, diaM: 0.019, dE: 0.25, u: 0.85, unit: "cuộn", url: "https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html" }
+    ];
+
+    const appEl = document.getElementById("viApp");
+    const skuEl = document.getElementById("viSku");
+    document.getElementById("viTableBody").innerHTML = VI_SKUS.map(s => `
+      <tr>
+        <td data-label="Mã Model"><code class="num" style="font-weight:700">${s.sku}</code></td>
+        <td data-label="Chủng Loại">${s.name}</td>
+        <td data-label="Kích Thước" class="num">${s.dims}</td>
+        <td data-label="Trọng Lượng Cả Bì" class="num"><strong>${s.grossKg.toFixed(1)}</strong></td>
+        <td data-label="Dung Lượng" class="num">${s.kah.toFixed(1)} kAh</td>
+      </tr>
+    `).join("");
+
+    function fillViSkus() {
+      const list = VI_SKUS.filter(s => s.group === appEl.value);
+      skuEl.innerHTML = "";
+      list.forEach((s, idx) => {
+        const o = document.createElement("option");
+        o.value = s.sku;
+        o.textContent = `${s.sku} — ${s.grossKg} kg cả bì · ${s.dims}`;
+        if (idx === 1 && appEl.value === "offshore_al") o.selected = true;
+        skuEl.appendChild(o);
+      });
+    }
+
+    let lastVi = {};
+
+    function calcVi() {
+      const area = Math.max(1, parseFloat(document.getElementById("viArea").value) || 5800);
+      const fb = Math.max(0.05, parseFloat(document.getElementById("viBreak").value) || 16) / 100.0;
+      const cd = Math.max(1, parseFloat(document.getElementById("viCd").value) || 75);
+      const rhoCm = Math.max(10, parseFloat(document.getElementById("viRho").value) || 25);
+      const yr = Math.max(1, parseFloat(document.getElementById("viYears").value) || 25);
+      const item = VI_SKUS.find(s => s.sku === skuEl.value) || VI_SKUS[1];
+
+      const iMean = area * fb * (cd / 1000.0);
+      const qKah = (iMean * yr * 8760.0) / 1000.0;
+      const rhoM = rhoCm / 100.0;
+      const rAnode = (rhoM / (2 * Math.PI * item.lenM)) * (Math.log((8 * item.lenM) / item.diaM) - 1.0);
+      const iUnit = item.dE / Math.max(0.005, rAnode);
+
+      const nCap = Math.max(1, Math.ceil(qKah / (item.u * item.kah)));
+      const nCur = Math.max(1, Math.ceil(iMean / iUnit));
+      const nGov = Math.max(nCap, nCur);
+      const totGross = nGov * item.grossKg;
+      const crates = Math.max(1, Math.ceil(totGross / 1500.0));
+
+      document.getElementById("viOutQty").textContent = `${nGov.toLocaleString("vi-VN")} ${item.unit}`;
+      document.getElementById("viOutRule").textContent = nCur > nCap ? `Quyết định bởi dòng Dwight (${nCur} > ${nCap})` : `Quyết định bởi điện lượng (${nCap} ≥ ${nCur})`;
+      document.getElementById("viOutGross").textContent = `${totGross.toLocaleString("vi-VN", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} kg`;
+      document.getElementById("viOutCrates").textContent = `${crates} Kiện Gỗ Dán (≤1.500 kg/kiện)`;
+      document.getElementById("viOutAmps").textContent = `${iMean.toFixed(2)} A`;
+      document.getElementById("viOutKah").textContent = `${qKah.toFixed(1)} kAh / ${yr} năm`;
+      document.getElementById("viOutRes").textContent = `${rAnode.toFixed(3)} Ω`;
+      document.getElementById("viOutUnitI").textContent = iUnit >= 1 ? `${iUnit.toFixed(2)} A / đv` : `${(iUnit * 1000).toFixed(1)} mA / đv`;
+
+      const sum = `Bảng MTO: ${item.sku} (${item.name}) × ${nGov} ${item.unit} (${totGross.toFixed(1)} kg tổng trọng lượng cả bì) · Diện tích ${area} m² · ${yr} năm.`;
+      document.getElementById("viSummary").textContent = sum;
+
+      const waMsg = `Xin chào CathPro, vui lòng báo giá trực tiếp từ nhà máy (CIF Hải Phòng / Cát Lái hoặc FOB Qingdao): ${item.sku} x ${nGov} ${item.unit} (${totGross.toFixed(1)} kg gross) cho công trình ${area} m2 (${yr} năm).`;
+      document.getElementById("viWaBtn").href = `https://wa.me/8615978781890?text=${encodeURIComponent(waMsg)}`;
+      document.getElementById("viPageBtn").href = item.url;
+      document.getElementById("viMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent("Yeu cau bao gia Anot Bao Ve Catot - " + item.sku)}&body=${encodeURIComponent(waMsg)}`;
+
+      lastVi = { item, area, yr, iMean, qKah, nGov, totGross, crates };
+    }
+
+    appEl.addEventListener("change", () => {
+      const presets = {
+        offshore_al: { area: 5800, fb: 16, cd: 75, rho: 25, yr: 25 },
+        ship_hull: { area: 6400, fb: 20, cd: 22, rho: 25, yr: 5 },
+        pipeline_mg: { area: 12000, fb: 3.5, cd: 15, rho: 2400, yr: 20 },
+        ac_zinc: { area: 8000, fb: 2.0, cd: 15, rho: 1800, yr: 25 }
+      };
+      const p = presets[appEl.value];
+      if (p) {
+        document.getElementById("viArea").value = p.area;
+        document.getElementById("viBreak").value = p.fb;
+        document.getElementById("viCd").value = p.cd;
+        document.getElementById("viRho").value = p.rho;
+        document.getElementById("viYears").value = p.yr;
+      }
+      fillViSkus();
+      calcVi();
+    });
+
+    document.getElementById("viForm").addEventListener("submit", e => { e.preventDefault(); calcVi(); });
+    document.querySelectorAll("input, select").forEach(el => {
+      el.addEventListener("input", calcVi);
+      el.addEventListener("change", calcVi);
+    });
+
+    document.getElementById("viCsvBtn").addEventListener("click", () => {
+      const c = lastVi;
+      const rows = [
+        ["Hang Muc", "Gia Tri", "Don Vi / Tieu Chuan"],
+        ["Ma Model CathPro", c.item.sku, c.item.name],
+        ["Dien Tich Bao Ve", c.area, "m2"],
+        ["Dong Bao Ve Trung Binh", c.iMean.toFixed(2), "A"],
+        ["Tong Dien Luong", c.qKah.toFixed(1), "kAh"],
+        ["So Luong Thiet Ke", c.nGov, c.item.unit],
+        ["Tong Trong Luong Ca Bi", c.totGross.toFixed(1), "kg"],
+        ["So Kien Go Dan", c.crates, "max 1500 kg gross/kien"],
+        ["Lien He Nha May", "+86 159 7878 1890", "https://www.cathprocp.com/vi/"]
+      ];
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+      a.download = `CathPro_MTO_Bao_Ve_Catot_${c.item.sku}.csv`;
+      a.click();
+    });
+
+    fillViSkus();
+    calcVi();
+  </script>
+</body>
+</html>

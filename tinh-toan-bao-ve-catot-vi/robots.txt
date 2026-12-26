@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dongdongddd2.github.io/tinh-toan-bao-ve-catot-vi/sitemap.xml
