@@ -1,0 +1,2567 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>حاسبة هندسة الحماية الكاثودية وتصميم الأنودات الجلفانية وشبكات MMO (DNV-RP-B401 / ASTM B843 / API RP 651 / ISO 15589) | CathPro</title>
+  <meta name="description" content="حاسبة الحماية الكاثودية وحساب الأنودات الجلفانية لمشاريع النفط والغاز والمياه وتحلية البحر في الخليج والشرق الأوسط: أنودات المغنيسيوم ASTM B843 للسبخة والصحراء، أنودات الألومنيوم البحرية DNV-RP-B401 مع تخفيض حرارة مياه الخليج، شريط الزنك ASTM B418، حماية قاع الخزانات API RP 651، ومحول قطب مرجعي كبريتات النحاس Cu/CuSO4 ونقاط فحص الحماية الكاثودية.">
+  <meta name="keywords" content="حاسبة الحماية الكاثودية, حساب الأنودات الجلفانية, أنودات المغنيسيوم ASTM B843, أنودات الألومنيوم البحرية DNV-RP-B401, شريط الزنك ASTM B418, حماية قاع الخزانات API RP 651, قطب مرجعي كبريتات النحاس Cu/CuSO4, نقاط فحص الحماية الكاثودية, CathPro">
+  <link rel="canonical" href="https://dongdongddd2.github.io/cathodic-protection-calculator-ar/">
+  <meta property="og:title" content="حاسبة هندسة الحماية الكاثودية وتصميم الأنودات الجلفانية وشبكات MMO - CathPro">
+  <meta property="og:description" content="حساب الأنودات الجلفانية (المغنيسيوم ASTM B843 والألومنيوم البحري DNV-RP-B401 وشريط الزنك ASTM B418) وشبكات قاع الخزانات API RP 651 ومحول الأقطاب المرجعية Cu/CuSO4 مع قوائم المواد MTO.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AE">
+  <meta property="og:url" content="https://dongdongddd2.github.io/cathodic-protection-calculator-ar/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "حاسبة هندسة الحماية الكاثودية وتصميم الأنودات الجلفانية وشبكات MMO - CathPro",
+        "inLanguage": "ar",
+        "applicationCategory": "EngineeringApplication",
+        "operatingSystem": "All",
+        "url": "https://dongdongddd2.github.io/cathodic-protection-calculator-ar/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Jiaozuo Huayu Magnesium Co., Ltd. (CathPro)",
+          "url": "https://www.cathprocp.com/ar/index.html",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+86-159-7878-1890",
+            "email": "sales@cathprocp.com",
+            "contactType": "sales",
+            "areaServed": ["SA", "AE", "QA", "KW", "OM", "IQ", "EG", "BH"]
+          }
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "inLanguage": "ar",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "متى يُختار أنود المغنيسيوم عالي الجهد ASTM B843 M1C مقابل AZ63B في تربة السبخة والرمال الصحراوية الخليجية؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "في الرمال الصحراوية الجافة والسبخة المرتفعة المقاومة (2,500 إلى 15,000 أوم.سم) يُعتمد أنود المغنيسيوم عالي الجهد ASTM B843 M1C (-1.70 إلى -1.75 فولت مقابل Cu/CuSO4) المعبأ مسبقاً في خليط 75% جبس و20% بنتونيت و5% كبريتات صوديوم لتعظيم تيار الخرج وفق معادلة Dwight. أما في السبخة الساحلية المشبعة بالأملاح ذات المقاومة المنخفضة (< 1,500 أوم.سم) فيُفضل الطراز القياسي AZ63B (-1.50 إلى -1.55 فولت) لتفادي فرط استقطاب طلاء 3LPE/FBE."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "كيف تؤثر حرارة مياه الخليج العربي الدافئة (32-36 °C) على حساب أنودات الألومنيوم البحرية DNV-RP-B401؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "تبلغ السعة الكهروكيميائية التصميمية لسبيكة الألومنيوم HYAL Al-Zn-In في مياه البحر 2,000 أمبير.ساعة/كجم عند درجة حرارة 30 °C أو أقل. وعند ارتفاع حرارة مياه الخليج صيفاً إلى 32-36 °C أو على الأنابيب البحرية الساخنة، يوجب معيارا DNV-RP-B401 وISO 15589-2 تخفيض السعة خطياً وفق المعادلة: epsilon(T) = max(760, 2000 - 27*(T - 30))، أي تنخفض إلى 1,865 أمبير.ساعة/كجم عند 35 °C."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "ما هو النطاق الدقيق لشهادة الاعتماد DNV TAS0000505 لأنودات الألومنيوم البحرية؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "تغطي شهادة DNV TAS0000505 مادة سبيكة الألومنيوم HYAL Al-Zn-In فقط (covers HYAL alloy material only)، ويتم تقييم هندسة الأنود النهائي والتركيب بشكل منفصل."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "كيف يتم تحويل قراءة قطب مرجعي كبريتات النحاس Cu/CuSO4 إلى Ag/AgCl في مياه البحر مع تعويض حرارة الخليج؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "عند 25 °C يبلغ جهد قطب Cu/CuSO4 المشبع +316 mV مقابل SHE بمعامل حراري +0.90 mV/°C، بينما يبلغ جهد قطب Ag/AgCl في مياه البحر +250 mV مقابل SHE بمعامل حراري -0.60 mV/°C. لذا فإن قراءة -850 mV مقابل Cu/CuSO4 تكافئ -784 mV مقابل Ag/AgCl عند 25 °C، وتزداد الفجوة بمقدار 1.5 mV لكل درجة مئوية إضافية في أجواء الخليج (25-50 °C)."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --navy: #0f172a;
+      --slate: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --border-strong: #64748b;
+      --accent: #0369a1;
+      --accent-dark: #075985;
+      --accent-soft: #e0f2fe;
+      --gold-soft: #fef3c7;
+      --gold-border: #d97706;
+      --gold-text: #78350f;
+      --wa: #15803d;
+      --wa-hover: #166534;
+      --wa-soft: #f0fdf4;
+      --wa-border: #16a34a;
+      --danger: #b91c1c;
+      --target-size: 48px;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      direction: rtl;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Geeza Pro", "Segoe UI", Tahoma, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      line-height: 1.65;
+      text-align: start;
+      overflow-wrap: break-word;
+    }
+
+    :where(a, code, .ltr, .num) {
+      overflow-wrap: anywhere;
+    }
+
+    h1, h2, h3, h4 {
+      margin-block-start: 0;
+      line-height: 1.38;
+      text-wrap: balance;
+    }
+
+    p, li {
+      text-wrap: pretty;
+    }
+
+    .num, .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    }
+
+    .ltr-chip {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      max-inline-size: 100%;
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    }
+
+    .wrap {
+      max-inline-size: 1280px;
+      margin-inline: auto;
+      padding-inline: 1rem;
+    }
+
+    /* Top Header */
+    header.topbar {
+      background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
+      color: #f8fafc;
+      padding-block: 1.35rem 1.5rem;
+      border-block-end: 4px solid var(--accent);
+    }
+
+    .brand-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-block-end: 0.9rem;
+    }
+
+    .brand-identity {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      min-inline-size: 0;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: #0284c7;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding-block: 0.28rem;
+      padding-inline: 0.75rem;
+      border-radius: 999px;
+    }
+
+    .std-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding-block: 0.26rem;
+      padding-inline: 0.65rem;
+      background: rgba(30, 41, 59, 0.9);
+      color: #bae6fd;
+      border: 1px solid #334155;
+      border-radius: var(--radius-sm);
+    }
+
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      min-inline-size: 0;
+    }
+
+    .top-nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding-block: 0.35rem;
+      padding-inline: 0.7rem;
+      border: 1px solid #334155;
+      border-radius: var(--radius-sm);
+      background: rgba(15, 23, 42, 0.55);
+      min-block-size: 40px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .top-nav a:hover {
+      background: #1e293b;
+      color: #ffffff;
+      border-color: #38bdf8;
+    }
+
+    .top-nav a.wa-top {
+      background: var(--wa);
+      border-color: #22c55e;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .top-nav a.wa-top:hover {
+      background: var(--wa-hover);
+    }
+
+    header h1 {
+      font-size: clamp(1.28rem, 2.4vw, 1.88rem);
+      color: #ffffff;
+      margin-block-end: 0.55rem;
+    }
+
+    header p.hero-sub {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.94rem;
+      max-inline-size: 980px;
+    }
+
+    /* Quick GCC Presets Bar */
+    .presets-section {
+      margin-block: 1.15rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .presets-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-block-end: 0.7rem;
+    }
+
+    .presets-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .presets-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .presets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 0.6rem;
+    }
+
+    .preset-btn {
+      appearance: none;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding-block: 0.6rem;
+      padding-inline: 0.75rem;
+      text-align: start;
+      font: inherit;
+      cursor: pointer;
+      min-block-size: var(--target-size);
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+      min-inline-size: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .preset-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      border-inline-start-width: 5px;
+    }
+
+    .preset-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .preset-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* Main Workbench Layout */
+    main {
+      padding-block-end: 3rem;
+    }
+
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.35rem;
+    }
+
+    @media (min-width: 1024px) {
+      .workbench-grid {
+        grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+        align-items: start;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      min-inline-size: 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-block-end: 0.9rem;
+      padding-block-end: 0.6rem;
+      border-block-end: 1px solid #e2e8f0;
+    }
+
+    .section-head h2 {
+      font-size: 1.12rem;
+      margin: 0;
+      color: var(--navy);
+    }
+
+    .role-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding-block: 0.2rem;
+      padding-inline: 0.55rem;
+      border-radius: 4px;
+      background: #e0f2fe;
+      color: #075985;
+      border: 1px solid #bae6fd;
+    }
+
+    .role-tag.supplier {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    fieldset {
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-sm);
+      padding: 0.9rem;
+      margin-inline: 0;
+      margin-block: 0 0.95rem;
+      min-inline-size: 0;
+      background: #fcfdff;
+    }
+
+    legend {
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--slate);
+      padding-inline: 0.4rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+      margin-block-end: 0.85rem;
+      min-inline-size: 0;
+    }
+
+    .field:last-child {
+      margin-block-end: 0;
+    }
+
+    .field-row-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      margin-block-end: 0.85rem;
+    }
+
+    @media (min-width: 520px) {
+      .field-row-2 {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+
+    .field-row-2 .field {
+      margin-block-end: 0;
+    }
+
+    label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--slate);
+    }
+
+    .hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    select {
+      font: inherit;
+      font-size: max(1rem, 16px);
+      padding-block: 0.55rem;
+      padding-inline: 0.7rem;
+      min-block-size: var(--target-size);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      color: var(--navy);
+      inline-size: 100%;
+      max-inline-size: 100%;
+    }
+
+    input[type="number"] {
+      direction: ltr;
+      text-align: start;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      padding-block: 0.45rem;
+      font-size: 0.84rem;
+      color: var(--slate);
+    }
+
+    .check-row input[type="checkbox"] {
+      inline-size: 1.2rem;
+      block-size: 1.2rem;
+      margin-block-start: 0.18rem;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    :where(input, select, button, a, .table-wrapper):focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-calc {
+      inline-size: 100%;
+      min-block-size: 50px;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      padding-block: 0.75rem;
+      padding-inline: 1rem;
+    }
+
+    .btn-calc:hover {
+      background: var(--accent-dark);
+    }
+
+    /* KPI Results Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.75rem;
+      margin-block-end: 1.1rem;
+    }
+
+    .kpi-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem;
+      min-inline-size: 0;
+    }
+
+    .kpi-card.governing {
+      background: var(--wa-soft);
+      border-color: #bbf7d0;
+      border-inline-start-color: var(--wa);
+    }
+
+    .kpi-card.warn {
+      background: var(--gold-soft);
+      border-color: #fde68a;
+      border-inline-start-color: var(--gold-border);
+    }
+
+    .kpi-label {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-block: 0.2rem 0.15rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Visual Schematic + Engineering Notes */
+    .diag-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-block: 1rem 1.15rem;
+      padding: 0.95rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    @media (min-width: 720px) {
+      .diag-grid {
+        grid-template-columns: minmax(0, 275px) minmax(0, 1fr);
+        align-items: center;
+      }
+    }
+
+    .svg-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-sm);
+      padding: 0.65rem;
+      text-align: center;
+      min-inline-size: 0;
+    }
+
+    .svg-box svg {
+      display: block;
+      inline-size: 100%;
+      max-inline-size: 255px;
+      block-size: auto;
+      margin-inline: auto;
+    }
+
+    .svg-caption {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-block-start: 0.4rem;
+    }
+
+    .notes-list {
+      margin: 0;
+      padding-inline-start: 1.15rem;
+      font-size: 0.85rem;
+      color: var(--slate);
+    }
+
+    .notes-list li {
+      margin-block-end: 0.45rem;
+    }
+
+    .notes-list li:last-child {
+      margin-block-end: 0;
+    }
+
+    /* High-Conversion Action Panel */
+    .cta-panel {
+      background: var(--wa-soft);
+      border: 2px solid var(--wa-border);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+      margin-block: 1.15rem;
+      min-inline-size: 0;
+    }
+
+    .cta-panel h3 {
+      font-size: 1.05rem;
+      color: #14532d;
+      margin-block-end: 0.35rem;
+    }
+
+    .cta-panel p.cta-desc {
+      margin-block: 0 0.75rem;
+      font-size: 0.86rem;
+      color: #166534;
+    }
+
+    .mto-preview {
+      background: #ffffff;
+      border: 1px solid #86efac;
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+      font-size: 0.83rem;
+      color: var(--navy);
+      margin-block-end: 0.85rem;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      line-height: 1.55;
+    }
+
+    .cta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-block-size: var(--target-size);
+      padding-block: 0.65rem;
+      padding-inline: 0.95rem;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.89rem;
+      text-decoration: none;
+      cursor: pointer;
+      text-align: center;
+      min-inline-size: 0;
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #ffffff;
+      border: none;
+      flex: 1 1 280px;
+      font-size: 0.94rem;
+    }
+
+    .btn-wa:hover {
+      background: var(--wa-hover);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #ffffff;
+      border: 1px solid var(--navy);
+      flex: 1 1 210px;
+    }
+
+    .btn-navy:hover {
+      background: var(--slate);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--navy);
+      border: 1px solid var(--border-strong);
+      flex: 1 1 145px;
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc;
+      border-color: var(--navy);
+    }
+
+    .official-links-strip {
+      margin-block-start: 0.9rem;
+      padding-block-start: 0.75rem;
+      border-block-start: 1px dashed #86efac;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .official-links-strip a {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: #075985;
+      background: #ffffff;
+      border: 1px solid #bae6fd;
+      border-radius: 4px;
+      padding-block: 0.3rem;
+      padding-inline: 0.6rem;
+      text-decoration: none;
+      min-block-size: 36px;
+    }
+
+    .official-links-strip a:hover {
+      background: #e0f2fe;
+      border-color: #0284c7;
+    }
+
+    /* Responsive Logical Data Tables */
+    .table-wrapper {
+      overflow-x: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-block-start: 0.65rem;
+      background: #ffffff;
+    }
+
+    table {
+      inline-size: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    th, td {
+      padding-block: 0.6rem;
+      padding-inline: 0.7rem;
+      border-block-end: 1px solid #e2e8f0;
+      text-align: start;
+      vertical-align: top;
+    }
+
+    thead th {
+      background: var(--slate);
+      color: #ffffff;
+      font-weight: 700;
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    tfoot td {
+      background: #eff6ff;
+      font-weight: 800;
+      color: var(--navy);
+      border-block-top: 2px solid var(--accent);
+    }
+
+    @container (inline-size < 640px) {
+      table, thead, tbody, tfoot, tr, th, td {
+        display: block;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tbody tr, tfoot tr {
+        border-block-end: 2px solid var(--border);
+        padding-block: 0.5rem;
+      }
+
+      td {
+        border: none;
+        padding-block: 0.25rem;
+        padding-inline: 0.75rem;
+      }
+
+      td::before {
+        content: attr(data-label) ": ";
+        font-weight: 800;
+        color: var(--slate);
+      }
+    }
+
+    /* Reference Electrode Converter Section */
+    .full-section {
+      margin-block-start: 1.4rem;
+    }
+
+    .ref-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      margin-block-top: 0.8rem;
+    }
+
+    @media (min-width: 768px) {
+      .ref-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .temp-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-block-start: 0.35rem;
+    }
+
+    .chip-btn {
+      appearance: none;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--slate);
+      padding-block: 0.25rem;
+      padding-inline: 0.65rem;
+      min-block-size: 34px;
+      cursor: pointer;
+    }
+
+    .chip-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .ref-results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 0.75rem;
+      margin-block-start: 0.95rem;
+    }
+
+    .ref-out-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+      min-inline-size: 0;
+    }
+
+    .status-banner {
+      margin-block-start: 0.85rem;
+      padding-block: 0.65rem;
+      padding-inline: 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 700;
+      border-inline-start: 4px solid var(--wa);
+      background: var(--wa-soft);
+      color: #14532d;
+    }
+
+    .status-banner.under {
+      border-inline-start-color: var(--danger);
+      background: #fef2f2;
+      color: #991b1b;
+    }
+
+    .status-banner.over {
+      border-inline-start-color: var(--gold-border);
+      background: var(--gold-soft);
+      color: var(--gold-text);
+    }
+
+    /* Compliance & DNV Notice Boxes */
+    .compliance-box {
+      background: var(--gold-soft);
+      border: 1px solid #fcd34d;
+      border-inline-start: 5px solid var(--gold-border);
+      border-radius: var(--radius-sm);
+      padding-block: 0.85rem;
+      padding-inline: 1rem;
+      font-size: 0.84rem;
+      color: var(--gold-text);
+      margin-block-start: 1.15rem;
+    }
+
+    .compliance-box a {
+      color: #92400e;
+      font-weight: 800;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+
+    @media (min-width: 860px) {
+      .faq-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+
+    details.faq-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding-block: 0.75rem;
+      padding-inline: 0.9rem;
+    }
+
+    details.faq-item summary {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    details.faq-item p {
+      margin-block: 0.55rem 0;
+      font-size: 0.84rem;
+      color: var(--slate);
+    }
+
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding-block: 2rem;
+      font-size: 0.84rem;
+      border-block-start: 3px solid var(--accent);
+    }
+
+    footer a {
+      color: #7dd3fc;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.1rem;
+      margin-block: 0.75rem;
+    }
+
+    .toast-status {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #15803d;
+      margin-block-start: 0.45rem;
+      min-block-size: 1.2em;
+    }
+
+    /* Print Calculation Sheet */
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+        font-size: 10.5pt;
+      }
+      header.topbar {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border-block-end: 2px solid #000000;
+        padding-block: 0.5rem;
+      }
+      header h1, header p.hero-sub {
+        color: #000000 !important;
+      }
+      .top-nav, .presets-section, .cta-buttons, .temp-chips, .no-print {
+        display: none !important;
+      }
+      .workbench-grid {
+        display: block;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #94a3b8;
+        margin-block-end: 0.9rem;
+        break-inside: avoid;
+      }
+      thead th {
+        background: #e2e8f0 !important;
+        color: #000000 !important;
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand-bar">
+        <div class="brand-identity">
+          <span class="brand-pill">CathPro · مسبك ومورد هندسي منذ 2001</span>
+          <span class="std-badge ltr">DNV-RP-B401 · ASTM B843 · API RP 651 · ASTM B418 · ISO 15589</span>
+        </div>
+        <nav class="top-nav" aria-label="روابط المنتجات الرسمية CathPro">
+          <a href="https://www.cathprocp.com/ar/index.html" target="_blank" rel="noopener">البوابة العربية CathPro</a>
+          <a href="https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" target="_blank" rel="noopener">أنودات الألومنيوم البحرية</a>
+          <a href="https://www.cathprocp.com/magnesium-anode-manufacturer-china.html" target="_blank" rel="noopener">أنودات المغنيسيوم</a>
+          <a href="https://www.cathprocp.com/mmo-titanium-ribbon-anode.html" target="_blank" rel="noopener">شريط MMO لقاع الخزانات</a>
+          <a id="topWaLink" class="wa-top" href="https://wa.me/8615978781890?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20CathPro%D8%8C%20%D9%8A%D8%B1%D8%AC%D9%89%20%D8%AA%D9%82%D8%AF%D9%8A%D9%85%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%85%D8%A8%D8%A7%D8%B4%D8%B1%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D8%B5%D9%86%D8%B9%20%D9%84%D9%85%D9%88%D8%A7%D8%AF%20%D8%A7%D9%84%D8%AD%D9%85%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D9%83%D8%A7%D8%AB%D9%88%D8%AF%D9%8A%D8%A9." target="_blank" rel="noopener">
+            واتساب المصنع: <bdi class="ltr">+86 159 7878 1890</bdi>
+          </a>
+        </nav>
+      </div>
+      <h1>حاسبة هندسة الحماية الكاثودية وتصميم الأنودات الجلفانية وشبكات <span dir="ltr" class="ltr-chip">MMO</span> <span dir="ltr" class="ltr-chip">(DNV-RP-B401 / ASTM B843 / API RP 651 / ISO 15589)</span> | <span dir="ltr" class="ltr-chip">CathPro</span></h1>
+      <p class="hero-sub">منصة تصميم وحصر كميات <span dir="ltr" class="ltr-chip">(MTO)</span> مصممة لظروف التشغيل في الخليج العربي والشرق الأوسط وشمال أفريقيا: تربة السبخة والرمال الصحراوية عالية المقاومة، مياه الخليج عالية الملوحة والحرارة <span dir="ltr" class="ltr-chip">(32–36 °C)</span>، تخفيف التيار المتردد بشريط الزنك، شبكات قاع الخزانات الفولاذية، ومحول الأقطاب المرجعية <span dir="ltr" class="ltr-chip">Cu/CuSO4</span> ونقاط الفحص.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- GCC / MENA One-Click Field Presets -->
+    <section class="presets-section" aria-labelledby="presets-heading">
+      <div class="presets-header">
+        <h2 id="presets-heading" class="presets-title">سيناريوهات مشاريع الخليج والشرق الأوسط الجاهزة (ضغطة واحدة للتحميل)</h2>
+        <span class="presets-hint">تضبط المقاومة النوعية، درجة الحرارة، كثافة التيار، والطراز القياسي تلقائياً</span>
+      </div>
+      <div class="presets-grid">
+        <button type="button" class="preset-btn active" data-preset="desert_sabkha">
+          <span class="preset-name">1. خط أنابيب في رمال صحراوية / سبخة جافة</span>
+          <span class="preset-meta"><bdi class="ltr">6,500 Ω·cm · ASTM B843 M1C (HP-32D3)</bdi></span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="coastal_sabkha">
+          <span class="preset-name">2. خط أنابيب في سبخة ساحلية ملحية رطبة</span>
+          <span class="preset-meta"><bdi class="ltr">850 Ω·cm · AZ63B (MG-32D5-AZ63B)</bdi></span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="arabian_gulf_offshore">
+          <span class="preset-name">3. منصة بحرية / مأخذ تحلية بالخليج <span dir="ltr" class="ltr-chip">(35 °C)</span></span>
+          <span class="preset-meta"><bdi class="ltr">19 Ω·cm · DNV-RP-B401 HYAL (CP-AS-311)</bdi></span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="api651_tank_grid">
+          <span class="preset-name">4. حماية قاع خزان نفط خام <span dir="ltr" class="ltr-chip">(Ø48 m)</span></span>
+          <span class="preset-meta"><bdi class="ltr">API RP 651 · MMO Ribbon (CP-MMO-RIB-0635)</bdi></span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="ohl_ac_mitigation">
+          <span class="preset-name">5. تخفيف التيار المتردد لممر خطوط <bdi class="ltr">380 kV</bdi></span>
+          <span class="preset-meta"><bdi class="ltr">ASTM B418 Type II · شريط زنك (ZR-PLS-II)</bdi></span>
+        </button>
+      </div>
+    </section>
+
+    <div class="workbench-grid">
+      <!-- Right Column (in RTL): Engineering Inputs -->
+      <section class="card" aria-labelledby="form-heading">
+        <div class="section-head">
+          <h2 id="form-heading">1. مدخلات التصميم والبيئة الميدانية</h2>
+          <span id="roleBadge" class="role-tag">مصنع مسبك مباشر</span>
+        </div>
+
+        <form id="cpArForm" action="#mtoResultsSection" method="GET">
+          <fieldset>
+            <legend>منظومة الحماية الكاثودية والمعيار الحاكم</legend>
+            <div class="field">
+              <label for="calcMode">نطاق التطبيق الهندسي</label>
+              <select id="calcMode" name="mode">
+                <option value="sabkha_mg" selected>خطوط الأنابيب المدفونة والسبخة والصحراء · أنودات المغنيسيوم (ASTM B843)</option>
+                <option value="gulf_marine_al">المنصات البحرية والغواصة ومآخذ التحلية · أنودات الألومنيوم HYAL (DNV-RP-B401)</option>
+                <option value="zinc_ribbon_ac">تخفيف التيار المتردد المستحث وتأريض الممرات · شريط الزنك (ASTM B418 Type II)</option>
+                <option value="tank_mmo_651">حماية قاع الخزانات الفولاذية فوق الأرض · شبكة شريط التيتانيوم MMO (API RP 651)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="skuSelect">طراز المنتج القياسي (<bdi class="ltr">CathPro SKU</bdi>)</label>
+              <select id="skuSelect" name="sku"></select>
+              <span id="skuSpecHint" class="hint"></span>
+            </div>
+          </fieldset>
+
+          <!-- Sacrificial Modes Fields (Modes 1, 2, 3) -->
+          <fieldset id="sacrificialFields">
+            <legend>مساحة المنشأة والوسط الإلكتروليتي</legend>
+            <div class="field-row-2">
+              <div class="field">
+                <label for="surfaceAreaM2">مساحة الفولاذ المراد حمايتها (<bdi class="ltr">m²</bdi>)</label>
+                <input type="number" id="surfaceAreaM2" name="area_m2" value="14000" min="5" max="1000000" step="10" required>
+                <span class="hint">للأنبوب: <bdi class="ltr">π × D(m) × L(m)</bdi></span>
+              </div>
+              <div class="field">
+                <label for="coatingBreakdownPct">معامل تدهور الطلاء المتوسط (<bdi class="ltr">%</bdi>)</label>
+                <input type="number" id="coatingBreakdownPct" name="fb_pct" value="3.5" min="0.1" max="100" step="0.1" required>
+                <span class="hint"><bdi class="ltr">3LPE/FBE: 1–5%</bdi> · بحري مطلي: <bdi class="ltr">12–25%</bdi></span>
+              </div>
+            </div>
+
+            <div class="field-row-2">
+              <div class="field">
+                <label for="bareCurrentDensity">كثافة التيار للفولاذ العاري (<bdi class="ltr">mA/m²</bdi>)</label>
+                <input type="number" id="bareCurrentDensity" name="cd_ma_m2" value="15" min="1" max="300" step="1" required>
+                <span class="hint">تربة: <bdi class="ltr">10–20</bdi> · مياه الخليج: <bdi class="ltr">75–110</bdi></span>
+              </div>
+              <div class="field">
+                <label for="resistivityOhmCm">المقاومة النوعية للتربة / الماء (<bdi class="ltr">Ω·cm</bdi>)</label>
+                <input type="number" id="resistivityOhmCm" name="rho_ohm_cm" value="6500" min="10" max="150000" step="10" required>
+                <span class="hint">مياه الخليج: <bdi class="ltr">~19</bdi> · سبخة/رمل: <bdi class="ltr">500–15,000</bdi></span>
+              </div>
+            </div>
+
+            <div class="field-row-2">
+              <div class="field">
+                <label for="designLifeYears">العمر التصميمي (<bdi class="ltr">Years</bdi>)</label>
+                <input type="number" id="designLifeYears" name="life_yr" value="20" min="1" max="60" step="1" required>
+              </div>
+              <div class="field" id="electrolyteTempGroup">
+                <label for="electrolyteTempC">حرارة الماء / سطح الأنبوب (<bdi class="ltr">°C</bdi>)</label>
+                <input type="number" id="electrolyteTempC" name="temp_c" value="35" min="5" max="80" step="1">
+                <span class="hint">تخفيض السعة الحراري فوق <bdi class="ltr">30 °C</bdi> وفق <bdi class="ltr">DNV-RP-B401</bdi></span>
+              </div>
+            </div>
+
+            <div class="field" id="marineZoneGroup" hidden>
+              <label for="marineEnvZone">بيئة الغمر البحري (<bdi class="ltr">DNV-RP-B401</bdi>)</label>
+              <select id="marineEnvZone" name="marine_zone">
+                <option value="seawater" selected>مياه البحر المفتوحة / مآخذ التحلية (2,000 Ah/kg حتى 30 °C)</option>
+                <option value="sediment">رواسب وطين قاع البحر المدفون (1,500 Ah/kg حتى 30 °C)</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <!-- API RP 651 Tank Bottom MMO Grid Fields (Mode 4) -->
+          <fieldset id="tankFields" hidden>
+            <legend>أبعاد خزان التخزين وشبكة شريط التيتانيوم (<bdi class="ltr">API RP 651</bdi>)</legend>
+            <div class="field-row-2">
+              <div class="field">
+                <label for="tankDiameterM">قطر قاعدة الخزان الفولاذي (<bdi class="ltr">m</bdi>)</label>
+                <input type="number" id="tankDiameterM" name="tank_dia_m" value="48" min="4" max="130" step="0.5">
+                <span class="hint">تكامل أوتار الدائرة مع خلوص حافة <bdi class="ltr">0.30 m</bdi></span>
+              </div>
+              <div class="field">
+                <label for="tankBaseCd">كثافة التيار التصميمية لقاع الخزان (<bdi class="ltr">mA/m²</bdi>)</label>
+                <input type="number" id="tankBaseCd" name="tank_cd" value="15" min="3" max="60" step="1">
+                <span class="hint">وسادة رملية فوق بطانة <bdi class="ltr">HDPE</bdi>: <bdi class="ltr">10–20 mA/m²</bdi></span>
+              </div>
+            </div>
+
+            <div class="field-row-2">
+              <div class="field">
+                <label for="ribbonSpacingM">تباعد شرائط الأنود <bdi class="ltr">MMO (m)</bdi></label>
+                <input type="number" id="ribbonSpacingM" name="ribbon_pitch_m" value="1.5" min="0.5" max="3.5" step="0.1">
+                <span class="hint">المدى الشائع في مشاريع الخليج: <bdi class="ltr">1.2–1.8 m</bdi></span>
+              </div>
+              <div class="field">
+                <label for="conductorBarSpacingM">تباعد قضبان التوصيل التيتانيوم (<bdi class="ltr">m</bdi>)</label>
+                <input type="number" id="conductorBarSpacingM" name="bar_pitch_m" value="3.0" min="1.5" max="6.0" step="0.5">
+                <span class="hint">لحام نقطي متعامد لضبط هبوط الجهد <bdi class="ltr">&lt; 200 mV</bdi></span>
+              </div>
+            </div>
+
+            <div class="field-row-2">
+              <div class="field">
+                <label for="tankFloorTempC">حرارة قاع الخزان التشغيلية (<bdi class="ltr">°C</bdi>)</label>
+                <input type="number" id="tankFloorTempC" name="tank_temp_c" value="40" min="15" max="90" step="1">
+                <span class="hint"><bdi class="ltr">+0.25 mA/m²</bdi> لكل درجة فوق <bdi class="ltr">25 °C</bdi></span>
+              </div>
+              <div class="field">
+                <label for="tankLifeYears">العمر التصميمي للشبكة (<bdi class="ltr">Years</bdi>)</label>
+                <select id="tankLifeYears" name="tank_life_yr">
+                  <option value="50" selected>50 سنة (تصميم وسادة رملية دائم API RP 651)</option>
+                  <option value="35">35 سنة</option>
+                  <option value="25">25 سنة</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Auxiliary Monitoring & Destination Port -->
+          <fieldset>
+            <legend>ملحقات المراقبة الميدانية وميناء الوصول (<bdi class="ltr">Incoterms</bdi>)</legend>
+            <div class="check-row">
+              <input type="checkbox" id="includeMonitoring" name="inc_mon" checked>
+              <label for="includeMonitoring" style="font-weight:600;cursor:pointer;">
+                إدراج نقاط فحص الحماية الكاثودية (<bdi class="ltr">CP-TS-SS316L</bdi>) والأقطاب المرجعية الدائمة المشحونة جافة (<bdi class="ltr">Cu/CuSO4</bdi>) ضمن جدول الكميات <bdi class="ltr">MTO</bdi>
+              </label>
+            </div>
+
+            <div class="field" style="margin-block-start:0.55rem;">
+              <label for="destPortSelect">ميناء الوصول المفضل في الخليج والشرق الأوسط</label>
+              <select id="destPortSelect" name="dest_port">
+                <option value="ميناء جبل علي / خليفة - الإمارات (CIF / CFR Jebel Ali)" selected>ميناء جبل علي / خليفة - الإمارات (CIF / CFR Jebel Ali)</option>
+                <option value="ميناء الملك عبد العزيز بالدمام / الجبيل / ينبع - السعودية (CIF / CFR Dammam or Jubail)">ميناء الدمام / الجبيل / ينبع - السعودية (CIF / CFR Dammam or Jubail)</option>
+                <option value="ميناء حمد / راس لفان - قطر (CIF / CFR Hamad Port)">ميناء حمد / راس لفان - قطر (CIF / CFR Hamad Port)</option>
+                <option value="ميناء الشويخ / الشعيبة - الكويت (CIF / CFR Shuwaikh)">ميناء الشويخ / الشعيبة - الكويت (CIF / CFR Shuwaikh)</option>
+                <option value="ميناء صحار / الدقم - سلطنة عُمان (CIF / CFR Sohar)">ميناء صحار / الدقم - سلطنة عُمان (CIF / CFR Sohar)</option>
+                <option value="ميناء أم قصر - العراق (CIF / CFR Umm Qasr)">ميناء أم قصر - العراق (CIF / CFR Umm Qasr)</option>
+                <option value="ميناء الإسكندرية / السخنة - مصر (CIF / CFR Alexandria or Ain Sokhna)">ميناء الإسكندرية / السخنة - مصر (CIF / CFR Alexandria or Ain Sokhna)</option>
+                <option value="تسليم ظهر السفينة تشينغداو (FOB Qingdao / EXW Jiaozuo)">تسليم ظهر السفينة تشينغداو (FOB Qingdao / EXW Jiaozuo)</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn-calc no-print">تحديث الحساب الهندسي وجدول المواد (<bdi class="ltr">MTO</bdi>)</button>
+        </form>
+      </section>
+
+      <!-- Left Column (in RTL): Results, Visual Schematic, MTO Schedule & WhatsApp CTA -->
+      <section class="card" id="mtoResultsSection" aria-live="polite" aria-labelledby="results-heading">
+        <div class="section-head">
+          <h2 id="results-heading">2. نتائج التحجيم الهندسي وجدول الكميات (<bdi class="ltr">MTO</bdi>)</h2>
+          <span id="stdActiveBadge" class="std-badge ltr" style="background:#0f172a;color:#7dd3fc;">ASTM B843 M1C</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card governing">
+            <div class="kpi-label" id="kpi1Label">الكمية الحاكمة المطلوبة</div>
+            <div class="kpi-value"><bdi class="num" id="kpi1Value">--</bdi></div>
+            <div class="kpi-sub" id="kpi1Sub">--</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">إجمالي الوزن القائم للشحنة</div>
+            <div class="kpi-value"><bdi class="num" id="kpi2Value">--</bdi></div>
+            <div class="kpi-sub" id="kpi2Sub">صناديق خشب رقائقي معفاة من التبخير <bdi class="ltr">(&le; 1,500 kg)</bdi></div>
+          </div>
+          <div class="kpi-card" id="kpi3Card">
+            <div class="kpi-label" id="kpi3Label">تيار الحماية والشحنة الكلية</div>
+            <div class="kpi-value"><bdi class="num" id="kpi3Value">--</bdi></div>
+            <div class="kpi-sub" id="kpi3Sub">--</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" id="kpi4Label">مقاومة التأريض وخرج الوحدة</div>
+            <div class="kpi-value"><bdi class="num" id="kpi4Value">--</bdi></div>
+            <div class="kpi-sub" id="kpi4Sub">--</div>
+          </div>
+        </div>
+
+        <!-- Visual Engineering Diagram + Calculation Basis -->
+        <div class="diag-grid">
+          <div class="svg-box">
+            <svg id="engSvg" dir="ltr" style="direction:ltr;" viewBox="0 0 260 190" role="img" aria-label="مخطط التحقق الهندسي للحماية الكاثودية"></svg>
+            <div class="svg-caption" id="svgCaption">مقارنة عدد فاراداي مقابل عدد مقاومة التأريض</div>
+          </div>
+          <div>
+            <h3 style="font-size:0.96rem;margin-block-end:0.45rem;color:var(--navy);">ملخص التحقق الفيزيائي والمعياري</h3>
+            <ul class="notes-list" id="calcNotesList"></ul>
+          </div>
+        </div>
+
+        <!-- MTO Table (Gross Weight Basis Strictly Enforced) -->
+        <h3 style="font-size:1.01rem;margin-block:1rem 0.35rem;">3. جدول قائمة المواد للتوريد (<bdi class="ltr">Bill of Materials / MTO</bdi> · أساس الوزن الإجمالي القائم فقط)</h3>
+        <div class="table-wrapper" tabindex="0" role="region" aria-label="جدول قائمة المواد والأوزان الإجمالية القائمة">
+          <table>
+            <thead>
+              <tr>
+                <th>البند</th>
+                <th>رمز الطراز (<bdi class="ltr">SKU</bdi>)</th>
+                <th>الوصف الفني والمعيار</th>
+                <th>دور التوريد</th>
+                <th>الكمية</th>
+                <th>الوزن الإجمالي للوحدة (<bdi class="ltr">Unit Gross Weight kg</bdi>)</th>
+                <th>إجمالي الوزن القائم (<bdi class="ltr">Total Gross kg</bdi>)</th>
+              </tr>
+            </thead>
+            <tbody id="mtoTableBody"></tbody>
+            <tfoot id="mtoTableFoot"></tfoot>
+          </table>
+        </div>
+
+        <!-- High-Conversion Arabic Action Panel -->
+        <div class="cta-panel">
+          <h3>4. طلب عرض سعر رسمي مباشر من المصنع (<bdi class="ltr">CathPro Factory Direct RFQ</bdi>)</h3>
+          <p class="cta-desc">تُعبأ رسالة طلب السعر تلقائياً برمز الطراز والكمية الحاكمة وإجمالي الوزن القائم وميناء الوصول المختار لتسريع التسعير الفني والشحن البحري:</p>
+          <div class="mto-preview" id="waPreviewBox"></div>
+          <div class="cta-buttons">
+            <a id="mainWaCta" class="btn-action btn-wa" href="https://wa.me/8615978781890?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20CathPro" target="_blank" rel="noopener">
+              طلب عرض سعر مباشر من المصنع عبر واتساب (<bdi class="ltr">+86 159 7878 1890</bdi>)
+            </a>
+            <a id="activeProductLink" class="btn-action btn-navy" href="https://www.cathprocp.com/magnesium-anode-manufacturer-china.html" target="_blank" rel="noopener">
+              صفحة المواصفات الرسمية للمنتج
+            </a>
+            <button type="button" id="copyMtoBtn" class="btn-action btn-outline">نسخ نص طلب السعر</button>
+            <button type="button" id="csvExportBtn" class="btn-action btn-outline">تصدير جدول <bdi class="ltr">CSV MTO</bdi></button>
+            <button type="button" id="printSheetBtn" class="btn-action btn-outline">طباعة مذكرة الحساب</button>
+            <a id="mailRfqBtn" class="btn-action btn-outline" href="mailto:sales@cathprocp.com">مراسلة <bdi class="ltr">sales@cathprocp.com</bdi></a>
+          </div>
+          <div id="copyToast" class="toast-status" role="status" aria-live="polite"></div>
+
+          <div class="official-links-strip" aria-label="الروابط الرسمية المعتمدة في موقع CathPro">
+            <a href="https://www.cathprocp.com/ar/index.html" target="_blank" rel="noopener">البوابة العربية الرسمية</a>
+            <a href="https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" target="_blank" rel="noopener">مصنع أنودات الألومنيوم البحرية</a>
+            <a href="https://www.cathprocp.com/magnesium-anode-manufacturer-china.html" target="_blank" rel="noopener">مصنع أنودات المغنيسيوم</a>
+            <a href="https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html" target="_blank" rel="noopener">مصنع شريط الزنك</a>
+            <a href="https://www.cathprocp.com/mmo-titanium-ribbon-anode.html" target="_blank" rel="noopener">شريط التيتانيوم MMO لقاع الخزانات</a>
+            <a href="https://www.cathprocp.com/cu-cuso4-reference-electrodes.html" target="_blank" rel="noopener">الأقطاب المرجعية Cu/CuSO4</a>
+            <a href="./ar_cp_catalog_specs.json" target="_blank" rel="noopener">بيانات المواصفات (<bdi class="ltr">JSON</bdi>)</a>
+          </div>
+        </div>
+
+        <!-- Mandatory DNV TAS0000505 & Supply Role Redline Compliance Notice -->
+        <div class="compliance-box">
+          <strong>نطاق الاعتماد وحدود التوريد والتغليف القياسي:</strong>
+          تغطي شهادة <bdi class="ltr">DNV TAS0000505</bdi> مادة سبيكة الألومنيوم <bdi class="ltr">HYAL Al-Zn-In</bdi> فقط (<bdi class="ltr">covers HYAL alloy material only</bdi>)، ويتم تقييم هندسة الأنود النهائي والتركيب بشكل منفصل (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">التحقق الرسمي في سجل <bdi class="ltr">DNV Approval Finder</bdi></a>، صالحة من <bdi class="ltr">2025-09-19</bdi> إلى <bdi class="ltr">2030-09-18</bdi>).
+          تُنتج <bdi class="ltr">CathPro</bdi> بصفتها <strong>مصنع مسبك وبثق مباشر</strong> أنودات التضحية المصبوبة (الألومنيوم والمغنيسيوم والزنك؛ أساور الأنابيب البحرية بتقوس مخصص لكل قطر خارجي <bdi class="ltr">R_saddle = OD_pipe / 2</bdi>) وشريط الزنك المبثوق (أدوات الكبس الهيدروليكية الميدانية غير مشمولة)، بينما تُورد بصفتها <strong>مورد حزمة مشاريع موثقة</strong> شرائط وأنودات <bdi class="ltr">MMO</bdi>، والأقطاب المرجعية <bdi class="ltr">Cu/CuSO4</bdi> المشحونة دولياً في حالة جافة ومفرغة للترطيب الميداني، ونقاط فحص الحماية الكاثودية القياسية <bdi class="ltr">SS316L</bdi> (هياكل صناعية غير مخصصة للمناطق المصنفة ضد الانفجار وبدون وحدات قياس عن بعد). تُعبأ الشحنات في <strong>صناديق خشب رقائقي معفاة من التبخير بوزن قائم بحد أقصى 1,500 كجم للصندوق <bdi class="ltr">(&le; 1,500 kg gross/crate)</bdi></strong>.
+        </div>
+      </section>
+    </div>
+
+    <!-- Section 5: Reference Electrode Converter with Gulf Temperature Compensation (25-50 C) -->
+    <section class="card full-section" id="refConverterSection" aria-labelledby="ref-conv-heading">
+      <div class="section-head">
+        <h2 id="ref-conv-heading">5. محول جهد الأقطاب المرجعية (<bdi class="ltr">Cu/CuSO4</bdi> ↔ <bdi class="ltr">Ag/AgCl</bdi> مياه البحر ↔ <bdi class="ltr">الزنك</bdi>) مع تعويض حرارة الخليج (<bdi class="ltr">25–50 °C</bdi>)</h2>
+        <span class="std-badge ltr" style="background:#0f172a;color:#bae6fd;">AMPP SP0169 · ISO 15589 · DNV-RP-B401</span>
+      </div>
+      <p style="margin-block:0 0.6rem;font-size:0.88rem;color:var(--muted);">
+        تتغير إمكانات الأقطاب المرجعية الميدانية بوضوح عند ارتفاع درجات الحرارة في مشاريع الخليج والصحراء بين <bdi class="ltr">25 °C</bdi> و<bdi class="ltr">50 °C</bdi> (<bdi class="ltr">+0.90 mV/°C</bdi> لقطب كبريتات النحاس المشبع <bdi class="ltr">Cu/CuSO4</bdi> مقابل <bdi class="ltr">-0.60 mV/°C</bdi> لقطب <bdi class="ltr">Ag/AgCl</bdi> في مياه البحر). أدخل قراءة المسح الميداني للتحقق الفوري من معيار الاستقطاب:
+      </p>
+
+      <div class="ref-grid">
+        <div class="field">
+          <label for="refScaleInput">القطب المرجعي المستخدم في القياس</label>
+          <select id="refScaleInput">
+            <option value="cse" selected>قطب كبريتات النحاس المشبع Cu/CuSO4 (CSE)</option>
+            <option value="agagcl">قطب فضة / كلوريد الفضة Ag/AgCl (مياه البحر)</option>
+            <option value="zn">قطب الزنك عالي النقاء Zn (مياه البحر ASTM B418)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="refMvInput">القراءة المقاسة (<bdi class="ltr">mV</bdi>)</label>
+          <input type="number" id="refMvInput" value="-850" min="-2800" max="800" step="5">
+          <span class="hint">معيار حماية الفولاذ المدفون: <bdi class="ltr">-850 mV vs Cu/CuSO4</bdi></span>
+        </div>
+
+        <div class="field">
+          <label for="refTempInput">درجة حرارة الوسط أثناء القياس (<bdi class="ltr">°C</bdi>)</label>
+          <input type="number" id="refTempInput" value="35" min="0" max="60" step="1">
+          <div class="temp-chips">
+            <button type="button" class="chip-btn" data-reftemp="25"><bdi class="ltr">25 °C</bdi> قياسي</button>
+            <button type="button" class="chip-btn" data-reftemp="35"><bdi class="ltr">35 °C</bdi> مياه الخليج صيفاً</button>
+            <button type="button" class="chip-btn" data-reftemp="45"><bdi class="ltr">45 °C</bdi> تربة صحراوية</button>
+            <button type="button" class="chip-btn" data-reftemp="50"><bdi class="ltr">50 °C</bdi> ذروة الصيف</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ref-results-grid">
+        <div class="ref-out-card">
+          <div class="kpi-label">مقابل كبريتات النحاس <bdi class="ltr">Cu/CuSO4 (CSE)</bdi></div>
+          <div class="kpi-value"><bdi class="num" id="outRefCse">--</bdi></div>
+          <div class="kpi-sub" id="subRefCse">مرجع التربة وخطوط الأنابيب</div>
+        </div>
+        <div class="ref-out-card">
+          <div class="kpi-label">مقابل <bdi class="ltr">Ag/AgCl</bdi> (مياه البحر)</div>
+          <div class="kpi-value"><bdi class="num" id="outRefAg">--</bdi></div>
+          <div class="kpi-sub" id="subRefAg">مرجع المنصات البحرية DNV-RP-B401</div>
+        </div>
+        <div class="ref-out-card">
+          <div class="kpi-label">مقابل قطب الزنك النقي (<bdi class="ltr">Zn Seawater</bdi>)</div>
+          <div class="kpi-value"><bdi class="num" id="outRefZn">--</bdi></div>
+          <div class="kpi-sub">مرجع المراقبة البحرية الثابتة (+250 mV معيار حماية)</div>
+        </div>
+        <div class="ref-out-card">
+          <div class="kpi-label">مقابل قطب الهيدروجين القياسي (<bdi class="ltr">SHE</bdi>)</div>
+          <div class="kpi-value"><bdi class="num" id="outRefShe">--</bdi></div>
+          <div class="kpi-sub">المرجع الكهروكيميائي المطلق</div>
+        </div>
+      </div>
+
+      <div id="refCriterionBanner" class="status-banner" role="status"></div>
+    </section>
+
+    <!-- Section 6: Reference Engineering Catalog Table (Unit Gross Weight Only) -->
+    <section class="card full-section" aria-labelledby="catalog-heading">
+      <div class="section-head">
+        <h2 id="catalog-heading">6. دليل المواصفات القياسية لمنتجات الحماية الكاثودية (<bdi class="ltr">CathPro GCC / MENA Reference Catalog</bdi>)</h2>
+        <span class="presets-hint">جميع الأوزان تمثل الوزن الإجمالي القائم للوحدة الكاملة (<bdi class="ltr">Unit Gross Weight kg</bdi>)</span>
+      </div>
+      <div class="table-wrapper" tabindex="0" role="region" aria-label="كتالوج مواصفات الأنودات الجلفانية وشبكات MMO وأجهزة المراقبة">
+        <table>
+          <thead>
+            <tr>
+              <th>رمز الطراز (<bdi class="ltr">SKU</bdi>)</th>
+              <th>المنتج والتطبيق الهندسي</th>
+              <th>المعيار الدولي الحاكم</th>
+              <th>الأبعاد الاسمية والتكوين</th>
+              <th>دور التوريد</th>
+              <th>الوزن الإجمالي للوحدة (<bdi class="ltr">kg</bdi>)</th>
+              <th>السعة الاسمية (<bdi class="ltr">kAh</bdi>)</th>
+            </tr>
+          </thead>
+          <tbody id="fullCatalogBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 7: Engineering FAQ for GCC / MENA Corrosion Engineers -->
+    <section class="card full-section" aria-labelledby="faq-heading">
+      <div class="section-head">
+        <h2 id="faq-heading">7. الأسئلة الهندسية الشائعة لمشاريع الحماية الكاثودية في الخليج والشرق الأوسط</h2>
+      </div>
+      <div class="faq-grid">
+        <details class="faq-item" open>
+          <summary>متى يُعتمد أنود المغنيسيوم عالي الجهد <bdi class="ltr">ASTM B843 M1C</bdi> مقابل <bdi class="ltr">AZ63B</bdi> في السبخة والصحراء؟</summary>
+          <p>في الرمال الصحراوية الجافة والسبخة الداخلية مرتفعة المقاومة (<bdi class="ltr">2,500–15,000 Ω·cm</bdi>) يُوصى بطراز <bdi class="ltr">ASTM B843 M1C</bdi> عالي الجهد (<bdi class="ltr">-1.70</bdi> إلى <bdi class="ltr">-1.75 V vs Cu/CuSO4</bdi>) المعبأ مسبقاً في خليط ردم <bdi class="ltr">75% جبس / 20% بنتونيت / 5% كبريتات صوديوم</bdi> لتوفير فرق جهد دافع <bdi class="ltr">0.87 V</bdi> وتقليل مقاومة التلامس مع التربة. أما في السبخة الساحلية المشبعة بالمياه المالحة (<bdi class="ltr">&lt; 1,500 Ω·cm</bdi>) فيُعتمد الطراز القياسي <bdi class="ltr">AZ63B</bdi> (<bdi class="ltr">0.67 V</bdi> جهد دافع) لحماية طلاء <bdi class="ltr">3LPE / FBE</bdi> من الانفصال الكاثودي.</p>
+        </details>
+        <details class="faq-item" open>
+          <summary>لماذا يجب تطبيق تخفيض السعة الحراري لأنودات الألومنيوم البحرية في مياه الخليج العربي؟</summary>
+          <p>ترتفع حرارة مياه الخليج العربي السطحية ومآخذ محطات التحلية صيفاً إلى <bdi class="ltr">32–36 °C</bdi>، كما تعمل بعض خطوط الأنابيب البحرية عند درجات حرارة أعلى. طبقاً لمعيارَي <bdi class="ltr">DNV-RP-B401</bdi> و<bdi class="ltr">ISO 15589-2</bdi>، تُحسب السعة الفعالة لسبيكة <bdi class="ltr">HYAL Al-Zn-In</bdi> فوق <bdi class="ltr">30 °C</bdi> بالمعادلة <bdi class="ltr">ε(T) = max(760, 2000 - 27 × (T - 30)) Ah/kg</bdi>، مما يرفع كتلة الأنودات المطلوبة هندسياً لضمان استيفاء العمر التصميمي الكامل دون استنزاف مبكر.</p>
+        </details>
+        <details class="faq-item">
+          <summary>كيف يتم تصميم شبكة شريط التيتانيوم <bdi class="ltr">MMO</bdi> لقاع الخزانات وفق <bdi class="ltr">API RP 651</bdi>؟</summary>
+          <p>تُمد شرائط التيتانيوم المطلية بأكاسيد المعادن المختلطة (<bdi class="ltr">CP-MMO-RIB-0635</bdi> أو <bdi class="ltr">CP-MMO-RIB-1270</bdi>) كأوتار متوازية داخل الوسادة الرملية فوق بطانة العزل <bdi class="ltr">HDPE</bdi> بتباعد <bdi class="ltr">1.2–1.8 m</bdi>، وتُلحم نقطياً بشكل متعامد مع قضبان التوزيع التيتانيوم (<bdi class="ltr">12.7 × 0.90 mm ASTM B265 Gr.1</bdi>) بحيث يظل هبوط الجهد الطولي بين نقاط التغذية أقل بكثير من حد <bdi class="ltr">200 mV</bdi>، مع وضع أقطاب مرجعية دائمة <bdi class="ltr">Cu/CuSO4</bdi> (تُشحن جافة للترطيب في الموقع) لمراقبة الاستقطاب من المحيط حتى المركز.</p>
+        </details>
+        <details class="faq-item">
+          <summary>ما هي ضوابط شحن الأقطاب المرجعية ونقاط الفحص وتغليف التصدير للموانئ الخليجية؟</summary>
+          <p>تُشحن الأقطاب المرجعية <bdi class="ltr">Cu/CuSO4</bdi> دولياً في حالة جافة ومفرغة تماماً للامتثال لأنظمة الشحن الجوي والبحري ويتم ترطيبها بالماء المقطر في الموقع. وتُورد نقاط فحص الحماية الكاثودية <bdi class="ltr">SS316L</bdi> كهياكل صناعية قياسية مزودة بلوحة أطراف ومجزئات تيار معايرة. تُعبأ جميع شحنات الأنودات وشريط الزنك في صناديق خشب رقائقي معفاة من التبخير بوزن قائم لا يتجاوز <bdi class="ltr">1,500 كجم</bdi> للصندوق الواحد لتسهيل المناولة والتخليص الجمركي في جبل علي والدمام وحمد والشويخ وصحار وأم قصر والإسكندرية.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>
+        <strong><bdi class="ltr">CathPro</bdi></strong> · العلامة التجارية الدولية للتصدير لشركة <strong><bdi class="ltr">Jiaozuo Huayu Magnesium Co., Ltd.</bdi></strong> (تأسست عام 2001).
+      </div>
+      <div class="footer-links">
+        <a href="https://www.cathprocp.com/ar/index.html" target="_blank" rel="noopener">البوابة العربية الرسمية</a>
+        <a href="https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" target="_blank" rel="noopener">أنودات الألومنيوم البحرية</a>
+        <a href="https://www.cathprocp.com/magnesium-anode-manufacturer-china.html" target="_blank" rel="noopener">أنودات المغنيسيوم</a>
+        <a href="https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html" target="_blank" rel="noopener">شريط الزنك</a>
+        <a href="https://www.cathprocp.com/mmo-titanium-ribbon-anode.html" target="_blank" rel="noopener">شريط التيتانيوم MMO</a>
+        <a href="https://www.cathprocp.com/cu-cuso4-reference-electrodes.html" target="_blank" rel="noopener">الأقطاب المرجعية Cu/CuSO4</a>
+        <a href="./ar_cp_catalog_specs.json" target="_blank" rel="noopener">ملف المواصفات JSON</a>
+      </div>
+      <div>
+        طلب عرض سعر مباشر من المصنع عبر واتساب:
+        <a id="footerWaLink" href="https://wa.me/8615978781890?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20CathPro%D8%8C%20%D9%8A%D8%B1%D8%AC%D9%89%20%D8%AA%D9%82%D8%AF%D9%8A%D9%85%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%85%D8%A8%D8%A7%D8%B4%D8%B1%20%D9%84%D9%85%D9%88%D8%A7%D8%AF%20%D8%A7%D9%84%D8%AD%D9%85%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D9%83%D8%A7%D8%AB%D9%88%D8%AF%D9%8A%D8%A9." target="_blank" rel="noopener"><bdi class="ltr">+86 159 7878 1890</bdi></a>
+        · البريد الإلكتروني الهندسي:
+        <a href="mailto:sales@cathprocp.com"><bdi class="ltr">sales@cathprocp.com</bdi></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const CATALOG = [
+        {
+          sku: "HP-17D3",
+          mode: "sabkha_mg",
+          nameAr: "أنود مغنيسيوم عالي الجهد M1C معبأ مسبقاً (17 رطل) بردم 75/20/5 وكابل 3 م",
+          standard: "ASTM B843 M1C / ISO 15589-1",
+          dimsAr: "كيس ردم قطني Ø191 × 864 مم + كابل 3 م #12 AWG",
+          roleType: "foundry",
+          roleAr: "مصنع مسبك مباشر",
+          grossKg: 20.4,
+          kah: 8.47,
+          lenM: 0.864,
+          diaM: 0.191,
+          dE: 0.87,
+          u: 0.85,
+          unitAr: "قطعة",
+          unitEn: "pcs",
+          url: "https://www.cathprocp.com/magnesium-anode-manufacturer-china.html"
+        },
+        {
+          sku: "HP-32D5",
+          mode: "sabkha_mg",
+          nameAr: "أنود مغنيسيوم عالي الجهد M1C معبأ مسبقاً (32 رطل D5) لخطوط الأنابيب والسبخة",
+          standard: "ASTM B843 M1C / ISO 15589-1",
+          dimsAr: "كيس ردم قطني Ø203 × 711 مم + كابل 3 م #12 AWG",
+          roleType: "foundry",
+          roleAr: "مصنع مسبك مباشر",
+          grossKg: 33.6,
+          kah: 15.95,
+          lenM: 0.711,
+          diaM: 0.203,
+          dE: 0.87,
+          u: 0.85,
+          unitAr: "قطعة",
+          unitEn: "pcs",
+          url: "https://www.cathprocp.com/magnesium-anode-manufacturer-china.html"
+        },
+        {
+          sku: "HP-32D3",
+          mode: "sabkha_mg",
+          nameAr: "أنود مغنيسيوم عالي الجهد M1C طويل ونحيف (32 رطل D3) للرمال الصحراوية عالية المقاومة",
+          standard: "ASTM B843 M1C / ISO 15589-1",
+          dimsAr: "كيس ردم قطني Ø165 × 1346 مم + كابل 3 م #12 AWG",
+          roleType: "foundry",
+          roleAr: "مصنع مسبك مباشر",
+          grossKg: 33.6,
+          kah: 15.95,
+          lenM: 1.346,
+          diaM: 0.165,
+          dE: 0.87,
+          u: 0.85,
+          unitAr: "قطعة",
+          unitEn: "pcs",
+          url: "https://www.cathprocp.com/magnesium-anode-manufacturer-china.html"
+        },
+        {
+          sku: "HP-48D5",
+          mode: "sabkha_mg",
+          nameAr: "أنود مغنيسيوم عالي الجهد M1C ثقيل معبأ مسبقاً (48 رطل) لعمر 20-30 سنة",
+          standard: "ASTM B843 M1C / ISO 15589-1",
+          dimsAr: "كيس ردم قطني Ø203 × 965 مم + كابل 3 م #12 AWG",
+          roleType: "foundry",
+          roleAr: "مصنع مسبك مباشر",
+          grossKg: 45.0,
+          kah: 23.98,
+          lenM: 0.965,
+          diaM: 0.203,
+          dE: 0.87,
+          u: 0.85,
+          unitAr: "قطعة",
+          unitEn: "pcs",
+          url: "https://www.cathprocp.com/magnesium-anode-manufacturer-china.html"
+        },
+        {
+          sku: "HP-60-4X4X60",
+          mode: "sabkha_mg",
+          nameAr: "أنود مغنيسيوم عالي الجهد M1C طويل (60 رطل 4×4×60 بوصة) للصحراء الجافة",
+          standard: "ASTM B843 M1C / ISO 15589-1",
+          dimsAr: "كيس ردم قطني Ø178 × 1626 مم + كابل 3 م #12 AWG",
+          roleType: "foundry",
+          roleAr: "مصنع مسبك مباشر",
+          grossKg: 56.0,
+          kah: 29.92,
+          lenM: 1.626,
+          diaM: 0.178,
+          dE: 0.87,
+          u: 0.85,
+          unitAr: "قطعة",
+          unitEn: "pcs",
+          url: "https://www.cathprocp.com/magnesium-anode-manufacturer-china.html"
+        },
+        {
+          sku: "MG-32D5-AZ63B",
+          mode: "sabkha_mg",
+          nameAr: "أنود مغنيسيوم قياسي الجهد AZ63B معبأ مسبقاً (32 رطل) للسبخة الساحلية منخفضة المقاومة",
+          standard: "ASTM B843 AZ63B (H1C) / ISO 15589-1",
+          dimsAr: "كيس ردم قطني Ø203 × 711 مم + كابل 3 م #12 AWG",
+          roleType: "foundry",
+          roleAr: "مصنع مسبك مباشر",
+          grossKg: 33.6,
+          kah: 15.95,
+          lenM: 0.711,
+          diaM: 0.203,
+          dE: 0.67,
+          u: 0.85,
+          unitAr: "قطعة",
+          unitEn: "pcs",
+          url: "https://www.cathprocp.com/magnesium-anode-manufacturer-china.html"
+        },
+        {
+          sku: "CP-AS-311",
+          mode: "gulf_marine_al",
+          nameAr: "أنود ألومنيوم بحري ثقيل مباعد Stand-Off HYAL للمنصات البحرية العميقة",
+          standard: "DNV-RP-B401 / ISO 15589-2",
+          dimsAr: "2300 × (220+240) × 230 مم على قلب أنبوبي فولاذي",
+          roleType: "foundry",
+          roleAr: "مصنع مسبك مباشر",
+          grossKg: 336.5,
+          kah: 622.0,
+          geom: "standoff",
+          lenM: 2.30,
+          diaM: 0.292,
+          dE: 0.25,
+          u: 0.90,
+          unitAr: "قطعة",
+          unitEn: "pcs",
+          url: "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html"
+        },
+        {
+          sku: "CP-AS-183",
+          mode: "gulf_marine_al",
+          nameAr: "أنود ألومنيوم بحري مباعد Stand-Off HYAL للمنصات البحرية ومآخذ محطات التحلية",
+          standard: "DNV-RP-B401 / ISO 15589-2",
+          dimsAr: "1600 × (200+210) × 220 مم على قلب أنبوبي فولاذي",
+          roleType: "foundry",
+          roleAr: "مصنع مسبك مباشر",
+          grossKg: 202.5,
+          kah: 365.2,
+          geom: "standoff",
+          lenM: 1.60,
+          diaM: 0.270,
+          dE: 0.25,
+          u: 0.90,
+          unitAr: "قطعة",
+          unitEn: "pcs",
+          url: "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html"
+        },
+        {
+          sku: "CP-AS-127",
+          mode: "gulf_marine_al",
+          nameAr: "أنود ألومنيوم بحري مباعد متوسط HYAL لأرصفة الموانئ والركائز البحرية",
+          standard: "DNV-RP-B401 / ISO 15589-2",
+          dimsAr: "1500 × (170+200) × 180 مم على قلب أنبوبي فولاذي",
+          roleType: "foundry",
+          roleAr: "مصنع مسبك مباشر",
+          grossKg: 142.2,
+          kah: 254.0,
+          geom: "standoff",
+          lenM: 1.50,
+          diaM: 0.232,
+          dE: 0.25,
+          u: 0.90,
+          unitAr: "قطعة",
+          unitEn: "pcs",
+          url: "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html"
+        },
+        {
+          sku: "CP-AB-190",
+          mode: "gulf_marine_al",
+          nameAr: "أنود سوار نصف أسطواني Bracelet HYAL لخطوط الأنابيب الغواصة (تقوس مخصص للقطر)",
+          standard: "DNV-RP-B401 / ISO 15589-2",
+          dimsAr: "OD 569 × عرض 500 × سماكة 76 مم (نصفان حسب قطر الأنبوب)",
+          roleType: "foundry",
+          roleAr: "مصنع مسبك مباشر",
+          grossKg: 200.5,
+          kah: 381.0,
+          geom: "mccoy",
+          mccoyAreaM2: 0.89,
+          dE: 0.25,
+          u: 0.80,
+          unitAr: "طقم سوار",
+          unitEn: "sets",
+          url: "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html"
+        },
+        {
+          sku: "AL33-011",
+          mode: "gulf_marine_al",
+          nameAr: "أنود سوار بحري Bracelet HYAL مخصص لأنابيب 8 بوصة (DN200 / 219.1 مم OD)",
+          standard: "DNV-RP-B401 / ISO 15589-2",
+          dimsAr: "تقوس مخصص لقطر خارجي 219.1 مم فقط (R_saddle = OD / 2)",
+          roleType: "foundry",
+          roleAr: "مصنع مسبك مباشر",
+          grossKg: 37.5,
+          kah: 66.0,
+          geom: "mccoy",
+          mccoyAreaM2: 0.36,
+          dE: 0.25,
+          u: 0.80,
+          unitAr: "طقم سوار",
+          unitEn: "sets",
+          url: "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html"
+        },
+        {
+          sku: "CP-AH-15",
+          mode: "gulf_marine_al",
+          nameAr: "أنود ألومنيوم مسطح Flush HYAL لهياكل السفن وصناديق مياه التبريد والتحلية",
+          standard: "DNV-RP-B401 / ISO 9351",
+          dimsAr: "800 × 140 × 60 مم مع شرائط لحام فولاذية",
+          roleType: "foundry",
+          roleAr: "مصنع مسبك مباشر",
+          grossKg: 17.0,
+          kah: 30.8,
+          geom: "mccoy",
+          mccoyAreaM2: 0.22,
+          dE: 0.25,
+          u: 0.85,
+          unitAr: "قطعة",
+          unitEn: "pcs",
+          url: "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html"
+        },
+        {
+          sku: "ZR-PLS-II",
+          mode: "zinc_ribbon_ac",
+          nameAr: "شريط زنك معيني Plus عالي النقاء (لفة 61.0 م) لتخفيف التيار المتردد المستحث",
+          standard: "ASTM B418 Type II / ISO 18086",
+          dimsAr: "15.88 × 22.23 مم (1.785 كجم/م) · لفة 61.0 م",
+          roleType: "foundry",
+          roleAr: "مصنع بثق ومسبك مباشر",
+          grossKg: 108.9,
+          kah: 80.5,
+          coilLenM: 61.0,
+          linearKgM: 1.785,
+          diaM: 0.019,
+          dE: 0.25,
+          u: 0.85,
+          unitAr: "لفة (61 م)",
+          unitEn: "coils (61m)",
+          url: "https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html"
+        },
+        {
+          sku: "ZR-SUP-II",
+          mode: "zinc_ribbon_ac",
+          nameAr: "شريط زنك معيني Super عالي النقاء (لفة 30.5 م) لممرات الجهد الفائق 380/400 kV",
+          standard: "ASTM B418 Type II / ISO 18086",
+          dimsAr: "25.40 × 31.75 مم (3.570 كجم/م) · لفة 30.5 م",
+          roleType: "foundry",
+          roleAr: "مصنع بثق ومسبك مباشر",
+          grossKg: 108.9,
+          kah: 80.5,
+          coilLenM: 30.5,
+          linearKgM: 3.57,
+          diaM: 0.0285,
+          dE: 0.25,
+          u: 0.85,
+          unitAr: "لفة (30.5 م)",
+          unitEn: "coils (30.5m)",
+          url: "https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html"
+        },
+        {
+          sku: "ZR-STD-II",
+          mode: "zinc_ribbon_ac",
+          nameAr: "شريط زنك معيني Standard عالي النقاء (لفة 152.4 م) لتأريض الأنابيب والخزانات",
+          standard: "ASTM B418 Type II / ISO 18086",
+          dimsAr: "12.70 × 14.28 مم (0.893 كجم/م) · لفة 152.4 م",
+          roleType: "foundry",
+          roleAr: "مصنع بثق ومسبك مباشر",
+          grossKg: 136.1,
+          kah: 100.7,
+          coilLenM: 152.4,
+          linearKgM: 0.893,
+          diaM: 0.0135,
+          dE: 0.25,
+          u: 0.85,
+          unitAr: "لفة (152.4 م)",
+          unitEn: "coils (152.4m)",
+          url: "https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html"
+        },
+        {
+          sku: "CP-MMO-RIB-0635",
+          mode: "tank_mmo_651",
+          nameAr: "شريط تيتانيوم مطلي MMO لقاع الخزانات (6.35 × 0.635 مم، لفة 152 م)",
+          standard: "API RP 651 / ASTM B265 Gr.1 / NACE TM0108",
+          dimsAr: "6.35 × 0.635 مم · لفة 152 م (28 مللي أمبير/م لعمر 50 سنة)",
+          roleType: "supplier",
+          roleAr: "مورد حزمة مشاريع موثقة",
+          grossKg: 3.08,
+          kah: null,
+          coilLenM: 152.0,
+          ratedMaM50: 28.0,
+          ohmPerM: 0.138,
+          unitAr: "لفة (152 م)",
+          unitEn: "coils (152m)",
+          url: "https://www.cathprocp.com/mmo-titanium-ribbon-anode.html"
+        },
+        {
+          sku: "CP-MMO-RIB-1270",
+          mode: "tank_mmo_651",
+          nameAr: "شريط تيتانيوم عريض مطلي MMO لقاع الخزانات عالية الكثافة (12.70 × 0.635 مم، لفة 76 م)",
+          standard: "API RP 651 / ASTM B265 Gr.1 / NACE TM0108",
+          dimsAr: "12.70 × 0.635 مم · لفة 76 م (56 مللي أمبير/م لعمر 50 سنة)",
+          roleType: "supplier",
+          roleAr: "مورد حزمة مشاريع موثقة",
+          grossKg: 3.08,
+          kah: null,
+          coilLenM: 76.0,
+          ratedMaM50: 56.0,
+          ohmPerM: 0.069,
+          unitAr: "لفة (76 م)",
+          unitEn: "coils (76m)",
+          url: "https://www.cathprocp.com/mmo-titanium-ribbon-anode.html"
+        }
+      ];
+
+      const AUX_ITEMS = [
+        {
+          sku: "CP-TI-BAR-1270",
+          nameAr: "قضيب موصل تيتانيوم متعامد لشبكة قاع الخزان (12.70 × 0.90 مم، لفة 76 م)",
+          standard: "ASTM B265 Grade 1 / API RP 651",
+          dimsAr: "12.70 × 0.90 مم · لفة 76 م للحام النقطي المتعامد",
+          roleAr: "مورد حزمة مشاريع موثقة",
+          grossKg: 3.95,
+          kahText: "توزيع تيار ICCP",
+          url: "https://www.cathprocp.com/mmo-titanium-ribbon-anode.html"
+        },
+        {
+          sku: "CP-REF-CSE-PERM",
+          nameAr: "قطب مرجعي كبريتات النحاس المشبع الدائم Cu/CuSO4 (يُشحن جافاً للترطيب في الموقع)",
+          standard: "AMPP SP0169 / ISO 15589-1",
+          dimsAr: "خلية دائمة عمر 30 سنة + كيس ردم وكابل HMWPE (شحن جاف)",
+          roleAr: "مورد حزمة مشاريع موثقة",
+          grossKg: 3.14,
+          kahText: "مراقبة جهد الاستقطاب",
+          url: "https://www.cathprocp.com/cu-cuso4-reference-electrodes.html"
+        },
+        {
+          sku: "CP-REF-AGAGCL-SW",
+          nameAr: "قطب مرجعي بحري دائم Ag/AgCl لمياه البحر والمنصات ومآخذ التحلية",
+          standard: "DNV-RP-B401 / EN 12496",
+          dimsAr: "ثبات ±5 mV مع غلاف بحري مثقب وكابل بحري",
+          roleAr: "مورد حزمة مشاريع موثقة",
+          grossKg: 2.13,
+          kahText: "مراقبة جهد بحري",
+          url: "https://www.cathprocp.com/cu-cuso4-reference-electrodes.html"
+        },
+        {
+          sku: "CP-TS-SS316L",
+          nameAr: "نقطة فحص الحماية الكاثودية SS316L مع لوحة أطراف ومجزئات تيار 0.01 أوم",
+          standard: "AMPP SP0169 / ISO 15589-1",
+          dimsAr: "هيكل صناعي 316L غير مصنف للانفجار (4-12 طرفاً)",
+          roleAr: "مورد حزمة مشاريع موثقة",
+          grossKg: 7.28,
+          kahText: "فحص وقياس التيار",
+          url: "https://www.cathprocp.com/cathodic-protection-test-stations.html"
+        },
+        {
+          sku: "CP-JB-SHUNT-316L",
+          nameAr: "صندوق تجميع وتوزيع الأنودات IP66 SS316L مع قضيب نحاسي ومجزئات حسب المخطط",
+          standard: "IEC 60529 IP66 / ISO 15589-1",
+          dimsAr: "يُصنع حسب مخطط الدائرة المعتمد مع مجزئات 0.01 أوم",
+          roleAr: "مورد حزمة مشاريع موثقة",
+          grossKg: 12.88,
+          kahText: "تجميع دوائر الأنودات",
+          url: "https://www.cathprocp.com/junction-bonding-boxes.html"
+        }
+      ];
+
+      const PRESETS = {
+        desert_sabkha: {
+          mode: "sabkha_mg",
+          sku: "HP-32D3",
+          area: 14000,
+          fb: 3.5,
+          cd: 15,
+          rho: 6500,
+          life: 20,
+          temp: 38
+        },
+        coastal_sabkha: {
+          mode: "sabkha_mg",
+          sku: "MG-32D5-AZ63B",
+          area: 10000,
+          fb: 3.0,
+          cd: 15,
+          rho: 850,
+          life: 20,
+          temp: 34
+        },
+        arabian_gulf_offshore: {
+          mode: "gulf_marine_al",
+          sku: "CP-AS-311",
+          area: 5200,
+          fb: 18.0,
+          cd: 80,
+          rho: 19,
+          life: 25,
+          temp: 35,
+          zone: "seawater"
+        },
+        api651_tank_grid: {
+          mode: "tank_mmo_651",
+          sku: "CP-MMO-RIB-0635",
+          tankDia: 48,
+          tankCd: 15,
+          ribPitch: 1.5,
+          barPitch: 3.0,
+          tankTemp: 40,
+          tankLife: "50"
+        },
+        ohl_ac_mitigation: {
+          mode: "zinc_ribbon_ac",
+          sku: "ZR-PLS-II",
+          area: 9500,
+          fb: 2.0,
+          cd: 15,
+          rho: 1800,
+          life: 25,
+          temp: 35
+        }
+      };
+
+      const modeEl = document.getElementById("calcMode");
+      const skuEl = document.getElementById("skuSelect");
+      const roleBadge = document.getElementById("roleBadge");
+      const sacFields = document.getElementById("sacrificialFields");
+      const tankFields = document.getElementById("tankFields");
+      const tempGroup = document.getElementById("electrolyteTempGroup");
+      const marineZoneGroup = document.getElementById("marineZoneGroup");
+
+      let currentMtoRows = [];
+      let currentSummaryText = "";
+
+      function fmtNum(val, dec) {
+        return Number(val).toLocaleString("en-US", {
+          minimumFractionDigits: dec,
+          maximumFractionDigits: dec
+        });
+      }
+
+      function populateSkus(targetSku) {
+        const activeMode = modeEl.value;
+        const list = CATALOG.filter(function (item) {
+          return item.mode === activeMode;
+        });
+        skuEl.innerHTML = "";
+        list.forEach(function (item) {
+          const opt = document.createElement("option");
+          opt.value = item.sku;
+          const capPart = item.kah ? " · " + item.kah + " kAh" : "";
+          opt.textContent = item.sku + " | " + item.grossKg + " kg gross" + capPart;
+          skuEl.appendChild(opt);
+        });
+        if (targetSku && list.some(function (x) { return x.sku === targetSku; })) {
+          skuEl.value = targetSku;
+        }
+      }
+
+      function renderFullCatalog() {
+        const tbody = document.getElementById("fullCatalogBody");
+        const allRows = [];
+        CATALOG.forEach(function (c) {
+          allRows.push({
+            sku: c.sku,
+            nameAr: c.nameAr,
+            standard: c.standard,
+            dimsAr: c.dimsAr,
+            roleAr: c.roleAr,
+            grossKg: c.grossKg,
+            capText: c.kah ? fmtNum(c.kah, 2) + " kAh" : "شبكة تيار مسلط ICCP"
+          });
+        });
+        AUX_ITEMS.forEach(function (a) {
+          allRows.push({
+            sku: a.sku,
+            nameAr: a.nameAr,
+            standard: a.standard,
+            dimsAr: a.dimsAr,
+            roleAr: a.roleAr,
+            grossKg: a.grossKg,
+            capText: a.kahText
+          });
+        });
+        tbody.innerHTML = allRows.map(function (r) {
+          return (
+            "<tr>" +
+            '<td data-label="رمز الطراز"><code class="ltr" style="font-weight:800;color:#0369a1;">' + r.sku + "</code></td>" +
+            '<td data-label="المنتج والتطبيق">' + r.nameAr + "</td>" +
+            '<td data-label="المعيار الدولي"><bdi class="ltr">' + r.standard + "</bdi></td>" +
+            '<td data-label="الأبعاد والتكوين">' + r.dimsAr + "</td>" +
+            '<td data-label="دور التوريد">' + r.roleAr + "</td>" +
+            '<td data-label="الوزن الإجمالي للوحدة (kg)"><bdi class="num" style="font-weight:800;">' + fmtNum(r.grossKg, 2) + " kg</bdi></td>" +
+            '<td data-label="السعة الاسمية"><bdi class="num">' + r.capText + "</bdi></td>" +
+            "</tr>"
+          );
+        }).join("");
+      }
+
+      function integrateCircularChords(radiusM, clearanceM, pitchM) {
+        const rEff = Math.max(0.5, radiusM - clearanceM);
+        let totalLen = 0;
+        let runs = 0;
+        const halfSteps = Math.floor(rEff / pitchM);
+        for (let k = -halfSteps; k <= halfSteps; k++) {
+          const y = k * pitchM;
+          if (Math.abs(y) < rEff) {
+            totalLen += 2 * Math.sqrt(rEff * rEff - y * y);
+            runs++;
+          }
+        }
+        return { lengthM: Math.ceil(totalLen), runs: runs };
+      }
+
+      function drawComparisonSvg(nMass, nCur, labelMass, labelCur) {
+        const svg = document.getElementById("engSvg");
+        const maxN = Math.max(1, nMass, nCur);
+        const wMass = Math.max(18, Math.round((nMass / maxN) * 168));
+        const wCur = Math.max(18, Math.round((nCur / maxN) * 168));
+        const govIsCur = nCur > nMass;
+
+        svg.innerHTML = [
+          '<rect x="0" y="0" width="260" height="190" rx="6" fill="#f8fafc"/>',
+          '<text x="130" y="23" text-anchor="middle" direction="rtl" font-size="11" font-weight="700" fill="#0f172a">مقارنة العدد الحاكم للتصميم</text>',
+          '<text x="16" y="54" text-anchor="start" direction="ltr" font-size="10.5" font-weight="700" fill="#334155">' + labelMass + "</text>",
+          '<rect x="16" y="62" width="' + wMass + '" height="24" rx="4" fill="' + (govIsCur ? "#64748b" : "#15803d") + '"/>',
+          '<text x="' + (23 + wMass) + '" y="78" text-anchor="start" direction="ltr" font-size="11.5" font-weight="800" font-family="monospace" fill="#0f172a">' + nMass + "</text>",
+          '<text x="16" y="114" text-anchor="start" direction="ltr" font-size="10.5" font-weight="700" fill="#334155">' + labelCur + "</text>",
+          '<rect x="16" y="122" width="' + wCur + '" height="24" rx="4" fill="' + (govIsCur ? "#15803d" : "#0284c7") + '"/>',
+          '<text x="' + (23 + wCur) + '" y="138" text-anchor="start" direction="ltr" font-size="11.5" font-weight="800" font-family="monospace" fill="#0f172a">' + nCur + "</text>",
+          '<text x="130" y="173" text-anchor="middle" direction="ltr" font-size="10.5" font-weight="800" font-family="monospace" fill="#15803d">N_gov = max(' + nMass + ', ' + nCur + ') = ' + Math.max(nMass, nCur) + "</text>"
+        ].join("");
+        document.getElementById("svgCaption").textContent = "مقارنة سعة الشحنة (فاراداي) مقابل تيار الخرج (Dwight / McCoy)";
+      }
+
+      function drawTankGridSvg(diaM, srM, scM, refCells) {
+        const svg = document.getElementById("engSvg");
+        const cx = 130;
+        const cy = 95;
+        const R = 76;
+        const scale = R / Math.max(2, diaM / 2);
+        const parts = [
+          '<rect x="0" y="0" width="260" height="190" rx="6" fill="#f8fafc"/>',
+          '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.2"/>'
+        ];
+        const stepRib = Math.max(8, srM * scale);
+        for (let y = -R + 6; y <= R - 6; y += stepRib) {
+          const xSpan = Math.sqrt(Math.max(0, (R - 4) * (R - 4) - y * y));
+          parts.push('<line x1="' + (cx - xSpan).toFixed(1) + '" y1="' + (cy + y).toFixed(1) + '" x2="' + (cx + xSpan).toFixed(1) + '" y2="' + (cy + y).toFixed(1) + '" stroke="#0284c7" stroke-width="1.3"/>');
+        }
+        const stepBar = Math.max(14, scM * scale);
+        for (let x = -R + 12; x <= R - 12; x += stepBar) {
+          const ySpan = Math.sqrt(Math.max(0, (R - 4) * (R - 4) - x * x));
+          parts.push('<line x1="' + (cx + x).toFixed(1) + '" y1="' + (cy - ySpan).toFixed(1) + '" x2="' + (cx + x).toFixed(1) + '" y2="' + (cy + ySpan).toFixed(1) + '" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 2"/>');
+        }
+        const dots = Math.min(5, refCells);
+        for (let i = 0; i < dots; i++) {
+          const rx = cx - R * 0.68 + (i * (R * 1.36)) / Math.max(1, dots - 1);
+          parts.push('<circle cx="' + rx.toFixed(1) + '" cy="' + cy + '" r="3.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.1"/>');
+        }
+        svg.innerHTML = parts.join("");
+        document.getElementById("svgCaption").textContent = "مخطط أوتار شريط MMO (أزرق) وقضبان التيتانيوم (برتقالي) وأقطاب Cu/CuSO4 (أحمر)";
+      }
+
+      function updateModeVisibility() {
+        const mode = modeEl.value;
+        const isTank = mode === "tank_mmo_651";
+        sacFields.hidden = isTank;
+        tankFields.hidden = !isTank;
+        marineZoneGroup.hidden = mode !== "gulf_marine_al";
+        tempGroup.hidden = mode !== "gulf_marine_al";
+      }
+
+      function calculateAll() {
+        const mode = modeEl.value;
+        const item = CATALOG.find(function (c) { return c.sku === skuEl.value; }) || CATALOG[0];
+        const incMon = document.getElementById("includeMonitoring").checked;
+        const destPort = document.getElementById("destPortSelect").value;
+
+        document.getElementById("skuSpecHint").textContent = item.nameAr + " (" + item.dimsAr + ")";
+        document.getElementById("stdActiveBadge").textContent = item.standard;
+        document.getElementById("activeProductLink").href = item.url;
+
+        if (item.roleType === "supplier") {
+          roleBadge.textContent = "مورد حزمة مشاريع موثقة";
+          roleBadge.classList.add("supplier");
+        } else {
+          roleBadge.textContent = "مصنع مسبك مباشر";
+          roleBadge.classList.remove("supplier");
+        }
+
+        const notes = [];
+        currentMtoRows = [];
+        let primaryQtyLabel = "";
+        let primaryQtyEn = "";
+        let totalShipmentGrossKg = 0;
+
+        if (mode === "tank_mmo_651") {
+          const diaM = Math.max(4, parseFloat(document.getElementById("tankDiameterM").value) || 48);
+          const baseCd = Math.max(2, parseFloat(document.getElementById("tankBaseCd").value) || 15);
+          const srM = Math.max(0.5, parseFloat(document.getElementById("ribbonSpacingM").value) || 1.5);
+          const scM = Math.max(1.0, parseFloat(document.getElementById("conductorBarSpacingM").value) || 3.0);
+          const tankTempC = parseFloat(document.getElementById("tankFloorTempC").value) || 40;
+          const lifeYr = parseFloat(document.getElementById("tankLifeYears").value) || 50;
+
+          const effCd = baseCd + Math.max(0, tankTempC - 25) * 0.25;
+          const areaM2 = Math.PI * Math.pow(diaM / 2, 2);
+          const totalCurrentA = (areaM2 * effCd) / 1000.0;
+
+          const ribChords = integrateCircularChords(diaM / 2, 0.30, srM);
+          const barChords = integrateCircularChords(diaM / 2, 0.45, scM);
+
+          const ribCoils = Math.max(1, Math.ceil(ribChords.lengthM / item.coilLenM));
+          const barCoils = Math.max(1, Math.ceil(barChords.lengthM / 76.0));
+          const spotWelds = Math.ceil(ribChords.lengthM / scM);
+
+          const linearMaM = (totalCurrentA * 1000.0) / Math.max(1, ribChords.lengthM);
+          const lifeScale = lifeYr <= 25 ? 1.45 : (lifeYr <= 35 ? 1.18 : 1.0);
+          const ratedMaM = item.ratedMaM50 * lifeScale;
+          const halfSpan = scM / 2.0;
+          const vDropMv = ((linearMaM / 1000.0) * item.ohmPerM * halfSpan * halfSpan * 0.5) * 1000.0;
+          const refCells = Math.max(3, Math.ceil(diaM / 15.0));
+
+          const ribGross = ribCoils * item.grossKg;
+          const barGross = barCoils * 3.95;
+
+          currentMtoRows.push({
+            idx: 1,
+            sku: item.sku,
+            desc: item.nameAr + " (إجمالي " + fmtNum(ribChords.lengthM, 0) + " م خطي)",
+            std: item.standard,
+            role: item.roleAr,
+            qty: ribCoils,
+            unitAr: item.unitAr,
+            unitGrossKg: item.grossKg,
+            totalGrossKg: ribGross
+          });
+
+          currentMtoRows.push({
+            idx: 2,
+            sku: "CP-TI-BAR-1270",
+            desc: "قضيب موصل تيتانيوم متعامد 12.70 × 0.90 مم (إجمالي " + fmtNum(barChords.lengthM, 0) + " م خطي، " + fmtNum(spotWelds, 0) + " نقطة لحام)",
+            std: "ASTM B265 Grade 1 / API RP 651",
+            role: "مورد حزمة مشاريع موثقة",
+            qty: barCoils,
+            unitAr: "لفة (76 م)",
+            unitGrossKg: 3.95,
+            totalGrossKg: barGross
+          });
+
+          if (incMon) {
+            currentMtoRows.push({
+              idx: 3,
+              sku: "CP-REF-CSE-PERM",
+              desc: "قطب مرجعي كبريتات النحاس المشبع الدائم تحت قاع الخزان Cu/CuSO4 (يُشحن جافاً للترطيب في الموقع)",
+              std: "AMPP SP0169 / API RP 651",
+              role: "مورد حزمة مشاريع موثقة",
+              qty: refCells,
+              unitAr: "قطعة",
+              unitGrossKg: 3.14,
+              totalGrossKg: refCells * 3.14
+            });
+            currentMtoRows.push({
+              idx: 4,
+              sku: "CP-JB-SHUNT-316L",
+              desc: "صندوق تجميع تغذية الأنودات IP66 SS316L مع قضيب نحاسي ومجزئات 0.01 أوم حسب المخطط",
+              std: "IEC 60529 IP66 / ISO 15589-1",
+              role: "مورد حزمة مشاريع موثقة",
+              qty: 1,
+              unitAr: "لوحة",
+              unitGrossKg: 12.88,
+              totalGrossKg: 12.88
+            });
+          }
+
+          totalShipmentGrossKg = currentMtoRows.reduce(function (acc, r) { return acc + r.totalGrossKg; }, 0);
+          const crates = Math.max(1, Math.ceil(totalShipmentGrossKg / 1500.0));
+
+          document.getElementById("kpi1Label").textContent = "طول شريط MMO واللفات المطلوبة";
+          document.getElementById("kpi1Value").textContent = fmtNum(ribChords.lengthM, 0) + " m (" + ribCoils + " coils)";
+          document.getElementById("kpi1Sub").textContent = "قضيب التيتانيوم الموصل: " + fmtNum(barChords.lengthM, 0) + " م (" + barCoils + " لفة)";
+
+          document.getElementById("kpi2Value").textContent = fmtNum(totalShipmentGrossKg, 1) + " kg";
+          document.getElementById("kpi2Sub").innerHTML = crates + ' صناديق خشب رقائقي معفاة من التبخير <span dir="ltr" class="ltr-chip">(&le; 1,500 kg)</span>';
+
+          document.getElementById("kpi3Card").classList.toggle("warn", linearMaM > ratedMaM);
+          document.getElementById("kpi3Label").textContent = "تيار قاع الخزان والتحميل الخطي";
+          document.getElementById("kpi3Value").textContent = fmtNum(totalCurrentA, 2) + " A";
+          document.getElementById("kpi3Sub").innerHTML = '<bdi class="ltr">' + fmtNum(linearMaM, 1) + ' mA/m (&le; ' + fmtNum(ratedMaM, 0) + ' mA/m)</bdi>';
+
+          document.getElementById("kpi4Label").textContent = "هبوط الجهد الطولي ونقاط اللحام";
+          document.getElementById("kpi4Value").textContent = fmtNum(vDropMv, 2) + " mV";
+          document.getElementById("kpi4Sub").innerHTML = (vDropMv < 200 ? 'مطابق لمعيار <bdi class="ltr">API RP 651 (&lt; 200 mV)</bdi>' : "يتطلب تقليل تباعد القضبان") + " · " + fmtNum(spotWelds, 0) + " تقاطع";
+
+          notes.push("مساحة قاعدة الخزان الفولاذي (Ø" + diaM + " م): " + fmtNum(areaM2, 1) + " م² عند كثافة تيار معدلة حرارياً " + fmtNum(effCd, 2) + " mA/m² لحرارة قاع " + tankTempC + " °C.");
+          notes.push("تكامل أوتار الدائرة الدقيق عبر " + ribChords.runs + " مساراً متوازياً لشريط التيتانيوم MMO بتباعد " + srM.toFixed(2) + " م مع تقاطعات لحام نقطي متعامدة كل " + scM.toFixed(2) + " م.");
+          notes.push("هبوط الجهد الطولي بين قضبان التوزيع التيتانيوم يبلغ " + fmtNum(vDropMv, 2) + " mV فقط، مما يحقق توزيع استقطاب منتظماً عبر كامل قاع الخزان.");
+          if (linearMaM > ratedMaM) {
+            notes.push("تنبيه هندسي: التحميل الخطي (" + fmtNum(linearMaM, 1) + " mA/m) يتجاوز تصنيف " + lifeYr + " سنة؛ يُنصح بتقليل تباعد شرائط MMO أو اختيار الطراز الأعرض CP-MMO-RIB-1270.");
+          }
+
+          drawTankGridSvg(diaM, srM, scM, refCells);
+          primaryQtyLabel = ribCoils + " " + item.unitAr + " (" + ribChords.lengthM + " م) + قضيب تيتانيوم " + barCoils + " لفة";
+          primaryQtyEn = ribCoils + " coils (" + ribChords.lengthM + " m) + Ti Conductor Bar x " + barCoils + " coils";
+        } else {
+          const areaM2 = Math.max(1, parseFloat(document.getElementById("surfaceAreaM2").value) || 14000);
+          const fbFraction = Math.max(0.001, (parseFloat(document.getElementById("coatingBreakdownPct").value) || 3.5) / 100.0);
+          const cdMaM2 = Math.max(1, parseFloat(document.getElementById("bareCurrentDensity").value) || 15);
+          const rhoOhmCm = Math.max(10, parseFloat(document.getElementById("resistivityOhmCm").value) || 6500);
+          const lifeYr = Math.max(1, parseFloat(document.getElementById("designLifeYears").value) || 20);
+          const tempC = parseFloat(document.getElementById("electrolyteTempC").value) || 35;
+          const marineZone = document.getElementById("marineEnvZone").value;
+
+          const iMeanA = areaM2 * fbFraction * (cdMaM2 / 1000.0);
+          const qTotalKah = (iMeanA * lifeYr * 8760.0) / 1000.0;
+          const rhoOhmM = rhoOhmCm / 100.0;
+
+          let effUnitKah = item.kah;
+          let effCapNote = "";
+          let rAnodeOhm = 1.0;
+
+          if (mode === "gulf_marine_al") {
+            let epsAhKg = 2000.0;
+            if (marineZone === "seawater") {
+              epsAhKg = tempC <= 30 ? 2000.0 : Math.max(760.0, 2000.0 - 27.0 * (tempC - 30.0));
+            } else {
+              epsAhKg = tempC <= 30 ? 1500.0 : Math.max(570.0, 1500.0 - 22.0 * (tempC - 30.0));
+            }
+            effUnitKah = item.kah * (epsAhKg / 2000.0);
+            effCapNote = fmtNum(epsAhKg, 0) + " Ah/kg @ " + tempC + " °C";
+
+            if (item.geom === "mccoy") {
+              rAnodeOhm = (0.315 * rhoOhmM) / Math.sqrt(item.mccoyAreaM2 * 0.65);
+            } else {
+              const rEnd = (item.diaM / 2.0) * Math.sqrt(1.0 - 0.85 * item.u);
+              const lEnd = item.lenM * 0.90;
+              rAnodeOhm = (rhoOhmM / (2.0 * Math.PI * lEnd)) * (Math.log((4.0 * lEnd) / Math.max(0.02, rEnd)) - 1.0);
+            }
+            document.getElementById("kpi3Card").classList.toggle("warn", tempC > 30);
+          } else if (mode === "zinc_ribbon_ac") {
+            document.getElementById("kpi3Card").classList.remove("warn");
+            const Lc = item.coilLenM;
+            rAnodeOhm = (rhoOhmM / (2.0 * Math.PI * Lc)) * (Math.log((4.0 * Lc) / item.diaM) - 1.0);
+            effCapNote = "740 Ah/kg (ASTM B418 Type II)";
+          } else {
+            document.getElementById("kpi3Card").classList.remove("warn");
+            rAnodeOhm = (rhoOhmM / (2.0 * Math.PI * item.lenM)) * (Math.log((8.0 * item.lenM) / item.diaM) - 1.0);
+            effCapNote = "1,100 Ah/kg · ΔE = " + item.dE.toFixed(2) + " V";
+          }
+
+          rAnodeOhm = Math.max(0.015, rAnodeOhm);
+          const iUnitA = item.dE / rAnodeOhm;
+
+          const nMass = Math.max(1, Math.ceil(qTotalKah / (item.u * effUnitKah)));
+          const nCurrent = Math.max(1, Math.ceil(iMeanA / iUnitA));
+          const nGov = Math.max(nMass, nCurrent);
+
+          const mainGrossKg = nGov * item.grossKg;
+          currentMtoRows.push({
+            idx: 1,
+            sku: item.sku,
+            desc: item.nameAr,
+            std: item.standard,
+            role: item.roleAr,
+            qty: nGov,
+            unitAr: item.unitAr,
+            unitGrossKg: item.grossKg,
+            totalGrossKg: mainGrossKg
+          });
+
+          if (incMon) {
+            if (mode === "gulf_marine_al") {
+              const marineRefs = Math.max(2, Math.min(12, Math.ceil(nGov / 15)));
+              currentMtoRows.push({
+                idx: 2,
+                sku: "CP-REF-AGAGCL-SW",
+                desc: "قطب مرجعي بحري دائم Ag/AgCl لمراقبة جهد المنصة البحرية / مأخذ التحلية",
+                std: "DNV-RP-B401 / EN 12496",
+                role: "مورد حزمة مشاريع موثقة",
+                qty: marineRefs,
+                unitAr: "قطعة",
+                unitGrossKg: 2.13,
+                totalGrossKg: marineRefs * 2.13
+              });
+            } else {
+              const testPosts = Math.max(2, Math.min(40, Math.ceil(areaM2 / 2500)));
+              const soilRefs = Math.max(2, Math.min(25, Math.ceil(testPosts / 2)));
+              currentMtoRows.push({
+                idx: 2,
+                sku: "CP-TS-SS316L",
+                desc: "نقطة فحص الحماية الكاثودية SS316L قياسية مع لوحة أطراف ومجزئات تيار 0.01 أوم",
+                std: "AMPP SP0169 / ISO 15589-1",
+                role: "مورد حزمة مشاريع موثقة",
+                qty: testPosts,
+                unitAr: "قطعة",
+                unitGrossKg: 7.28,
+                totalGrossKg: testPosts * 7.28
+              });
+              currentMtoRows.push({
+                idx: 3,
+                sku: "CP-REF-CSE-PERM",
+                desc: "قطب مرجعي كبريتات النحاس المشبع الدائم Cu/CuSO4 (يُشحن جافاً للترطيب في الموقع)",
+                std: "AMPP SP0169 / ISO 15589-1",
+                role: "مورد حزمة مشاريع موثقة",
+                qty: soilRefs,
+                unitAr: "قطعة",
+                unitGrossKg: 3.14,
+                totalGrossKg: soilRefs * 3.14
+              });
+            }
+          }
+
+          totalShipmentGrossKg = currentMtoRows.reduce(function (acc, r) { return acc + r.totalGrossKg; }, 0);
+          const crates = Math.max(1, Math.ceil(totalShipmentGrossKg / 1500.0));
+
+          document.getElementById("kpi1Label").textContent = "الكمية الحاكمة المطلوبة";
+          document.getElementById("kpi1Value").textContent = fmtNum(nGov, 0) + " " + item.unitEn;
+          document.getElementById("kpi1Sub").innerHTML = nCurrent > nMass
+            ? 'يحكمها تيار الخرج ومقاومة الوسط <span dir="ltr" class="ltr-chip">(' + nCurrent + " &gt; " + nMass + ")</span>"
+            : 'تحكمها سعة الشحنة فاراداي <span dir="ltr" class="ltr-chip">(' + nMass + " &ge; " + nCurrent + ")</span>";
+
+          document.getElementById("kpi2Value").textContent = fmtNum(totalShipmentGrossKg, 1) + " kg";
+          document.getElementById("kpi2Sub").innerHTML = crates + ' صناديق خشب رقائقي معفاة من التبخير <span dir="ltr" class="ltr-chip">(&le; 1,500 kg)</span>';
+
+          document.getElementById("kpi3Label").textContent = "متوسط تيار الحماية والشحنة";
+          document.getElementById("kpi3Value").textContent = fmtNum(iMeanA, 2) + " A";
+          document.getElementById("kpi3Sub").innerHTML = '<bdi class="ltr">' + fmtNum(qTotalKah, 1) + " kAh · " + effCapNote + "</bdi>";
+
+          document.getElementById("kpi4Label").textContent = "مقاومة الوحدة وتيار الخرج";
+          document.getElementById("kpi4Value").textContent = fmtNum(rAnodeOhm, 2) + " Ω";
+          document.getElementById("kpi4Sub").innerHTML = iUnitA >= 1.0
+            ? '<bdi class="ltr">' + fmtNum(iUnitA, 2) + " A</bdi> لكل وحدة"
+            : '<bdi class="ltr">' + fmtNum(iUnitA * 1000.0, 1) + " mA</bdi> لكل وحدة";
+
+          notes.push("إجمالي الطلب على التيار المستمر: " + fmtNum(iMeanA, 2) + " أمبير لشحنة تراكمية " + fmtNum(qTotalKah, 1) + " kAh على مدار " + lifeYr + " سنة.");
+          if (mode === "sabkha_mg") {
+            if (rhoOhmCm >= 2500 && item.sku.indexOf("AZ63B") !== -1) {
+              notes.push("توصية هندسية للسبخة والرمال الجافة (" + fmtNum(rhoOhmCm, 0) + " Ω·cm): يُفضل التبديل إلى سبيكة المغنيسيوم عالية الجهد ASTM B843 M1C (مثل HP-32D3 أو HP-32D5 بجهد دافع 0.87 V) لتقليل عدد الأنودات المحكومة بمقاومة التربة.");
+            } else if (rhoOhmCm < 1500 && item.sku.indexOf("HP-") === 0) {
+              notes.push("ملاحظة للسبخة الساحلية منخفضة المقاومة (" + fmtNum(rhoOhmCm, 0) + " Ω·cm): يمكن اعتماد سبيكة AZ63B القياسية (MG-32D5-AZ63B) لتفادي فرط الاستقطاب على طلاء الأنابيب.");
+            } else {
+              notes.push("توافق أمثل مع مقاومة التربة (" + fmtNum(rhoOhmCm, 0) + " Ω·cm): الردم المعبأ مسبقاً (75% جبس / 20% بنتونيت / 5% كبريتات صوديوم) يحافظ على رطوبة التلامس في أجواء الخليج الجافة.");
+            }
+          } else if (mode === "gulf_marine_al") {
+            notes.push("تعويض حرارة مياه الخليج العربي (" + tempC + " °C): السعة الفعلية للوحدة " + fmtNum(effUnitKah, 1) + " kAh مقارنة بالسعة الاسمية " + fmtNum(item.kah, 1) + " kAh عند <= 30 °C وفق DNV-RP-B401.");
+            notes.push("تغطي شهادة DNV TAS0000505 مادة سبيكة الألومنيوم HYAL Al-Zn-In فقط (covers HYAL alloy material only)، ويتم تقييم هندسة الأنود النهائي والتركيب بشكل منفصل.");
+          } else if (mode === "zinc_ribbon_ac") {
+            const totRibbonM = nGov * item.coilLenM;
+            notes.push("الطول الإجمالي لشريط الزنك المعيني عالي النقاء (" + item.sku + "): " + fmtNum(totRibbonM, 1) + " متر خطي موزعة على " + nGov + " لفة للتفريغ المستمر للتيار المتردد المستحث والحماية الجلفانية.");
+          }
+          notes.push("التعبئة البحرية المعتمدة: " + crates + " صندوق خشب رقائقي معفى من التبخير (<= 1,500 كجم وزن قائم للصندوق) جاهزة للشحن إلى " + destPort + ".");
+
+          drawComparisonSvg(nMass, nCurrent, "Faraday Capacity (N_mass)", "Dwight / McCoy Output (N_curr)");
+          primaryQtyLabel = fmtNum(nGov, 0) + " " + item.unitAr;
+          primaryQtyEn = nGov + " " + item.unitEn;
+        }
+
+        document.getElementById("calcNotesList").innerHTML = notes.map(function (n) {
+          return "<li>" + n + "</li>";
+        }).join("");
+
+        // Render MTO Table strictly with Unit Gross Weight and Total Shipment Gross Weight ONLY
+        const mtoBody = document.getElementById("mtoTableBody");
+        mtoBody.innerHTML = currentMtoRows.map(function (r) {
+          return (
+            "<tr>" +
+            '<td data-label="البند"><bdi class="num">' + r.idx + "</bdi></td>" +
+            '<td data-label="رمز الطراز (SKU)"><code class="ltr" style="font-weight:800;color:#0369a1;">' + r.sku + "</code></td>" +
+            '<td data-label="الوصف الفني والمعيار">' + r.desc + ' <span class="ltr" style="color:#475569;font-size:0.78rem;">(' + r.std + ")</span></td>" +
+            '<td data-label="دور التوريد">' + r.role + "</td>" +
+            '<td data-label="الكمية"><bdi class="num" style="font-weight:700;">' + fmtNum(r.qty, 0) + "</bdi> " + r.unitAr + "</td>" +
+            '<td data-label="الوزن الإجمالي للوحدة (kg)"><bdi class="num">' + fmtNum(r.unitGrossKg, 2) + " kg</bdi></td>" +
+            '<td data-label="إجمالي الوزن القائم (kg)"><bdi class="num" style="font-weight:800;">' + fmtNum(r.totalGrossKg, 1) + " kg</bdi></td>" +
+            "</tr>"
+          );
+        }).join("");
+
+        const totalCrates = Math.max(1, Math.ceil(totalShipmentGrossKg / 1500.0));
+        document.getElementById("mtoTableFoot").innerHTML =
+          "<tr>" +
+          '<td colspan="6" data-label="الإجمالي والتغليف">إجمالي الوزن القائم للشحنة <bdi class="ltr">(Total Shipment Gross Weight)</bdi> · تعبئة في ' + totalCrates + ' صناديق خشب رقائقي معفاة من التبخير <bdi class="ltr">(&le; 1,500 kg/crate)</bdi></td>' +
+          '<td data-label="الوزن القائم الكلي"><bdi class="num">' + fmtNum(totalShipmentGrossKg, 1) + " kg</bdi></td>" +
+          "</tr>";
+
+        // Build High-Conversion Arabic + English SKU WhatsApp Message
+        const auxLine = currentMtoRows.length > 1
+          ? "\nالبنود الملحقة: " + currentMtoRows.slice(1).map(function (x) { return x.sku + " × " + x.qty + " (" + x.totalGrossKg.toFixed(1) + " kg gross)"; }).join(" + ")
+          : "";
+
+        currentSummaryText =
+          "مرحباً CathPro، يرجى تقديم عرض سعر مباشر من المصنع لقائمة المواد (MTO): " +
+          item.sku + " × " + primaryQtyEn + " (" + fmtNum(totalShipmentGrossKg, 1) + " kg gross) وفق معيار " +
+          item.standard + " - " + destPort + "." + auxLine +
+          "\nالتغليف: صناديق خشب رقائقي معفاة من التبخير بحد أقصى 1,500 كجم للصندوق (" + totalCrates + " صناديق).";
+
+        document.getElementById("waPreviewBox").textContent = currentSummaryText;
+        const waHref = "https://wa.me/8615978781890?text=" + encodeURIComponent(currentSummaryText);
+        document.getElementById("mainWaCta").href = waHref;
+        document.getElementById("topWaLink").href = waHref;
+        document.getElementById("footerWaLink").href = waHref;
+        document.getElementById("mailRfqBtn").href =
+          "mailto:sales@cathprocp.com?subject=" +
+          encodeURIComponent("طلب عرض سعر MTO الحماية الكاثودية - " + item.sku + " (" + primaryQtyLabel + ")") +
+          "&body=" + encodeURIComponent(currentSummaryText);
+      }
+
+      function calculateReferenceElectrode() {
+        const scale = document.getElementById("refScaleInput").value;
+        const valMv = parseFloat(document.getElementById("refMvInput").value) || -850;
+        const tC = parseFloat(document.getElementById("refTempInput").value) || 35;
+
+        const eCseVsShe = 316.0 + 0.90 * (tC - 25.0);
+        const eAgVsShe = 250.0 - 0.60 * (tC - 25.0);
+        const eZnVsShe = -780.0;
+
+        let vShe = 0;
+        if (scale === "cse") {
+          vShe = valMv + eCseVsShe;
+        } else if (scale === "agagcl") {
+          vShe = valMv + eAgVsShe;
+        } else {
+          vShe = valMv + eZnVsShe;
+        }
+
+        const vCse = Math.round(vShe - eCseVsShe);
+        const vAg = Math.round(vShe - eAgVsShe);
+        const vZn = Math.round(vShe - eZnVsShe);
+        const vSheRound = Math.round(vShe);
+
+        document.getElementById("outRefCse").textContent = (vCse > 0 ? "+" + vCse : vCse) + " mV";
+        document.getElementById("outRefAg").textContent = (vAg > 0 ? "+" + vAg : vAg) + " mV";
+        document.getElementById("outRefZn").textContent = (vZn > 0 ? "+" + vZn : vZn) + " mV";
+        document.getElementById("outRefShe").textContent = (vSheRound > 0 ? "+" + vSheRound : vSheRound) + " mV";
+
+        document.getElementById("subRefCse").textContent = "جهد القطب عند " + tC + " °C: +" + eCseVsShe.toFixed(1) + " mV vs SHE";
+        document.getElementById("subRefAg").textContent = "جهد القطب عند " + tC + " °C: +" + eAgVsShe.toFixed(1) + " mV vs SHE";
+
+        const banner = document.getElementById("refCriterionBanner");
+        banner.classList.remove("under", "over");
+        if (vCse <= -850 && vCse >= -1150) {
+          banner.textContent = "حالة الاستقطاب عند " + tC + " °C: محقق لمعيار الحماية الكاثودية القياسي (-850 mV vs Cu/CuSO4 / " + vAg + " mV vs Ag/AgCl) ضمن النطاق الآمن للطلاء.";
+        } else if (vCse < -1150) {
+          banner.classList.add("over");
+          banner.textContent = "تنبيه فرط استقطاب عند " + tC + " °C (" + vCse + " mV vs Cu/CuSO4): الجهد أكثر سالبية من -1,150 mV؛ يُرجى التحقق من قراءة الفصل اللحظي (Instant-Off IR-Free) لحماية الطلاء من الانفصال الكاثودي.";
+        } else {
+          banner.classList.add("under");
+          banner.textContent = "حماية غير كافية عند " + tC + " °C (" + vCse + " mV vs Cu/CuSO4 / " + vAg + " mV vs Ag/AgCl): الجهد أقل سالبية من حد -850 mV CSE (-800 mV Ag/AgCl بحري)؛ يلزم التحقق من هبوط استقطاب 100 mV أو زيادة خرج الأنودات.";
+        }
+      }
+
+      // Event Listeners
+      modeEl.addEventListener("change", function () {
+        updateModeVisibility();
+        populateSkus();
+        calculateAll();
+      });
+
+      document.querySelectorAll(".preset-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".preset-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          const p = PRESETS[btn.getAttribute("data-preset")];
+          if (!p) return;
+          modeEl.value = p.mode;
+          updateModeVisibility();
+          populateSkus(p.sku);
+          if (p.mode === "tank_mmo_651") {
+            document.getElementById("tankDiameterM").value = p.tankDia;
+            document.getElementById("tankBaseCd").value = p.tankCd;
+            document.getElementById("ribbonSpacingM").value = p.ribPitch;
+            document.getElementById("conductorBarSpacingM").value = p.barPitch;
+            document.getElementById("tankFloorTempC").value = p.tankTemp;
+            document.getElementById("tankLifeYears").value = p.tankLife;
+          } else {
+            document.getElementById("surfaceAreaM2").value = p.area;
+            document.getElementById("coatingBreakdownPct").value = p.fb;
+            document.getElementById("bareCurrentDensity").value = p.cd;
+            document.getElementById("resistivityOhmCm").value = p.rho;
+            document.getElementById("designLifeYears").value = p.life;
+            if (p.temp) document.getElementById("electrolyteTempC").value = p.temp;
+            if (p.zone) document.getElementById("marineEnvZone").value = p.zone;
+          }
+          calculateAll();
+        });
+      });
+
+      document.getElementById("cpArForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        calculateAll();
+      });
+
+      document.getElementById("cpArForm").querySelectorAll("input, select").forEach(function (el) {
+        if (el.id === "calcMode") return;
+        el.addEventListener("input", calculateAll);
+        el.addEventListener("change", calculateAll);
+      });
+
+      ["refScaleInput", "refMvInput", "refTempInput"].forEach(function (id) {
+        const el = document.getElementById(id);
+        el.addEventListener("input", calculateReferenceElectrode);
+        el.addEventListener("change", calculateReferenceElectrode);
+      });
+
+      document.querySelectorAll(".chip-btn").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          document.getElementById("refTempInput").value = chip.getAttribute("data-reftemp");
+          calculateReferenceElectrode();
+        });
+      });
+
+      document.getElementById("copyMtoBtn").addEventListener("click", function () {
+        const toast = document.getElementById("copyToast");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(currentSummaryText).then(function () {
+            toast.textContent = "تم نسخ ملخص قائمة المواد (MTO) بنجاح؛ يمكنك لصقه مباشرة في واتساب أو طلب الشراء.";
+          });
+        }
+      });
+
+      document.getElementById("csvExportBtn").addEventListener("click", function () {
+        const headers = [
+          "البند (Item)",
+          "رمز الطراز (SKU)",
+          "الوصف الفني (Description)",
+          "المعيار (Standard)",
+          "دور التوريد (Supply Role)",
+          "الكمية (Quantity)",
+          "الوحدة (Unit)",
+          "الوزن الإجمالي للوحدة (Unit Gross Weight kg)",
+          "إجمالي الوزن القائم للشحنة (Total Shipment Gross Weight kg)"
+        ];
+        const rows = [headers];
+        let sumGross = 0;
+        currentMtoRows.forEach(function (r) {
+          sumGross += r.totalGrossKg;
+          rows.push([
+            r.idx,
+            r.sku,
+            r.desc,
+            r.std,
+            r.role,
+            r.qty,
+            r.unitAr,
+            r.unitGrossKg.toFixed(2),
+            r.totalGrossKg.toFixed(1)
+          ]);
+        });
+        const crates = Math.max(1, Math.ceil(sumGross / 1500.0));
+        rows.push([
+          "الإجمالي",
+          "TOTAL-GROSS",
+          "صناديق خشب رقائقي معفاة من التبخير بحد أقصى 1,500 كجم (" + crates + " صناديق)",
+          document.getElementById("destPortSelect").value,
+          "CathPro (+86 159 7878 1890)",
+          crates,
+          "صندوق",
+          "",
+          sumGross.toFixed(1)
+        ]);
+
+        const csvContent = "\uFEFF" + rows.map(function (row) {
+          return row.map(function (cell) {
+            return '"' + String(cell).replace(/"/g, '""') + '"';
+          }).join(",");
+        }).join("\r\n");
+
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const link = document.createElement("a");
+        const mainSku = currentMtoRows[0] ? currentMtoRows[0].sku : "MTO";
+        link.href = URL.createObjectURL(blob);
+        link.download = "CathPro_Arabic_CP_MTO_" + mainSku + ".csv";
+        link.click();
+      });
+
+      document.getElementById("printSheetBtn").addEventListener("click", function () {
+        window.print();
+      });
+
+      // Initialize workbench
+      renderFullCatalog();
+      updateModeVisibility();
+      populateSkus("HP-32D3");
+      calculateAll();
+      calculateReferenceElectrode();
+    })();
+  </script>
+</body>
+</html>
