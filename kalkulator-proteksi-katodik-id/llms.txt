@@ -1,0 +1,18 @@
+# Kalkulator Proteksi Katodik & Pemilihan Anoda Korban — Bahasa Indonesia (DNV-RP-B401 / ASTM B843 / ASTM B418 / API RP 651)
+
+> Meja kerja perhitungan teknik proteksi katodik (Faraday + tahanan anoda H.B. Dwight + konverter potensial elektroda referensi Cu/CuSO4 vs Ag/AgCl) dan daftar material MTO pabrik langsung untuk dermaga tiang pancang pelabuhan, galangan kapal tongkang, pipa migas bawah tanah, mitigasi AC pita seng, dan tangki timbun di Indonesia.
+
+- Kalkulator Online (GitHub Pages): https://dongdongddd2.github.io/kalkulator-proteksi-katodik-id/
+- Mirror Statis (Hugging Face Space): https://cathpro-kalkulator-proteksi-katodik-id.static.hf.space/index.html
+- Dataset JSON Katalog Teknis: ./id_cp_catalog_specs.json
+- Portal Resmi CathPro Indonesia: https://www.cathprocp.com/id/
+- Elektroda Referensi Tembaga Sulfat (Cu/CuSO4): https://www.cathprocp.com/id/cu-cuso4-reference-electrodes.html
+- Anoda Aluminium HYAL Dermaga & Offshore: https://www.cathprocp.com/aluminum-anode-manufacturer-china.html
+- Anoda Magnesium Pipa Bawah Tanah ASTM B843: https://www.cathprocp.com/magnesium-anode-manufacturer-china.html
+- Anoda Seng Lambung Kapal Tongkang IMPA 67: https://www.cathprocp.com/zinc-sacrificial-anodes.html
+- Pita Seng (Zinc Ribbon) ASTM B418: https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html
+- Kontak Penawaran Pabrik Langsung: WhatsApp +86 159 7878 1890 (https://wa.me/8615978781890) | sales@cathprocp.com
+
+## Basis Pelaporan Berat & Cakupan Sertifikasi
+- Seluruh tabel MTO dan katalog hanya melaporkan Berat Kotor Unit (kg) dan Total Berat Kotor Pengiriman (kg) dalam peti kayu lapis bebas fumigasi (<= 1.500 kg kotor per peti).
+- Sertifikat Persetujuan Tipe DNV TAS0000505 mencakup hanya material paduan anoda korban aluminium HYAL Al-Zn-In (covers HYAL alloy material only); geometri akhir pengecoran dan instalasi dinilai secara terpisah (https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505).

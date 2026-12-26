@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kalkulator Proteksi Katodik &amp; Pemilihan Anoda Korban (DNV-RP-B401 / ASTM B843 / ASTM B418 / API RP 651) — Dermaga Tiang Pancang, Kapal Tongkang, Pipa Migas &amp; Tangki</title>
+  <meta name="description" content="Kalkulator proteksi katodik dan perhitungan kebutuhan anoda korban sesuai DNV-RP-B401, ASTM B843, ASTM B418, IMPA 67 &amp; API RP 651: anoda aluminium dermaga tiang pancang, anoda seng lambung kapal tongkang, anoda magnesium pipa bawah tanah, pita seng zinc ribbon, dan konverter elektroda referensi tembaga sulfat Cu/CuSO4 vs Ag/AgCl.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/kalkulator-proteksi-katodik-id/">
+  <meta property="og:title" content="Kalkulator Proteksi Katodik &amp; Pemilihan Anoda Korban — Dermaga Tiang Pancang, Kapal Tongkang, Pipa Migas &amp; Tangki">
+  <meta property="og:description" content="Perhitungan kebutuhan anoda korban metode ganda kapasitas Faraday &amp; tahanan H.B. Dwight, konverter potensial elektroda referensi Cu/CuSO4 vs Ag/AgCl, skema SVG, dan MTO pabrik langsung CathPro.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:url" content="https://dongdongddd2.github.io/kalkulator-proteksi-katodik-id/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='700' fill='%2338bdf8'%3ECP%3C/text%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Kalkulator Proteksi Katodik & Pemilihan Anoda Korban (DNV-RP-B401 / ASTM B843 / ASTM B418 / API RP 651)",
+        "inLanguage": "id",
+        "applicationCategory": "EngineeringApplication",
+        "operatingSystem": "All",
+        "url": "https://dongdongddd2.github.io/kalkulator-proteksi-katodik-id/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Jiaozuo Huayu Magnesium Co., Ltd. (CathPro)",
+          "url": "https://www.cathprocp.com/id/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "inLanguage": "id",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Bagaimana cara perhitungan kebutuhan anoda korban untuk dermaga tiang pancang pipa baja menurut DNV-RP-B401?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Perhitungan kebutuhan anoda korban menurut DNV-RP-B401 wajib memenuhi dua pemeriksaan independen: (1) Kapasitas Muatan Elektrokimia Faraday berdasarkan arus rata-rata selama umur desain (dengan kapasitas paduan aluminium HYAL Al-Zn-In sebesar 2.000 Ah/kg pada air laut terbuka <=30 °C dan 1.500 Ah/kg pada sedimen lumpur dasar laut), serta (2) Keluaran Arus Tahanan Anoda H.B. Dwight pada awal dan akhir umur desain (terdeplesi) agar potensial baja terpolarisasi <= -800 mV terhadap Ag/AgCl/air laut. Jumlah governan adalah nilai terbesar dari kedua kriteria tersebut."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Kapan memilih anoda aluminium HYAL, anoda seng IMPA 67, anoda magnesium ASTM B843, atau pita seng zinc ribbon ASTM B418?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Anoda aluminium HYAL Al-Zn-In (2.000 Ah/kg, -1,05 V vs Ag/AgCl) paling efisien untuk tiang pancang dermaga pelabuhan, turap baja, pipa bawah laut, dan lambung kapal bebas kadmium. Anoda seng ASTM B418 / IMPA 67 (780 Ah/kg) banyak dipakai untuk penggantian rutin docking kapal tongkang, tugboat, dan tangki ballast. Anoda magnesium pra-kemas ASTM B843 M1C (-1,72 V vs Cu/CuSO4, 1.100 Ah/kg) khusus untuk pipa migas dan air bawah tanah beresistivitas 1.500-10.000 ohm-cm. Pita seng zinc ribbon ASTM B418 Type II dipakai untuk mitigasi arus induksi AC koridor pipa sejajar SUTET dan pentanahan."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Bagaimana konversi potensial elektroda referensi tembaga sulfat Cu/CuSO4 ke Ag/AgCl air laut?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pada suhu referensi 25 °C, elektroda referensi tembaga/tembaga sulfat jenuh (Cu/CuSO4 atau CSE) bernilai +316 mV terhadap SHE, sedangkan elektroda Ag/AgCl dalam air laut (salinitas 3,5%) bernilai sekitar +250 mV terhadap SHE. Dengan demikian, pembacaan -850 mV vs Cu/CuSO4 setara dengan -534 mV vs SHE atau sekitar -784 mV vs Ag/AgCl/air laut (DNV-RP-B401 menetapkan kriteria <= -800 mV vs Ag/AgCl untuk baja karbon terendam air laut). Pada suhu lapangan tropis Indonesia di atas 25 °C, CSE memiliki koefisien suhu sekitar +0,90 mV/°C."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Apa cakupan Sertifikat Persetujuan Tipe DNV TAS0000505?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sertifikat Persetujuan Tipe DNV TAS0000505 mencakup hanya material paduan anoda korban aluminium HYAL Al-Zn-In (covers HYAL alloy material only); geometri akhir pengecoran dan instalasi dinilai secara terpisah."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --navy: #0f172a;
+      --slate: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --accent: #0369a1;
+      --accent-dark: #075985;
+      --wa: #15803d;
+      --wa-hover: #166534;
+      --amber-bg: #fef9c3;
+      --amber-border: #ca8a04;
+      --amber-ink: #713f12;
+      --target-size: 44px;
+    }
+    @media (pointer: coarse) {
+      :root { --target-size: 48px; }
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      line-height: 1.56;
+      overflow-wrap: break-word;
+    }
+    :where(a, code) {
+      overflow-wrap: anywhere;
+    }
+    h1, h2, h3, h4 {
+      text-wrap: balance;
+      margin-top: 0;
+      line-height: 1.26;
+    }
+    p, li {
+      text-wrap: pretty;
+    }
+    .num {
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .wrap {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* Header */
+    header.topbar {
+      background: var(--navy);
+      color: #f8fafc;
+      padding: 1.25rem 0 1.4rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .brand-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-bottom: 0.85rem;
+    }
+    .std-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.62rem;
+      background: #1e293b;
+      color: #7dd3fc;
+      border: 1px solid #334155;
+      border-radius: 4px;
+    }
+    nav.top-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    nav.top-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.81rem;
+      font-weight: 600;
+      padding: 0.36rem 0.62rem;
+      border: 1px solid #334155;
+      border-radius: 4px;
+      min-block-size: 36px;
+      display: inline-flex;
+      align-items: center;
+      background: rgba(30, 41, 59, 0.65);
+    }
+    nav.top-links a:hover {
+      background: #1e293b;
+      color: #ffffff;
+      border-color: #7dd3fc;
+    }
+    header h1 {
+      font-size: clamp(1.28rem, 2.35vw, 1.86rem);
+      color: #ffffff;
+      margin-bottom: 0.45rem;
+    }
+    header p.lead {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.93rem;
+      max-width: 980px;
+    }
+
+    /* Print banner (visible only on print) */
+    .print-header {
+      display: none;
+    }
+
+    /* Main Grid */
+    main {
+      padding: 1.4rem 0 3rem;
+    }
+    .grid-workbench {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.35rem;
+      margin-bottom: 1.35rem;
+    }
+    .grid-workbench > * {
+      min-inline-size: 0;
+    }
+    @media (min-width: 980px) {
+      .grid-workbench {
+        grid-template-columns: 435px minmax(0, 1fr);
+        align-items: start;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.15rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      min-inline-size: 0;
+    }
+    @media (min-width: 640px) {
+      .card {
+        padding: 1.3rem;
+      }
+    }
+    .section-title {
+      font-size: 1.12rem;
+      color: var(--navy);
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid var(--border-soft);
+    }
+
+    /* Forms */
+    fieldset {
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 0.85rem;
+      margin: 0 0 0.9rem 0;
+      min-inline-size: 0;
+      background: var(--surface-alt);
+    }
+    legend {
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--slate);
+      padding: 0 0.35rem;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.24rem;
+      margin-bottom: 0.78rem;
+      min-inline-size: 0;
+    }
+    .field:last-child {
+      margin-bottom: 0;
+    }
+    .field-pair {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.7rem;
+      margin-bottom: 0.78rem;
+    }
+    .field-pair > * {
+      min-inline-size: 0;
+    }
+    @media (min-width: 480px) {
+      .field-pair {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .field-pair .field {
+      margin-bottom: 0;
+    }
+    label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--slate);
+    }
+    .hint {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    input[type="number"],
+    input[type="text"],
+    select {
+      font: inherit;
+      font-size: max(1rem, 16px);
+      padding: 0.5rem 0.65rem;
+      min-block-size: var(--target-size);
+      border: 1px solid #64748b;
+      border-radius: 5px;
+      background: #ffffff;
+      color: var(--navy);
+      width: 100%;
+      max-inline-size: 100%;
+    }
+    input:user-invalid {
+      border-color: #dc2626;
+      background: #fef2f2;
+    }
+    :where(input, select, button, a, summary, .table-wrapper):focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    details.geom-helper {
+      background: #eff6ff;
+      border: 1px solid #bae6fd;
+      border-radius: 6px;
+      padding: 0.65rem 0.8rem;
+      margin-bottom: 0.85rem;
+    }
+    details.geom-helper summary {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      cursor: pointer;
+      min-block-size: 32px;
+      display: flex;
+      align-items: center;
+    }
+    .geom-body {
+      margin-top: 0.7rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid #bae6fd;
+    }
+
+    .btn-primary {
+      width: 100%;
+      min-block-size: 48px;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 5px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0.7rem 1rem;
+    }
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+    .btn-mini {
+      min-block-size: 40px;
+      padding: 0.45rem 0.8rem;
+      background: var(--slate);
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-mini:hover {
+      background: var(--navy);
+    }
+
+    /* KPI Results */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      margin-bottom: 1.05rem;
+    }
+    @media (min-width: 540px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 1120px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    .kpi {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 0.75rem 0.85rem;
+      min-inline-size: 0;
+    }
+    .kpi.gov {
+      border-inline-start-color: var(--wa);
+      background: #f0fdf4;
+    }
+    .kpi-lbl {
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .kpi-val {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 0.18rem;
+    }
+    .kpi-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 0.18rem;
+    }
+
+    /* Calculation Audit Box */
+    .audit-strip {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 0.8rem 0.95rem;
+      font-size: 0.82rem;
+      color: var(--slate);
+      margin-bottom: 1.05rem;
+    }
+    .audit-strip strong {
+      color: var(--navy);
+    }
+    .audit-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.4rem 1rem;
+      margin-top: 0.45rem;
+    }
+    @media (min-width: 640px) {
+      .audit-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* SVG Schematic */
+    .schematic-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 0.85rem;
+      margin-bottom: 1.1rem;
+    }
+    .schematic-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.55rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #bae6fd;
+    }
+    .schematic-box svg {
+      width: 100%;
+      max-inline-size: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+      background: #0b1324;
+    }
+
+    /* High-Conversion Action Panel */
+    .cta-panel {
+      background: #f0fdf4;
+      border: 2px solid #16a34a;
+      border-radius: 8px;
+      padding: 1.05rem;
+      margin-bottom: 1.05rem;
+    }
+    .cta-panel h3 {
+      font-size: 1.03rem;
+      color: #14532d;
+      margin-bottom: 0.35rem;
+    }
+    .cta-mto-preview {
+      margin: 0 0 0.8rem 0;
+      font-size: 0.86rem;
+      color: #166534;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      border-radius: 5px;
+      padding: 0.55rem 0.75rem;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .btn-wa,
+    .btn-link,
+    .btn-sec {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-block-size: 48px;
+      padding: 0.62rem 0.9rem;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+      text-align: center;
+      max-inline-size: 100%;
+    }
+    .btn-wa {
+      background: var(--wa);
+      color: #ffffff;
+      border: none;
+      flex: 1 1 260px;
+    }
+    .btn-wa:hover {
+      background: var(--wa-hover);
+    }
+    .btn-link {
+      background: var(--navy);
+      color: #ffffff;
+      border: 1px solid var(--navy);
+      flex: 1 1 210px;
+    }
+    .btn-link:hover {
+      background: var(--slate);
+    }
+    .btn-sec {
+      background: #ffffff;
+      color: var(--navy);
+      border: 1px solid #64748b;
+      flex: 1 1 155px;
+    }
+    .btn-sec:hover {
+      background: #f8fafc;
+    }
+
+    .official-links-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+      margin-top: 0.8rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid #bbf7d0;
+    }
+    @media (min-width: 620px) {
+      .official-links-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 980px) {
+      .official-links-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    .official-links-grid a {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #14532d;
+      text-decoration: underline;
+      padding: 0.3rem 0.4rem;
+      border-radius: 4px;
+      min-block-size: 36px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Reference Electrode Converter */
+    .grid-converter {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+      align-items: start;
+    }
+    .grid-converter > * {
+      min-inline-size: 0;
+    }
+    @media (min-width: 900px) {
+      .grid-converter {
+        grid-template-columns: 380px minmax(0, 1fr);
+      }
+    }
+    .pot-matrix {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+    }
+    @media (min-width: 520px) {
+      .pot-matrix {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 1080px) {
+      .pot-matrix {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+    .pot-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 0.65rem 0.75rem;
+      min-inline-size: 0;
+    }
+    .pot-lbl {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .pot-val {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 0.15rem;
+    }
+    .pot-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 0.1rem;
+    }
+    .status-pill {
+      display: inline-block;
+      padding: 0.38rem 0.75rem;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      margin-top: 0.75rem;
+    }
+    .pill-pass {
+      background: #dcfce7;
+      color: #14532d;
+      border: 1px solid #16a34a;
+    }
+    .pill-warn {
+      background: #fef9c3;
+      color: #713f12;
+      border: 1px solid #ca8a04;
+    }
+    .pill-fail {
+      background: #fee2e2;
+      color: #7f1d1d;
+      border: 1px solid #dc2626;
+    }
+    .pot-scale-svg {
+      margin-top: 0.75rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 0.6rem;
+    }
+    .pot-scale-svg svg {
+      width: 100%;
+      max-inline-size: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Responsive Data Table (Container Query) */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .filter-toolbar > * {
+      min-inline-size: 0;
+    }
+    .table-wrapper {
+      overflow-x: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    caption {
+      text-align: left;
+      padding: 0.6rem 0.75rem;
+      font-weight: 700;
+      font-size: 0.84rem;
+      background: var(--surface-alt);
+      color: var(--slate);
+      border-bottom: 1px solid var(--border);
+    }
+    th, td {
+      padding: 0.58rem 0.7rem;
+      border-bottom: 1px solid var(--border-soft);
+      text-align: left;
+      vertical-align: top;
+    }
+    thead th {
+      background: var(--slate);
+      color: #ffffff;
+      font-weight: 700;
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+    }
+    tbody tr:nth-child(even) {
+      background: var(--surface-alt);
+    }
+    .role-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.14rem 0.42rem;
+      border-radius: 3px;
+      margin-top: 0.2rem;
+    }
+    .role-mfg {
+      background: #e0f2fe;
+      color: #075985;
+      border: 1px solid #7dd3fc;
+    }
+    .role-sup {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+    .btn-table-pick {
+      min-block-size: 36px;
+      padding: 0.32rem 0.62rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .btn-table-pick:hover {
+      background: var(--accent-dark);
+    }
+
+    @container (width < 660px) {
+      table, thead, tbody, tr, th, td {
+        display: block;
+      }
+      thead {
+        display: none;
+      }
+      tr {
+        border-bottom: 2px solid var(--border);
+        padding: 0.5rem 0;
+      }
+      td {
+        border: none;
+        padding: 0.26rem 0.75rem;
+      }
+      td::before {
+        content: attr(data-label) ": ";
+        font-weight: 700;
+        color: var(--slate);
+      }
+    }
+
+    /* Notice & FAQ */
+    .notice-box {
+      background: var(--amber-bg);
+      border-inline-start: 4px solid var(--amber-border);
+      padding: 0.8rem 0.95rem;
+      font-size: 0.83rem;
+      color: var(--amber-ink);
+      border-radius: 5px;
+      margin-top: 1rem;
+    }
+    .notice-box a {
+      color: #854d0e;
+      font-weight: 700;
+    }
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+      margin-top: 0.75rem;
+    }
+    @media (min-width: 780px) {
+      .faq-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .faq-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 0.9rem 1rem;
+    }
+    .faq-item h3 {
+      font-size: 0.95rem;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+    }
+    .faq-item p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--slate);
+    }
+
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding: 2rem 0;
+      font-size: 0.84rem;
+      border-top: 3px solid var(--accent);
+    }
+    footer a {
+      color: #7dd3fc;
+    }
+    .full-row {
+      margin-bottom: 1.35rem;
+    }
+
+    /* Print Engineering Report Stylesheet */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm;
+      }
+      body {
+        background: #ffffff;
+        color: #000000;
+        font-size: 10pt;
+      }
+      header.topbar,
+      nav.top-links,
+      details.geom-helper,
+      .cta-row,
+      .official-links-grid,
+      .filter-toolbar,
+      .btn-primary,
+      .btn-table-pick,
+      footer {
+        display: none !important;
+      }
+      .print-header {
+        display: block;
+        border-bottom: 2px solid #0f172a;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+      }
+      .print-header h1 {
+        font-size: 14pt;
+        margin: 0 0 4px 0;
+        color: #000000;
+      }
+      .print-header p {
+        margin: 0;
+        font-size: 9pt;
+        color: #334155;
+      }
+      .wrap {
+        max-width: 100%;
+        padding: 0;
+      }
+      .grid-workbench,
+      .grid-converter {
+        display: block;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #94a3b8;
+        margin-bottom: 10px;
+        padding: 10px;
+        break-inside: avoid;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .schematic-box {
+        background: #ffffff;
+        color: #000000;
+        border: 1px solid #64748b;
+      }
+      .table-wrapper {
+        container-type: normal;
+        overflow: visible;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-header wrap">
+    <h1>LEMBAR PERHITUNGAN PROTEKSI KATODIK &amp; DAFTAR MATERIAL (MTO) — CATHPRO DIRECT FOUNDRY</h1>
+    <p>Jiaozuo Huayu Magnesium Co., Ltd. (CathPro, Berdiri 2001) · WhatsApp: +86 159 7878 1890 · Email: sales@cathprocp.com · Web: https://www.cathprocp.com/id/</p>
+  </div>
+
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand-bar">
+        <span class="std-badge">DNV-RP-B401 · ISO 15589 · ASTM B843 · ASTM B418 · IMPA 67 · API RP 651</span>
+        <nav class="top-links" aria-label="Tautan Resmi Produk CathPro Indonesia">
+          <a href="https://www.cathprocp.com/id/" target="_blank" rel="noopener">CathPro Indonesia</a>
+          <a href="https://www.cathprocp.com/id/cu-cuso4-reference-electrodes.html" target="_blank" rel="noopener">Elektroda Cu/CuSO4</a>
+          <a href="https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" target="_blank" rel="noopener">Anoda Aluminium HYAL</a>
+          <a href="https://www.cathprocp.com/magnesium-anode-manufacturer-china.html" target="_blank" rel="noopener">Anoda Magnesium B843</a>
+          <a href="https://www.cathprocp.com/zinc-sacrificial-anodes.html" target="_blank" rel="noopener">Anoda Seng Kapal</a>
+          <a href="https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html" target="_blank" rel="noopener">Pita Seng (Zinc Ribbon)</a>
+        </nav>
+      </div>
+      <h1>Kalkulator Proteksi Katodik &amp; Pemilihan Anoda Korban (DNV-RP-B401 / ASTM B843 / ASTM B418 / API RP 651) — Dermaga Tiang Pancang, Kapal Tongkang, Pipa Migas &amp; Tangki</h1>
+      <p class="lead">Meja kerja rekayasa untuk proyek EPC pelabuhan &amp; terminal curah batubara/nikel, galangan kapal (Batam, Surabaya, Jakarta, Kalimantan), jaringan pipa migas bawah tanah, tangki timbun BBM, dan saluran intake air laut pembangkit listrik: verifikasi ganda kapasitas Faraday + tahanan H.B. Dwight, konverter potensial elektroda referensi Cu/CuSO4 vs Ag/AgCl, dan MTO pabrik pengecoran langsung.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="grid-workbench">
+      <!-- PANEL KIRI: FORMULIR PARAMETER DESAIN -->
+      <section class="card" aria-labelledby="form-heading">
+        <h2 id="form-heading" class="section-title">1. Parameter Struktur, Elektrolit &amp; Anoda</h2>
+
+        <details class="geom-helper">
+          <summary>Bantu Hitung Luas Baja Tiang Pancang / Pipa Silinder (Opsional)</summary>
+          <div class="geom-body">
+            <div class="field-pair">
+              <div class="field">
+                <label for="pileOd">Diameter Luar OD (mm)</label>
+                <input type="number" id="pileOd" name="pileOd" value="711.2" min="25" max="4000" step="0.1">
+              </div>
+              <div class="field">
+                <label for="pileLen">Panjang Basah / Pancang (m)</label>
+                <input type="number" id="pileLen" name="pileLen" value="18.5" min="0.5" max="50000" step="0.5">
+              </div>
+            </div>
+            <div class="field-pair">
+              <div class="field">
+                <label for="pileCount">Jumlah Tiang / Jalur</label>
+                <input type="number" id="pileCount" name="pileCount" value="120" min="1" max="10000" step="1">
+              </div>
+              <div class="field" style="justify-content:flex-end;">
+                <button type="button" id="applyPileBtn" class="btn-mini">Terapkan Luas Baja</button>
+              </div>
+            </div>
+            <span class="hint" id="pilePreviewText">Rumus A = N × π × OD × L = 4.960,8 m² baja terendam.</span>
+          </div>
+        </details>
+
+        <form id="cpForm" action="#hasilPerhitungan" method="GET" aria-labelledby="form-heading">
+          <fieldset>
+            <legend>Aplikasi Struktur &amp; Zona Elektrolit</legend>
+            <div class="field">
+              <label for="idApp">Sektor Rekayasa &amp; Standar Desain</label>
+              <select id="idApp" name="app">
+                <option value="jetty_pile_al" selected>Dermaga Tiang Pancang Pipa Baja &amp; Turap Pelabuhan — Anoda Aluminium HYAL (DNV-RP-B401)</option>
+                <option value="subsea_bracelet_al">Pipa Bawah Laut Lepas Pantai — Anoda Gelang Bracelet Aluminium HYAL (ISO 15589-2)</option>
+                <option value="barge_hull_marine">Lambung Kapal Tongkang, Tugboat, Ballast &amp; Kondensor PLTU — Seng IMPA 67 / Aluminium</option>
+                <option value="pipeline_mg">Pipa Migas &amp; Air Bawah Tanah — Anoda Magnesium Pra-Kemas M1C (ASTM B843)</option>
+                <option value="ac_ribbon_zn">Mitigasi Arus Induksi AC SUTET &amp; Pentanahan — Pita Seng Zinc Ribbon (ASTM B418 Type II)</option>
+                <option value="tank_iccp_mmo">Dasar Tangki Timbun BBM &amp; Intake Air Laut — Titanium MMO Arus Paksa (API RP 651)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="idZone">Kondisi Elektrolit Lapangan</label>
+              <select id="idZone" name="zone">
+                <option value="seawater" selected>Air Laut Tropis Terbuka &lt;=30 °C (HYAL 2.000 Ah/kg · ρ ~ 23 Ω·cm)</option>
+                <option value="mud">Sedimen Lumpur Dasar Laut / Zona Pancang (HYAL Derating 1.500 Ah/kg · ρ ~ 110 Ω·cm)</option>
+                <option value="brackish">Air Payau Muara Sungai / Kalimantan &amp; Sumatera (ρ ~ 250 Ω·cm)</option>
+                <option value="soil">Tanah Daratan / Bantalan Pasir Pipa &amp; Tangki (ρ ~ 2.500 Ω·cm)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="idArea">Luas Permukaan Baja yang Diproteksi (m²)</label>
+              <input type="number" id="idArea" name="area" value="4960" min="1" max="1000000" step="1" aria-describedby="areaHint" required>
+              <span id="areaHint" class="hint">Luas baja basah air laut + zona pancang lumpur, atau luas luar pipa terkubur.</span>
+            </div>
+
+            <div class="field-pair">
+              <div class="field">
+                <label for="idFcMean">Kerusakan Cat Rata-rata f_mean (%)</label>
+                <input type="number" id="idFcMean" name="fc_mean" value="18" min="0.1" max="100" step="0.5" required>
+              </div>
+              <div class="field">
+                <label for="idFcFinal">Kerusakan Cat Akhir f_final (%)</label>
+                <input type="number" id="idFcFinal" name="fc_final" value="30" min="0.1" max="100" step="0.5" required>
+              </div>
+            </div>
+
+            <div class="field-pair">
+              <div class="field">
+                <label for="idCdMean">Rapat Arus Rata-rata i_mean (mA/m²)</label>
+                <input type="number" id="idCdMean" name="cd_mean" value="75" min="1" max="350" step="1" required>
+              </div>
+              <div class="field">
+                <label for="idCdFinal">Rapat Arus Akhir i_final (mA/m²)</label>
+                <input type="number" id="idCdFinal" name="cd_final" value="90" min="1" max="350" step="1" required>
+              </div>
+            </div>
+            <span class="hint">Acuan DNV-RP-B401 air laut tropis: i_mean 70–80 mA/m² · lumpur laut: 20–25 mA/m² · tanah pipa 3LPE: 12–20 mA/m² (f_mean 2–4%) · baja telanjang: f = 100%.</span>
+          </fieldset>
+
+          <fieldset>
+            <legend>Resistivitas, Umur Desain, SKU &amp; Pelabuhan Tujuan</legend>
+            <div class="field-pair">
+              <div class="field">
+                <label for="idRho">Resistivitas Elektrolit ρ (Ω·cm)</label>
+                <input type="number" id="idRho" name="rho" value="23" min="10" max="200000" step="1" required>
+              </div>
+              <div class="field">
+                <label for="idYears">Umur Desain Proyek T (Tahun)</label>
+                <input type="number" id="idYears" name="years" value="25" min="1" max="60" step="1" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="idSku">Model Katalog Pabrik CathPro (Basis Berat Kotor Unit)</label>
+              <select id="idSku" name="sku"></select>
+            </div>
+
+            <div class="field">
+              <label for="idPort">Termin Pengiriman Penawaran Pabrik (Incoterms)</label>
+              <select id="idPort" name="port">
+                <option value="CIF Jakarta / Surabaya / Batam atau FOB Qingdao" selected>CIF Jakarta / Surabaya / Batam atau FOB Qingdao</option>
+                <option value="CIF Tanjung Priok Jakarta">CIF Tanjung Priok (Jakarta)</option>
+                <option value="CIF Tanjung Perak Surabaya">CIF Tanjung Perak (Surabaya)</option>
+                <option value="CIF Batu Ampar Batam">CIF Batu Ampar / Kabil (Batam)</option>
+                <option value="CIF Balikpapan Kalimantan">CIF Kariangau / Semayang (Balikpapan)</option>
+                <option value="CIF Dermaga Smelter Sulawesi / Halmahera">CIF Dermaga Smelter (Morowali / Weda Bay)</option>
+                <option value="FOB Qingdao">FOB Qingdao (China)</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn-primary">Hitung Kebutuhan Anoda Korban &amp; Buat MTO</button>
+        </form>
+      </section>
+
+      <!-- PANEL KANAN: HASIL PERHITUNGAN, SKEMA SVG & CTA -->
+      <section class="card" id="hasilPerhitungan" aria-live="polite" aria-labelledby="res-heading">
+        <h2 id="res-heading" class="section-title">2. Hasil Perhitungan Kebutuhan Anoda &amp; Ringkasan MTO</h2>
+
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl">Jumlah Kebutuhan Governan</div>
+            <div class="kpi-val num" id="outGovQty">72 unit</div>
+            <div class="kpi-sub" id="outGovRule">Governan Muatan Faraday (72 &gt;= Dwight 54)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Total Berat Kotor Pengiriman</div>
+            <div class="kpi-val num" id="outTotalGross">8.712,0 kg</div>
+            <div class="kpi-sub num" id="outCrates">6 Peti Kayu Lapis Bebas Fumigasi (&lt;=1.500 kg)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Arus Rata-rata &amp; Muatan</div>
+            <div class="kpi-val num" id="outCurrents">66,96 A</div>
+            <div class="kpi-sub num" id="outCharge">Akhir 133,92 A · 14.664,2 kAh (25 thn)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Tahanan Dwight &amp; Berat Unit</div>
+            <div class="kpi-val num" id="outResistance">0,074 Ω</div>
+            <div class="kpi-sub num" id="outUnitDetail">Akhir 0,099 Ω (2,52 A) · 121,0 kg kotor</div>
+          </div>
+        </div>
+
+        <div class="audit-strip" aria-label="Rincian verifikasi rumus Faraday dan H.B. Dwight">
+          <strong>Verifikasi Rumus Teknis (DNV-RP-B401 / ISO 15589 / ASTM):</strong>
+          <div class="audit-grid num" id="outFormulaAudit"></div>
+        </div>
+
+        <!-- INLINE SVG ENGINEERING SCHEMATIC -->
+        <div class="schematic-box">
+          <div class="schematic-head">
+            <span id="svgCaption">Skema Teknis: Dermaga Tiang Pancang Pipa Baja — Anoda Stand-Off HYAL (DNV-RP-B401)</span>
+            <span class="num" id="svgBadge">Kriteria: &lt;= -800 mV vs Ag/AgCl</span>
+          </div>
+          <svg id="cpSchematicSvg" viewBox="0 0 760 255" role="img" aria-labelledby="svgTitle svgDesc">
+            <title id="svgTitle">Skema Rekayasa Sistem Proteksi Katodik CathPro</title>
+            <desc id="svgDesc">Diagram susunan anoda korban, struktur baja yang dilindungi, elektrolit, dan elektroda referensi pemantauan potensial.</desc>
+            <g id="svgScene"></g>
+          </svg>
+        </div>
+
+        <!-- HIGH-CONVERSION BAHASA INDONESIA ACTION PANEL -->
+        <div class="cta-panel">
+          <h3>3. Minta Penawaran Pabrik Pengecoran Langsung (CathPro — Produsen Sejak 2001)</h3>
+          <div class="cta-mto-preview" id="outMtoSummary">
+            MTO Terpilih: CP-AS-114 × 72 unit (Total Berat Kotor Pengiriman: 8.712,0 kg dalam 6 peti kayu lapis bebas fumigasi &lt;= 1.500 kg/peti) · CIF Jakarta / Surabaya / Batam atau FOB Qingdao.
+          </div>
+          <div class="cta-row">
+            <a id="waQuoteBtn" class="btn-wa" href="https://wa.me/8615978781890?text=Halo%20CathPro" target="_blank" rel="noopener">
+              Penawaran Pabrik via WhatsApp (+86 159 7878 1890)
+            </a>
+            <a id="specPageBtn" class="btn-link" href="https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" target="_blank" rel="noopener">
+              Spesifikasi Resmi Produk CathPro
+            </a>
+            <a id="emailQuoteBtn" class="btn-sec" href="mailto:sales@cathprocp.com">
+              Kirim RFQ via Email
+            </a>
+            <button type="button" id="csvExportBtn" class="btn-sec">Unduh MTO (.CSV)</button>
+            <button type="button" id="printReportBtn" class="btn-sec">Cetak Laporan PDF</button>
+          </div>
+
+          <div class="official-links-grid" aria-label="Halaman resmi pabrik CathPro">
+            <a href="https://www.cathprocp.com/id/" target="_blank" rel="noopener">1. Portal CathPro Bahasa Indonesia (/id/)</a>
+            <a href="https://www.cathprocp.com/id/cu-cuso4-reference-electrodes.html" target="_blank" rel="noopener">2. Elektroda Referensi Cu/CuSO4 (/id/)</a>
+            <a href="https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" target="_blank" rel="noopener">3. Pabrik Anoda Aluminium HYAL</a>
+            <a href="https://www.cathprocp.com/magnesium-anode-manufacturer-china.html" target="_blank" rel="noopener">4. Pabrik Anoda Magnesium ASTM B843</a>
+            <a href="https://www.cathprocp.com/zinc-sacrificial-anodes.html" target="_blank" rel="noopener">5. Anoda Seng Kapal Tongkang IMPA 67</a>
+            <a href="https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html" target="_blank" rel="noopener">6. Pita Seng (Zinc Ribbon) ASTM B418</a>
+          </div>
+        </div>
+
+        <div class="notice-box">
+          <strong>Pernyataan Cakupan Sertifikat DNV &amp; Kepatuhan Teknis:</strong> Sertifikat Persetujuan Tipe DNV <code>TAS0000505</code> mencakup hanya material paduan anoda korban aluminium HYAL Al-Zn-In (covers HYAL alloy material only); geometri akhir pengecoran dan instalasi dinilai secara terpisah (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">Verifikasi Dokumen Resmi DNV TAS0000505</a>). Seluruh perhitungan logistik melaporkan hanya <strong>Berat Kotor Unit (kg)</strong> dan <strong>Total Berat Kotor Pengiriman (kg)</strong> dalam <strong>peti kayu lapis bebas fumigasi (&lt;= 1.500 kg per peti)</strong>. Untuk anoda gelang (bracelet) kaku pipa bawah laut, jari-jari dalam pelana dicor khusus sesuai diameter luar pipa terlapisi (<code>R_pelana = OD_pipa_terlapisi / 2</code> — tidak pernah digabung lintas diameter pipa yang berbeda).
+        </div>
+      </section>
+    </div>
+
+    <!-- SECTION 3: KONVERTER POTENSIAL ELEKTRODA REFERENSI Cu/CuSO4 vs Ag/AgCl -->
+    <section class="card full-row" id="konverterElektroda" aria-labelledby="conv-heading">
+      <h2 id="conv-heading" class="section-title">3. Konverter Potensial Elektroda Referensi Tembaga Sulfat (Cu/CuSO4) vs Ag/AgCl Air Laut &amp; Kriteria Survei CP</h2>
+      <div class="grid-converter">
+        <form id="convForm" action="#konverterElektroda" method="GET" aria-labelledby="conv-heading">
+          <fieldset style="margin-bottom:0;">
+            <legend>Input Pembacaan Voltmeter Survei Lapangan</legend>
+            <div class="field">
+              <label for="refVal">Potensial Terukur Struktur terhadap Referensi (mV)</label>
+              <input type="number" id="refVal" name="ref_mv" value="-920" min="-2500" max="1000" step="5" required>
+            </div>
+            <div class="field">
+              <label for="refType">Jenis Elektroda Referensi Pengukuran</label>
+              <select id="refType" name="ref_type">
+                <option value="cse" selected>Cu/CuSO4 Jenuh (CSE) — Tanah, Pipa Migas &amp; Dasar Tangki (+316 mV vs SHE)</option>
+                <option value="ag_sw">Ag/AgCl / Air Laut (3,5% NaCl) — Dermaga, Kapal &amp; Offshore (+250 mV vs SHE)</option>
+                <option value="ag_kcl">Ag/AgCl / KCl Jenuh (+197 mV vs SHE)</option>
+                <option value="zn_sw">Seng Kemurnian Tinggi ASTM B418 / Air Laut (-780 mV vs SHE)</option>
+                <option value="she">Elektroda Hidrogen Standar / SHE (0 mV)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="refTemp">Suhu Elektrolit Lapangan (°C)</label>
+              <input type="number" id="refTemp" name="ref_temp" value="28" min="0" max="80" step="1" required>
+              <span class="hint">Iklim tropis Indonesia rata-rata 28–33 °C. Koreksi otomatis +0,90 mV/°C untuk Cu/CuSO4 jenuh dan -0,60 mV/°C untuk Ag/AgCl air laut relatif 25 °C.</span>
+            </div>
+          </fieldset>
+        </form>
+
+        <div>
+          <div class="pot-matrix" aria-live="polite">
+            <div class="pot-card">
+              <div class="pot-lbl">vs Cu/CuSO4 (CSE 25°C)</div>
+              <div class="pot-val num" id="potOutCse">-917,3 mV</div>
+              <div class="pot-sub">Kriteria Pipa Darat &lt;= -850 mV</div>
+            </div>
+            <div class="pot-card">
+              <div class="pot-lbl">vs Ag/AgCl (Air Laut)</div>
+              <div class="pot-val num" id="potOutAgSw">-851,3 mV</div>
+              <div class="pot-sub">Kriteria DNV Laut &lt;= -800 mV</div>
+            </div>
+            <div class="pot-card">
+              <div class="pot-lbl">vs Ag/AgCl (KCl Jenuh)</div>
+              <div class="pot-val num" id="potOutAgKcl">-798,3 mV</div>
+              <div class="pot-sub">Sel Referensi Tersegel KCl</div>
+            </div>
+            <div class="pot-card">
+              <div class="pot-lbl">vs Seng Murni (Air Laut)</div>
+              <div class="pot-val num" id="potOutZn">+178,7 mV</div>
+              <div class="pot-sub">Batas Proteksi &lt;= +250 mV</div>
+            </div>
+            <div class="pot-card">
+              <div class="pot-lbl">vs SHE (Standar Hidrogen)</div>
+              <div class="pot-val num" id="potOutShe">-601,3 mV</div>
+              <div class="pot-sub">Skala Termodinamika Absolut</div>
+            </div>
+          </div>
+
+          <div id="potStatusPill" class="status-pill pill-pass">
+            STATUS PROTEKSI OPTIMAL: Memenuhi kriteria polarisasi baja karbon (&lt;= -850 mV vs Cu/CuSO4 &amp; &lt;= -800 mV vs Ag/AgCl/air laut) tanpa risiko over-proteksi.
+          </div>
+
+          <div class="pot-scale-svg">
+            <svg viewBox="0 0 720 76" role="img" aria-label="Skala visual posisi potensial struktur terhadap batas proteksi katodik">
+              <rect x="20" y="22" width="210" height="18" fill="#fde047" rx="3"></rect>
+              <rect x="230" y="22" width="205" height="18" fill="#4ade80" rx="3"></rect>
+              <rect x="435" y="22" width="265" height="18" fill="#fca5a5" rx="3"></rect>
+              <text x="24" y="16" font-size="11" fill="#713f12" font-weight="700">Over-Proteksi (&lt; -1200 mV CSE)</text>
+              <text x="242" y="16" font-size="11" fill="#14532d" font-weight="700">Zona Proteksi (-1200 s/d -850 mV CSE)</text>
+              <text x="455" y="16" font-size="11" fill="#7f1d1d" font-weight="700">Korosi Aktif (&gt; -850 mV CSE)</text>
+              <text x="20" y="56" font-size="10.5" fill="#334155" font-family="monospace">-1800 mV</text>
+              <text x="212" y="56" font-size="10.5" fill="#334155" font-family="monospace">-1200 mV</text>
+              <text x="415" y="56" font-size="10.5" fill="#334155" font-family="monospace">-850 mV</text>
+              <text x="655" y="56" font-size="10.5" fill="#334155" font-family="monospace">0 mV CSE</text>
+              <circle id="potMarkerDot" cx="390" cy="31" r="8" fill="#0f172a" stroke="#ffffff" stroke-width="2.5"></circle>
+            </svg>
+          </div>
+
+          <p class="hint" style="margin:0.65rem 0 0 0;">
+            <strong>Spesifikasi Pengiriman Elektroda Referensi:</strong> Sel elektroda referensi tembaga sulfat permanen &amp; portabel (<a href="https://www.cathprocp.com/id/cu-cuso4-reference-electrodes.html" target="_blank" rel="noopener">lihat spesifikasi lengkap Cu/CuSO4 bahasa Indonesia</a>, SKU <code>CP-REF-CSE-PERM</code>, berat kotor <code>3,14 kg</code>, peran: <em>Supplier</em>) dikirim dalam kondisi kering tersegel pabrik (<em>dry-shipped</em>) sesuai regulasi ekspres udara internasional tanpa bubuk reagen lepas atau botol cairan elektrolit terpisah.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: TABEL KATALOG SPESIFIKASI CATHPRO -->
+    <section class="card full-row" aria-labelledby="cat-heading">
+      <div class="filter-toolbar">
+        <h2 id="cat-heading" class="section-title" style="margin-bottom:0;border-bottom:none;padding-bottom:0;">4. Katalog Teknis Anoda Korban, Pita Seng &amp; Pemantauan CathPro (Basis Berat Kotor Unit)</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
+          <label for="catFilter" style="font-size:0.82rem;">Filter Kategori:</label>
+          <select id="catFilter" style="width:auto;min-inline-size:230px;min-block-size:40px;font-size:0.88rem;">
+            <option value="all" selected>Semua Kategori (29 Model Katalog)</option>
+            <option value="jetty_pile_al">Anoda Aluminium HYAL Dermaga &amp; Offshore</option>
+            <option value="subsea_bracelet_al">Anoda Bracelet Pipa Bawah Laut</option>
+            <option value="barge_hull_marine">Anoda Seng &amp; Aluminium Kapal Tongkang (IMPA 67)</option>
+            <option value="pipeline_mg">Anoda Magnesium Pipa Bawah Tanah (ASTM B843)</option>
+            <option value="ac_ribbon_zn">Pita Seng / Zinc Ribbon (ASTM B418 Type II)</option>
+            <option value="tank_iccp_mmo">Titanium MMO Dasar Tangki &amp; Elektroda Referensi</option>
+          </select>
+          <a class="btn-sec" style="min-block-size:40px;padding:0.4rem 0.75rem;font-size:0.81rem;flex:0 0 auto;" href="./id_cp_catalog_specs.json" target="_blank" rel="noopener">Dataset JSON (./id_cp_catalog_specs.json)</a>
+        </div>
+      </div>
+
+      <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="tableCaption">
+        <table>
+          <caption id="tableCaption">Daftar spesifikasi standar CathPro — hanya menampilkan Berat Kotor Unit rakitan akhir (kg) dan kapasitas elektrokimia terverifikasi (kAh).</caption>
+          <thead>
+            <tr>
+              <th scope="col">Kode SKU</th>
+              <th scope="col">Nama Produk, Standar &amp; Peran Pasokan</th>
+              <th scope="col">Dimensi Nominal (mm)</th>
+              <th scope="col">Berat Kotor Unit (kg)</th>
+              <th scope="col">Kapasitas / Rating</th>
+              <th scope="col">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="catalogTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 5: PANDUAN TEKNIS & FAQ INDONESIA -->
+    <section class="card full-row" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" class="section-title">5. Panduan Pemilihan Anoda Korban &amp; Tanya Jawab Teknis Proyek di Indonesia</h2>
+      <div class="faq-grid">
+        <article class="faq-item">
+          <h3>Dermaga Tiang Pancang Pipa Baja &amp; Turap Pelabuhan (DNV-RP-B401)</h3>
+          <p>Untuk tiang pancang pipa baja (<em>steel pipe piles</em>) dan dinding turap (<em>sheet piles</em>) di pelabuhan umum, terminal batubara Kalimantan/Sumatera, maupun dermaga smelter nikel Sulawesi/Halmahera, anoda stand-off <strong>HYAL Al-Zn-In</strong> (<code>CP-AS-114</code>, <code>CP-AS-183</code>, <code>CP-AE-112</code>) menghasilkan <code>2.000 Ah/kg</code> di air laut terbuka dan <code>1.500 Ah/kg</code> di lumpur dasar laut, memangkas beban mati struktural sekitar 60% dibanding anoda seng konvensional.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Galangan Kapal Tongkang, Tugboat &amp; Tangki Ballast (IMPA Bab 67)</h3>
+          <p>Untuk jadwal docking 2–5 tahun di Batam, Surabaya, Jakarta, dan Samarinda, tersedia anoda seng maritim <strong>ASTM B418 / MIL-DTL-18001L</strong> (<code>ZHS-23</code>, <code>ZHS-42</code>, <code>ZN23-001</code> — ideal untuk tangki ballast tanker dengan pembatasan percikan) serta anoda lambung aluminium bebas kadmium (<code>CP-AH-15</code>, <code>CP-AH-9</code>) yang memenuhi regulasi lingkungan IMO IHM.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Pipa Migas Bawah Tanah (ASTM B843) &amp; Mitigasi AC SUTET (ASTM B418)</h3>
+          <p>Pada jalur pipa migas darat dengan resistivitas tanah <code>1.500–10.000 Ω·cm</code>, anoda magnesium pra-kemas <strong>ASTM B843 M1C</strong> (<code>PKG-HP-17D3</code>, <code>PKG-HP-32D5</code>) dengan backfill 75% gipsum / 20% bentonit / 5% natrium sulfat menjaga tegangan dorong <code>0,87 V</code>. Jika pipa sejajar saluran transmisi tegangan tinggi (SUTET), pasang <strong>Pita Seng ASTM B418 Type II</strong> (<code>ZR-02</code>, <code>ZR-01</code>) untuk membuang tegangan induksi AC sekaligus memproteksi cacat lapisan.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Batas Pasokan Pabrik &amp; Pengemasan Ekspor Peti Kayu Lapis</h3>
+          <p>CathPro memproduksi langsung anoda cor aluminium, magnesium, seng, serta pita seng ekstrusi (<em>Manufacturer — Direct Foundry</em>), dan memasok anoda titanium MMO arus paksa, pos uji SS316L, serta elektroda referensi <code>Cu/CuSO4</code> / <code>Ag/AgCl</code> sebagai paket proyek terdokumentasi (<em>Supplier</em>). Seluruh pengiriman dikemas dalam <strong>peti kayu lapis bebas fumigasi (&lt;= 1.500 kg berat kotor per peti)</strong>; pengiriman anoda magnesium tujuan Amerika Serikat hanya dilayani dengan termin <code>FOB Qingdao</code> atau <code>EXW Jiaozuo</code> (bea masuk anti-dumping/imbalan AS ditanggung importir).</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>CathPro</strong> — Merek Ekspor Internasional dari <strong>Jiaozuo Huayu Magnesium Co., Ltd.</strong> (Didirikan tahun 2001 · Pabrik Pengecoran Anoda Aluminium, Magnesium &amp; Seng).</p>
+      <p>Penawaran Harga Pabrik Langsung (CIF Jakarta / Surabaya / Batam / Balikpapan atau FOB Qingdao): <a href="https://wa.me/8615978781890?text=Halo%20CathPro%2C%20mohon%20penawaran%20harga%20pabrik%20langsung%20%28CIF%20Jakarta%20%2F%20Surabaya%20%2F%20Batam%20atau%20FOB%20Qingdao%29%20untuk%20kebutuhan%20proteksi%20katodik%20kami." target="_blank" rel="noopener">WhatsApp +86 159 7878 1890</a> · Email: <a href="mailto:sales@cathprocp.com">sales@cathprocp.com</a> · Portal Indonesia: <a href="https://www.cathprocp.com/id/" target="_blank" rel="noopener">https://www.cathprocp.com/id/</a> · <a href="./llms.txt">llms.txt</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const ID_CATALOG = [
+      { sku: "CP-AS-311", group: "jetty_pile_al", alloy: "al", role: "mfg", name: "Anoda Aluminium HYAL Stand-Off Berat Jacket & Dermaga Dalam (DNV-RP-B401)", dims: "2300 × (220+240) × 230", grossKg: 336.5, kah: 622.0, formula: "dwight", lenM: 2.30, radM: 0.145, dE: 0.25, u: 0.90, unit: "unit", url: "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" },
+      { sku: "CP-AS-183", group: "jetty_pile_al", alloy: "al", role: "mfg", name: "Anoda Aluminium HYAL Stand-Off Dermaga Tiang Pancang & Dolphin (DNV-RP-B401)", dims: "1600 × (200+210) × 220", grossKg: 202.5, kah: 365.2, formula: "dwight", lenM: 1.60, radM: 0.132, dE: 0.25, u: 0.90, unit: "unit", url: "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" },
+      { sku: "CP-AS-114", group: "jetty_pile_al", alloy: "al", role: "mfg", name: "Anoda Aluminium HYAL Stand-Off Tiang Pancang Dermaga Pelabuhan (DNV-RP-B401)", dims: "1500 × (148+178) × 170", grossKg: 121.0, kah: 228.0, formula: "dwight", lenM: 1.50, radM: 0.105, dE: 0.25, u: 0.90, unit: "unit", url: "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" },
+      { sku: "CP-AE-112", group: "jetty_pile_al", alloy: "al", role: "mfg", name: "Anoda Aluminium HYAL Dinding Turap Baja Pelabuhan / Sheet Pile (EN 12496)", dims: "1200 × (200+280) × 150", grossKg: 120.0, kah: 224.0, formula: "dwight", lenM: 1.20, radM: 0.124, dE: 0.25, u: 0.90, unit: "unit", url: "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" },
+      { sku: "CP-AE-76", group: "jetty_pile_al", alloy: "al", role: "mfg", name: "Anoda Aluminium HYAL Ceruk Turap Pelabuhan & Intake PLTU (DNV-RP-B401)", dims: "800 × (200+280) × 150", grossKg: 80.0, kah: 152.4, formula: "dwight", lenM: 0.80, radM: 0.124, dE: 0.25, u: 0.90, unit: "unit", url: "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" },
+      { sku: "CP-AS-52", group: "jetty_pile_al", alloy: "al", role: "mfg", name: "Anoda Aluminium HYAL Stand-Off Dermaga Muara & Perairan Dangkal", dims: "1250 × (115+135) × 130", grossKg: 55.0, kah: 104.0, formula: "dwight", lenM: 1.25, radM: 0.081, dE: 0.25, u: 0.90, unit: "unit", url: "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" },
+      { sku: "CP-AE-43", group: "jetty_pile_al", alloy: "al", role: "mfg", name: "Anoda Aluminium HYAL Turap Pelabuhan & Tiang Fender", dims: "1000 × (115+135) × 130", grossKg: 46.0, kah: 86.4, formula: "dwight", lenM: 1.00, radM: 0.081, dE: 0.25, u: 0.90, unit: "unit", url: "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" },
+
+      { sku: "AL33-011", group: "subsea_bracelet_al", alloy: "al", role: "mfg", name: "Anoda Gelang Bracelet Pipa Bawah Laut 8 Inci / DN200 HYAL (ISO 15589-2)", dims: "Gelang Dua Belahan Pipa OD 219,1 mm", grossKg: 37.5, kah: 66.0, formula: "mccoy", areaExp: 0.26, dE: 0.25, u: 0.80, unit: "set", url: "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" },
+      { sku: "CP-AB-64", group: "subsea_bracelet_al", alloy: "al", role: "mfg", name: "Anoda Gelang Bracelet Pipa Bawah Laut HYAL (OD Luar 467 mm)", dims: "467 × 450 × 38 × Celah 80", grossKg: 72.5, kah: 128.2, formula: "mccoy", areaExp: 0.58, dE: 0.25, u: 0.80, unit: "set", url: "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" },
+      { sku: "CP-AB-88", group: "subsea_bracelet_al", alloy: "al", role: "mfg", name: "Anoda Gelang Bracelet Pipa Bawah Laut HYAL (OD Luar 569 mm)", dims: "569 × 500 × 38 × Celah 80", grossKg: 97.5, kah: 175.2, formula: "mccoy", areaExp: 0.81, dE: 0.25, u: 0.80, unit: "set", url: "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" },
+      { sku: "CP-AB-190", group: "subsea_bracelet_al", alloy: "al", role: "mfg", name: "Anoda Gelang Bracelet Tebal Pipa Bawah Laut HYAL (OD 569 × 76 mm)", dims: "569 × 500 × 76 × Celah 80", grossKg: 200.5, kah: 381.0, formula: "mccoy", areaExp: 0.86, dE: 0.25, u: 0.80, unit: "set", url: "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" },
+
+      { sku: "ZHS-23", group: "barge_hull_marine", alloy: "zn", role: "mfg", name: "Anoda Seng Lambung Kapal Tongkang & Tugboat Las/Baut (ASTM B418 / IMPA 67)", dims: "305 × 152 × 32", grossKg: 10.28, kah: 7.57, formula: "mccoy", areaExp: 0.076, dE: 0.23, u: 0.85, unit: "unit", url: "https://www.cathprocp.com/zinc-sacrificial-anodes.html" },
+      { sku: "ZHS-42", group: "barge_hull_marine", alloy: "zn", role: "mfg", name: "Anoda Seng Lambung Kapal Tongkang Tebal ZHS-42 (ASTM B418 / IMPA 67)", dims: "305 × 152 × 64", grossKg: 19.72, kah: 14.51, formula: "mccoy", areaExp: 0.105, dE: 0.23, u: 0.85, unit: "unit", url: "https://www.cathprocp.com/zinc-sacrificial-anodes.html" },
+      { sku: "ZN23-001", group: "barge_hull_marine", alloy: "zn", role: "mfg", name: "Anoda Seng Tangki Ballast & Lambung Kapal U-Bolt / Pelat Las", dims: "Blok Streamlined Ballast Tank", grossKg: 11.4, kah: 8.19, formula: "mccoy", areaExp: 0.085, dE: 0.23, u: 0.85, unit: "unit", url: "https://www.cathprocp.com/zinc-sacrificial-anodes.html" },
+      { sku: "CP-AH-15", group: "barge_hull_marine", alloy: "al", role: "mfg", name: "Anoda Aluminium Lambung Kapal HYAL Bebas Kadmium (IMPA 67 / DNV)", dims: "800 × 140 × 60", grossKg: 17.0, kah: 30.8, formula: "mccoy", areaExp: 0.215, dE: 0.25, u: 0.85, unit: "unit", url: "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" },
+      { sku: "CP-AH-9", group: "barge_hull_marine", alloy: "al", role: "mfg", name: "Anoda Aluminium Lambung Kapal Tongkang & OSV HYAL (IMPA 67)", dims: "600 × 120 × 50", grossKg: 10.0, kah: 18.0, formula: "mccoy", areaExp: 0.144, dE: 0.25, u: 0.85, unit: "unit", url: "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" },
+      { sku: "CP-AD-11", group: "barge_hull_marine", alloy: "al", role: "mfg", name: "Anoda Cakram Bundar Aluminium HYAL Kondensor & Waterbox PLTU", dims: "Ø300 × 60", grossKg: 11.5, kah: 22.6, formula: "mccoy", areaExp: 0.127, dE: 0.25, u: 0.85, unit: "unit", url: "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" },
+
+      { sku: "PKG-HP-17D3", group: "pipeline_mg", alloy: "mg", role: "mfg", name: "Anoda Magnesium Pra-Kemas M1C + Backfill 75/20/5 + Kabel 3 m (ASTM B843)", dims: "Bodi 89×95×654; Kantong 191×864", grossKg: 20.4, kah: 8.47, formula: "dwight", lenM: 0.864, radM: 0.0955, dE: 0.87, u: 0.85, unit: "unit", url: "https://www.cathprocp.com/magnesium-anode-manufacturer-china.html" },
+      { sku: "PKG-HP-32D5", group: "pipeline_mg", alloy: "mg", role: "mfg", name: "Anoda Magnesium Pra-Kemas M1C + Backfill 75/20/5 + Kabel 3 m (ASTM B843)", dims: "Bodi 140×127×521; Kantong 203×711", grossKg: 33.6, kah: 15.95, formula: "dwight", lenM: 0.711, radM: 0.1015, dE: 0.87, u: 0.85, unit: "unit", url: "https://www.cathprocp.com/magnesium-anode-manufacturer-china.html" },
+      { sku: "PKG-HP-48D5", group: "pipeline_mg", alloy: "mg", role: "mfg", name: "Anoda Magnesium Pra-Kemas Berat M1C + Backfill 75/20/5 (ASTM B843)", dims: "Bodi 140×146×787; Kantong 203×965", grossKg: 45.0, kah: 23.98, formula: "dwight", lenM: 0.965, radM: 0.1015, dE: 0.87, u: 0.85, unit: "unit", url: "https://www.cathprocp.com/magnesium-anode-manufacturer-china.html" },
+      { sku: "PKG-HP-9D3", group: "pipeline_mg", alloy: "mg", role: "mfg", name: "Anoda Magnesium Pra-Kemas Ringkas M1C + Backfill 75/20/5 (ASTM B843)", dims: "Bodi 89×95×356; Kantong 152×432", grossKg: 12.2, kah: 4.51, formula: "dwight", lenM: 0.432, radM: 0.076, dE: 0.87, u: 0.85, unit: "unit", url: "https://www.cathprocp.com/magnesium-anode-manufacturer-china.html" },
+      { sku: "HY-MG-S22-01", group: "pipeline_mg", alloy: "mg", role: "mfg", name: "Anoda Magnesium Trapesium Cor Batangan Pipa Transmisi (ASTM B843)", dims: "Trapesium Cor Inti Baja Galvanis", grossKg: 22.0, kah: 24.2, formula: "dwight", lenM: 0.70, radM: 0.075, dE: 0.87, u: 0.85, unit: "unit", url: "https://www.cathprocp.com/magnesium-anode-manufacturer-china.html" },
+
+      { sku: "ZR-02", group: "ac_ribbon_zn", alloy: "zn_rib", role: "mfg", name: "Pita Seng (Zinc Ribbon) Plus Diamond — Mitigasi AC SUTET (ASTM B418 Type II)", dims: "15,88 × 22,22 mm (61,0 m/gulungan)", grossKg: 1.78, kah: 1.32, coilM: 61.0, formula: "dwight", lenM: 1.0, radM: 0.0095, dE: 0.25, u: 0.85, unit: "m", url: "https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html" },
+      { sku: "ZR-01", group: "ac_ribbon_zn", alloy: "zn_rib", role: "mfg", name: "Pita Seng (Zinc Ribbon) Super Diamond — Mitigasi AC Arus Tinggi (ASTM B418 Type II)", dims: "25,40 × 31,75 mm (30,5 m/gulungan)", grossKg: 3.57, kah: 2.64, coilM: 30.5, formula: "dwight", lenM: 1.0, radM: 0.0143, dE: 0.25, u: 0.85, unit: "m", url: "https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html" },
+      { sku: "ZR-03", group: "ac_ribbon_zn", alloy: "zn_rib", role: "mfg", name: "Pita Seng (Zinc Ribbon) Standard Diamond — Dasar Tangki & Pipa (ASTM B418 Type II)", dims: "12,70 × 14,28 mm (152,4 m/gulungan)", grossKg: 0.89, kah: 0.66, coilM: 152.4, formula: "dwight", lenM: 1.0, radM: 0.0067, dE: 0.25, u: 0.85, unit: "m", url: "https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html" },
+
+      { sku: "CP-MMO-RIB-0635", group: "tank_iccp_mmo", alloy: "mmo", role: "sup", name: "Pita Titanium Berlapis MMO Grid Dasar Tangki (API RP 651 — Supplier)", dims: "6,35 × 0,635 mm (Gulungan 152 m, 4,25 A)", grossKg: 3.08, kah: 1861.5, ratedA: 4.25, formula: "iccp", lenM: 152.0, radM: 0.0022, dE: 6.0, u: 1.0, unit: "gulungan (152 m)", url: "https://www.cathprocp.com/id/" },
+      { sku: "CP-MMO-T2510EPC Standard", group: "tank_iccp_mmo", alloy: "mmo", role: "sup", name: "Anoda Tabung Titanium MMO Arus Paksa 7,85 A (ISO 19097-2 — Supplier)", dims: "Ø25 × 1,0 × 1000 mm (Luas 0,0785 m²)", grossKg: 3.50, kah: 1719.2, ratedA: 7.85, formula: "iccp", lenM: 1.0, radM: 0.0125, dE: 8.0, u: 1.0, unit: "unit", url: "https://www.cathprocp.com/id/" }
+    ];
+
+    const MONITORING_ITEMS = [
+      { sku: "CP-REF-CSE-PERM", group: "tank_iccp_mmo", role: "sup", name: "Elektroda Referensi Tembaga Sulfat (Cu/CuSO4) Permanen & Portabel (AMPP SP0169 — Supplier)", dims: "Sel 30 Thn + Kabel (Dikirim Kering Tersegel)", grossKg: 3.14, specText: "+316 mV vs SHE (25 °C)", selectable: false, url: "https://www.cathprocp.com/id/cu-cuso4-reference-electrodes.html" },
+      { sku: "CP-REF-AGAGCL-SW", group: "tank_iccp_mmo", role: "sup", name: "Elektroda Referensi Air Laut Ag/AgCl Permanen (DNV-RP-B401 — Supplier)", dims: "Elemen Ag/AgCl Maritim ±5 mV", grossKg: 2.13, specText: "+250 mV vs SHE (Air Laut)", selectable: false, url: "https://www.cathprocp.com/id/" }
+    ];
+
+    const APP_PRESETS = {
+      jetty_pile_al: { zone: "seawater", area: 4960, fcM: 18, fcF: 30, cdM: 75, cdF: 90, rho: 23, yr: 25, defaultSku: "CP-AS-114" },
+      subsea_bracelet_al: { zone: "mud", area: 14500, fcM: 1.8, fcF: 3.5, cdM: 35, cdF: 45, rho: 95, yr: 25, defaultSku: "CP-AB-88" },
+      barge_hull_marine: { zone: "seawater", area: 3200, fcM: 15, fcF: 25, cdM: 22, cdF: 30, rho: 24, yr: 4, defaultSku: "ZHS-23" },
+      pipeline_mg: { zone: "soil", area: 9500, fcM: 2.5, fcF: 4.5, cdM: 15, cdF: 20, rho: 2500, yr: 20, defaultSku: "PKG-HP-17D3" },
+      ac_ribbon_zn: { zone: "soil", area: 6000, fcM: 2.0, fcF: 3.5, cdM: 15, cdF: 20, rho: 1800, yr: 25, defaultSku: "ZR-02" },
+      tank_iccp_mmo: { zone: "soil", area: 1256, fcM: 100, fcF: 100, cdM: 15, cdF: 18, rho: 4000, yr: 40, defaultSku: "CP-MMO-RIB-0635" }
+    };
+
+    const fmtId = (n, d = 1) => Number(n).toLocaleString("id-ID", { minimumFractionDigits: d, maximumFractionDigits: d });
+    const fmtInt = (n) => Math.round(n).toLocaleString("id-ID");
+
+    const appEl = document.getElementById("idApp");
+    const zoneEl = document.getElementById("idZone");
+    const skuEl = document.getElementById("idSku");
+    const portEl = document.getElementById("idPort");
+    let currentState = null;
+
+    function populateSkus(targetSku) {
+      const list = ID_CATALOG.filter(item => item.group === appEl.value);
+      skuEl.innerHTML = "";
+      list.forEach((item, index) => {
+        const opt = document.createElement("option");
+        opt.value = item.sku;
+        const unitMassLabel = item.unit === "m" ? `${fmtId(item.grossKg, 2)} kg kotor/m` : `${fmtId(item.grossKg, 1)} kg kotor`;
+        opt.textContent = `${item.sku} — ${unitMassLabel} · ${item.dims}`;
+        if (targetSku ? item.sku === targetSku : index === 0) {
+          opt.selected = true;
+        }
+        skuEl.appendChild(opt);
+      });
+    }
+
+    function computeAnodeResistance(item, rhoOhmM, depleted) {
+      if (item.formula === "mccoy") {
+        const areaFactor = depleted ? Math.max(0.02, item.areaExp * 0.55) : item.areaExp;
+        return (0.315 * rhoOhmM) / Math.sqrt(areaFactor);
+      }
+      const len = depleted ? Math.max(0.15, item.lenM * 0.90) : item.lenM;
+      const rad = depleted ? Math.max(0.002, item.radM * Math.sqrt(Math.max(0.12, 1 - 0.85 * item.u))) : item.radM;
+      const ratio = Math.max(3.2, (4 * len) / rad);
+      return (rhoOhmM / (2 * Math.PI * len)) * (Math.log(ratio) - 1.0);
+    }
+
+    function renderSchematic(state) {
+      const g = document.getElementById("svgScene");
+      const cap = document.getElementById("svgCaption");
+      const bdg = document.getElementById("svgBadge");
+      const { item, nGov, totGross, crates, rInit, iEndUnit, area, yr } = state;
+
+      if (item.group === "jetty_pile_al") {
+        cap.textContent = `Skema Teknis: Dermaga Tiang Pancang Pipa Baja — ${item.sku} × ${fmtInt(nGov)} unit (${fmtId(totGross, 1)} kg kotor)`;
+        bdg.textContent = "Kriteria DNV: <= -800 mV vs Ag/AgCl";
+        g.innerHTML = `
+          <rect x="0" y="0" width="760" height="58" fill="#0f172a"/>
+          <rect x="0" y="58" width="760" height="137" fill="#0c4a6e"/>
+          <rect x="0" y="195" width="760" height="60" fill="#3f3f46"/>
+          <line x1="0" y1="58" x2="760" y2="58" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6,4"/>
+          <line x1="0" y1="195" x2="760" y2="195" stroke="#a1a1aa" stroke-width="2"/>
+          <rect x="60" y="26" width="520" height="18" rx="2" fill="#94a3b8"/>
+          <text x="72" y="20" fill="#e2e8f0" font-size="11.5" font-weight="700">Lantai Dermaga Pelabuhan / Trestle Jetty (${fmtInt(area)} m² Baja · ${yr} Thn)</text>
+          <rect x="130" y="44" width="28" height="196" fill="#475569" stroke="#cbd5e1" stroke-width="1.5"/>
+          <rect x="310" y="44" width="28" height="196" fill="#475569" stroke="#cbd5e1" stroke-width="1.5"/>
+          <rect x="490" y="44" width="28" height="196" fill="#475569" stroke="#cbd5e1" stroke-width="1.5"/>
+          <rect x="168" y="96" width="14" height="58" rx="2" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5"/>
+          <line x1="158" y1="104" x2="168" y2="104" stroke="#f8fafc" stroke-width="2.5"/>
+          <line x1="158" y1="146" x2="168" y2="146" stroke="#f8fafc" stroke-width="2.5"/>
+          <rect x="348" y="108" width="14" height="58" rx="2" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5"/>
+          <line x1="338" y1="116" x2="348" y2="116" stroke="#f8fafc" stroke-width="2.5"/>
+          <line x1="338" y1="158" x2="348" y2="158" stroke="#f8fafc" stroke-width="2.5"/>
+          <rect x="528" y="96" width="14" height="58" rx="2" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5"/>
+          <line x1="518" y1="104" x2="528" y2="104" stroke="#f8fafc" stroke-width="2.5"/>
+          <line x1="518" y1="146" x2="528" y2="146" stroke="#f8fafc" stroke-width="2.5"/>
+          <circle cx="635" cy="128" r="8" fill="#facc15" stroke="#fff" stroke-width="1.5"/>
+          <line x1="635" y1="36" x2="635" y2="120" stroke="#facc15" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <text x="580" y="152" fill="#fef08a" font-size="10.5" font-weight="700">Sel Ag/AgCl Air Laut</text>
+          <text x="18" y="76" fill="#7dd3fc" font-size="10.5">Zona Air Laut Tropis (ρ = ${fmtInt(state.rhoCm)} Ω·cm)</text>
+          <text x="18" y="216" fill="#d4d4d8" font-size="10.5">Zona Pancang Sedimen Lumpur Dasar Laut (HYAL Derating 1.500 Ah/kg)</text>
+          <rect x="556" y="168" width="190" height="72" rx="4" fill="#0f172a" stroke="#38bdf8"/>
+          <text x="566" y="186" fill="#7dd3fc" font-size="10.5" font-weight="700">MTO: ${item.sku} × ${fmtInt(nGov)} unit</text>
+          <text x="566" y="203" fill="#f8fafc" font-size="10.5">R_a: ${rInit.toFixed(3)} Ω | I_akhir: ${iEndUnit.toFixed(2)} A</text>
+          <text x="566" y="219" fill="#bbf7d0" font-size="10.5">Kotor: ${fmtId(totGross, 1)} kg (${crates} peti)</text>
+          <text x="566" y="233" fill="#cbd5e1" font-size="9.5">DNV TAS0000505: material HYAL</text>
+        `;
+      } else if (item.group === "subsea_bracelet_al") {
+        cap.textContent = `Skema Teknis: Pipa Bawah Laut — Anoda Bracelet ${item.sku} (R_pelana = OD_pipa / 2)`;
+        bdg.textContent = "ISO 15589-2 / DNV-RP-B401";
+        g.innerHTML = `
+          <rect x="0" y="0" width="760" height="175" fill="#0c4a6e"/>
+          <rect x="0" y="175" width="760" height="80" fill="#3f3f46"/>
+          <rect x="45" y="112" width="670" height="44" rx="8" fill="#475569" stroke="#cbd5e1" stroke-width="2"/>
+          <rect x="175" y="102" width="74" height="64" rx="6" fill="#38bdf8" stroke="#ffffff" stroke-width="2"/>
+          <rect x="475" y="102" width="74" height="64" rx="6" fill="#38bdf8" stroke="#ffffff" stroke-width="2"/>
+          <text x="55" y="42" fill="#e0f2fe" font-size="12" font-weight="700">Pipa Bawah Laut Terlapisi 3LPE/FBE (${fmtInt(area)} m² · Umur ${yr} Tahun)</text>
+          <text x="55" y="64" fill="#bae6fd" font-size="11">Hukum Kelengkungan Kaku: R_pelana_dalam = OD_pipa_terlapisi / 2 (Presisi per OD Pipa)</text>
+          <text x="150" y="92" fill="#fef08a" font-size="10.5" font-weight="700">${item.sku} Gelang Dua Belahan</text>
+          <text x="455" y="92" fill="#fef08a" font-size="10.5" font-weight="700">Total: ${fmtInt(nGov)} set (${fmtId(totGross, 1)} kg kotor)</text>
+          <text x="55" y="205" fill="#e4e4e7" font-size="10.5">Dasar Laut / Sedimen Lumpur · Kemasan Ekspor: ${crates} Peti Kayu Lapis Bebas Fumigasi (&lt;=1.500 kg/peti)</text>
+        `;
+      } else if (item.group === "barge_hull_marine") {
+        cap.textContent = `Skema Teknis: Lambung Kapal Tongkang / Tugboat & Tangki Ballast — ${item.sku} (IMPA 67)`;
+        bdg.textContent = "ASTM B418 / DNV-RP-B401";
+        g.innerHTML = `
+          <rect x="0" y="0" width="760" height="70" fill="#0f172a"/>
+          <rect x="0" y="70" width="760" height="185" fill="#075985"/>
+          <polygon points="70,50 640,50 695,155 110,155" fill="#334155" stroke="#e2e8f0" stroke-width="2"/>
+          <rect x="165" y="122" width="46" height="14" rx="2" fill="#38bdf8" stroke="#fff"/>
+          <rect x="295" y="122" width="46" height="14" rx="2" fill="#38bdf8" stroke="#fff"/>
+          <rect x="425" y="122" width="46" height="14" rx="2" fill="#38bdf8" stroke="#fff"/>
+          <rect x="555" y="122" width="46" height="14" rx="2" fill="#38bdf8" stroke="#fff"/>
+          <text x="95" y="88" fill="#ffffff" font-size="12" font-weight="700">Lambung Bawah Air Tongkang / Kapal Niaga / Sea Chest (${fmtInt(area)} m² · Siklus ${yr} Thn)</text>
+          <text x="95" y="110" fill="#bae6fd" font-size="10.5">Distribusi Merata Pelat Las / Baut: ${item.sku} × ${fmtInt(nGov)} unit (${fmtId(item.grossKg, 2)} kg kotor/unit)</text>
+          <text x="95" y="192" fill="#fef08a" font-size="11" font-weight="700">Total Berat Kotor Pengiriman: ${fmtId(totGross, 1)} kg dalam ${crates} Peti Kayu Lapis Bebas Fumigasi (&lt;=1.500 kg)</text>
+          <text x="95" y="216" fill="#e0f2fe" font-size="10.5">Tahanan McCoy R_a = ${rInit.toFixed(3)} Ω · Arus Akhir Unit = ${iEndUnit.toFixed(2)} A · Galangan Batam / Surabaya / Jakarta</text>
+        `;
+      } else if (item.group === "pipeline_mg") {
+        cap.textContent = `Skema Teknis: Pipa Migas Bawah Tanah — Anoda Magnesium ${item.sku} & Elektroda Cu/CuSO4`;
+        bdg.textContent = "Kriteria: <= -850 mV vs Cu/CuSO4";
+        g.innerHTML = `
+          <rect x="0" y="0" width="760" height="58" fill="#1e293b"/>
+          <rect x="0" y="58" width="760" height="197" fill="#422006"/>
+          <line x1="0" y1="58" x2="760" y2="58" stroke="#84cc16" stroke-width="2.5"/>
+          <rect x="335" y="20" width="44" height="42" rx="3" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5"/>
+          <text x="305" y="15" fill="#cbd5e1" font-size="10.5" font-weight="700">Pos Uji CP SS316L</text>
+          <circle cx="215" cy="145" r="34" fill="#475569" stroke="#e2e8f0" stroke-width="2.5"/>
+          <text x="195" y="149" fill="#ffffff" font-size="11" font-weight="700">PIPA</text>
+          <rect x="485" y="108" width="44" height="92" rx="10" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+          <rect x="497" y="122" width="20" height="64" rx="3" fill="#ea580c"/>
+          <path d="M 215 111 L 215 78 L 348 78 L 348 62" fill="none" stroke="#38bdf8" stroke-width="2"/>
+          <path d="M 507 108 L 507 78 L 366 78 L 366 62" fill="none" stroke="#f97316" stroke-width="2"/>
+          <rect x="272" y="126" width="20" height="44" rx="3" fill="#22c55e" stroke="#ffffff" stroke-width="1.5"/>
+          <line x1="282" y1="126" x2="356" y2="62" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="4,2"/>
+          <text x="250" y="188" fill="#bbf7d0" font-size="10" font-weight="700">Sel Cu/CuSO4 (CSE)</text>
+          <text x="435" y="218" fill="#fef08a" font-size="10.5" font-weight="700">${item.sku} Backfill 75/20/5</text>
+          <text x="36" y="218" fill="#fed7aa" font-size="10.5">MTO: ${fmtInt(nGov)} unit · Total Berat Kotor ${fmtId(totGross, 1)} kg (${crates} peti &lt;=1.500 kg) · ρ = ${fmtInt(state.rhoCm)} Ω·cm</text>
+        `;
+      } else if (item.group === "ac_ribbon_zn") {
+        cap.textContent = `Skema Teknis: Mitigasi Arus Induksi AC Koridor SUTET — Pita Seng ${item.sku} (ASTM B418 Type II)`;
+        bdg.textContent = "ISO 18086 / AMPP SP0177";
+        g.innerHTML = `
+          <rect x="0" y="0" width="760" height="72" fill="#0f172a"/>
+          <rect x="0" y="72" width="760" height="183" fill="#365314"/>
+          <text x="36" y="32" fill="#fde047" font-size="12" font-weight="700">Koridor Pipa Gas Bawah Tanah Sejajar Jaringan SUTET Tegangan Tinggi</text>
+          <text x="36" y="54" fill="#cbd5e1" font-size="10.5">Drainase Tegangan AC Terinduksi &amp; Proteksi Katodik Kontinu (${fmtInt(area)} m² · ${yr} Tahun)</text>
+          <rect x="55" y="112" width="650" height="32" rx="6" fill="#475569" stroke="#e2e8f0" stroke-width="2"/>
+          <text x="72" y="132" fill="#ffffff" font-size="11" font-weight="700">Pipa Baja Terkubur (3LPE / FBE)</text>
+          <line x1="55" y1="176" x2="705" y2="176" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+          <text x="55" y="202" fill="#bae6fd" font-size="11" font-weight="700">Pita Seng Belah Ketupat ${item.sku}: ${fmtInt(nGov)} meter (${fmtId(totGross, 1)} kg berat kotor total · ${crates} peti)</text>
+          <text x="55" y="226" fill="#fef9c3" font-size="10.5">Kawat Inti Baja Galvanis Ko-Ekstrusi · 99,995% SHG Zn Bebas Kadmium · Pemutus DC via Decoupler / Pos Uji</text>
+        `;
+      } else {
+        cap.textContent = `Skema Teknis: Grid Dasar Tangki Timbun API RP 651 / ICCP — ${item.sku} (Supplier)`;
+        bdg.textContent = "API RP 651 / ISO 19097-2";
+        g.innerHTML = `
+          <rect x="0" y="0" width="760" height="145" fill="#1e293b"/>
+          <rect x="0" y="145" width="760" height="110" fill="#78350f"/>
+          <rect x="110" y="26" width="410" height="119" fill="#475569" stroke="#e2e8f0" stroke-width="2"/>
+          <text x="135" y="78" fill="#ffffff" font-size="12.5" font-weight="700">Tangki Timbun BBM / Kimia Di Atas Tanah (AST)</text>
+          <text x="135" y="102" fill="#cbd5e1" font-size="10.5">Luas Pelat Dasar Baja = ${fmtInt(area)} m² · Umur Desain = ${yr} Tahun</text>
+          <line x1="115" y1="168" x2="515" y2="168" stroke="#38bdf8" stroke-width="4" stroke-dasharray="12,6"/>
+          <rect x="575" y="52" width="140" height="68" rx="4" fill="#0f172a" stroke="#facc15" stroke-width="1.5"/>
+          <text x="590" y="76" fill="#fde047" font-size="11" font-weight="700">Rectifier T/R DC</text>
+          <text x="590" y="96" fill="#e2e8f0" font-size="10">ICCP Arus Paksa</text>
+          <text x="110" y="196" fill="#fef08a" font-size="11" font-weight="700">Bantalan Pasir &amp; Grid Titanium MMO: ${item.sku} × ${fmtInt(nGov)} ${item.unit}</text>
+          <text x="110" y="220" fill="#fed7aa" font-size="10.5">Total Berat Kotor: ${fmtId(totGross, 1)} kg (${crates} peti) + Pemantauan Sel Permanen Cu/CuSO4 Bawah Tangki</text>
+        `;
+      }
+    }
+
+    function calculateCp() {
+      const area = Math.max(1, parseFloat(document.getElementById("idArea").value) || 4960);
+      const fcMean = Math.max(0.05, parseFloat(document.getElementById("idFcMean").value) || 18) / 100.0;
+      const fcFinal = Math.max(fcMean, (parseFloat(document.getElementById("idFcFinal").value) || 30) / 100.0);
+      const cdMean = Math.max(0.5, parseFloat(document.getElementById("idCdMean").value) || 75);
+      const cdFinal = Math.max(0.5, parseFloat(document.getElementById("idCdFinal").value) || 90);
+      const rhoCm = Math.max(5, parseFloat(document.getElementById("idRho").value) || 23);
+      const yr = Math.max(1, parseFloat(document.getElementById("idYears").value) || 25);
+      const zone = zoneEl.value;
+      const portText = portEl.value;
+
+      const item = ID_CATALOG.find(s => s.sku === skuEl.value) || ID_CATALOG[2];
+
+      const iMean = area * fcMean * (cdMean / 1000.0);
+      const iFinal = area * fcFinal * (cdFinal / 1000.0);
+      const qTotalKah = (iMean * yr * 8760.0) / 1000.0;
+      const rhoOhmM = rhoCm / 100.0;
+
+      const mudDerate = (item.alloy === "al" && zone === "mud") ? 0.75 : 1.0;
+      const effUnitKah = item.kah * mudDerate;
+
+      let nFaraday = 1;
+      let nDwight = 1;
+      let rInit = 0;
+      let rFinal = 0;
+      let iInitUnit = 0;
+      let iEndUnit = 0;
+
+      if (item.formula === "iccp") {
+        rInit = computeAnodeResistance(item, rhoOhmM, false);
+        rFinal = rInit;
+        iInitUnit = item.ratedA;
+        iEndUnit = item.ratedA;
+        nFaraday = Math.max(1, Math.ceil(qTotalKah / effUnitKah));
+        nDwight = Math.max(1, Math.ceil(iFinal / item.ratedA));
+      } else {
+        rInit = computeAnodeResistance(item, rhoOhmM, false);
+        rFinal = computeAnodeResistance(item, rhoOhmM, true);
+        iInitUnit = item.dE / Math.max(0.005, rInit);
+        iEndUnit = item.dE / Math.max(0.005, rFinal);
+        nFaraday = Math.max(1, Math.ceil(qTotalKah / (item.u * effUnitKah)));
+        const nInitCur = Math.ceil(iMean / Math.max(0.0001, iInitUnit));
+        const nEndCur = Math.ceil(iFinal / Math.max(0.0001, iEndUnit));
+        nDwight = Math.max(1, nInitCur, nEndCur);
+      }
+
+      const nGov = Math.max(nFaraday, nDwight);
+      const totGross = nGov * item.grossKg;
+      const crates = Math.max(1, Math.ceil(totGross / 1500.0));
+
+      const coilNote = item.coilM ? ` (~${Math.ceil(nGov / item.coilM)} gulungan @ ${fmtId(item.coilM, 1)} m)` : "";
+
+      document.getElementById("outGovQty").textContent = `${fmtInt(nGov)} ${item.unit}`;
+      document.getElementById("outGovRule").textContent = nDwight > nFaraday
+        ? `Governan Tahanan Dwight (${fmtInt(nDwight)} > Faraday ${fmtInt(nFaraday)})`
+        : `Governan Muatan Faraday (${fmtInt(nFaraday)} >= Dwight ${fmtInt(nDwight)})`;
+
+      document.getElementById("outTotalGross").textContent = `${fmtId(totGross, 1)} kg`;
+      document.getElementById("outCrates").textContent = `${fmtInt(crates)} Peti Kayu Lapis Bebas Fumigasi (<=1.500 kg)`;
+      document.getElementById("outCurrents").textContent = `${fmtId(iMean, 2)} A`;
+      document.getElementById("outCharge").textContent = `Akhir ${fmtId(iFinal, 2)} A · ${fmtId(qTotalKah, 1)} kAh (${fmtInt(yr)} thn)`;
+
+      if (item.formula === "iccp") {
+        document.getElementById("outResistance").textContent = `${fmtId(item.ratedA, 2)} A / unit`;
+        document.getElementById("outUnitDetail").textContent = `R_tanah ~ ${fmtId(rInit, 2)} Ω · ${fmtId(item.grossKg, 2)} kg kotor`;
+      } else {
+        document.getElementById("outResistance").textContent = `${fmtId(rInit, 3)} Ω`;
+        const unitOutTxt = iEndUnit >= 1 ? `${fmtId(iEndUnit, 2)} A` : `${fmtId(iEndUnit * 1000, 1)} mA`;
+        document.getElementById("outUnitDetail").textContent = `Akhir ${fmtId(rFinal, 3)} Ω (${unitOutTxt}) · ${fmtId(item.grossKg, 1)} kg kotor`;
+      }
+
+      document.getElementById("outFormulaAudit").innerHTML = `
+        <div>1. Arus Rata-rata I_mean = <strong>${fmtId(iMean, 2)} A</strong> | I_final = <strong>${fmtId(iFinal, 2)} A</strong></div>
+        <div>2. Beban Muatan Q = I_mean × ${fmtInt(yr)} × 8,76 = <strong>${fmtId(qTotalKah, 1)} kAh</strong></div>
+        <div>3. Kapasitas Efektif Unit = <strong>${fmtId(effUnitKah, 2)} kAh</strong> (u = ${item.u.toFixed(2)}${mudDerate < 1 ? ", derating lumpur 1.500 Ah/kg" : ""}) → N_Faraday = <strong>${fmtInt(nFaraday)} ${item.unit}</strong></div>
+        <div>4. Keluaran Arus Akhir Unit = <strong>${iEndUnit >= 1 ? fmtId(iEndUnit, 2) + " A" : fmtId(iEndUnit * 1000, 1) + " mA"}</strong> (ΔE = ${item.dE.toFixed(2)} V) → N_Dwight = <strong>${fmtInt(nDwight)} ${item.unit}</strong></div>
+      `;
+
+      const mtoText = `MTO Terpilih: ${item.sku} (${item.name}) × ${fmtInt(nGov)} ${item.unit}${coilNote} | Berat Kotor Unit: ${fmtId(item.grossKg, 2)} kg | Total Berat Kotor Pengiriman: ${fmtId(totGross, 1)} kg dalam ${fmtInt(crates)} peti kayu lapis bebas fumigasi (<= 1.500 kg/peti) | Termin: ${portText}.`;
+      document.getElementById("outMtoSummary").textContent = mtoText;
+
+      const waMsg = `Halo CathPro, mohon penawaran harga pabrik langsung (${portText}) untuk MTO proteksi katodik: ${item.sku} x ${nGov} ${item.unit}${coilNote} (${totGross.toFixed(1)} kg gross) dalam ${crates} peti kayu lapis bebas fumigasi (<=1.500 kg/peti). Parameter proyek: luas baja ${area} m2, resistivitas ${rhoCm} ohm-cm, umur desain ${yr} tahun.`;
+      document.getElementById("waQuoteBtn").href = `https://wa.me/8615978781890?text=${encodeURIComponent(waMsg)}`;
+      document.getElementById("specPageBtn").href = item.url;
+      document.getElementById("emailQuoteBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent("Permintaan Penawaran MTO Proteksi Katodik - " + item.sku + " x " + nGov + " " + item.unit)}&body=${encodeURIComponent(waMsg)}`;
+
+      currentState = { item, area, fcMean, fcFinal, cdMean, cdFinal, rhoCm, yr, iMean, iFinal, qTotalKah, effUnitKah, rInit, rFinal, iEndUnit, nFaraday, nDwight, nGov, totGross, crates, portText, coilNote };
+      renderSchematic(currentState);
+    }
+
+    // Quick Pile / Pipe Geometry Helper
+    function updatePilePreview() {
+      const odMm = Math.max(10, parseFloat(document.getElementById("pileOd").value) || 711.2);
+      const lenM = Math.max(0.1, parseFloat(document.getElementById("pileLen").value) || 18.5);
+      const count = Math.max(1, parseFloat(document.getElementById("pileCount").value) || 120);
+      const areaM2 = count * Math.PI * (odMm / 1000.0) * lenM;
+      document.getElementById("pilePreviewText").textContent = `Rumus A = ${fmtInt(count)} × π × ${(odMm / 1000).toFixed(4)} m × ${fmtId(lenM, 1)} m = ${fmtId(areaM2, 1)} m² baja basah.`;
+      return areaM2;
+    }
+
+    ["pileOd", "pileLen", "pileCount"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updatePilePreview);
+    });
+    document.getElementById("applyPileBtn").addEventListener("click", () => {
+      const a = updatePilePreview();
+      document.getElementById("idArea").value = Math.round(a);
+      calculateCp();
+    });
+
+    // Reference Electrode Potential Converter (25 deg C SHE offsets: CSE +316, Ag/AgCl SW +250, Ag/AgCl KCl +197, Zn SW -780, SHE 0)
+    function updatePotentialConverter() {
+      const rawMv = parseFloat(document.getElementById("refVal").value) || -920;
+      const refType = document.getElementById("refType").value;
+      const tempC = parseFloat(document.getElementById("refTemp").value);
+      const t = Number.isFinite(tempC) ? tempC : 28;
+
+      const offsets25 = { cse: 316.0, ag_sw: 250.0, ag_kcl: 197.0, zn_sw: -780.0, she: 0.0 };
+      const tempCoeffs = { cse: 0.90, ag_sw: -0.60, ag_kcl: -0.65, zn_sw: 0.0, she: 0.0 };
+
+      const eRefAtT = offsets25[refType] + tempCoeffs[refType] * (t - 25.0);
+      const vShe = rawMv + eRefAtT;
+
+      const vCse25 = vShe - offsets25.cse;
+      const vAgSw25 = vShe - offsets25.ag_sw;
+      const vAgKcl25 = vShe - offsets25.ag_kcl;
+      const vZn25 = vShe - offsets25.zn_sw;
+
+      const fmtMv = (v) => `${v > 0 ? "+" : ""}${fmtId(v, 1)} mV`;
+      document.getElementById("potOutCse").textContent = fmtMv(vCse25);
+      document.getElementById("potOutAgSw").textContent = fmtMv(vAgSw25);
+      document.getElementById("potOutAgKcl").textContent = fmtMv(vAgKcl25);
+      document.getElementById("potOutZn").textContent = fmtMv(vZn25);
+      document.getElementById("potOutShe").textContent = fmtMv(vShe);
+
+      const pill = document.getElementById("potStatusPill");
+      if (vCse25 < -1200.0) {
+        pill.className = "status-pill pill-warn";
+        pill.textContent = `PERINGATAN OVER-PROTEKSI (${fmtMv(vCse25)} vs Cu/CuSO4): Potensial terlalu negatif; periksa risiko pelepasan lapisan (cathodic disbondment) atau perapuhan hidrogen pada baja kekuatan tinggi.`;
+      } else if (vCse25 <= -850.0 || vAgSw25 <= -800.0) {
+        pill.className = "status-pill pill-pass";
+        pill.textContent = `STATUS PROTEKSI OPTIMAL (${fmtMv(vCse25)} vs Cu/CuSO4 | ${fmtMv(vAgSw25)} vs Ag/AgCl): Memenuhi kriteria proteksi katodik baja karbon sesuai AMPP SP0169, ISO 15589 & DNV-RP-B401.`;
+      } else {
+        pill.className = "status-pill pill-fail";
+        pill.textContent = `KURANG PROTEKSI / KOROSI AKTIF (${fmtMv(vCse25)} vs Cu/CuSO4 | ${fmtMv(vAgSw25)} vs Ag/AgCl): Lebih positif dari ambang proteksi (-850 mV CSE / -800 mV Ag/AgCl); tambahkan jumlah anoda atau arus sistem.`;
+      }
+
+      // Map vCse25 from [-1800, 0] to SVG x in [20, 700]
+      const clamped = Math.max(-1800, Math.min(0, vCse25));
+      const cx = 20 + ((clamped + 1800) / 1800.0) * 680.0;
+      document.getElementById("potMarkerDot").setAttribute("cx", cx.toFixed(1));
+    }
+
+    // Render Catalog Table
+    function renderCatalogTable() {
+      const filter = document.getElementById("catFilter").value;
+      const allItems = [
+        ...ID_CATALOG.map(x => ({ ...x, selectable: true, specText: `${fmtId(x.kah, 2)} kAh${x.ratedA ? " (" + fmtId(x.ratedA, 2) + " A)" : ""}` })),
+        ...MONITORING_ITEMS
+      ];
+      const filtered = filter === "all" ? allItems : allItems.filter(x => x.group === filter);
+      const tbody = document.getElementById("catalogTableBody");
+
+      tbody.innerHTML = filtered.map(row => {
+        const roleBadge = row.role === "mfg"
+          ? `<span class="role-tag role-mfg">Manufacturer (Pabrik Langsung)</span>`
+          : `<span class="role-tag role-sup">Supplier (Paket Proyek)</span>`;
+        const massLabel = row.unit === "m" ? `${fmtId(row.grossKg, 2)} kg/m` : `${fmtId(row.grossKg, 2)} kg`;
+        const actionHtml = row.selectable
+          ? `<button type="button" class="btn-table-pick" data-pick-sku="${row.sku}" data-pick-group="${row.group}">Hitung SKU Ini</button>`
+          : `<a class="btn-sec" style="min-block-size:36px;padding:0.25rem 0.55rem;font-size:0.77rem;" href="${row.url}" target="_blank" rel="noopener">Lihat Data</a>`;
+
+        return `
+          <tr>
+            <td data-label="Kode SKU"><code class="num" style="font-weight:700;color:#0f172a;">${row.sku}</code></td>
+            <td data-label="Nama Produk & Peran">${row.name}<br>${roleBadge}</td>
+            <td data-label="Dimensi (mm)" class="num">${row.dims}</td>
+            <td data-label="Berat Kotor Unit" class="num"><strong>${massLabel}</strong></td>
+            <td data-label="Kapasitas / Rating" class="num">${row.specText}</td>
+            <td data-label="Aksi">${actionHtml}</td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("[data-pick-sku]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const gName = btn.getAttribute("data-pick-group");
+          const sCode = btn.getAttribute("data-pick-sku");
+          appEl.value = gName;
+          const p = APP_PRESETS[gName];
+          if (p) {
+            zoneEl.value = p.zone;
+            document.getElementById("idArea").value = p.area;
+            document.getElementById("idFcMean").value = p.fcM;
+            document.getElementById("idFcFinal").value = p.fcF;
+            document.getElementById("idCdMean").value = p.cdM;
+            document.getElementById("idCdFinal").value = p.cdF;
+            document.getElementById("idRho").value = p.rho;
+            document.getElementById("idYears").value = p.yr;
+          }
+          populateSkus(sCode);
+          calculateCp();
+          document.getElementById("hasilPerhitungan").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    }
+
+    appEl.addEventListener("change", () => {
+      const p = APP_PRESETS[appEl.value];
+      if (p) {
+        zoneEl.value = p.zone;
+        document.getElementById("idArea").value = p.area;
+        document.getElementById("idFcMean").value = p.fcM;
+        document.getElementById("idFcFinal").value = p.fcF;
+        document.getElementById("idCdMean").value = p.cdM;
+        document.getElementById("idCdFinal").value = p.cdF;
+        document.getElementById("idRho").value = p.rho;
+        document.getElementById("idYears").value = p.yr;
+        populateSkus(p.defaultSku);
+      } else {
+        populateSkus();
+      }
+      calculateCp();
+    });
+
+    zoneEl.addEventListener("change", () => {
+      const zoneRho = { seawater: 23, mud: 110, brackish: 250, soil: 2500 };
+      if (zoneRho[zoneEl.value]) {
+        document.getElementById("idRho").value = zoneRho[zoneEl.value];
+      }
+      calculateCp();
+    });
+
+    document.getElementById("cpForm").addEventListener("submit", e => {
+      e.preventDefault();
+      calculateCp();
+    });
+    document.querySelectorAll("#cpForm input, #cpForm select").forEach(el => {
+      el.addEventListener("input", () => {
+        el.setCustomValidity("");
+        calculateCp();
+      });
+      el.addEventListener("change", calculateCp);
+    });
+
+    document.getElementById("convForm").addEventListener("submit", e => {
+      e.preventDefault();
+      updatePotentialConverter();
+    });
+    document.querySelectorAll("#convForm input, #convForm select").forEach(el => {
+      el.addEventListener("input", updatePotentialConverter);
+      el.addEventListener("change", updatePotentialConverter);
+    });
+
+    document.getElementById("catFilter").addEventListener("change", renderCatalogTable);
+
+    document.getElementById("csvExportBtn").addEventListener("click", () => {
+      if (!currentState) return;
+      const c = currentState;
+      const rows = [
+        ["Parameter MTO Proteksi Katodik", "Nilai", "Satuan / Keterangan"],
+        ["Pabrik / Merek", "CathPro (Jiaozuo Huayu Magnesium Co., Ltd.)", c.item.role === "mfg" ? "Manufacturer (Direct Foundry)" : "Supplier (Documented Project Package)"],
+        ["Kode SKU", c.item.sku, c.item.name],
+        ["Dimensi Nominal", c.item.dims, "mm"],
+        ["Luas Permukaan Baja", c.area, "m2"],
+        ["Resistivitas Elektrolit", c.rhoCm, "ohm-cm"],
+        ["Umur Desain", c.yr, "tahun"],
+        ["Arus Rata-rata / Akhir", `${c.iMean.toFixed(2)} / ${c.iFinal.toFixed(2)}`, "A"],
+        ["Total Muatan Elektrokimia", c.qTotalKah.toFixed(1), "kAh"],
+        ["Jumlah Faraday vs H.B. Dwight", `${c.nFaraday} vs ${c.nDwight}`, c.item.unit],
+        ["Jumlah Kebutuhan Governan", c.nGov, `${c.item.unit}${c.coilNote}`],
+        ["Berat Kotor Unit", c.item.grossKg.toFixed(2), `kg kotor / ${c.item.unit}`],
+        ["Total Berat Kotor Pengiriman", c.totGross.toFixed(1), "kg kotor"],
+        ["Estimasi Kemasan Ekspor", c.crates, "Peti kayu lapis bebas fumigasi (<= 1500 kg berat kotor/peti)"],
+        ["Termin Pengiriman", c.portText, "Indonesia / FOB Qingdao"],
+        ["Cakupan DNV TAS0000505", "Mencakup hanya material paduan anoda korban aluminium HYAL Al-Zn-In (covers HYAL alloy material only)", "https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505"],
+        ["Kontak Penawaran Pabrik", "WhatsApp +86 159 7878 1890 | sales@cathprocp.com", "https://www.cathprocp.com/id/"]
+      ];
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" }));
+      a.download = `CathPro_MTO_Proteksi_Katodik_${c.item.sku}.csv`;
+      a.click();
+    });
+
+    document.getElementById("printReportBtn").addEventListener("click", () => {
+      window.print();
+    });
+
+    populateSkus("CP-AS-114");
+    updatePilePreview();
+    calculateCp();
+    updatePotentialConverter();
+    renderCatalogTable();
+  </script>
+</body>
+</html>
