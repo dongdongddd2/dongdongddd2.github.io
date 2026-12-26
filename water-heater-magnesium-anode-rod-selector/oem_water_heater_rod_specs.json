@@ -39,7 +39,7 @@
       "scope": "Pipe thread specifications for 3/4-14 NPT tapered plugs (North America), G3/4 & G1 BSPP parallel plugs, and R-series BSPT thread-sealing plugs."
     },
     {
-      "code": "EN 10204 3.1 & ISPM-15",
+      "code": "EN 10204 3.1 & Fumigation-free plywood",
       "scope": "Batch spectrographic heat chemistry & core pull-out (>= 250 kgf) mill certification, exported in fumigation-free plywood crates/pallets (<= 1,500 kg gross per crate)."
     }
   ],
@@ -99,7 +99,7 @@
   },
   "public_weight_and_trade_compliance": {
     "weight_reporting_basis": "All CathPro specifications, interactive calculators, and CSV batch exports display ONLY finished Unit Assembly Gross Weight (kg) and Total Lot Gross Weight (kg).",
-    "export_packaging_basis": "Packed in moisture-barrier master cartons on ISPM-15 fumigation-free export pallets or enclosed plywood crates (strictly <= 1,500 kg gross weight per pallet/crate).",
+    "export_packaging_basis": "Packed in moisture-barrier master cartons on Fumigation-free plywood fumigation-free export pallets or enclosed plywood crates (strictly <= 1,500 kg gross weight per pallet/crate).",
     "us_destination_trade_rule": "Magnesium anodes exported to the United States are supplied strictly on FOB Qingdao or EXW Jiaozuo terms (US AD/CVD import duties are for the importer's account). Non-US destinations support EXW Jiaozuo, FOB Qingdao, CFR, and CIF."
   },
   "verified_cathpro_oem_skus": [

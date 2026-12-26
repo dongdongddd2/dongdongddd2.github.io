@@ -65,7 +65,7 @@ Zero-dependency, browser-native **Water Heater, Solar Thermal Storage & Commerci
 
 ## 4. Public Weight Basis & US Destination Trade Compliance
 
-1. **Gross Weight Basis**: All specifications, interactive calculations, and CSV OEM schedules report finished **Unit Assembly Gross Weight (`kg`)** and **Total Lot Gross Weight (`kg`)** only, packed in master cartons on **ISPM-15** fumigation-free export pallets/crates ($\le 1,500\;\text{kg}$ max gross per crate).
+1. **Gross Weight Basis**: All specifications, interactive calculations, and CSV OEM schedules report finished **Unit Assembly Gross Weight (`kg`)** and **Total Lot Gross Weight (`kg`)** only, packed in master cartons on **Fumigation-free plywood** fumigation-free export pallets/crates ($\le 1,500\;\text{kg}$ max gross per crate).
 2. **United States Destination Compliance**: Magnesium anodes exported to the United States are supplied strictly on **`FOB Qingdao`** or **`EXW Jiaozuo`** terms (US AD/CVD import duties are for the importer's account). Non-US international destinations support `EXW Jiaozuo`, `FOB Qingdao`, `CFR`, and `CIF`.
 
 ---

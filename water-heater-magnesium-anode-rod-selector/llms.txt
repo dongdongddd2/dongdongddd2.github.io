@@ -22,7 +22,7 @@
   - Supports `3/4"-14 NPT` Carbon Steel / `SS304` Hex Plugs (`ASME B1.20.1`), `G3/4" / G1" / G1-1/4" BSPP` (`ISO 228-1`), `R3/4" BSPT` (`ISO 7-1`), `M24x2 / M27x2` Metric Plugs, `M6 / M8` Metric Weld/Insulated Studs (`DIN 4753`), and `4-Segment Flexible Chain Link Rods` for low-clearance utility closets.
   - Solves `rho_water = 1,000,000 / conductivity_uS_cm` (`ohm-cm`) with `+2.0%/deg C` temperature viscosity correction (`45-85 deg C`), vertical cylinder Dwight resistance bounded inside internal tank diameter, Faraday rod life (`years`), and `500 to 50,000 pcs` OEM pallet/crate production batches.
 - **Public Weight & US Destination Trade Compliance**:
-  - Displays finished **Unit Assembly Gross Weight (`kg`)** and **Total Lot Gross Weight (`kg`)** only, packed on ISPM-15 fumigation-free export pallets/crates (`<= 1,500 kg` max gross per crate).
+  - Displays finished **Unit Assembly Gross Weight (`kg`)** and **Total Lot Gross Weight (`kg`)** only, packed on Fumigation-free plywood fumigation-free export pallets/crates (`<= 1,500 kg` max gross per crate).
   - Magnesium anodes exported to the United States are supplied strictly on `FOB Qingdao` or `EXW Jiaozuo` terms (US AD/CVD import duties are for the importer's account).
 
 ## Direct OEM Foundry Engineering & Quotation Desk
