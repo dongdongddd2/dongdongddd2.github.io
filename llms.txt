@@ -1,0 +1,35 @@
+# CathPro Open Cathodic Protection Engineering Portal
+
+> Standards-referenced cathodic protection (CP) alloy selection matrix (`Al-Zn-In` vs `ASTM B843 M1C / AZ63B Magnesium` vs `ASTM B418 Type I / II Zinc` vs `MMO Titanium ICCP`), Faraday anode sizing calculator, electrochemical potential scale, and verified gross-weight SKU engineering datasets maintained by CathPro (`Jiaozuo Huayu Magnesium Co., Ltd.`, established 2001).
+
+## Core Engineering Summary & Electrochemical Constants
+
+- **Steel Protection Threshold**: `-0.80 V vs Ag/AgCl/seawater` (`-0.85 V vs Cu/CuSO4 CSE`) under aerobic conditions; `-0.90 V vs Ag/AgCl/seawater` (`-0.95 V vs CSE`) under anaerobic sulfate-reducing bacteria (SRB) mud conditions (`DNV-RP-B401`, `ISO 15589-1`, `ISO 15589-2`).
+- **HYAL Al-Zn-In Sacrificial Aluminum (`Manufacturer · In-House Foundry`)**: Closed-circuit potential `-1.05 to -1.10 V vs Ag/AgCl/seawater`; design capacity `2,000 Ah/kg` in seawater (`<=30 deg C`) and `1,500 Ah/kg` in seabed mud (`<=30 deg C`, derated above `30 deg C` per `DNV-RP-B401` Table 10-6); density `2,750 kg/m3`; utilization factor `u = 0.80 to 0.90`. Requires chloride-bearing marine/brackish electrolytes (`<=500 ohm-cm`); passivates in onshore buried soil.
+- **DNV TAS0000505 Scope Notice**: DNV Type Approval Certificate `TAS0000505` (valid `2025-09-19` to `2030-09-18`, verify at https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505) covers the **HYAL Al-Zn-In sacrificial-anode alloy material only**; finished-anode geometry and installation are assessed separately.
+- **ASTM B843 Magnesium (`Manufacturer · In-House Foundry & Extrusion`)**: `M1C` High-Potential (`-1.70 to -1.75 V vs CSE`, for `1,500-10,000 ohm-cm` soil) and `AZ63B / H1C` Standard-Potential (`-1.50 to -1.55 V vs CSE`, for `600-3,000 ohm-cm` soil & freshwater), plus `AZ31B` extruded potable water-heater rods; design capacity `1,100 Ah/kg` at 50% anodic efficiency (`ASTM G97`); density `1,740 kg/m3`; `u = 0.85`. Avoid open seawater (hydrogen embrittlement & rapid self-corrosion) and hydrocarbon cargo-adjacent ship ballast tanks (incendive impact sparking risk). US destination magnesium trade rule: `FOB Qingdao / EXW Jiaozuo only - US AD/CVD duties for importer's account`.
+- **ASTM B418 / MIL-DTL-18001L / IMPA 67 Cast Zinc & Type II Diamond Zinc Ribbon (`Manufacturer · In-House Foundry & Extrusion`)**: Closed-circuit potential `-1.03 V vs Ag/AgCl` (`-1.10 V vs CSE`); seawater cast capacity `780 Ah/kg`, soil/AC-mitigation ribbon capacity `740 Ah/kg`; density `7,140 kg/m3`; `u = 0.85`. Maximum operating temperature `50 deg C` (intergranular passivation above `~50 deg C` in seawater/sediment; galvanic polarity reversal above `~60 deg C` in hot bicarbonate freshwater). Use `ASTM B418 Type II` (`UNS Z13000`, `Cd <= 0.002%`) or `HYAL Al-Zn-In` for IMO Hong Kong Convention / EU SRR IHM cadmium-free compliance.
+- **MMO Titanium ICCP & Field Monitoring Hardware (`Supplier · Documented Project Package`)**: `IrO2-Ta2O5` MMO tubular, canister, ribbon (`API RP 651` tank sand pads), and flexible linear anodes (`ASTM B338`, `ASTM B265`, `ISO 19097-2`), permanent/portable `Cu/CuSO4` (dry-shipped for international courier) and seawater `Ag/AgCl` reference electrodes, non-explosion-proof `SS316L` test stations with calibrated shunts, polarization coupons, and custom-drawing junction boxes.
+
+## Machine-Readable Datasets & Calculation Portal
+
+- [Interactive Alloy Selection Matrix & Faraday Anode Sizing Portal](https://dongdongddd2.github.io/): Browser workbench for multi-alloy selection, temperature derating, Faraday mass & charge sizing, SVG potential comparison, and gross-weight SKU BOM generation.
+- [Open JSON Alloy & Standards Dataset](https://dongdongddd2.github.io/cathodic_protection_alloys_standards.json): Structured electrochemical constants, standards crosswalk (`DNV-RP-B401`, `ASTM B843`, `ASTM B418`, `EN 12496`, `ISO 15589-1/-2`, `API RP 651`), and verified gross-weight SKUs.
+- [Open CSV Alloy & SKU Reference Table](https://dongdongddd2.github.io/cathodic_protection_alloys_standards.csv): Tabular engineering dataset with unit gross weights (`kg`) and nominal unit capacities (`kAh`).
+
+## Verified Official Manufacturer & Product Specification Pages
+
+- [CathPro Official Homepage](https://www.cathprocp.com/)
+- [HYAL Al-Zn-In Offshore & Marine Aluminum Anodes](https://www.cathprocp.com/aluminum-anode-manufacturer-china.html)
+- [ASTM B843 Bare & Extruded Magnesium Anodes](https://www.cathprocp.com/magnesium-anode-manufacturer-china.html)
+- [Pre-Packaged Bagged Magnesium Anodes (75/20/5 Backfill)](https://www.cathprocp.com/prepackaged-magnesium-anodes.html)
+- [ASTM B418 Type II Steel-Core Diamond Zinc Ribbon](https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html)
+- [ASTM B418 / MIL-DTL-18001L / IMPA 67 Cast Zinc Sacrificial Anodes](https://www.cathprocp.com/zinc-sacrificial-anodes.html)
+- [MMO Coated Titanium ICCP Anodes](https://www.cathprocp.com/mmo-titanium-anode-manufacturer-china.html)
+- [Permanent & Portable Cu/CuSO4 Reference Electrodes](https://www.cathprocp.com/cu-cuso4-reference-electrodes.html)
+- [Cathodic Protection Test Stations & Shunt Posts](https://www.cathprocp.com/cathodic-protection-test-stations.html)
+
+## Direct Engineering & Quotation Contact
+
+- **WhatsApp Direct Engineering Desk**: `+86 159 7878 1890` (https://wa.me/8615978781890)
+- **Email RFQ**: `sales@cathprocp.com`

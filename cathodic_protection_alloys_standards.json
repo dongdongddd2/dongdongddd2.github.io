@@ -1,0 +1,234 @@
+{
+  "dataset_id": "cathpro-cp-alloys-and-standards-v2026.12",
+  "title": "Cathodic Protection Sacrificial & Impressed-Current Alloy Selection Matrix, Electrochemical Constants & Governing Standards Reference",
+  "publisher": {
+    "brand": "CathPro",
+    "legal_entity": "Jiaozuo Huayu Magnesium Co., Ltd.",
+    "established": "2001-03-23",
+    "website": "https://www.cathprocp.com/",
+    "engineering_portal": "https://dongdongddd2.github.io/",
+    "email": "sales@cathprocp.com",
+    "whatsapp": "+86 159 7878 1890",
+    "whatsapp_url": "https://wa.me/8615978781890",
+    "dnv_scope_notice": "DNV Type Approval Certificate TAS0000505 (valid 2025-09-19 to 2030-09-18) covers the HYAL Al-Zn-In sacrificial-anode alloy material only; finished-anode geometry and installation are assessed separately.",
+    "dnv_verify_url": "https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505",
+    "supply_scope_definition": {
+      "manufacturer_in_house": "HYAL Al-Zn-In sacrificial aluminum anodes, ASTM B843 bare and prepackaged magnesium anodes, extruded magnesium water-heater rods, ASTM B418 / MIL-DTL-18001L / IMPA 67 cast marine zinc anodes, and ASTM B418 Type II co-extruded steel-core diamond zinc ribbon.",
+      "supplier_project_package": "IrO2-Ta2O5 MMO coated titanium ICCP anodes (tubular, canister, ribbon, flexible linear), permanent and portable Cu/CuSO4 and Ag/AgCl reference electrodes, cathodic protection test stations, polarization coupons, anode junction boxes, and CP cables."
+    }
+  },
+  "protection_criteria": {
+    "carbon_steel_seawater_aerobic": {
+      "potential_vs_ag_agcl_seawater_v": -0.80,
+      "potential_vs_cu_cuso4_cse_v": -0.85,
+      "standard": "DNV-RP-B401 / ISO 15589-2 / EN 12496"
+    },
+    "carbon_steel_anaerobic_mud_srb": {
+      "potential_vs_ag_agcl_seawater_v": -0.90,
+      "potential_vs_cu_cuso4_cse_v": -0.95,
+      "standard": "DNV-RP-B401 / ISO 15589-1 / ISO 15589-2"
+    },
+    "high_strength_steel_hisc_limit": {
+      "most_negative_limit_vs_ag_agcl_v": -1.10,
+      "most_negative_limit_vs_cu_cuso4_v": -1.15,
+      "note": "Steels with SMYS > 550 MPa, duplex stainless steels, and martensitic alloys require potential control less negative than -0.83 to -1.10 V vs Ag/AgCl per alloy class to prevent hydrogen-induced stress cracking (HISC).",
+      "standard": "DNV-RP-B401 / ISO 15589-2"
+    }
+  },
+  "alloy_systems": [
+    {
+      "alloy_id": "HYAL-AL-ZN-IN",
+      "name": "HYAL Al-Zn-In Sacrificial Aluminum Alloy (Cadmium-Free & Mercury-Free)",
+      "supply_role": "Manufacturer (Direct Foundry)",
+      "governing_standards": ["DNV-RP-B401", "ISO 15589-2", "EN 12496", "ISO 9351"],
+      "certification_note": "DNV Type Approval Certificate TAS0000505 covers the HYAL Al-Zn-In sacrificial-anode alloy material only.",
+      "primary_environments": ["Offshore Seawater", "Seabed Marine Mud", "Ship Ballast Tank / Hull (IMO IHM Cd-Free)", "Port Sheet-Pile Jetty"],
+      "resistivity_window_ohm_cm": [15, 500],
+      "max_recommended_temp_c": 80,
+      "closed_circuit_potential_vs_ag_agcl_v": -1.08,
+      "closed_circuit_potential_range_ag_agcl": "-1.05 to -1.10 V",
+      "closed_circuit_potential_vs_cse_v": -1.13,
+      "design_capacity_seawater_20c_ah_kg": 2000,
+      "design_capacity_mud_20c_ah_kg": 1500,
+      "density_kg_m3": 2750,
+      "typical_utilization_factor": 0.90,
+      "mismatch_warnings": [
+        "Passivates in onshore buried soil or freshwater/upper estuaries lacking sufficient chloride ions due to stable Al2O3 oxide film formation.",
+        "Above 30 deg C in seawater or seabed mud, electrochemical capacity must be temperature-derated per DNV-RP-B401 Table 10-6.",
+        "Not permitted inside potable drinking-water storage vessels."
+      ],
+      "official_product_url": "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html"
+    },
+    {
+      "alloy_id": "ASTM-B843-M1C",
+      "name": "ASTM B843 M1C High-Potential Magnesium Alloy (Bare & 75/20/5 Prepackaged)",
+      "supply_role": "Manufacturer (Direct Foundry)",
+      "governing_standards": ["ASTM B843 M1C", "ASTM G97", "ISO 15589-1", "NACE SP0169"],
+      "primary_environments": ["Buried Soil / Pipeline (1,500-10,000 ohm-cm)", "Potable / Hot Water Vessel"],
+      "resistivity_window_ohm_cm": [1500, 10000],
+      "max_recommended_temp_c": 70,
+      "closed_circuit_potential_vs_ag_agcl_v": -1.67,
+      "closed_circuit_potential_vs_cse_v": -1.72,
+      "closed_circuit_potential_range_cse": "-1.70 to -1.75 V",
+      "design_capacity_soil_ah_kg": 1100,
+      "density_kg_m3": 1740,
+      "typical_utilization_factor": 0.85,
+      "trade_compliance_note": "US destinations: FOB Qingdao / EXW Jiaozuo only - US AD/CVD duties for importer's account.",
+      "mismatch_warnings": [
+        "Severe over-protection, rapid self-corrosion, coating cathodic disbondment, and hydrogen embrittlement if immersed in open seawater (<500 ohm-cm).",
+        "Strictly prohibited inside oil/chemical tanker cargo-adjacent ballast tanks due to incendive thermite impact sparking hazard.",
+        "Above 10,000 ohm-cm soil resistivity, single-anode Dwight resistance limits galvanic current output; evaluate MMO ICCP groundbeds."
+      ],
+      "official_product_url": "https://www.cathprocp.com/prepackaged-magnesium-anodes.html"
+    },
+    {
+      "alloy_id": "ASTM-B843-AZ63B",
+      "name": "ASTM B843 AZ63B (H1C) Standard-Potential Magnesium Alloy",
+      "supply_role": "Manufacturer (Direct Foundry)",
+      "governing_standards": ["ASTM B843 AZ63B", "ASTM G97", "EN 12438", "ISO 15589-1"],
+      "primary_environments": ["Low-to-Medium Resistivity Soil (600-2,500 ohm-cm)", "Freshwater Structures", "Potable / Hot Water Vessel"],
+      "resistivity_window_ohm_cm": [600, 3000],
+      "max_recommended_temp_c": 70,
+      "closed_circuit_potential_vs_ag_agcl_v": -1.47,
+      "closed_circuit_potential_vs_cse_v": -1.52,
+      "closed_circuit_potential_range_cse": "-1.50 to -1.55 V",
+      "design_capacity_soil_ah_kg": 1100,
+      "density_kg_m3": 1770,
+      "typical_utilization_factor": 0.85,
+      "trade_compliance_note": "US destinations: FOB Qingdao / EXW Jiaozuo only - US AD/CVD duties for importer's account.",
+      "mismatch_warnings": [
+        "Not suitable for open marine seawater structures due to excessive driving voltage and rapid consumption.",
+        "Prohibited in hydrocarbon-hazardous ship ballast tanks."
+      ],
+      "official_product_url": "https://www.cathprocp.com/magnesium-anode-manufacturer-china.html"
+    },
+    {
+      "alloy_id": "ASTM-B418-ZN-CAST",
+      "name": "ASTM B418 Type II (UNS Z13000 Cd-Free) & Type I (MIL-DTL-18001L) Cast Marine Zinc",
+      "supply_role": "Manufacturer (Direct Foundry)",
+      "governing_standards": ["ASTM B418", "MIL-DTL-18001L", "DNV-RP-B401", "EN 12496", "ISO 9351", "IMPA 67"],
+      "primary_environments": ["Ship Ballast Tank / Hull (IMO IHM Cd-Free with Type II)", "Brackish Estuary", "Marine Heat Exchangers (<=50 deg C)"],
+      "resistivity_window_ohm_cm": [15, 1500],
+      "max_recommended_temp_c": 50,
+      "closed_circuit_potential_vs_ag_agcl_v": -1.03,
+      "closed_circuit_potential_range_ag_agcl": "-1.00 to -1.05 V",
+      "closed_circuit_potential_vs_cse_v": -1.10,
+      "design_capacity_seawater_20c_ah_kg": 780,
+      "design_capacity_mud_20c_ah_kg": 700,
+      "density_kg_m3": 7140,
+      "typical_utilization_factor": 0.85,
+      "mismatch_warnings": [
+        "Intergranular corrosion and surface passivation above ~50 deg C in seawater or seabed sediment (DNV-RP-B401 limits marine zinc to <=50 deg C).",
+        "Galvanic polarity reversal above ~60 deg C in hot freshwaters containing bicarbonate/nitrate ions, where zinc turns cathodic to carbon steel and accelerates pitting.",
+        "For IMO Hong Kong Convention / EU SRR Inventory of Hazardous Materials (IHM) compliance, specify Type II Cadmium-Free (Cd <= 0.002%) or HYAL Al-Zn-In instead of Cd-bearing Type I."
+      ],
+      "official_product_url": "https://www.cathprocp.com/zinc-sacrificial-anodes.html"
+    },
+    {
+      "alloy_id": "ASTM-B418-ZN-RIBBON",
+      "name": "ASTM B418 Type II High-Purity Co-Extruded Steel-Core Diamond Zinc Ribbon",
+      "supply_role": "Manufacturer (Direct Extrusion)",
+      "governing_standards": ["ASTM B418 Type II (UNS Z13000)", "ISO 18086", "NACE SP0177", "API RP 651"],
+      "primary_environments": ["High-Voltage AC Corridor Pipeline", "Low-Resistivity Soil (<1,500 ohm-cm)", "Aboveground Storage Tank Bottom (<=50 deg C)"],
+      "resistivity_window_ohm_cm": [100, 2500],
+      "max_recommended_temp_c": 50,
+      "closed_circuit_potential_vs_ag_agcl_v": -1.05,
+      "closed_circuit_potential_vs_cse_v": -1.10,
+      "design_capacity_soil_ah_kg": 740,
+      "density_kg_m3": 7140,
+      "typical_utilization_factor": 0.85,
+      "mismatch_warnings": [
+        "Passivates above ~50 deg C or in dry carbonate-crusted high-resistivity soils (>2,500 ohm-cm without gypsum-bentonite backfill).",
+        "For induced AC mitigation along HVAC transmission corridors, connect through solid-state DC decoupling devices per ISO 18086 / NACE SP0177 to avoid draining pipeline CP rectifiers."
+      ],
+      "official_product_url": "https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html"
+    },
+    {
+      "alloy_id": "MMO-TI-ICCP",
+      "name": "IrO2-Ta2O5 Mixed Metal Oxide (MMO) Coated Titanium ICCP System",
+      "supply_role": "Supplier (Documented Project Package)",
+      "governing_standards": ["ASTM B338", "ASTM B265", "ISO 19097-2", "ISO 15589-1", "API RP 651", "NACE SP0572", "NACE TM0108"],
+      "primary_environments": ["Aboveground Storage Tank Bottom", "High-Resistivity Soil (>10,000 ohm-cm)", "Long-Distance Transmission Pipelines", "High-Current Marine Jetties"],
+      "resistivity_window_ohm_cm": [15, 100000],
+      "max_recommended_temp_c": 95,
+      "closed_circuit_potential_vs_ag_agcl_v": null,
+      "closed_circuit_potential_vs_cse_v": null,
+      "driving_source": "External Transformer-Rectifier (TR) / Solar-DC Power Supply (typically <= 8-10 V Ti substrate breakdown margin in non-halide environments)",
+      "rated_current_density_coke_a_m2": 100,
+      "rated_current_density_seawater_a_m2": 600,
+      "design_life_years": [20, 50],
+      "mismatch_warnings": [
+        "Requires reliable external AC/solar rectifier power, periodic monitoring, and strict voltage limits (<8 V across Ti/electrolyte interface in low-chloride soils/freshwater) to avoid titanium substrate breakdown.",
+        "Ensure stray-current interference mitigation with adjacent foreign structures per ISO 15589-1."
+      ],
+      "official_product_url": "https://www.cathprocp.com/mmo-titanium-anode-manufacturer-china.html"
+    }
+  ],
+  "standards_crosswalk": [
+    {
+      "standard": "DNV-RP-B401",
+      "scope": "Cathodic Protection Design for Offshore Platforms, Subsea Templates & Marine Structures",
+      "primary_alloys": "Al-Zn-In (2000 Ah/kg seawater, 1500 Ah/kg mud @ <=30 C) & Marine Zinc (780 Ah/kg seawater @ <=50 C)",
+      "reference_electrode": "Ag/AgCl/seawater (-0.80 V aerobic, -0.90 V anaerobic)"
+    },
+    {
+      "standard": "ASTM B843",
+      "scope": "Chemical & Electrochemical Specification for Magnesium Alloy Anodes for Cathodic Protection",
+      "primary_alloys": "M1C High-Potential (-1.70 to -1.75 V vs CSE) & AZ63B/H1C Standard-Potential (-1.50 to -1.55 V vs CSE)",
+      "reference_electrode": "Saturated Cu/CuSO4 (CSE, -0.85 V polarized criterion)"
+    },
+    {
+      "standard": "ASTM B418 / MIL-DTL-18001L",
+      "scope": "Cast and Wrought Galvanic Zinc Anodes (Type I Low-Fe/Cd-Bearing & Type II Cd-Free High-Purity SHG)",
+      "primary_alloys": "Type I (UNS Z32120 marine) & Type II (UNS Z13000 Cd-free soil/ribbon/IMO IHM marine)",
+      "reference_electrode": "Ag/AgCl/seawater (-1.03 V) or Cu/CuSO4 (-1.10 V)"
+    },
+    {
+      "standard": "EN 12496",
+      "scope": "Galvanic Anodes for Cathodic Protection in Seawater and Saline Mud",
+      "primary_alloys": "Al-Zn-In & Zn alloys with temperature/environment electrochemical efficiency windows",
+      "reference_electrode": "Ag/AgCl/seawater"
+    },
+    {
+      "standard": "ISO 15589-1 & ISO 15589-2",
+      "scope": "Petroleum, Petrochemical and Natural Gas Industries - Cathodic Protection of Pipeline Systems (Part 1: On-Land; Part 2: Offshore)",
+      "primary_alloys": "Part 1: Mg, Zn Ribbon & MMO ICCP; Part 2: Al-Zn-In Half-Shell Bracelets",
+      "reference_electrode": "Part 1: Cu/CuSO4 (CSE); Part 2: Ag/AgCl/seawater"
+    },
+    {
+      "standard": "API RP 651",
+      "scope": "Cathodic Protection of Aboveground Petroleum Storage Tanks",
+      "primary_alloys": "MMO Titanium Ribbon Grid in Sand Pad, Zinc Ribbon, or Distributed Perimeter Mg Anodes",
+      "reference_electrode": "Permanent Under-Tank Cu/CuSO4 Reference Electrode & Perforated Monitoring Tube"
+    }
+  ],
+  "verified_benchmark_skus": [
+    {"sku": "CP-AS-311", "family": "HYAL Al-Zn-In Offshore/Marine", "supply_role": "Manufacturer", "dimensions_mm": "2300 x (220+240) x 230", "unit_gross_weight_kg": 336.5, "nominal_unit_capacity_kah": 622.0, "standard": "DNV-RP-B401 / ISO 15589-2"},
+    {"sku": "CP-AS-183", "family": "HYAL Al-Zn-In Offshore/Marine", "supply_role": "Manufacturer", "dimensions_mm": "1600 x (200+210) x 220", "unit_gross_weight_kg": 202.5, "nominal_unit_capacity_kah": 365.2, "standard": "DNV-RP-B401 / ISO 15589-2"},
+    {"sku": "CP-AS-127", "family": "HYAL Al-Zn-In Offshore/Marine", "supply_role": "Manufacturer", "dimensions_mm": "1500 x (170+200) x 180", "unit_gross_weight_kg": 142.2, "nominal_unit_capacity_kah": 254.0, "standard": "DNV-RP-B401 / ISO 15589-2"},
+    {"sku": "CP-AE-112", "family": "HYAL Al-Zn-In Offshore/Marine", "supply_role": "Manufacturer", "dimensions_mm": "1200 x (200+280) x 150", "unit_gross_weight_kg": 120.0, "nominal_unit_capacity_kah": 224.0, "standard": "DNV-RP-B401 / EN 12496"},
+    {"sku": "CP-AS-80", "family": "HYAL Al-Zn-In Offshore/Marine", "supply_role": "Manufacturer", "dimensions_mm": "850 x (180+220) x 180", "unit_gross_weight_kg": 84.5, "nominal_unit_capacity_kah": 160.0, "standard": "DNV-RP-B401 / EN 12496"},
+    {"sku": "CP-AS-43", "family": "HYAL Al-Zn-In Offshore/Marine", "supply_role": "Manufacturer", "dimensions_mm": "1000 x (115+135) x 130", "unit_gross_weight_kg": 45.0, "nominal_unit_capacity_kah": 85.2, "standard": "DNV-RP-B401 / EN 12496"},
+    {"sku": "CP-AB-190", "family": "HYAL Al-Zn-In Offshore/Marine", "supply_role": "Manufacturer", "dimensions_mm": "OD 569 x W 500 x T 76 (Gap 80)", "unit_gross_weight_kg": 200.5, "nominal_unit_capacity_kah": 381.0, "standard": "DNV-RP-B401 / ISO 15589-2"},
+    {"sku": "AL33-011", "family": "HYAL Al-Zn-In Offshore/Marine", "supply_role": "Manufacturer", "dimensions_mm": "8-in (219.1 mm Pipe OD) Half-Shell Bracelet", "unit_gross_weight_kg": 37.5, "nominal_unit_capacity_kah": 66.0, "standard": "DNV-RP-B401 / ISO 15589-2"},
+    {"sku": "CP-AF-21", "family": "HYAL Al-Zn-In Offshore/Marine", "supply_role": "Manufacturer", "dimensions_mm": "500 x (115+135) x 130", "unit_gross_weight_kg": 23.0, "nominal_unit_capacity_kah": 41.0, "standard": "DNV-RP-B401 / ISO 9351"},
+    {"sku": "CP-AH-15", "family": "HYAL Al-Zn-In Offshore/Marine", "supply_role": "Manufacturer", "dimensions_mm": "800 x 140 x 60", "unit_gross_weight_kg": 17.0, "nominal_unit_capacity_kah": 30.8, "standard": "DNV-RP-B401 / ISO 9351"},
+    {"sku": "PKG-HP-9D3", "family": "ASTM B843 M1C/AZ63B Magnesium", "supply_role": "Manufacturer", "dimensions_mm": "Ingot 89 x 95 x 356; Bag 152 x 432", "unit_gross_weight_kg": 12.2, "nominal_unit_capacity_kah": 4.51, "standard": "ASTM B843 M1C / ISO 15589-1"},
+    {"sku": "PKG-HP-17D3", "family": "ASTM B843 M1C/AZ63B Magnesium", "supply_role": "Manufacturer", "dimensions_mm": "Ingot 89 x 95 x 654; Bag 191 x 864", "unit_gross_weight_kg": 20.4, "nominal_unit_capacity_kah": 8.47, "standard": "ASTM B843 M1C / ISO 15589-1"},
+    {"sku": "PKG-HP-20D2", "family": "ASTM B843 M1C/AZ63B Magnesium", "supply_role": "Manufacturer", "dimensions_mm": "Ingot 70 x 76 x 1518; Bag 127 x 1676", "unit_gross_weight_kg": 23.5, "nominal_unit_capacity_kah": 10.01, "standard": "ASTM B843 M1C / ISO 15589-1"},
+    {"sku": "PKG-HP-32D5", "family": "ASTM B843 M1C/AZ63B Magnesium", "supply_role": "Manufacturer", "dimensions_mm": "Ingot 140 x 127 x 521; Bag 203 x 711", "unit_gross_weight_kg": 33.6, "nominal_unit_capacity_kah": 15.95, "standard": "ASTM B843 M1C / ISO 15589-1"},
+    {"sku": "PKG-HP-48D5", "family": "ASTM B843 M1C/AZ63B Magnesium", "supply_role": "Manufacturer", "dimensions_mm": "Ingot 140 x 146 x 787; Bag 203 x 965", "unit_gross_weight_kg": 45.0, "nominal_unit_capacity_kah": 23.98, "standard": "ASTM B843 M1C / ISO 15589-1"},
+    {"sku": "MG-17D3", "family": "ASTM B843 M1C/AZ63B Magnesium", "supply_role": "Manufacturer", "dimensions_mm": "89 x 95 x 635 (HP) / 605 (AZ63B)", "unit_gross_weight_kg": 7.7, "nominal_unit_capacity_kah": 8.47, "standard": "ASTM B843 / EN 12438"},
+    {"sku": "MG-32D5", "family": "ASTM B843 M1C/AZ63B Magnesium", "supply_role": "Manufacturer", "dimensions_mm": "140 x 146 x 495 (HP) / 470 (AZ63B)", "unit_gross_weight_kg": 14.5, "nominal_unit_capacity_kah": 15.95, "standard": "ASTM B843 / EN 12438"},
+    {"sku": "WH-NA-S084S", "family": "ASTM B843 M1C/AZ63B Magnesium", "supply_role": "Manufacturer", "dimensions_mm": "Dia 21.3 x 1118 (3/4-14 NPT)", "unit_gross_weight_kg": 1.15, "nominal_unit_capacity_kah": 1.04, "standard": "ASTM B843 / EN 12438"},
+    {"sku": "ZHS-42", "family": "ASTM B418 / MIL-DTL-18001L / IMPA 67 Cast Zinc", "supply_role": "Manufacturer", "dimensions_mm": "152 x 305 x 64", "unit_gross_weight_kg": 19.72, "nominal_unit_capacity_kah": 14.51, "standard": "ASTM B418 / MIL-DTL-18001L"},
+    {"sku": "ZHC-42", "family": "ASTM B418 / MIL-DTL-18001L / IMPA 67 Cast Zinc", "supply_role": "Manufacturer", "dimensions_mm": "152 x 305 x 64", "unit_gross_weight_kg": 18.76, "nominal_unit_capacity_kah": 13.81, "standard": "ASTM B418 / MIL-DTL-18001L"},
+    {"sku": "ZN23-001", "family": "ASTM B418 / MIL-DTL-18001L / IMPA 67 Cast Zinc", "supply_role": "Manufacturer", "dimensions_mm": "Streamlined Ballast/Hull Block", "unit_gross_weight_kg": 11.4, "nominal_unit_capacity_kah": 8.19, "standard": "ASTM B418 / DNV-RP-B401"},
+    {"sku": "ZHS-23", "family": "ASTM B418 / MIL-DTL-18001L / IMPA 67 Cast Zinc", "supply_role": "Manufacturer", "dimensions_mm": "152 x 305 x 32", "unit_gross_weight_kg": 10.28, "nominal_unit_capacity_kah": 7.57, "standard": "ASTM B418 / MIL-DTL-18001L"},
+    {"sku": "ZEP Style B (Ø229)", "family": "ASTM B418 / MIL-DTL-18001L / IMPA 67 Cast Zinc", "supply_role": "Manufacturer", "dimensions_mm": "Dia 229 x 25", "unit_gross_weight_kg": 7.74, "nominal_unit_capacity_kah": 5.69, "standard": "ASTM B418 / MIL-DTL-18001L"},
+    {"sku": "ZR-01", "family": "ASTM B418 Type II Diamond Zinc Ribbon", "supply_role": "Manufacturer", "dimensions_mm": "25.40 x 31.75 (per m; 30.5 m coil)", "unit_gross_weight_kg": 3.57, "nominal_unit_capacity_kah": 2.64, "standard": "ASTM B418 Type II / ISO 18086"},
+    {"sku": "ZR-02", "family": "ASTM B418 Type II Diamond Zinc Ribbon", "supply_role": "Manufacturer", "dimensions_mm": "15.88 x 22.22 (per m; 61.0 m coil)", "unit_gross_weight_kg": 1.78, "nominal_unit_capacity_kah": 1.32, "standard": "ASTM B418 Type II / ISO 18086"},
+    {"sku": "ZR-03", "family": "ASTM B418 Type II Diamond Zinc Ribbon", "supply_role": "Manufacturer", "dimensions_mm": "12.70 x 14.28 (per m; 152.4 m coil)", "unit_gross_weight_kg": 0.89, "nominal_unit_capacity_kah": 0.66, "standard": "ASTM B418 Type II / ISO 18086"},
+    {"sku": "ZR-04", "family": "ASTM B418 Type II Diamond Zinc Ribbon", "supply_role": "Manufacturer", "dimensions_mm": "8.73 x 10.32 (per m; 304.8 m coil)", "unit_gross_weight_kg": 0.37, "nominal_unit_capacity_kah": 0.28, "standard": "ASTM B418 Type II / ISO 18086"}
+  ]
+}
