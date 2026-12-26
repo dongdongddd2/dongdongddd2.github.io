@@ -1,0 +1,7 @@
+# Calculateur de Protection Cathodique — Français (EN 12496 / ISO 15589 / DNV-RP-B401 / ASTM B843)
+> Dimensionnement des anodes en aluminium HYAL, anodes magnésium, ruban de zinc ASTM B418 et anodes linéaires/rubans titane MMO.
+
+- Calculateur : https://dongdongddd2.github.io/calculateur-protection-cathodique/
+- Portail Français CathPro : https://www.cathprocp.com/fr/
+- Devis Direct : WhatsApp +86 159 7878 1890 | sales@cathprocp.com
+- Périmètre DNV : TAS0000505 couvre uniquement le matériau d'alliage HYAL Al-Zn-In (covers HYAL alloy material only).

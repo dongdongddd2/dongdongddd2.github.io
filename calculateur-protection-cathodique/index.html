@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Calculateur de Protection Cathodique : Anodes Aluminium, Magnésium, Ruban de Zinc &amp; Titane MMO</title>
+  <meta name="description" content="Calculateur d'ingénierie de protection cathodique conforme aux normes EN 12496, ISO 15589, DNV-RP-B401 et ASTM B843. Dimensionnez vos anodes sacrificielles en aluminium HYAL, anodes magnésium, ruban de zinc et anodes linéaires titane MMO.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/calculateur-protection-cathodique/">
+  <meta property="og:title" content="Calculateur de Protection Cathodique &amp; Comparatif Anode Aluminium vs Magnésium vs Zinc">
+  <meta property="og:description" content="Dimensionnement Faraday &amp; résistance Dwight, comparateur d'alliages (Al-Zn-In vs Mg M1C/AZ63B vs Zn ASTM B418 vs Titane MMO) et nomenclature MTO directe fonderie.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Calculateur de Protection Cathodique — Anodes Aluminium, Magnésium, Ruban de Zinc & MMO",
+        "inLanguage": "fr",
+        "applicationCategory": "EngineeringApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Jiaozuo Huayu Magnesium Co., Ltd. (CathPro)",
+          "url": "https://www.cathprocp.com/fr/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "inLanguage": "fr",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Anode aluminium vs magnésium vs zinc : quel alliage choisir en protection cathodique ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Selon EN 12496 et ISO 15589 : en eau de mer et sédiments marins (plateformes offshore, quais portuaires, coques et ballasts IMO IHM sans cadmium), l'anode en aluminium Al-Zn-In (2 000 Ah/kg, -1,05 V vs Ag/AgCl) offre près de 2,5 fois la capacité massique du zinc (780 Ah/kg). Le magnésium (ASTM B843 M1C -1,72 V ou AZ63B -1,52 V vs Cu/CuSO4) est réservé aux canalisations enterrées et eaux douces (interdit en eau de mer ouverte en raison de la fragilisation par l'hydrogène)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quelle est la portée du certificat DNV TAS0000505 ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Le certificat d'approbation de type DNV TAS0000505 (valide du 2025-09-19 au 2030-09-18) couvre uniquement le matériau d'alliage d'anode sacrificielle en aluminium HYAL Al-Zn-In (covers HYAL alloy material only) ; la géométrie finale des anodes moulées et leur installation sont évaluées séparément."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quand utiliser un ruban de zinc ASTM B418 Type II ou une anode linéaire titane MMO ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Le ruban de zinc haute pureté ASTM B418 Type II est utilisé pour l'atténuation des courants alternatifs induits (lignes THT parallèles aux gazoducs, EN 15280 / ISO 18086) et la mise à la terre. L'anode ruban ou linéaire flexible en titane revêtu MMO à courant imposé protège les fonds de bacs de stockage API RP 651 et les ouvrages en béton armé (ISO 12696)."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --navy: #0f172a;
+      --slate: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #0369a1;
+      --wa: #15803d;
+      --wa-hover: #166534;
+      --target-size: 44px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 48px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      line-height: 1.55;
+      overflow-wrap: break-word;
+    }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; line-height: 1.25; }
+    p, li { text-wrap: pretty; }
+    .num { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    header.topbar { background: var(--navy); color: #f8fafc; padding: 1.25rem 1rem; border-bottom: 3px solid var(--accent); }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 0 1rem; }
+    .brand-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+    .badge {
+      display: inline-block;
+      font-size: 0.77rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      background: #1e293b;
+      color: #7dd3fc;
+      border: 1px solid #334155;
+      border-radius: 4px;
+    }
+    .top-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .top-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.84rem;
+      padding: 0.35rem 0.65rem;
+      border: 1px solid #334155;
+      border-radius: 4px;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .top-links a:hover { background: #1e293b; color: #fff; }
+    header h1 { font-size: clamp(1.32rem, 2.5vw, 1.9rem); margin-bottom: 0.4rem; color: #fff; }
+    header p.sub { margin: 0; color: #cbd5e1; font-size: 0.94rem; max-width: 930px; }
+
+    main { padding: 1.5rem 0 3rem; }
+    .grid-main { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 960px) { .grid-main { grid-template-columns: 435px 1fr; align-items: start; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1.25rem; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); }
+    fieldset { border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.95rem; margin: 0 0 0.95rem 0; min-inline-size: 0; }
+    legend { font-weight: 700; font-size: 0.89rem; color: var(--slate); padding: 0 0.35rem; }
+    .field { display: flex; flex-direction: column; gap: 0.26rem; margin-bottom: 0.82rem; }
+    .field:last-child { margin-bottom: 0; }
+    label { font-size: 0.86rem; font-weight: 600; color: var(--slate); }
+    .hint { font-size: 0.76rem; color: var(--muted); }
+    input[type="number"], select {
+      font: inherit;
+      font-size: max(1rem, 16px);
+      padding: 0.52rem 0.68rem;
+      min-height: var(--target-size);
+      border: 1px solid #64748b;
+      border-radius: 4px;
+      background: #fff;
+      color: var(--navy);
+      width: 100%;
+    }
+    input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .btn-primary {
+      width: 100%;
+      min-height: 48px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0.75rem 1rem;
+    }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 0.75rem; margin-bottom: 1.15rem; }
+    .kpi { background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 4px; padding: 0.75rem; }
+    .kpi.gov { border-left-color: var(--wa); background: #f0fdf4; }
+    .kpi-lbl { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 1.28rem; font-weight: 800; color: var(--navy); margin-top: 0.15rem; }
+    .kpi-sub { font-size: 0.75rem; color: var(--muted); margin-top: 0.15rem; }
+
+    .cta-panel { background: #f0fdf4; border: 2px solid #16a34a; border-radius: 6px; padding: 1.1rem; margin: 1.15rem 0; }
+    .cta-panel h3 { font-size: 1.04rem; color: #14532d; margin-bottom: 0.35rem; }
+    .cta-panel p { margin: 0 0 0.8rem 0; font-size: 0.87rem; color: #166534; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+    .btn-wa, .btn-link, .btn-sec {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.65rem 1rem;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.89rem;
+      text-decoration: none;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn-wa { background: var(--wa); color: #fff; border: none; flex: 1 1 255px; }
+    .btn-wa:hover { background: var(--wa-hover); }
+    .btn-link { background: var(--navy); color: #fff; border: 1px solid var(--navy); flex: 1 1 205px; }
+    .btn-sec { background: #fff; color: var(--navy); border: 1px solid var(--border); flex: 1 1 155px; }
+
+    .comp-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 6px; padding: 1rem; margin-top: 1.15rem; }
+    .table-wrapper { overflow-x: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--border); border-radius: 6px; margin-top: 0.75rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 0.58rem 0.7rem; border-bottom: 1px solid #e2e8f0; text-align: left; }
+    thead th { background: var(--slate); color: #fff; font-weight: 700; }
+    tbody tr:nth-child(even) { background: #f8fafc; }
+    @container (width < 620px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { border-bottom: 2px solid var(--border); padding: 0.45rem 0; }
+      td { border: none; padding: 0.25rem 0.7rem; }
+      td::before { content: attr(data-label) ": "; font-weight: 700; color: var(--slate); }
+    }
+    .notice-box { background: #fef9c3; border-left: 4px solid #eab308; padding: 0.75rem 0.95rem; font-size: 0.83rem; color: #713f12; border-radius: 4px; margin-top: 1rem; }
+    footer { background: var(--navy); color: #cbd5e1; padding: 2rem 1rem; font-size: 0.84rem; }
+    footer a { color: #7dd3fc; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand-row">
+        <span class="badge">EN 12496 · ISO 15589-1 &amp; -2 · DNV-RP-B401 · ASTM B843 · API RP 651</span>
+        <nav class="top-links" aria-label="Catalogue officiel en français">
+          <a href="https://www.cathprocp.com/fr/" target="_blank" rel="noopener">CathPro France / Afrique</a>
+          <a href="https://www.cathprocp.com/fr/anodes-aluminium.html" target="_blank" rel="noopener">Anodes en Aluminium</a>
+          <a href="https://www.cathprocp.com/fr/anodes-magnesium.html" target="_blank" rel="noopener">Anodes Magnésium</a>
+          <a href="https://www.cathprocp.com/fr/ruban-de-zinc.html" target="_blank" rel="noopener">Ruban de Zinc</a>
+          <a href="https://www.cathprocp.com/fr/anodes-mmo-courant-impose.html" target="_blank" rel="noopener">Anodes Titane MMO</a>
+        </nav>
+      </div>
+      <h1>Calculateur de Protection Cathodique : Anodes Aluminium, Magnésium, Ruban de Zinc &amp; Titane MMO</h1>
+      <p class="sub">Outil de dimensionnement conforme EN 12496, DNV-RP-B401 et ISO 15589 pour ouvrages maritimes, rideaux de palplanches, navires, canalisations enterrées et bacs de stockage : bilan de charge Faraday, résistance H.B. Dwight et nomenclature MTO directe fonderie.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="grid-main">
+      <section class="card" aria-labelledby="fr-form-h">
+        <h2 id="fr-form-h" style="font-size:1.13rem;margin-bottom:0.8rem;">1. Ouvrage à Protéger &amp; Milieu Électrolytique</h2>
+        <form id="frForm" action="#frResults" method="GET">
+          <fieldset>
+            <legend>Application &amp; Système Anodique</legend>
+            <div class="field">
+              <label for="frApp">Domaine d'Ingénierie</label>
+              <select id="frApp">
+                <option value="offshore_al" selected>Ouvrage Maritime / Palplanches / Offshore — Anode en Aluminium HYAL (DNV-RP-B401)</option>
+                <option value="pipeline_mg">Canalisation Enterrée Gaz / Eau — Anode Magnésium Pré-emballée (ASTM B843)</option>
+                <option value="ship_al_zn">Coque de Navire &amp; Ballast — Aluminium sans Cadmium / Zinc (IMPA 67 / EN 12496)</option>
+                <option value="ac_zinc">Atténuation Courants Induits THT — Ruban de Zinc (ASTM B418 Type II)</option>
+                <option value="tank_mmo">Fond de Bac de Stockage &amp; Béton — Ruban / Anode Linéaire Titane MMO (API 651)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="frArea">Surface Mouillée d'Acier à Protéger (m²)</label>
+              <input type="number" id="frArea" value="5200" min="5" max="500000" step="10" required>
+            </div>
+            <div class="field">
+              <label for="frBreak">Facteur Moyen de Dégradation du Revêtement (%)</label>
+              <input type="number" id="frBreak" value="16" min="0.1" max="100" step="0.5" required>
+              <span class="hint">Ouvrage marin peint : 12–25 % · Pipeline 3LPE : 1–4 % · Fond de bac nu : 100 %.</span>
+            </div>
+            <div class="field">
+              <label for="frCd">Densité de Courant sur Acier Nu (mA/m²)</label>
+              <input type="number" id="frCd" value="75" min="2" max="250" step="1" required>
+              <span class="hint">Eau de mer : 70–100 mA/m² · Sol aéré : 10–20 mA/m² · Sable fond de bac : 15 mA/m².</span>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Résistivité, Durée de Vie &amp; Modèle CathPro</legend>
+            <div class="field">
+              <label for="frRho">Résistivité de l'Eau ou du Sol (Ω·cm)</label>
+              <input type="number" id="frRho" value="25" min="15" max="100000" step="5" required>
+              <span class="hint">Eau de mer : ~25 Ω·cm · Estuaire saumâtre : 150–600 Ω·cm · Sol : 1 000–15 000 Ω·cm.</span>
+            </div>
+            <div class="field">
+              <label for="frYears">Durée de Vie de Calcul (Années)</label>
+              <input type="number" id="frYears" value="25" min="1" max="50" step="1" required>
+            </div>
+            <div class="field">
+              <label for="frSku">Référence Standard CathPro</label>
+              <select id="frSku"></select>
+            </div>
+          </fieldset>
+          <button type="submit" class="btn-primary">Calculer le Bilan Anodique &amp; Quantitatif MTO</button>
+        </form>
+      </section>
+
+      <section class="card" id="frResults" aria-live="polite">
+        <h2 style="font-size:1.17rem;margin-bottom:0.85rem;">2. Résultats de Dimensionnement &amp; Bordereau MTO</h2>
+
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl">Quantité Dimensionnante</div>
+            <div class="kpi-val num" id="frOutQty">42 unités</div>
+            <div class="kpi-sub" id="frOutRule">Critère Charge vs Courant Dwight</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Masse Brute Totale Expédition</div>
+            <div class="kpi-val num" id="frOutGross">8 505,0 kg</div>
+            <div class="kpi-sub num" id="frOutCrates">6 Caisses Contreplaqué (≤1 500 kg)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Courant Moyen &amp; Charge</div>
+            <div class="kpi-val num" id="frOutAmps">62,40 A</div>
+            <div class="kpi-sub num" id="frOutKah">13 665,6 kAh sur 25 ans</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Résistance &amp; Débit Unitaire</div>
+            <div class="kpi-val num" id="frOutRes">0,068 Ω</div>
+            <div class="kpi-sub num" id="frOutUnitI">3,68 A / anode</div>
+          </div>
+        </div>
+
+        <div class="cta-panel">
+          <h3>3. Demander un Chiffrage Direct Fonderie (CathPro — Fabricant depuis 2001)</h3>
+          <p id="frSummary">Bordereau MTO : CP-AS-183 (Anode en Aluminium HYAL Stand-Off) × 42 unités (8 505,0 kg masse brute totale) · DNV-RP-B401 / EN 12496.</p>
+          <div class="cta-row">
+            <a id="frWaBtn" class="btn-wa" href="https://wa.me/8615978781890?text=Bonjour%20CathPro" target="_blank" rel="noopener">
+              Devis Direct WhatsApp (+86 159 7878 1890)
+            </a>
+            <a id="frPageBtn" class="btn-link" href="https://www.cathprocp.com/fr/anodes-aluminium.html" target="_blank" rel="noopener">
+              Fiche Technique Officielle en Français
+            </a>
+            <a id="frMtoBtn" class="btn-sec" href="https://www.cathprocp.com/fr/materiel-protection-cathodique-mto.html" target="_blank" rel="noopener">
+              Packages Complets MTO
+            </a>
+            <button type="button" id="frCsvBtn" class="btn-sec">Exporter CSV MTO</button>
+          </div>
+        </div>
+
+        <div class="comp-box">
+          <h3 style="font-size:1.02rem;margin-bottom:0.45rem;">4. Aide au Choix Rapide : Anode Aluminium vs Magnésium vs Zinc vs Titane MMO</h3>
+          <ul style="margin:0;padding-left:1.15rem;font-size:0.85rem;color:#1e293b;">
+            <li style="margin-bottom:0.35rem;"><strong>Anode en Aluminium HYAL (Al-Zn-In, 2 000 Ah/kg en eau de mer / 1 500 Ah/kg en vase, -1,05 V vs Ag/AgCl) :</strong> Solution optimale pour quais portuaires, palplanches, fondations éoliennes offshore, bracelets sous-marins et coques/ballasts sans cadmium (IMO IHM). Allège la masse anodique d'environ 60 % par rapport au zinc.</li>
+            <li style="margin-bottom:0.35rem;"><strong>Anode Magnésium ASTM B843 (M1C -1,72 V ou AZ63B -1,52 V vs Cu/CuSO4, 1 100 Ah/kg) :</strong> Dédiée aux canalisations enterrées (gazoducs, aqueducs) et ballons d'eau douce avec backfill gypse-bentonite 75/20/5. Déconseillée en eau de mer ouverte (risque de décollement cathodique et fragilisation hydrogène).</li>
+            <li style="margin-bottom:0.35rem;"><strong>Anode Zinc Coulé &amp; Ruban de Zinc ASTM B418 Type I / Type II (780 / 740 Ah/kg) :</strong> Coques marines traditionnelles (IMPA Ch.67) et ruban losange continu à âme acier pour drainage des courants alternatifs induits le long des couloirs haute tension.</li>
+            <li><strong>Anode Titane MMO Courant Imposé (Ruban 6,35×0,635 mm, Anode Linéaire 52–328 mA/m, Tubes MMO) :</strong> Fonds de réservoirs API RP 651, ouvrages en béton armé (ISO 12696) et déversoirs profonds (CathPro agit en qualité de <em>Supplier / Fournisseur de package documenté</em> pour les équipements ICCP et le monitoring).</li>
+          </ul>
+        </div>
+
+        <h3 style="font-size:1.04rem;margin-top:1.3rem;margin-bottom:0.4rem;">5. Spécifications de Référence CathPro (Base Masse Brute Unitaire Assemblée)</h3>
+        <div class="table-wrapper" tabindex="0" role="region" aria-label="Tableau des spécifications d'anodes CathPro en français">
+          <table>
+            <thead>
+              <tr>
+                <th>Référence SKU</th>
+                <th>Désignation &amp; Norme</th>
+                <th>Dimensions Nominales (mm)</th>
+                <th>Masse Brute (kg)</th>
+                <th>Capacité / Débit</th>
+              </tr>
+            </thead>
+            <tbody id="frTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="notice-box">
+          <strong>Périmètre du Certificat DNV &amp; Conformité Logistique :</strong> Le Certificat d'Approbation de Type DNV <code>TAS0000505</code> (valide du 2025-09-19 au 2030-09-18, <a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">vérifier sur DNV Approval Finder</a>) couvre <strong>uniquement le matériau d'alliage d'anode sacrificielle HYAL Al-Zn-In</strong> (covers HYAL alloy material only) ; la géométrie finale des pièces moulées et leur installation sur ouvrage sont évaluées séparément. Les électrodes de référence <code>Cu/CuSO4</code> sont expédiées à sec (cellule scellée à hydrater sur site). Les expéditions d'anodes en magnésium vers les États-Unis s'effectuent exclusivement en <code>FOB Qingdao</code> ou <code>EXW Jiaozuo</code>.
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>CathPro</strong> — Marque Internationale d'Exportation de <strong>Jiaozuo Huayu Magnesium Co., Ltd.</strong> (Fondée en 2001 · Jiaozuo, Henan, Chine).</p>
+      <p>Bureau d'Études &amp; Chiffrage Export (Europe, Maghreb, Afrique de l'Ouest) : <a href="https://wa.me/8615978781890?text=Bonjour%20CathPro%2C%20merci%20de%20chiffrer%20notre%20bordereau%20MTO%20de%20protection%20cathodique.">WhatsApp +86 159 7878 1890</a> · Courriel : <a href="mailto:sales@cathprocp.com">sales@cathprocp.com</a> · Portail Officiel : <a href="https://www.cathprocp.com/fr/">https://www.cathprocp.com/fr/</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const FR_SKUS = [
+      { sku: "CP-AS-311", group: "offshore_al", name: "Anode en Aluminium HYAL Stand-Off Offshore Lourde (DNV-RP-B401)", dims: "2300 × (220+240) × 230", grossKg: 336.5, kah: 622.0, lenM: 2.30, diaM: 0.29, dE: 0.25, u: 0.90, unit: "unités", url: "https://www.cathprocp.com/fr/anodes-aluminium.html" },
+      { sku: "CP-AS-183", group: "offshore_al", name: "Anode en Aluminium HYAL Stand-Off Quai & Jacket (DNV-RP-B401)", dims: "1600 × (200+210) × 220", grossKg: 202.5, kah: 365.2, lenM: 1.60, diaM: 0.264, dE: 0.25, u: 0.90, unit: "unités", url: "https://www.cathprocp.com/fr/anodes-aluminium.html" },
+      { sku: "CP-AF-21", group: "offshore_al", name: "Anode Aluminium Affleurante Palplanche & Ballast (EN 12496)", dims: "500 × (115+135) × 130", grossKg: 23.0, kah: 41.0, lenM: 0.50, diaM: 0.16, dE: 0.25, u: 0.85, unit: "unités", url: "https://www.cathprocp.com/fr/anodes-aluminium.html" },
+      { sku: "HP-32D5-PKG", group: "pipeline_mg", name: "Anode Magnésium M1C Haut Potentiel Pré-emballée 32 lb (ASTM B843)", dims: "Sac Backfill 75/20/5 Ø203 × 914", grossKg: 31.8, kah: 15.97, lenM: 0.914, diaM: 0.203, dE: 0.87, u: 0.85, unit: "unités", url: "https://www.cathprocp.com/fr/anodes-magnesium.html" },
+      { sku: "HP-17D3-PKG", group: "pipeline_mg", name: "Anode Magnésium M1C Haut Potentiel Pré-emballée 17 lb (ASTM B843)", dims: "Sac Backfill 75/20/5 Ø160 × 710", grossKg: 19.5, kah: 8.48, lenM: 0.71, diaM: 0.16, dE: 0.87, u: 0.85, unit: "unités", url: "https://www.cathprocp.com/fr/anodes-magnesium.html" },
+      { sku: "CP-AH-15", group: "ship_al_zn", name: "Anode Coque Aluminium HYAL Sans Cadmium (IMPA 673601)", dims: "800 × 140 × 60", grossKg: 17.0, kah: 30.8, lenM: 0.80, diaM: 0.12, dE: 0.25, u: 0.85, unit: "unités", url: "https://www.cathprocp.com/fr/anodes-aluminium.html" },
+      { sku: "ZHS-42", group: "ship_al_zn", name: "Anode Zinc Coque Marine à Souder (ASTM B418 Type I / MIL)", dims: "305 × 152 × 64", grossKg: 19.72, kah: 14.51, lenM: 0.305, diaM: 0.13, dE: 0.23, u: 0.85, unit: "unités", url: "https://www.cathprocp.com/fr/materiel-protection-cathodique-mto.html" },
+      { sku: "ZR-PLS-II", group: "ac_zinc", name: "Ruban de Zinc Losange Plus Bobine 152 m (ASTM B418 Type II)", dims: "15,88 × 22,23 mm (Bobine 152 m)", grossKg: 271.3, kah: 190.0, lenM: 152.0, diaM: 0.019, dE: 0.25, u: 0.85, unit: "bobines", url: "https://www.cathprocp.com/fr/ruban-de-zinc.html" },
+      { sku: "MMO-RIB-6.35", group: "tank_mmo", name: "Ruban Titane Revêtu MMO Bobine 152 m (API 651 / ISO 12696 — Supplier)", dims: "6,35 × 0,635 mm (Bobine 152 m, 4,25 A/bobine)", grossKg: 3.4, kah: 1860.0, lenM: 152.0, diaM: 0.0045, dE: 6.0, u: 1.0, unit: "bobines (152 m)", url: "https://www.cathprocp.com/fr/anodes-mmo-courant-impose.html" },
+      { sku: "LIN-MMO-52", group: "tank_mmo", name: "Anode Linéaire Flexible Titane MMO 52 mA/m Tronçon 100 m (Supplier)", dims: "Gaine Coke Pré-conditionnée (100 m, 5,2 A)", grossKg: 165.0, kah: 1138.0, lenM: 100.0, diaM: 0.038, dE: 6.0, u: 1.0, unit: "tourets (100 m)", url: "https://www.cathprocp.com/fr/anodes-mmo-courant-impose.html" }
+    ];
+
+    const appEl = document.getElementById("frApp");
+    const skuEl = document.getElementById("frSku");
+    const tb = document.getElementById("frTableBody");
+
+    tb.innerHTML = FR_SKUS.map(s => `
+      <tr>
+        <td data-label="Référence SKU"><code class="num" style="font-weight:700">${s.sku}</code></td>
+        <td data-label="Désignation">${s.name}</td>
+        <td data-label="Dimensions" class="num">${s.dims}</td>
+        <td data-label="Masse Brute (kg)" class="num"><strong>${s.grossKg.toFixed(1)}</strong></td>
+        <td data-label="Capacité" class="num">${s.kah.toFixed(1)} kAh</td>
+      </tr>
+    `).join("");
+
+    function populateFrSkus() {
+      const list = FR_SKUS.filter(s => s.group === appEl.value);
+      skuEl.innerHTML = "";
+      list.forEach((s, idx) => {
+        const o = document.createElement("option");
+        o.value = s.sku;
+        o.textContent = `${s.sku} — ${s.grossKg} kg brut · ${s.dims}`;
+        if (idx === 1 && appEl.value === "offshore_al") o.selected = true;
+        skuEl.appendChild(o);
+      });
+    }
+
+    let lastFr = {};
+
+    function calcFr() {
+      const area = Math.max(1, parseFloat(document.getElementById("frArea").value) || 5200);
+      const fb = Math.max(0.05, parseFloat(document.getElementById("frBreak").value) || 16) / 100.0;
+      const cd = Math.max(1, parseFloat(document.getElementById("frCd").value) || 75);
+      const rhoCm = Math.max(10, parseFloat(document.getElementById("frRho").value) || 25);
+      const yr = Math.max(1, parseFloat(document.getElementById("frYears").value) || 25);
+      const item = FR_SKUS.find(s => s.sku === skuEl.value) || FR_SKUS[1];
+
+      const iMean = area * fb * (cd / 1000.0);
+      const qKah = (iMean * yr * 8760.0) / 1000.0;
+      const rhoM = rhoCm / 100.0;
+      const rDwight = (rhoM / (2 * Math.PI * item.lenM)) * (Math.log((8 * item.lenM) / item.diaM) - 1.0);
+      const iUnit = item.group === "tank_mmo" ? (item.sku === "MMO-RIB-6.35" ? 4.25 : 5.20) : (item.dE / Math.max(0.005, rDwight));
+
+      const nCap = Math.max(1, Math.ceil(qKah / (item.u * item.kah)));
+      const nCur = Math.max(1, Math.ceil(iMean / iUnit));
+      const nGov = Math.max(nCap, nCur);
+      const totGross = nGov * item.grossKg;
+      const crates = Math.max(1, Math.ceil(totGross / 1500.0));
+
+      document.getElementById("frOutQty").textContent = `${nGov.toLocaleString("fr-FR")} ${item.unit}`;
+      document.getElementById("frOutRule").textContent = nCur > nCap ? `Critère Débit Courant (${nCur} > ${nCap})` : `Critère Charge Faraday (${nCap} ≥ ${nCur})`;
+      document.getElementById("frOutGross").textContent = `${totGross.toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} kg`;
+      document.getElementById("frOutCrates").textContent = `${crates} Caisse${crates > 1 ? "s" : ""} Contreplaqué (≤1 500 kg)`;
+      document.getElementById("frOutAmps").textContent = `${iMean.toFixed(2)} A`;
+      document.getElementById("frOutKah").textContent = `${qKah.toFixed(1)} kAh sur ${yr} ans`;
+      document.getElementById("frOutRes").textContent = `${rDwight.toFixed(3)} Ω`;
+      document.getElementById("frOutUnitI").textContent = iUnit >= 1 ? `${iUnit.toFixed(2)} A / unité` : `${(iUnit * 1000).toFixed(1)} mA / unité`;
+
+      const sum = `Bordereau MTO : ${item.sku} (${item.name}) × ${nGov} ${item.unit} (${totGross.toFixed(1)} kg masse brute totale) · Surface ${area} m² · Durée ${yr} ans.`;
+      document.getElementById("frSummary").textContent = sum;
+
+      const waMsg = `Bonjour CathPro, merci de nous chiffrer ce bordereau MTO de protection cathodique : ${item.sku} x ${nGov} ${item.unit} (${totGross.toFixed(1)} kg masse brute totale) pour ${area} m2 (${yr} ans, FOB Qingdao / CIF).`;
+      document.getElementById("frWaBtn").href = `https://wa.me/8615978781890?text=${encodeURIComponent(waMsg)}`;
+      document.getElementById("frPageBtn").href = item.url;
+
+      lastFr = { item, area, yr, iMean, qKah, nGov, totGross, crates };
+    }
+
+    appEl.addEventListener("change", () => {
+      const presets = {
+        offshore_al: { area: 5200, fb: 16, cd: 75, rho: 25, yr: 25 },
+        pipeline_mg: { area: 11000, fb: 3.5, cd: 15, rho: 2200, yr: 20 },
+        ship_al_zn: { area: 6000, fb: 20, cd: 22, rho: 25, yr: 5 },
+        ac_zinc: { area: 7500, fb: 2.0, cd: 15, rho: 1800, yr: 25 },
+        tank_mmo: { area: 1385, fb: 100, cd: 15, rho: 4000, yr: 50 }
+      };
+      const p = presets[appEl.value];
+      if (p) {
+        document.getElementById("frArea").value = p.area;
+        document.getElementById("frBreak").value = p.fb;
+        document.getElementById("frCd").value = p.cd;
+        document.getElementById("frRho").value = p.rho;
+        document.getElementById("frYears").value = p.yr;
+      }
+      populateFrSkus();
+      calcFr();
+    });
+
+    document.getElementById("frForm").addEventListener("submit", e => { e.preventDefault(); calcFr(); });
+    document.querySelectorAll("input, select").forEach(el => {
+      el.addEventListener("input", calcFr);
+      el.addEventListener("change", calcFr);
+    });
+
+    document.getElementById("frCsvBtn").addEventListener("click", () => {
+      const c = lastFr;
+      const rows = [
+        ["Parametre", "Valeur", "Unite / Norme"],
+        ["Reference CathPro", c.item.sku, c.item.name],
+        ["Surface Protegee", c.area, "m2"],
+        ["Courant Moyen", c.iMean.toFixed(2), "A"],
+        ["Charge Totale", c.qKah.toFixed(1), "kAh"],
+        ["Quantite Dimensionnante", c.nGov, c.item.unit],
+        ["Masse Brute Totale", c.totGross.toFixed(1), "kg"],
+        ["Caisses Contreplaque", c.crates, "max 1500 kg brut/caisse"],
+        ["Contact Direct Fonderie", "+86 159 7878 1890", "https://www.cathprocp.com/fr/"]
+      ];
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+      a.download = `CathPro_MTO_Protection_Cathodique_${c.item.sku}.csv`;
+      a.click();
+    });
+
+    populateFrSkus();
+    calcFr();
+  </script>
+</body>
+</html>
