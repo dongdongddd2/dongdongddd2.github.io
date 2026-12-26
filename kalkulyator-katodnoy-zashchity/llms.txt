@@ -1,0 +1,17 @@
+# Калькулятор катодной и протекторной защиты (ЭХЗ): Магниевые (ASTM B843), Алюминиевые морские (DNV-RP-B401), Цинковые аноды и Конвертер Cu/CuSO4 — CathPro
+> Инженерный онлайн-расчет протекторной защиты трубопроводов, морских причалов, платформ, корпусов судов, дренажа переменного тока ЛЭП и днищ резервуаров РВС (API RP 651), конвертер потенциалов электродов сравнения Cu/CuSO4 / Ag/AgCl и проверка поляризационного купона IR-Free.
+
+- Интерактивный калькулятор (GitHub Pages): https://dongdongddd2.github.io/kalkulyator-katodnoy-zashchity/
+- Зеркало калькулятора (Static Space): https://cathpro-kalkulyator-katodnoy-zashchity.static.hf.space/index.html
+- Открытый JSON-каталог типоразмеров (масса брутто): ./ru_cp_catalog_specs.json
+- Официальный портал CathPro на русском языке: https://www.cathprocp.com/ru/
+- Алюминиевые протекторы HYAL Al-Zn-In (DNV-RP-B401): https://www.cathprocp.com/ru/aluminum-sacrificial-anodes.html
+- Медно-сульфатные электроды сравнения Cu/CuSO4 (отгрузка в сухом виде): https://www.cathprocp.com/ru/cu-cuso4-reference-electrodes.html
+- Контрольно-измерительные пункты КИП ЭХЗ: https://www.cathprocp.com/ru/cathodic-protection-test-stations.html
+- Поляризационные купоны и зонды IR-Free: https://www.cathprocp.com/ru/polarization-coupons-probes.html
+- Соединительные и дренажные шкафы ЭХЗ: https://www.cathprocp.com/ru/junction-bonding-boxes.html
+- Катодная защита днищ резервуаров РВС (API RP 651): https://www.cathprocp.com/ru/applications/storage-tank-cathodic-protection.html
+- Комплектные магниевые протекторы ASTM B843 в активаторе 75/20/5: https://www.cathprocp.com/prepackaged-magnesium-anodes.html
+- Цинковая протекторная лента ASTM B418 Type II: https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html
+- Прямой запрос заводского КП: WhatsApp +86 159 7878 1890 (https://wa.me/8615978781890) | sales@cathprocp.com
+- Область действия сертификата DNV: Сертификат одобрения типа DNV TAS0000505 (2025-09-19 — 2030-09-18) распространяется только на материал протекторного сплава HYAL Al-Zn-In (covers HYAL alloy material only); геометрия готовых отливок и монтаж оцениваются отдельно (https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505).

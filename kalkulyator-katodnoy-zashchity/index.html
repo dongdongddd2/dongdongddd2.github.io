@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Калькулятор катодной и протекторной защиты (ЭХЗ): Расчет магниевых (ASTM B843), алюминиевых морских (DNV-RP-B401) и цинковых анодов, пересчет электродов сравнения Cu/CuSO4 — CathPro</title>
+  <meta name="description" content="Инженерный калькулятор катодной защиты и расчет протекторной защиты трубопровода, РВС, причалов и судов: магниевые протекторы ASTM B843, алюминиевые протекторы Al-Zn-In DNV-RP-B401, цинковая протекторная лента ASTM B418, медно-сульфатный электрод сравнения Cu/CuSO4, КИП ЭХЗ и поляризационный купон IR-Free.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/kalkulyator-katodnoy-zashchity/">
+  <meta property="og:title" content="Калькулятор катодной и протекторной защиты (ЭХЗ): Магниевые, Алюминиевые, Цинковые аноды и Конвертер Cu/CuSO4 — CathPro">
+  <meta property="og:description" content="Расчет сопротивления растеканию Г.Б. Дуайта, электрохимической емкости Фарадея, массы брутто партии, пересчет потенциалов Cu/CuSO4 — Ag/AgCl и проверка поляризационного купона IR-Free.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://dongdongddd2.github.io/kalkulyator-katodnoy-zashchity/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Калькулятор катодной и протекторной защиты (ЭХЗ) CathPro",
+        "inLanguage": "ru",
+        "applicationCategory": "EngineeringApplication",
+        "operatingSystem": "All",
+        "url": "https://dongdongddd2.github.io/kalkulyator-katodnoy-zashchity/",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Jiaozuo Huayu Magnesium Co., Ltd. (CathPro)",
+          "url": "https://www.cathprocp.com/ru/"
+        }
+      },
+      {
+        "@type": "Dataset",
+        "name": "Каталог технических характеристик материалов катодной и протекторной защиты CathPro (база массы брутто)",
+        "inLanguage": "ru",
+        "description": "Спецификации комплектных магниевых протекторов ASTM B843, морских алюминиевых анодов HYAL Al-Zn-In DNV-RP-B401, судовых цинковых анодов IMPA 67, цинковой протекторной ленты ASTM B418 Type II, титановой ленты ММО API RP 651, электродов сравнения Cu/CuSO4, КИП ЭХЗ и поляризационных купонов.",
+        "distribution": {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://dongdongddd2.github.io/kalkulyator-katodnoy-zashchity/ru_cp_catalog_specs.json"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "inLanguage": "ru",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Как выполняется расчет протекторной защиты трубопровода по двум критериям (Фарадей и Г.Б. Дуайт)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Минимальное число протекторов по электрохимической емкости рассчитывается из суммарного заряда Q (кА·ч) за проектный срок службы с учетом коэффициента использования u. Одновременно по формуле Г.Б. Дуайта определяется сопротивление растеканию одиночного анода в грунте R_a (Ом) и его фактическая токоотдача I_a = ΔE / R_a. В проект принимается наибольшее из двух значений: N = max(N_заряд, N_ток)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Когда выбирать высокопотенциальные магниевые протекторы ASTM B843 M1C (-1,72 В), а когда стандартные AZ63B (-1,52 В)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "В грунтах с удельным сопротивлением от 1 500 до 10 000 Ом·см применяются высокопотенциальные магниевые протекторы ASTM B843 Grade M1C (-1,70..-1,75 В относительно Cu/CuSO4) в химическом активаторе 75% гипс / 20% бентонит / 5% сульфат натрия. В низкоомных влажных и засоленных грунтах (< 1 500 Ом·см) предпочтителен сплав AZ63B (-1,50..-1,55 В), предотвращающий перезащиту и катодное отслоение заводской изоляции."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "На что распространяется сертификат DNV TAS0000505 для морских алюминиевых протекторов HYAL Al-Zn-In?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Сертификат одобрения типа DNV TAS0000505 (действителен с 2025-09-19 по 2030-09-18) распространяется только на материал протекторного сплава HYAL Al-Zn-In (covers HYAL alloy material only); геометрия готовых отливок и монтаж оцениваются отдельно."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Как пересчитать потенциал -850 мВ по медно-сульфатному электроду сравнения Cu/CuSO4 в шкалу Ag/AgCl в морской воде и зачем нужен поляризационный купон?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "При 25 °C насыщенный медно-сульфатный электрод сравнения Cu/CuSO4 имеет потенциал +316 мВ относительно СВЭ, а морской хлорсеребряный электрод Ag/AgCl (соленость 3,5%) — около +250 мВ относительно СВЭ. Следовательно, -850 мВ vs Cu/CuSO4 соответствует -784 мВ vs Ag/AgCl (при этом для морских сооружений по DNV-RP-B401 требуется не положительнее -800 мВ vs Ag/AgCl). Поляризационный купон позволяет измерить мгновенный потенциал отключения IR-Free без омического падения напряжения в грунте и подтвердить критерий -850 мВ (или -950 мВ при наличии СРБ) по ISO 15589-1 и AMPP SP0169."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f4f7fa;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --navy: #0b1324;
+      --slate: #1e293b;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --border-strong: #64748b;
+      --accent: #026aa2;
+      --accent-soft: #e0f2fe;
+      --wa: #15803d;
+      --wa-hover: #166534;
+      --wa-bg: #f0fdf4;
+      --warn-bg: #fefce8;
+      --warn-border: #ca8a04;
+      --warn-text: #713f12;
+      --danger-bg: #fef2f2;
+      --danger-border: #dc2626;
+      --danger-text: #7f1d1d;
+      --target-size: 44px;
+    }
+    @media (pointer: coarse) {
+      :root { --target-size: 48px; }
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-wrap: break-word;
+    }
+    :where(a, code) {
+      overflow-wrap: anywhere;
+    }
+    h1, h2, h3, h4 {
+      text-wrap: balance;
+      margin-top: 0;
+      line-height: 1.25;
+      color: var(--navy);
+    }
+    p, li {
+      text-wrap: pretty;
+    }
+    .num {
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .wrap {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* Header */
+    header.topbar {
+      background: var(--navy);
+      color: #f8fafc;
+      padding: 1.25rem 0 1.4rem;
+      border-bottom: 3px solid var(--accent);
+    }
+    .brand-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+    .std-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 0.3rem 0.65rem;
+      background: #172542;
+      color: #7dd3fc;
+      border: 1px solid #2d4268;
+      border-radius: 4px;
+    }
+    nav.top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    nav.top-nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 0.35rem 0.65rem;
+      border: 1px solid #334155;
+      border-radius: 4px;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+    }
+    nav.top-nav a:hover {
+      background: #1e293b;
+      color: #ffffff;
+    }
+    header.topbar h1 {
+      color: #ffffff;
+      font-size: clamp(1.26rem, 2.35vw, 1.85rem);
+      margin-bottom: 0.5rem;
+    }
+    header.topbar p.lead {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.93rem;
+      max-width: 980px;
+    }
+
+    main {
+      padding: 1.4rem 0 3rem;
+    }
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.35rem;
+    }
+    @media (min-width: 980px) {
+      .workbench-grid {
+        grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+        align-items: start;
+      }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.2rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      min-inline-size: 0;
+    }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.18rem 0.5rem;
+      border-radius: 4px;
+      margin-bottom: 0.45rem;
+    }
+    .card h2 {
+      font-size: 1.14rem;
+      margin-bottom: 0.8rem;
+    }
+
+    /* Forms */
+    fieldset {
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 0.9rem;
+      margin: 0 0 0.9rem 0;
+      min-inline-size: 0;
+    }
+    legend {
+      font-weight: 700;
+      font-size: 0.87rem;
+      color: var(--slate);
+      padding: 0 0.35rem;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-bottom: 0.8rem;
+      min-inline-size: 0;
+    }
+    .field:last-child {
+      margin-bottom: 0;
+    }
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--slate);
+    }
+    .hint {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    input[type="number"],
+    select {
+      font: inherit;
+      font-size: max(1rem, 16px);
+      padding: 0.5rem 0.65rem;
+      min-height: var(--target-size);
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      background: #ffffff;
+      color: var(--text);
+      width: 100%;
+      max-width: 100%;
+    }
+    :where(input, select, button, a, summary):focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    details.geom-helper {
+      background: var(--surface-alt);
+      border: 1px dashed #94a3b8;
+      border-radius: 6px;
+      padding: 0.65rem 0.8rem;
+      margin-bottom: 0.85rem;
+    }
+    details.geom-helper summary {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--accent);
+      cursor: pointer;
+      padding: 0.2rem 0;
+    }
+    .geom-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+      margin-top: 0.65rem;
+    }
+    @media (min-width: 480px) {
+      .geom-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .btn-primary {
+      width: 100%;
+      min-height: 48px;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 5px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0.7rem 1rem;
+    }
+    .btn-primary:hover {
+      background: #035382;
+    }
+    .btn-mini {
+      min-height: 40px;
+      background: var(--slate);
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0.45rem 0.75rem;
+      width: 100%;
+    }
+
+    /* KPI Results */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+    }
+    .kpi {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 0.75rem 0.85rem;
+      min-inline-size: 0;
+    }
+    .kpi.gov {
+      border-left-color: var(--wa);
+      background: var(--wa-bg);
+    }
+    .kpi-lbl {
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .kpi-val {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 0.18rem;
+    }
+    .kpi-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 0.18rem;
+    }
+
+    .formula-strip {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.82rem;
+      color: var(--slate);
+      margin-bottom: 1.1rem;
+    }
+    .role-pill {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.16rem 0.5rem;
+      border-radius: 4px;
+    }
+    .role-foundry {
+      background: #dcfce7;
+      color: #14532d;
+      border: 1px solid #86efac;
+    }
+    .role-supplier {
+      background: #e0f2fe;
+      color: #0c4a6e;
+      border: 1px solid #7dd3fc;
+    }
+
+    /* CTA RFQ Panel */
+    .cta-panel {
+      background: var(--wa-bg);
+      border: 2px solid #16a34a;
+      border-radius: 8px;
+      padding: 1.05rem;
+      margin: 1.1rem 0;
+    }
+    .cta-panel h3 {
+      font-size: 1.03rem;
+      color: #14532d;
+      margin-bottom: 0.35rem;
+    }
+    .cta-summary {
+      margin: 0 0 0.8rem 0;
+      font-size: 0.87rem;
+      color: #166534;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .btn-wa,
+    .btn-navy,
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.6rem 0.95rem;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+      text-align: center;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+      overflow-wrap: break-word;
+    }
+    .btn-wa {
+      background: var(--wa);
+      color: #ffffff;
+      border: none;
+      flex: 1 1 240px;
+    }
+    .btn-wa:hover {
+      background: var(--wa-hover);
+    }
+    .btn-navy {
+      background: var(--navy);
+      color: #ffffff;
+      border: 1px solid var(--navy);
+      flex: 1 1 200px;
+    }
+    .btn-navy:hover {
+      background: #1e293b;
+    }
+    .btn-outline {
+      background: #ffffff;
+      color: var(--navy);
+      border: 1px solid var(--border-strong);
+      flex: 1 1 160px;
+    }
+    .btn-outline:hover {
+      background: #f1f5f9;
+    }
+
+    /* SVG Schematic */
+    .svg-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.75rem;
+      margin-top: 1rem;
+    }
+    .svg-box svg {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Full-width Modules below */
+    .module-block {
+      margin-top: 1.4rem;
+    }
+    .ref-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.1rem;
+    }
+    @media (min-width: 900px) {
+      .ref-grid {
+        grid-template-columns: minmax(0, 410px) minmax(0, 1fr);
+      }
+    }
+    .verdict-banner {
+      border-radius: 6px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.88rem;
+      border-left: 5px solid var(--wa);
+      background: var(--wa-bg);
+      color: #14532d;
+    }
+    .verdict-banner.warn {
+      border-left-color: var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+    .verdict-banner.danger {
+      border-left-color: var(--danger-border);
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    /* Responsive Tables via Container Queries */
+    .table-wrapper {
+      overflow-x: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #ffffff;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    th, td {
+      padding: 0.6rem 0.7rem;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      vertical-align: top;
+    }
+    thead th {
+      background: var(--slate);
+      color: #ffffff;
+      font-weight: 700;
+    }
+    tbody tr:nth-child(even) {
+      background: var(--surface-alt);
+    }
+    @container (width < 660px) {
+      table, thead, tbody, tr, th, td {
+        display: block;
+      }
+      thead {
+        display: none;
+      }
+      tr {
+        border-bottom: 2px solid var(--border);
+        padding: 0.5rem 0;
+      }
+      td {
+        border: none;
+        padding: 0.26rem 0.75rem;
+      }
+      td::before {
+        content: attr(data-label) ": ";
+        font-weight: 700;
+        color: var(--slate);
+      }
+    }
+
+    .ref-grid > * {
+      min-inline-size: 0;
+    }
+    /* Official Russian Links Grid */
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+    .link-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.35rem;
+      padding: 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface-alt);
+      text-decoration: none;
+      color: var(--text);
+      min-height: 48px;
+    }
+    .link-card:hover {
+      border-color: var(--accent);
+      background: #f0f9ff;
+    }
+    .link-card strong {
+      color: var(--accent);
+      font-size: 0.9rem;
+    }
+    .link-card span {
+      font-size: 0.79rem;
+      color: var(--muted);
+    }
+
+    .notice-box {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      padding: 0.85rem 1rem;
+      font-size: 0.83rem;
+      color: var(--warn-text);
+      border-radius: 5px;
+      margin-top: 1rem;
+    }
+    .scope-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+      margin-top: 0.8rem;
+    }
+    @media (min-width: 760px) {
+      .scope-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .scope-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.95rem;
+      background: var(--surface-alt);
+      font-size: 0.84rem;
+    }
+    .scope-card h3 {
+      font-size: 0.96rem;
+      margin-bottom: 0.45rem;
+    }
+    .scope-card ul {
+      margin: 0;
+      padding-left: 1.15rem;
+    }
+    .scope-card li {
+      margin-bottom: 0.35rem;
+    }
+
+    .faq-list details {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 0.75rem 0;
+    }
+    .faq-list details:last-child {
+      border-bottom: none;
+    }
+    .faq-list summary {
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      color: var(--navy);
+    }
+    .faq-list p {
+      margin: 0.5rem 0 0;
+      font-size: 0.86rem;
+      color: var(--slate);
+    }
+
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding: 2rem 0;
+      font-size: 0.84rem;
+    }
+    footer a {
+      color: #7dd3fc;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand-bar">
+        <span class="std-badge">ASTM B843 · DNV-RP-B401 · ASTM B418 · ISO 15589-1/2 · EN 12496 · API RP 651 · IMPA 67</span>
+        <nav class="top-nav" aria-label="Разделы калькулятора и официального каталога ЭХЗ">
+          <a href="#module-sizing">1. Расчет анодов</a>
+          <a href="#module-converter">2. Конвертер Cu/CuSO4 &amp; Купон IR-Free</a>
+          <a href="#module-catalog">3. Схема ЭХЗ &amp; Каталог</a>
+          <a href="https://www.cathprocp.com/ru/" target="_blank" rel="noopener">CathPro на русском</a>
+        </nav>
+      </div>
+      <h1>Калькулятор катодной и протекторной защиты (ЭХЗ): Расчет магниевых (ASTM B843), алюминиевых морских (DNV-RP-B401) и цинковых анодов, пересчет электродов сравнения Cu/CuSO4</h1>
+      <p class="lead">Рабочий инструмент инженера ЭХЗ для магистральных трубопроводов, резервуаров РВС, морских платформ, шпунтовых причалов и судов: двухкритериальный расчет по закону Фарадея и сопротивлению растеканию Г.Б. Дуайта, пересчет потенциалов МСЭ <code>Cu/CuSO4</code> — <code>Ag/AgCl</code>, проверка поляризационного купона <code>IR-Free</code> и формирование заводской спецификации MTO в базе массы брутто.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- МОДУЛЬ 1 + СХЕМА И ЗАПРОС КП -->
+    <div class="workbench-grid" id="module-sizing">
+      <section class="card" aria-labelledby="m1-heading">
+        <span class="section-tag">Модуль 1 · Двухкритериальный расчет ЭХЗ</span>
+        <h2 id="m1-heading">Исходные данные защищаемого сооружения и среды</h2>
+
+        <details class="geom-helper">
+          <summary>Вспомогательный расчет площади трубы (π·D·L) или днища РВС (π·D²/4)</summary>
+          <div class="geom-row">
+            <div class="field">
+              <label for="geomMode">Тип геометрии</label>
+              <select id="geomMode" name="geomMode">
+                <option value="pipe" selected>Трубопровод (наружный D × L)</option>
+                <option value="tank">Днище резервуара РВС (диаметр D)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="geomDia">Диаметр D (мм для трубы / м для РВС)</label>
+              <input type="number" id="geomDia" name="geomDia" value="530" min="0.5" max="100000" step="0.1">
+            </div>
+            <div class="field" id="geomLenWrap">
+              <label for="geomLen">Протяженность участка L (м)</label>
+              <input type="number" id="geomLen" name="geomLen" value="10000" min="1" max="500000" step="10">
+            </div>
+            <div class="field" style="justify-content:flex-end;">
+              <button type="button" id="applyGeomBtn" class="btn-mini">Подставить площадь в расчет</button>
+            </div>
+          </div>
+        </details>
+
+        <form id="cpSizingForm" action="#sizingResults" method="GET" aria-labelledby="m1-heading">
+          <fieldset>
+            <legend>Объект защиты и система анодов</legend>
+            <div class="field">
+              <label for="scenarioSelect">Инженерная задача и тип анода</label>
+              <select id="scenarioSelect" name="scenario">
+                <option value="pipeline_mg" selected>Магистральный подземный трубопровод — Магний M1C / AZ63B в активаторе 75/20/5</option>
+                <option value="offshore_al">Морская платформа / причал / свайный фундамент — Алюминий HYAL Al-Zn-In</option>
+                <option value="ship_hull">Корпус судна и балластные танки — Бескадмиевый алюминий / Цинк IMPA 67</option>
+                <option value="ac_ribbon">Дренаж наведенного переменного тока ЛЭП — Цинковая лента ASTM B418 Type II</option>
+                <option value="tank_mmo">Днище резервуара РВС API RP 651 — Титановая лента ММО</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="areaM2">Площадь защищаемой стальной поверхности A (м²)</label>
+              <input type="number" id="areaM2" name="areaM2" value="16650" min="2" max="1000000" step="1" aria-describedby="hint-area" required>
+              <span id="hint-area" class="hint">Например: труба Ø530 мм × 10 км ≈ 16 650 м²; днище РВС-10000 (Ø28,5 м) ≈ 638 м².</span>
+            </div>
+
+            <div class="field">
+              <label for="coatBreakPct">Средний коэффициент повреждения изоляции f_c (%)</label>
+              <input type="number" id="coatBreakPct" name="coatBreakPct" value="2.0" min="0.05" max="100" step="0.1" aria-describedby="hint-coat" required>
+              <span id="hint-coat" class="hint">Заводское 3LPE / FBE: 1–3% · Окрашенные морские сваи: 15–25% · Неизолированное днище РВС: 100%.</span>
+            </div>
+
+            <div class="field">
+              <label for="bareCdMa">Плотность тока на неизолированной стали i_ст (мА/м²)</label>
+              <input type="number" id="bareCdMa" name="bareCdMa" value="15" min="1" max="300" step="0.5" aria-describedby="hint-cd" required>
+              <span id="hint-cd" class="hint">Грунт: 10–20 мА/м² · Песчаная подушка РВС (API RP 651): 10–20 мА/м² · Морская вода: 70–100 мА/м².</span>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Сопротивление среды, ресурс и типоразмер CathPro</legend>
+            <div class="field">
+              <label for="rhoOhmCm">Удельное сопротивление грунта или воды ρ (Ом·см)</label>
+              <input type="number" id="rhoOhmCm" name="rhoOhmCm" value="2500" min="15" max="150000" step="5" aria-describedby="hint-rho" required>
+              <span id="hint-rho" class="hint">Морская вода: ~25 Ом·см · Донный ил: ~120 Ом·см · Суглинки и пески: 800–10 000 Ом·см.</span>
+            </div>
+
+            <div class="field">
+              <label for="lifeYears">Проектный срок службы системы T (лет)</label>
+              <input type="number" id="lifeYears" name="lifeYears" value="20" min="1" max="60" step="1" required>
+            </div>
+
+            <div class="field">
+              <label for="skuSelect">Типоразмер CathPro (единая база массы брутто)</label>
+              <select id="skuSelect" name="sku"></select>
+            </div>
+
+            <div class="field">
+              <label for="exportRegion">Регион доставки и базис поставки (Инкотермс)</label>
+              <select id="exportRegion" name="exportRegion">
+                <option value="CIS" selected>СНГ и Центральная Азия (DAP / CIF / CFR / FOB Qingdao / EXW Jiaozuo)</option>
+                <option value="MARITIME">Морские порты Европы, Ближнего Востока и Азии (CIF / CFR / FOB Qingdao)</option>
+                <option value="USA">США (для магниевых анодов строго FOB Qingdao или EXW Jiaozuo)</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn-primary">Рассчитать количество анодов и ведомость MTO</button>
+        </form>
+      </section>
+
+      <!-- ПРАВАЯ ПАНЕЛЬ: РЕЗУЛЬТАТЫ, ЗАПРОС КП В 1 КЛИК И ИНЖЕНЕРНАЯ СХЕМА SVG -->
+      <section class="card" id="sizingResults" aria-live="polite" aria-labelledby="res-heading">
+        <span class="section-tag">Ведомость расчета MTO &amp; Модуль 3 · Заводской запрос и схема</span>
+        <h2 id="res-heading">Результаты двухкритериального расчета и спецификация поставки</h2>
+
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl">Определяющее количество</div>
+            <div class="kpi-val num" id="outGovQty">76 шт.</div>
+            <div class="kpi-sub" id="outGovCriterion">Определяет токоотдача Дуайта (76 &gt; 65)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Общая масса брутто партии</div>
+            <div class="kpi-val num" id="outTotalGross">2 553,6 кг</div>
+            <div class="kpi-sub num" id="outUnitAndCrates">Ед.: 33,6 кг брутто · 2 фанерн. ящ. (≤1500 кг)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Средний ток и заряд</div>
+            <div class="kpi-val num" id="outMeanCurrent">5,00 А</div>
+            <div class="kpi-sub num" id="outTotalCharge">876,0 кА·ч за 20 лет</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Сопротивление Г.Б. Дуайта</div>
+            <div class="kpi-val num" id="outDwightOhm">13,05 Ом</div>
+            <div class="kpi-sub num" id="outSingleOutput">Токоотдача: 66,7 мА / ед.</div>
+          </div>
+        </div>
+
+        <div class="formula-strip" id="outEngineeringNote">
+          <strong>Сводка модели:</strong> <span id="outRoleBadge" class="role-pill role-foundry">Завод-изготовитель</span>
+          <span id="outFormulaDetail">PKG-HP-32D5 (ASTM B843 M1C в хим. активаторе 75/20/5) · Защищаемая площадь 16 650 м² · Упаковка: фанерные экспортные ящики без фумигации ≤ 1 500 кг брутто.</span>
+        </div>
+
+        <!-- ПРЯМОЙ ЗАПРОС КП В 1 КЛИК -->
+        <div class="cta-panel">
+          <h3>Прямой запрос коммерческого предложения с завода-изготовителя в 1 клик</h3>
+          <p class="cta-summary" id="outRfqPreview">Готовая заявка: PKG-HP-32D5 × 76 шт. (общая масса брутто 2 553,6 кг, 2 фанерных экспортных ящика без фумигации) · WhatsApp +86 159 7878 1890.</p>
+          <div class="cta-row">
+            <a id="waRfqBtn" class="btn-wa" href="https://wa.me/8615978781890" target="_blank" rel="noopener">
+              Запросить заводское КП в WhatsApp (+86 159 7878 1890)
+            </a>
+            <a id="officialSpecBtn" class="btn-navy" href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html" target="_blank" rel="noopener">
+              Открыть паспорт изделия на CathPro
+            </a>
+            <a id="mailRfqBtn" class="btn-outline" href="mailto:sales@cathprocp.com">
+              Отправить MTO на sales@cathprocp.com
+            </a>
+            <button type="button" id="downloadCsvBtn" class="btn-outline">
+              Скачать MTO (CSV)
+            </button>
+          </div>
+        </div>
+
+        <!-- ВСТРОЕННАЯ ИНЖЕНЕРНАЯ СХЕМА ЭХЗ (INLINE SVG) -->
+        <div class="svg-box">
+          <h3 style="font-size:0.98rem;margin-bottom:0.45rem;">Принципиальная инженерная схема узла ЭХЗ, КИП, электрода Cu/CuSO4 и поляризационного купона</h3>
+          <svg viewBox="0 0 840 310" role="img" aria-labelledby="svgTitle svgDesc">
+            <title id="svgTitle">Принципиальная схема установки протекторной / катодной защиты с КИП ЭХЗ, электродом сравнения Cu/CuSO4 и поляризационным купоном IR-Free</title>
+            <desc id="svgDesc">Инженерная схема подключения защищаемого стального сооружения, контрольно-измерительного пункта КИП ЭХЗ с шунтом, стационарного электрода сравнения Cu/CuSO4, поляризационного купона IR-Free и анодного заземлителя CathPro.</desc>
+            <!-- Небо / Поверхность и Грунт / Электролит -->
+            <rect x="0" y="0" width="840" height="86" fill="#f8fafc"/>
+            <rect x="0" y="86" width="840" height="224" fill="#eef2f6"/>
+            <line x1="0" y1="86" x2="840" y2="86" stroke="#64748b" stroke-width="2" stroke-dasharray="7 4"/>
+            <text x="16" y="78" font-size="11.5" font-weight="700" fill="#475569">Уровень земли / урез воды</text>
+            <text x="16" y="106" font-size="11.5" font-weight="700" fill="#334155" id="svgEnvLabel">Электролит / грунт: ρ = 2500 Ом·см</text>
+
+            <!-- КИП ЭХЗ на поверхности -->
+            <rect x="315" y="12" width="210" height="68" rx="5" fill="#0b1324" stroke="#026aa2" stroke-width="2"/>
+            <text x="420" y="31" text-anchor="middle" font-size="12" font-weight="700" fill="#7dd3fc">КИП ЭХЗ / Шунт 0,01 Ом</text>
+            <text x="420" y="48" text-anchor="middle" font-size="11" fill="#e2e8f0">Клеммы: Труба · Купон · МСЭ · Анод</text>
+            <text x="420" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="#86efac" id="svgKipCurrent">I_ср = 5,00 А | E_off = -910 мВ</text>
+
+            <!-- Защищаемый трубопровод / сооружение слева -->
+            <rect x="26" y="168" width="225" height="58" rx="28" fill="#334155" stroke="#0f172a" stroke-width="2.5"/>
+            <text x="138" y="194" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff" id="svgStructTitle">Защищаемая сталь (Катод)</text>
+            <text x="138" y="212" text-anchor="middle" font-size="11.5" fill="#cbd5e1" id="svgStructArea">A = 16 650 м² · f_c = 2,0%</text>
+
+            <!-- Поляризационный купон IR-Free -->
+            <rect x="272" y="192" width="142" height="44" rx="5" fill="#ffffff" stroke="#026aa2" stroke-width="2"/>
+            <text x="343" y="211" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Купон IR-Free</text>
+            <text x="343" y="227" text-anchor="middle" font-size="10.2" fill="#026aa2" id="svgCouponVal">CP-COUPON-POL (10 см²)</text>
+
+            <!-- Электрод сравнения Cu/CuSO4 -->
+            <rect x="432" y="182" width="136" height="56" rx="5" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+            <text x="500" y="202" text-anchor="middle" font-size="11.5" font-weight="700" fill="#713f12">Электрод Cu/CuSO4</text>
+            <text x="500" y="218" text-anchor="middle" font-size="10.5" fill="#854d0e">МСЭ / Ag-AgCl эталон</text>
+            <text x="500" y="232" text-anchor="middle" font-size="10" fill="#713f12">Сухая отгрузка корпуса</text>
+
+            <!-- Анодный заземлитель / Протектор справа -->
+            <rect x="602" y="152" width="214" height="96" rx="7" fill="#f0fdf4" stroke="#15803d" stroke-width="2.5"/>
+            <rect x="622" y="176" width="174" height="30" rx="4" fill="#15803d"/>
+            <text x="709" y="195" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff" id="svgAnodeSku">PKG-HP-32D5 × 76 шт.</text>
+            <text x="709" y="223" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d" id="svgAnodeDwight">R_Дуайта = 13,05 Ом · 66,7 мА/ед.</text>
+            <text x="709" y="239" text-anchor="middle" font-size="10.5" fill="#166534" id="svgAnodeMass">Партия: 2 553,6 кг брутто</text>
+
+            <!-- Кабельные линии связи с КИП ЭХЗ -->
+            <path d="M 138 168 L 138 126 L 345 126 L 345 80" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+            <path d="M 343 192 L 343 140 L 392 140 L 392 80" fill="none" stroke="#026aa2" stroke-width="2"/>
+            <path d="M 500 182 L 500 140 L 448 140 L 448 80" fill="none" stroke="#ca8a04" stroke-width="2"/>
+            <path d="M 709 152 L 709 126 L 495 126 L 495 80" fill="none" stroke="#15803d" stroke-width="2.4"/>
+
+            <!-- Линии ионного тока защиты в грунте/воде -->
+            <path d="M 602 266 C 470 295, 290 295, 165 232" fill="none" stroke="#15803d" stroke-width="1.8" stroke-dasharray="6 4"/>
+            <polygon points="165,232 176,232 171,241" fill="#15803d"/>
+            <text x="415" y="294" text-anchor="middle" font-size="11" font-weight="600" fill="#166534">Направление защитного ионного тока в электролите (Анод → Стальное сооружение)</text>
+          </svg>
+        </div>
+      </section>
+    </div>
+
+    <!-- МОДУЛЬ 2: КОНВЕРТЕР ЭЛЕКТРОДОВ СРАВНЕНИЯ И ПРОВЕРКА ПОЛЯРИЗАЦИОННОГО КУПОНА IR-FREE -->
+    <section class="card module-block" id="module-converter" aria-labelledby="m2-heading">
+      <span class="section-tag">Модуль 2 · Полевая диагностика ЭХЗ по ISO 15589-1/2, AMPP SP0169 и DNV-RP-B401</span>
+      <h2 id="m2-heading">Конвертер потенциалов электродов сравнения (Cu/CuSO4 МСЭ ↔ Ag/AgCl ↔ KCl ↔ Цинк ↔ СВЭ) и проверка поляризационного купона IR-Free</h2>
+
+      <div class="ref-grid">
+        <form id="refConvForm" action="#refConvResults" method="GET" aria-labelledby="m2-heading">
+          <fieldset>
+            <legend>Показания на КИП ЭХЗ и параметры среды</legend>
+            <div class="field">
+              <label for="refScale">Исходный электрод сравнения при замере</label>
+              <select id="refScale" name="refScale">
+                <option value="CSE" selected>Cu/CuSO4 — Медно-сульфатный насыщенный (МСЭ, +316 мВ vs СВЭ)</option>
+                <option value="AGAGCL_SW">Ag/AgCl — Морская вода ~3,5% NaCl (+250 мВ vs СВЭ)</option>
+                <option value="AGAGCL_KCL">Ag/AgCl — Насыщенный раствор KCl (+197 мВ vs СВЭ)</option>
+                <option value="ZN">Чистый цинк ASTM B418 Type II в морской воде (-780 мВ vs СВЭ)</option>
+                <option value="SHE">СВЭ — Стандартный водородный электрод (0 мВ)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="eOnMv">Потенциал при включенной защите E_on (мВ)</label>
+              <input type="number" id="eOnMv" name="eOnMv" value="-1040" min="-3000" max="1000" step="5" required>
+              <span class="hint">Суммарный потенциал с омической составляющей IR в грунте/воде.</span>
+            </div>
+
+            <div class="field">
+              <label for="eOffMv">Мгновенный потенциал отключения на купоне E_off IR-Free (мВ)</label>
+              <input type="number" id="eOffMv" name="eOffMv" value="-910" min="-3000" max="1000" step="5" required>
+              <span class="hint">Истинный поляризационный потенциал без омического падения IR.</span>
+            </div>
+
+            <div class="field">
+              <label for="eNatMv">Естественный (стационарный) потенциал стали E_nat (мВ)</label>
+              <input type="number" id="eNatMv" name="eNatMv" value="-560" min="-2000" max="500" step="5" required>
+              <span class="hint">Используется для проверки поляризационного сдвига ≥ 100 мВ.</span>
+            </div>
+
+            <div class="field">
+              <label for="electrolyteTempC">Температура грунта / электролита (°C)</label>
+              <input type="number" id="electrolyteTempC" name="electrolyteTempC" value="25" min="0" max="55" step="1" required>
+            </div>
+
+            <div class="field">
+              <label for="cpCriterion">Нормативный критерий защищенности</label>
+              <select id="cpCriterion" name="cpCriterion">
+                <option value="soil_aerobic" selected>Аэробный грунт / пресная вода: ≤ -850 мВ vs Cu/CuSO4 (ISO 15589-1 / AMPP SP0169)</option>
+                <option value="soil_srb">Анаэробный грунт с СРБ (сульфатредуцирующие бактерии): ≤ -950 мВ vs Cu/CuSO4</option>
+                <option value="sea_aerobic">Морская вода (аэробная): ≤ -800 мВ vs Ag/AgCl морская вода (DNV-RP-B401)</option>
+                <option value="sea_srb">Морской донный ил с СРБ: ≤ -900 мВ vs Ag/AgCl морская вода (DNV-RP-B401)</option>
+              </select>
+            </div>
+          </fieldset>
+        </form>
+
+        <div id="refConvResults" aria-live="polite">
+          <div id="irVerdictBox" class="verdict-banner">
+            <strong>ЗАЩИТА ОБЕСПЕЧЕНА (ISO 15589-1 / AMPP SP0169):</strong> Поляризационный потенциал купона <code>IR-Free = -910 мВ vs Cu/CuSO4</code> удовлетворяет критерию <code>≤ -850 мВ</code> без риска катодного отслоения покрытия (<code>≥ -1200 мВ</code>). Омическое падение <code>ΔE_IR = -130 мВ</code>, поляризационный сдвиг <code>350 мВ</code> (<code>≥ 100 мВ</code>).
+          </div>
+
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Таблица пересчета потенциалов по 5 шкалам электродов сравнения">
+            <table>
+              <thead>
+                <tr>
+                  <th>Шкала электрода сравнения</th>
+                  <th>Эталон при T °C (vs СВЭ)</th>
+                  <th>Включенный E_on (мВ)</th>
+                  <th>Поляризационный E_off IR-Free (мВ)</th>
+                </tr>
+              </thead>
+              <tbody id="refMatrixBody"></tbody>
+            </table>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:0.85rem;">
+            <a href="https://www.cathprocp.com/ru/cu-cuso4-reference-electrodes.html" target="_blank" rel="noopener" class="btn-outline">Медно-сульфатные электроды Cu/CuSO4</a>
+            <a href="https://www.cathprocp.com/ru/polarization-coupons-probes.html" target="_blank" rel="noopener" class="btn-outline">Поляризационные купоны IR-Free</a>
+            <a href="https://www.cathprocp.com/ru/cathodic-protection-test-stations.html" target="_blank" rel="noopener" class="btn-outline">Стойки КИП ЭХЗ с шунтами</a>
+            <a href="https://www.cathprocp.com/ru/junction-bonding-boxes.html" target="_blank" rel="noopener" class="btn-outline">Соединительные шкафы ЭХЗ</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ОФИЦИАЛЬНЫЕ РУССКОЯЗЫЧНЫЕ И ПРОФИЛЬНЫЕ РАЗДЕЛЫ САЙТА CATHPRO -->
+    <section class="card module-block" aria-labelledby="official-links-heading">
+      <span class="section-tag">Официальная техническая документация CathPro</span>
+      <h2 id="official-links-heading">Профильные разделы каталога материалов ЭХЗ и инженерных решений</h2>
+      <div class="links-grid">
+        <a class="link-card" href="https://www.cathprocp.com/ru/" target="_blank" rel="noopener">
+          <strong>Русскоязычный портал CathPro (/ru/)</strong>
+          <span>Обзор заводской линейки протекторных анодов, оборудования мониторинга и проектных поставок ЭХЗ.</span>
+        </a>
+        <a class="link-card" href="https://www.cathprocp.com/ru/aluminum-sacrificial-anodes.html" target="_blank" rel="noopener">
+          <strong>Алюминиевые протекторы Al-Zn-In (DNV-RP-B401)</strong>
+          <span>Стержневые Stand-Off, причальные и судовые аноды HYAL для морских платформ, свай и корпусов судов.</span>
+        </a>
+        <a class="link-card" href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html" target="_blank" rel="noopener">
+          <strong>Комплектные магниевые протекторы ASTM B843</strong>
+          <span>Аноды M1C и AZ63B (17D3, 20D2, 32D3, 32D5, 48D5) в мешке с химическим активатором 75/20/5 и кабелем.</span>
+        </a>
+        <a class="link-card" href="https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html" target="_blank" rel="noopener">
+          <strong>Цинковая протекторная лента ASTM B418 Type II</strong>
+          <span>Коэкструдированная ромбовидная цинковая лента (99,995% Zn) для дренажа наведенного переменного тока ЛЭП.</span>
+        </a>
+        <a class="link-card" href="https://www.cathprocp.com/ru/cu-cuso4-reference-electrodes.html" target="_blank" rel="noopener">
+          <strong>Электроды сравнения Cu/CuSO4 (МСЭ)</strong>
+          <span>Стационарные долгосрочные и переносные медно-сульфатные электроды сравнения (сухая авиа/курьерская отгрузка).</span>
+        </a>
+        <a class="link-card" href="https://www.cathprocp.com/ru/cathodic-protection-test-stations.html" target="_blank" rel="noopener">
+          <strong>Контрольно-измерительные пункты КИП ЭХЗ</strong>
+          <span>Трассовые стойки КИП из стали SS316L / углеродистой стали / GRP с клеммной платой и калиброванными шунтами.</span>
+        </a>
+        <a class="link-card" href="https://www.cathprocp.com/ru/polarization-coupons-probes.html" target="_blank" rel="noopener">
+          <strong>Поляризационные купоны и зонды IR-Free</strong>
+          <span>Датчики поляризационного потенциала 10 см² / 100 см² для замера E_off без омической погрешности грунта.</span>
+        </a>
+        <a class="link-card" href="https://www.cathprocp.com/ru/junction-bonding-boxes.html" target="_blank" rel="noopener">
+          <strong>Соединительные и дренажные шкафы ЭХЗ</strong>
+          <span>Анодные распределительные и соединительные шкафы IP66 SS316L / GRP с медными шинами по схеме заказчика.</span>
+        </a>
+        <a class="link-card" href="https://www.cathprocp.com/ru/applications/storage-tank-cathodic-protection.html" target="_blank" rel="noopener">
+          <strong>Катодная защита днищ резервуаров РВС (API RP 651)</strong>
+          <span>Сетки из титановой ленты ММО с токоподводящими шинами и концентрические кольца линейных анодов под днищем РВС.</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- СВОДНЫЙ КАТАЛОГ ТИПОРАЗМЕРОВ И ГРАНИЦЫ ПОСТАВКИ -->
+    <section class="card module-block" id="module-catalog" aria-labelledby="cat-heading">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.75rem;">
+        <div>
+          <span class="section-tag">Открытый машиночитаемый справочник</span>
+          <h2 id="cat-heading" style="margin-bottom:0;">Сводная спецификация типоразмеров CathPro (единая база массы брутто)</h2>
+        </div>
+        <a href="./ru_cp_catalog_specs.json" class="btn-outline" style="flex:0 1 auto;min-height:40px;padding:0.45rem 0.85rem;">Скачать JSON-каталог (ru_cp_catalog_specs.json)</a>
+      </div>
+
+      <div class="table-wrapper" tabindex="0" role="region" aria-label="Сводная таблица технических характеристик анодов и оборудования ЭХЗ CathPro">
+        <table>
+          <thead>
+            <tr>
+              <th>Артикул SKU</th>
+              <th>Наименование и международный стандарт</th>
+              <th>Статус поставки</th>
+              <th>Габариты / исполнение</th>
+              <th>Масса брутто ед. (кг)</th>
+              <th>Емкость (кА·ч)</th>
+            </tr>
+          </thead>
+          <tbody id="catalogTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- ЧЕТКОЕ РАЗГРАНИЧЕНИЕ ЗАВОДСКОГО ЛИТЬЯ И КОМПЛЕКТНОЙ ПОСТАВКИ -->
+      <div class="scope-grid">
+        <div class="scope-card">
+          <h3>Завод-изготовитель (Manufacturer — собственное литье и экструзия с 2001 г.)</h3>
+          <ul>
+            <li><strong>Литые протекторные аноды Al / Mg / Zn:</strong> морские алюминиевые протекторы <code>HYAL Al-Zn-In</code> (<code>DNV-RP-B401 / ISO 15589-2</code>), магниевые протекторы <code>ASTM B843 M1C / AZ63B</code> (голые слитки и комплектные аноды в активаторе <code>75/20/5</code>), судовые цинковые аноды <code>ASTM B418 / IMPA 67</code> со вплавленным стальным сердечником.</li>
+            <li><strong>Коэкструдированная цинковая лента:</strong> ромбовидные профили <code>ZR-01..ZR-03</code> по <code>ASTM B418 Type II</code> (полевой гидравлический инструмент для опрессовки зажимов в комплект поставки не входит).</li>
+            <li><strong>База массы и упаковка:</strong> во всей документации указывается единая полная <strong>масса брутто изделия или бухты в сборе (кг)</strong>; отгрузка выполняется в <strong>фанерных экспортных ящиках без фумигации массой брутто ≤ 1 500 кг</strong> на ящик.</li>
+          </ul>
+        </div>
+        <div class="scope-card">
+          <h3>Поставщик проектного комплекта (Supplier — комплектация объектов ЭХЗ)</h3>
+          <ul>
+            <li><strong>Материалы СКЗ на основе ММО:</strong> титановая анодная лента с покрытием <code>IrO2-Ta2O5</code> (<code>API RP 651 / ASTM B265</code>), токоподводящая титановая шина и гибкие линейные аноды с заводским сертификатом испытания партии.</li>
+            <li><strong>Электроды сравнения Cu/CuSO4 и Ag/AgCl:</strong> для соблюдения правил международной авиационной и курьерской перевозки электроды <code>Cu/CuSO4</code> поставляются <strong>строго в сухом незаполненном состоянии корпуса (dry-shipped)</strong> для заправки и гидратации на объекте (свободные пакеты кристаллического медного купороса и флаконы с жидким электролитом отдельно в груз не вкладываются).</li>
+            <li><strong>Стойки КИП ЭХЗ и соединительные шкафы:</strong> стандартные трассовые <code>КИП ЭХЗ</code> включают корпус (углеродистая сталь / <code>SS316L</code> / стеклопластик <code>GRP</code>), клеммную панель, съемные перемычки и калиброванные шунты (общепромышленное исполнение без сертификатов взрывозащиты и без модулей дистанционной телеметрии). Соединительные шкафы изготавливаются по утвержденной заказчиком принципиальной схеме.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="notice-box">
+        <strong>Официальное уведомление об области сертификации DNV и условиях экспортных поставок:</strong>
+        Сертификат одобрения типа DNV <code>TAS0000505</code> (действителен с <code>2025-09-19</code> по <code>2030-09-18</code>, <a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">проверить в реестре DNV Approval Finder</a>) распространяется <strong>только на материал протекторного сплава HYAL Al-Zn-In (covers HYAL alloy material only)</strong>; геометрия готовых отливок и монтаж оцениваются отдельно. Сертификат относится исключительно к алюминиевому протекторному сплаву <code>HYAL Al-Zn-In</code> и не распространяется на магниевые, цинковые изделия, электроды сравнения, КИП или соединительные шкафы. Для отгрузок магниевых протекторов в адрес получателей в США применяются исключительно условия <code>FOB Qingdao</code> или <code>EXW Jiaozuo</code> (таможенные пошлины страны импорта относятся на счет импортера).
+      </div>
+    </section>
+
+    <!-- ИНЖЕНЕРНЫЙ СПРАВОЧНИК / FAQ -->
+    <section class="card module-block faq-list" aria-labelledby="faq-heading">
+      <span class="section-tag">Справочник проектировщика ЭХЗ</span>
+      <h2 id="faq-heading">Часто задаваемые вопросы по расчету протекторной защиты и контролю потенциалов</h2>
+      <details open>
+        <summary>1. Почему расчет протекторной защиты трубопровода всегда проверяется одновременно по заряду (Фарадей) и по току (Г.Б. Дуайт)?</summary>
+        <p>В грунтах с повышенным удельным сопротивлением (<code>ρ &gt; 2 000 Ом·см</code>) одиночный комплектный магниевый анод имеет сопротивление растеканию <code>10–25 Ом</code>, поэтому его фактическая токоотдача ограничена законом Ома (<code>I_a = ΔE / R_a</code>). В таких условиях требуемое количество анодов определяется именно суммарным током защиты по формуле Г.Б. Дуайта (удлиненные профили <code>PKG-HP-20D2</code> и <code>PKG-HP-32D3</code> снижают <code>R_a</code> на 25–30% при той же массе). Напротив, в морской воде (<code>ρ ≈ 25 Ом·см</code>) сопротивление растеканию алюминиевого протектора составляет доли Ома, и определяющим критерием становится масса сплава по закону Фарадея на 20–25 лет службы.</p>
+      </details>
+      <details>
+        <summary>2. В чем разница между потенциалом включения E_on и потенциалом мгновенного отключения E_off (IR-Free) на поляризационном купоне?</summary>
+        <p>Замер потенциала «труба — медно-сульфатный электрод сравнения Cu/CuSO4» при включенном источнике или подключенных протекторах включает падение напряжения <code>I · R</code> в слое грунта и изоляции. В высокоомных грунтах ошибка <code>IR</code> достигает <code>150–400 мВ</code>, создавая иллюзию защищенности при фактической недозащите металла трубы. Установка поляризационного купона с выводом на клеммы <code>КИП ЭХЗ</code> позволяет кратковременно разомкнуть цепь купона и зафиксировать истинный поляризационный потенциал <code>IR-Free</code> для проверки критериев <code>-850 мВ</code> (аэробная среда) или <code>-950 мВ</code> (анаэробная среда с СРБ) согласно <code>ISO 15589-1</code> и <code>AMPP SP0169</code>.</p>
+      </details>
+      <details>
+        <summary>3. Как подобрать цинковую протекторную ленту ASTM B418 Type II для заземления трубопровода в коридоре ВЛ / ЛЭП?</summary>
+        <p>Для отвода наведенного переменного тока вдоль высоковольтных ЛЭП применяется высокочистая бескадмиевая цинковая лента <code>ASTM B418 Type II</code> (чистота цинка <code>99,995%</code>, низкое саморастворение и отсутствие пассивации в засыпке гипс-бентонит). Для локальных контуров заземления крановых площадок выбирают тяжелый профиль <code>ZR-01</code> (<code>25,4 × 31,75 мм</code>), а для протяженных продольных дренажных траншей вдоль нитки трубопровода — <code>ZR-02</code> (<code>15,88 × 22,22 мм</code>, бухта <code>61,0 м</code>) или <code>ZR-03</code> (<code>12,70 × 14,28 мм</code>, бухта <code>152,4 м</code>).</p>
+      </details>
+      <details>
+        <summary>4. Какие документы качества сопровождают экспортную партию анодов CathPro?</summary>
+        <p>Каждая экспортная плавка литых алюминиевых, магниевых и цинковых протекторов сопровождается заводским сертификатом испытаний по <code>EN 10204 3.1</code> с результатами оптико-эмиссионного спектрального анализа плавки, электрохимических испытаний потенциала и рабочей емкости (<code>ASTM G97</code> / <code>DNV-RP-B401</code>), а также упаковочным листом в фанерных экспортных ящиках без фумигации (до <code>1 500 кг брутто</code> на место).</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>CathPro</strong> — международное экспортное подразделение завода <strong>Jiaozuo Huayu Magnesium Co., Ltd.</strong> (основан в 2001 г. · Цзяоцзо, провинция Хэнань, КНР).</p>
+      <p>Прямой инженерный отдел и расчет заводских КП: <a href="https://wa.me/8615978781890?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20CathPro!%20%D0%9F%D1%80%D0%BE%D1%88%D1%83%20%D0%BD%D0%B0%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4%D1%81%D0%BA%D0%BE%D0%B5%20%D0%9A%D0%9F%20%D0%BD%D0%B0%20%D0%BF%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D1%83%20%D0%BC%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%BE%D0%B2%20%D0%AD%D0%A5%D0%97." target="_blank" rel="noopener">WhatsApp +86 159 7878 1890</a> · Электронная почта: <a href="mailto:sales@cathprocp.com">sales@cathprocp.com</a> · Официальный сайт: <a href="https://www.cathprocp.com/ru/" target="_blank" rel="noopener">https://www.cathprocp.com/ru/</a> · Каталог JSON: <a href="./ru_cp_catalog_specs.json">./ru_cp_catalog_specs.json</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const RU_SKUS = [
+      {
+        sku: "PKG-HP-32D5",
+        group: "pipeline_mg",
+        name: "Комплектный магниевый протектор M1C 32 lb D5 в активаторе 75/20/5 (ASTM B843)",
+        roleType: "foundry",
+        roleLabel: "Завод-изготовитель",
+        dims: "Мешок х/б Ø203 × 711 мм + кабель 3,0 м",
+        unit: "шт.",
+        coilM: 0,
+        grossKg: 33.6,
+        kah: 15.95,
+        lenM: 0.711,
+        diaM: 0.203,
+        mode: "vertical",
+        dE: 0.87,
+        u: 0.85,
+        url: "https://www.cathprocp.com/prepackaged-magnesium-anodes.html"
+      },
+      {
+        sku: "PKG-HP-32D3",
+        group: "pipeline_mg",
+        name: "Удлиненный комплектный магниевый протектор M1C 32 lb D3 пониженного сопротивления (ASTM B843)",
+        roleType: "foundry",
+        roleLabel: "Завод-изготовитель",
+        dims: "Мешок х/б Ø165 × 1346 мм + кабель 3,0 м",
+        unit: "шт.",
+        coilM: 0,
+        grossKg: 33.6,
+        kah: 15.95,
+        lenM: 1.346,
+        diaM: 0.165,
+        mode: "vertical",
+        dE: 0.87,
+        u: 0.85,
+        url: "https://www.cathprocp.com/prepackaged-magnesium-anodes.html"
+      },
+      {
+        sku: "PKG-HP-17D3",
+        group: "pipeline_mg",
+        name: "Комплектный магниевый протектор M1C 17 lb D3 в активаторе 75/20/5 (ASTM B843)",
+        roleType: "foundry",
+        roleLabel: "Завод-изготовитель",
+        dims: "Мешок х/б Ø191 × 864 мм + кабель 3,0 м",
+        unit: "шт.",
+        coilM: 0,
+        grossKg: 20.4,
+        kah: 8.47,
+        lenM: 0.864,
+        diaM: 0.191,
+        mode: "vertical",
+        dE: 0.87,
+        u: 0.85,
+        url: "https://www.cathprocp.com/prepackaged-magnesium-anodes.html"
+      },
+      {
+        sku: "PKG-HP-20D2",
+        group: "pipeline_mg",
+        name: "Скважинный удлиненный магниевый протектор M1C 20 lb D2 в активаторе 75/20/5 (ASTM B843)",
+        roleType: "foundry",
+        roleLabel: "Завод-изготовитель",
+        dims: "Мешок х/б Ø127 × 1676 мм + кабель 3,0 м",
+        unit: "шт.",
+        coilM: 0,
+        grossKg: 23.5,
+        kah: 10.01,
+        lenM: 1.676,
+        diaM: 0.127,
+        mode: "vertical",
+        dE: 0.87,
+        u: 0.85,
+        url: "https://www.cathprocp.com/prepackaged-magnesium-anodes.html"
+      },
+      {
+        sku: "PKG-HP-48D5",
+        group: "pipeline_mg",
+        name: "Тяжелый комплектный магниевый протектор M1C 48 lb D5 в активаторе 75/20/5 (ASTM B843)",
+        roleType: "foundry",
+        roleLabel: "Завод-изготовитель",
+        dims: "Мешок х/б Ø203 × 965 мм + кабель 3,0 м",
+        unit: "шт.",
+        coilM: 0,
+        grossKg: 45.0,
+        kah: 23.98,
+        lenM: 0.965,
+        diaM: 0.203,
+        mode: "vertical",
+        dE: 0.87,
+        u: 0.85,
+        url: "https://www.cathprocp.com/prepackaged-magnesium-anodes.html"
+      },
+      {
+        sku: "AZ63B-32D5",
+        group: "pipeline_mg",
+        name: "Стандартный магниевый протектор AZ63B / H1C 32 lb в активаторе 75/20/5 (<1500 Ом·см, ASTM B843)",
+        roleType: "foundry",
+        roleLabel: "Завод-изготовитель",
+        dims: "Мешок х/б Ø203 × 711 мм + кабель 3,0 м",
+        unit: "шт.",
+        coilM: 0,
+        grossKg: 33.6,
+        kah: 15.95,
+        lenM: 0.711,
+        diaM: 0.203,
+        mode: "vertical",
+        dE: 0.67,
+        u: 0.85,
+        url: "https://www.cathprocp.com/prepackaged-magnesium-anodes.html"
+      },
+      {
+        sku: "CP-AS-183",
+        group: "offshore_al",
+        name: "Морской стержневой алюминиевый протектор HYAL Al-Zn-In (DNV-RP-B401 / ISO 15589-2)",
+        roleType: "foundry",
+        roleLabel: "Завод-изготовитель",
+        dims: "1600 × (200+210) × 220 мм (трубчатый сердечник)",
+        unit: "шт.",
+        coilM: 0,
+        grossKg: 202.5,
+        kah: 365.2,
+        lenM: 1.60,
+        diaM: 0.264,
+        mode: "vertical",
+        dE: 0.25,
+        u: 0.90,
+        url: "https://www.cathprocp.com/ru/aluminum-sacrificial-anodes.html"
+      },
+      {
+        sku: "CP-AS-311",
+        group: "offshore_al",
+        name: "Тяжелый морской алюминиевый протектор платформ HYAL Al-Zn-In (DNV-RP-B401)",
+        roleType: "foundry",
+        roleLabel: "Завод-изготовитель",
+        dims: "2300 × (220+240) × 230 мм (трубчатый сердечник)",
+        unit: "шт.",
+        coilM: 0,
+        grossKg: 336.5,
+        kah: 622.0,
+        lenM: 2.30,
+        diaM: 0.292,
+        mode: "vertical",
+        dE: 0.25,
+        u: 0.90,
+        url: "https://www.cathprocp.com/ru/aluminum-sacrificial-anodes.html"
+      },
+      {
+        sku: "CP-AS-127",
+        group: "offshore_al",
+        name: "Морской алюминиевый протектор Stand-Off HYAL Al-Zn-In среднего класса (DNV-RP-B401)",
+        roleType: "foundry",
+        roleLabel: "Завод-изготовитель",
+        dims: "1500 × (170+200) × 180 мм",
+        unit: "шт.",
+        coilM: 0,
+        grossKg: 142.2,
+        kah: 254.0,
+        lenM: 1.50,
+        diaM: 0.232,
+        mode: "vertical",
+        dE: 0.25,
+        u: 0.90,
+        url: "https://www.cathprocp.com/ru/aluminum-sacrificial-anodes.html"
+      },
+      {
+        sku: "CP-AE-76",
+        group: "offshore_al",
+        name: "Портовый алюминиевый протектор шпунтовых причалов HYAL Al-Zn-In (DNV-RP-B401 / EN 12496)",
+        roleType: "foundry",
+        roleLabel: "Завод-изготовитель",
+        dims: "800 × (200+280) × 150 мм",
+        unit: "шт.",
+        coilM: 0,
+        grossKg: 80.0,
+        kah: 152.4,
+        lenM: 0.80,
+        diaM: 0.242,
+        mode: "vertical",
+        dE: 0.25,
+        u: 0.85,
+        url: "https://www.cathprocp.com/ru/aluminum-sacrificial-anodes.html"
+      },
+      {
+        sku: "CP-AH-15",
+        group: "ship_hull",
+        name: "Судовой приварной бескадмиевый алюминиевый протектор HYAL Al-Zn-In (IMPA 67 / DNV-RP-B401)",
+        roleType: "foundry",
+        roleLabel: "Завод-изготовитель",
+        dims: "800 × 140 × 60 мм (приварные лапки)",
+        unit: "шт.",
+        coilM: 0,
+        grossKg: 17.0,
+        kah: 30.8,
+        lenM: 0.80,
+        diaM: 0.14,
+        mode: "flush",
+        dE: 0.25,
+        u: 0.85,
+        url: "https://www.cathprocp.com/ru/aluminum-sacrificial-anodes.html"
+      },
+      {
+        sku: "CP-AF-21",
+        group: "ship_hull",
+        name: "Алюминиевый протектор балластных танков HYAL Al-Zn-In (DNV-RP-B401 / IMPA 67)",
+        roleType: "foundry",
+        roleLabel: "Завод-изготовитель",
+        dims: "500 × (115+135) × 130 мм",
+        unit: "шт.",
+        coilM: 0,
+        grossKg: 23.0,
+        kah: 41.0,
+        lenM: 0.50,
+        diaM: 0.13,
+        mode: "flush",
+        dE: 0.25,
+        u: 0.85,
+        url: "https://www.cathprocp.com/ru/aluminum-sacrificial-anodes.html"
+      },
+      {
+        sku: "ZHS-42",
+        group: "ship_hull",
+        name: "Судовой цинковый протектор корпуса ASTM B418 Type I/II (MIL-DTL-18001L / IMPA 67)",
+        roleType: "foundry",
+        roleLabel: "Завод-изготовитель",
+        dims: "305 × 152 × 64 мм",
+        unit: "шт.",
+        coilM: 0,
+        grossKg: 19.72,
+        kah: 14.51,
+        lenM: 0.305,
+        diaM: 0.152,
+        mode: "flush",
+        dE: 0.22,
+        u: 0.85,
+        url: "https://www.cathprocp.com/ru/"
+      },
+      {
+        sku: "ZHS-23",
+        group: "ship_hull",
+        name: "Судовой цинковый протектор ASTM B418 Type I/II (305 × 152 × 32 мм, IMPA 67)",
+        roleType: "foundry",
+        roleLabel: "Завод-изготовитель",
+        dims: "305 × 152 × 32 мм",
+        unit: "шт.",
+        coilM: 0,
+        grossKg: 10.28,
+        kah: 7.57,
+        lenM: 0.305,
+        diaM: 0.152,
+        mode: "flush",
+        dE: 0.22,
+        u: 0.85,
+        url: "https://www.cathprocp.com/ru/"
+      },
+      {
+        sku: "ZR-02",
+        group: "ac_ribbon",
+        name: "Цинковая протекторная лента Plus Diamond ASTM B418 Type II (бухта 61,0 м, 99,995% Zn)",
+        roleType: "foundry",
+        roleLabel: "Завод-изготовитель",
+        dims: "Ромб 15,88 × 22,22 мм · бухта 61,0 м",
+        unit: "бухт",
+        coilM: 61.0,
+        grossKg: 108.9,
+        kah: 80.5,
+        lenM: 61.0,
+        diaM: 0.019,
+        mode: "horizontal",
+        dE: 0.25,
+        u: 0.85,
+        url: "https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html"
+      },
+      {
+        sku: "ZR-03",
+        group: "ac_ribbon",
+        name: "Цинковая протекторная лента Standard Diamond ASTM B418 Type II (бухта 152,4 м)",
+        roleType: "foundry",
+        roleLabel: "Завод-изготовитель",
+        dims: "Ромб 12,70 × 14,28 мм · бухта 152,4 м",
+        unit: "бухт",
+        coilM: 152.4,
+        grossKg: 136.1,
+        kah: 100.6,
+        lenM: 152.4,
+        diaM: 0.0135,
+        mode: "horizontal",
+        dE: 0.25,
+        u: 0.85,
+        url: "https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html"
+      },
+      {
+        sku: "ZR-01",
+        group: "ac_ribbon",
+        name: "Цинковая протекторная лента Super Diamond ASTM B418 Type II (бухта 30,5 м)",
+        roleType: "foundry",
+        roleLabel: "Завод-изготовитель",
+        dims: "Ромб 25,40 × 31,75 мм · бухта 30,5 м",
+        unit: "бухт",
+        coilM: 30.5,
+        grossKg: 108.9,
+        kah: 80.5,
+        lenM: 30.5,
+        diaM: 0.0285,
+        mode: "horizontal",
+        dE: 0.25,
+        u: 0.85,
+        url: "https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html"
+      },
+      {
+        sku: "CP-MMO-RIB-0635",
+        group: "tank_mmo",
+        name: "Титановая лента ММО IrO2-Ta2O5 для сетки днища РВС (API RP 651 / ASTM B265, бухта 152 м)",
+        roleType: "supplier",
+        roleLabel: "Поставщик комплекта",
+        dims: "6,35 × 0,635 мм · бухта 152 м (шаг сетки 1,5 м)",
+        unit: "бухт",
+        coilM: 152.0,
+        grossKg: 3.08,
+        kah: 1864.0,
+        lenM: 152.0,
+        diaM: 0.0045,
+        mode: "mmo_grid",
+        ratedA: 4.26,
+        spacingM: 1.5,
+        u: 1.0,
+        url: "https://www.cathprocp.com/ru/applications/storage-tank-cathodic-protection.html"
+      },
+      {
+        sku: "CP-MMO-RIB-1270",
+        group: "tank_mmo",
+        name: "Титановая лента ММО IrO2-Ta2O5 повышенной мощности (API RP 651 / ASTM B265, бухта 76 м)",
+        roleType: "supplier",
+        roleLabel: "Поставщик комплекта",
+        dims: "12,70 × 0,635 мм · бухта 76 м (шаг сетки 1,8 м)",
+        unit: "бухт",
+        coilM: 76.0,
+        grossKg: 3.08,
+        kah: 1864.0,
+        lenM: 76.0,
+        diaM: 0.0085,
+        mode: "mmo_grid",
+        ratedA: 4.26,
+        spacingM: 1.8,
+        u: 1.0,
+        url: "https://www.cathprocp.com/ru/applications/storage-tank-cathodic-protection.html"
+      },
+      {
+        sku: "CP-MMO-FLEX-15",
+        group: "tank_mmo",
+        name: "Гибкий линейный анод ММО/Ti в коксовой оболочке Ø38 мм (78 мА/м, API RP 651 / ISO 19097-2)",
+        roleType: "supplier",
+        roleLabel: "Поставщик комплекта",
+        dims: "Оболочка Ø38 ± 2 мм (расчет в погонных метрах)",
+        unit: "м",
+        coilM: 1.0,
+        grossKg: 1.57,
+        kah: 17.08,
+        lenM: 10.0,
+        diaM: 0.038,
+        mode: "mmo_grid",
+        ratedA: 0.078,
+        spacingM: 2.5,
+        u: 1.0,
+        url: "https://www.cathprocp.com/ru/applications/storage-tank-cathodic-protection.html"
+      }
+    ];
+
+    const MONITORING_ITEMS = [
+      {
+        sku: "CP-REF-CSE-PERM",
+        name: "Стационарный и переносной медно-сульфатный электрод сравнения Cu/CuSO4 (ISO 15589-1)",
+        roleLabel: "Поставщик комплекта (сухая отгрузка корпуса)",
+        dims: "Керамическая мембрана + влагоудерживающий мешок + кабель",
+        grossKg: 3.14,
+        kahText: "Эталон +316 мВ vs СВЭ",
+        url: "https://www.cathprocp.com/ru/cu-cuso4-reference-electrodes.html"
+      },
+      {
+        sku: "CP-TS-SS316L",
+        name: "Контрольно-измерительный пункт КИП ЭХЗ SS316L / GRP с клеммной платой и шунтами",
+        roleLabel: "Поставщик комплекта (общепромышленный, без телеметрии)",
+        dims: "4–12 клемм, медные перемычки, шунты 0,01 / 0,001 Ом",
+        grossKg: 7.28,
+        kahText: "Контроль тока и потенциала",
+        url: "https://www.cathprocp.com/ru/cathodic-protection-test-stations.html"
+      },
+      {
+        sku: "CP-COUPON-POL",
+        name: "Поляризационный купон IR-Free для замера потенциала отключения (ISO 15589-1 / EN 13509)",
+        roleLabel: "Поставщик комплекта",
+        dims: "Окно стали 10 см² / 100 см² + двухпроводной кабель",
+        grossKg: 1.34,
+        kahText: "Датчик E_off без IR",
+        url: "https://www.cathprocp.com/ru/polarization-coupons-probes.html"
+      },
+      {
+        sku: "CP-JB-SHUNT-316L",
+        name: "Соединительный анодный и дренажный шкаф IP66 SS316L / GRP с медной шиной",
+        roleLabel: "Поставщик комплекта (по утвержденной схеме)",
+        dims: "Медная шина, шунты 0,01 Ом, стандартные вводы",
+        grossKg: 12.88,
+        kahText: "Коммутация анодных групп",
+        url: "https://www.cathprocp.com/ru/junction-bonding-boxes.html"
+      }
+    ];
+
+    const scenarioSelect = document.getElementById("scenarioSelect");
+    const skuSelect = document.getElementById("skuSelect");
+    const catalogBody = document.getElementById("catalogTableBody");
+
+    function fmtRu(val, digits = 1) {
+      return Number(val).toLocaleString("ru-RU", {
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits
+      });
+    }
+
+    function populateSkuDropdown() {
+      const grp = scenarioSelect.value;
+      const items = RU_SKUS.filter(s => s.group === grp);
+      skuSelect.innerHTML = "";
+      items.forEach(s => {
+        const opt = document.createElement("option");
+        opt.value = s.sku;
+        opt.textContent = `${s.sku} — ${fmtRu(s.grossKg, 1)} кг брутто / ${s.unit} (${s.roleLabel})`;
+        skuSelect.appendChild(opt);
+      });
+    }
+
+    function renderCatalogTable() {
+      const anodeRows = RU_SKUS.map(s => {
+        const badgeCls = s.roleType === "foundry" ? "role-foundry" : "role-supplier";
+        return `
+          <tr>
+            <td data-label="Артикул SKU"><a href="${s.url}" target="_blank" rel="noopener"><code class="num" style="font-weight:700;color:#026aa2;">${s.sku}</code></a></td>
+            <td data-label="Наименование и стандарт">${s.name}</td>
+            <td data-label="Статус поставки"><span class="role-pill ${badgeCls}">${s.roleLabel}</span></td>
+            <td data-label="Габариты" class="num">${s.dims}</td>
+            <td data-label="Масса брутто ед. (кг)" class="num"><strong>${fmtRu(s.grossKg, 2)}</strong></td>
+            <td data-label="Емкость (кА·ч)" class="num">${fmtRu(s.kah, 1)}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const monRows = MONITORING_ITEMS.map(m => `
+        <tr>
+          <td data-label="Артикул SKU"><a href="${m.url}" target="_blank" rel="noopener"><code class="num" style="font-weight:700;color:#026aa2;">${m.sku}</code></a></td>
+          <td data-label="Наименование и стандарт">${m.name}</td>
+          <td data-label="Статус поставки"><span class="role-pill role-supplier">${m.roleLabel}</span></td>
+          <td data-label="Габариты">${m.dims}</td>
+          <td data-label="Масса брутто ед. (кг)" class="num"><strong>${fmtRu(m.grossKg, 2)}</strong></td>
+          <td data-label="Назначение">${m.kahText}</td>
+        </tr>
+      `).join("");
+
+      catalogBody.innerHTML = anodeRows + monRows;
+    }
+
+    function computeDwightResistance(rhoM, item) {
+      const L = Math.max(0.1, item.lenM);
+      const d = Math.max(0.002, item.diaM);
+      if (item.mode === "flush") {
+        // Приварной плоский судовой анод по DNV-RP-B401: R = rho / (2 * S), где S = (L + W)/2
+        const sMean = 0.5 * (L + d);
+        return rhoM / (2.0 * Math.max(0.05, sMean));
+      }
+      if (item.mode === "horizontal" || item.mode === "mmo_grid") {
+        // Точный интеграл Г.Б. Дуайта для горизонтальной ленты на глубине h = 1.0 м (песчаная подушка РВС h = 0.35 м)
+        const h = item.mode === "mmo_grid" ? 0.35 : 1.0;
+        const term1 = Math.log((2 * L + Math.sqrt(4 * L * L + d * d)) / d);
+        const term2 = (d - Math.sqrt(4 * L * L + d * d)) / (2 * L);
+        const term3 = Math.log((L + Math.sqrt(L * L + 4 * h * h)) / (2 * h));
+        const term4 = (2 * h - Math.sqrt(L * L + 4 * h * h)) / L;
+        return Math.max(0.005, (rhoM / (2 * Math.PI * L)) * (term1 + term2 + term3 + term4));
+      }
+      // Вертикальный стержневой / комплектный анод Г.Б. Дуайта: R = (rho / (2*pi*L)) * (ln(8L/d) - 1)
+      const ratio = Math.max(3.5, (8.0 * L) / d);
+      return Math.max(0.005, (rhoM / (2.0 * Math.PI * L)) * (Math.log(ratio) - 1.0));
+    }
+
+    let latestMto = {};
+    let latestEoffCse = -910;
+
+    function runSizingCalc() {
+      const area = Math.max(1, parseFloat(document.getElementById("areaM2").value) || 16650);
+      const fcPct = Math.max(0.05, parseFloat(document.getElementById("coatBreakPct").value) || 2.0);
+      const fc = fcPct / 100.0;
+      const cdMa = Math.max(0.5, parseFloat(document.getElementById("bareCdMa").value) || 15);
+      const rhoCm = Math.max(10, parseFloat(document.getElementById("rhoOhmCm").value) || 2500);
+      const years = Math.max(1, parseFloat(document.getElementById("lifeYears").value) || 20);
+      const region = document.getElementById("exportRegion").value;
+      const item = RU_SKUS.find(s => s.sku === skuSelect.value) || RU_SKUS[0];
+
+      const rhoM = rhoCm / 100.0;
+      const iMeanA = area * fc * (cdMa / 1000.0);
+      const qTotalKah = (iMeanA * years * 8760.0) / 1000.0;
+      const rDwight = computeDwightResistance(rhoM, item);
+
+      let iUnitA = 0;
+      let nCap = 1;
+      let nCur = 1;
+      let nGov = 1;
+      let govRuleText = "";
+
+      if (item.mode === "mmo_grid") {
+        iUnitA = item.ratedA;
+        nCur = Math.max(1, Math.ceil(iMeanA / iUnitA));
+        const minRibbonMeters = area / item.spacingM;
+        const nGrid = Math.max(1, Math.ceil(minRibbonMeters / item.coilM));
+        nCap = Math.max(1, Math.ceil(qTotalKah / item.kah));
+        nGov = Math.max(nCur, nGrid, nCap);
+        govRuleText = nGrid >= nCur
+          ? `Определяет шаг сетки API RP 651 (${nGrid} ≥ ${nCur} по току)`
+          : `Определяет номинальный ток ММО (${nCur} > ${nGrid} по шагу сетки)`;
+      } else {
+        iUnitA = item.dE / Math.max(0.005, rDwight);
+        nCap = Math.max(1, Math.ceil(qTotalKah / (item.u * item.kah)));
+        nCur = Math.max(1, Math.ceil(iMeanA / iUnitA));
+        nGov = Math.max(nCap, nCur);
+        govRuleText = nCur > nCap
+          ? `Определяет токоотдача Дуайта (${nCur} > ${nCap} по Фарадею)`
+          : `Определяет емкость Фарадея (${nCap} ≥ ${nCur} по току)`;
+      }
+
+      const totalGrossKg = nGov * item.grossKg;
+      const crateCount = Math.max(1, Math.ceil(totalGrossKg / 1500.0));
+      const qtyDisplay = item.coilM > 1
+        ? `${nGov.toLocaleString("ru-RU")} ${item.unit} (${fmtRu(nGov * item.coilM, 0)} м)`
+        : `${nGov.toLocaleString("ru-RU")} ${item.unit}`;
+
+      document.getElementById("outGovQty").textContent = qtyDisplay;
+      document.getElementById("outGovCriterion").textContent = govRuleText;
+      document.getElementById("outTotalGross").textContent = `${fmtRu(totalGrossKg, 1)} кг`;
+      document.getElementById("outUnitAndCrates").textContent = `Ед.: ${fmtRu(item.grossKg, 2)} кг брутто · ${crateCount} фанерн. ящ. (≤1500 кг)`;
+      document.getElementById("outMeanCurrent").textContent = `${fmtRu(iMeanA, 2)} А`;
+      document.getElementById("outTotalCharge").textContent = `${fmtRu(qTotalKah, 1)} кА·ч за ${years} лет`;
+      document.getElementById("outDwightOhm").textContent = `${fmtRu(rDwight, 2)} Ом`;
+      document.getElementById("outSingleOutput").textContent = iUnitA >= 1.0
+        ? `Токоотдача: ${fmtRu(iUnitA, 2)} А / ${item.unit}`
+        : `Токоотдача: ${fmtRu(iUnitA * 1000.0, 1)} мА / ${item.unit}`;
+
+      const roleBadge = document.getElementById("outRoleBadge");
+      roleBadge.textContent = item.roleLabel;
+      roleBadge.className = `role-pill ${item.roleType === "foundry" ? "role-foundry" : "role-supplier"}`;
+
+      let incotermText = "CIF / CFR / DAP / FOB Qingdao";
+      if (region === "MARITIME") {
+        incotermText = "CIF / CFR Порт назначения / FOB Qingdao";
+      } else if (region === "USA") {
+        incotermText = item.group === "pipeline_mg"
+          ? "строго FOB Qingdao или EXW Jiaozuo (пошлины США за счет импортера)"
+          : "CIF / FOB Qingdao / EXW Jiaozuo";
+      }
+
+      document.getElementById("outFormulaDetail").textContent =
+        ` ${item.sku} (${item.name}) · Защищаемая площадь ${fmtRu(area, 0)} м² · Тара: фанерные экспортные ящики без фумигации ≤ 1 500 кг брутто · Базис: ${incotermText}.`;
+
+      const waText = `Здравствуйте, CathPro! Прошу направить заводское КП на поставку материалов ЭХЗ: ${item.sku} x ${qtyDisplay} (${totalGrossKg.toFixed(1)} кг брутто, ${crateCount} фанерн. ящ. без фумигации), защищаемая площадь ${Math.round(area)} м2, срок службы ${years} лет, ρ = ${rhoCm} Ом·см, базис ${incotermText}.`;
+      document.getElementById("outRfqPreview").textContent =
+        `Сформирован запрос КП: ${item.sku} × ${qtyDisplay} (общая масса брутто ${fmtRu(totalGrossKg, 1)} кг · ${crateCount} фанерных ящиков без фумигации) → WhatsApp +86 159 7878 1890.`;
+
+      document.getElementById("waRfqBtn").href = `https://wa.me/8615978781890?text=${encodeURIComponent(waText)}`;
+      document.getElementById("officialSpecBtn").href = item.url;
+      document.getElementById("mailRfqBtn").href =
+        `mailto:sales@cathprocp.com?subject=${encodeURIComponent("Запрос заводского КП на материалы ЭХЗ — " + item.sku)}&body=${encodeURIComponent(waText)}`;
+
+      // Обновление SVG-схемы
+      document.getElementById("svgEnvLabel").textContent = `Электролит / грунт: ρ = ${rhoCm} Ом·см (${fmtRu(rhoM, 2)} Ом·м)`;
+      document.getElementById("svgStructArea").textContent = `A = ${fmtRu(area, 0)} м² · f_c = ${fmtRu(fcPct, 1)}%`;
+      document.getElementById("svgAnodeSku").textContent = `${item.sku} × ${nGov} ${item.unit}`;
+      document.getElementById("svgAnodeDwight").textContent =
+        `R_Дуайта = ${fmtRu(rDwight, 2)} Ом · ${iUnitA >= 1 ? fmtRu(iUnitA, 2) + " А" : fmtRu(iUnitA * 1000, 1) + " мА"}`;
+      document.getElementById("svgAnodeMass").textContent = `Партия: ${fmtRu(totalGrossKg, 1)} кг брутто`;
+      document.getElementById("svgKipCurrent").textContent =
+        `I_ср = ${fmtRu(iMeanA, 2)} А | E_off = ${Math.round(latestEoffCse)} мВ МСЭ`;
+
+      latestMto = {
+        item,
+        area,
+        fcPct,
+        cdMa,
+        rhoCm,
+        years,
+        iMeanA,
+        qTotalKah,
+        rDwight,
+        iUnitA,
+        nCap,
+        nCur,
+        nGov,
+        qtyDisplay,
+        totalGrossKg,
+        crateCount,
+        incotermText
+      };
+    }
+
+    function runRefConverter() {
+      const scale = document.getElementById("refScale").value;
+      const eOn = parseFloat(document.getElementById("eOnMv").value) || -1040;
+      const eOff = parseFloat(document.getElementById("eOffMv").value) || -910;
+      const eNat = parseFloat(document.getElementById("eNatMv").value) || -560;
+      const tempC = parseFloat(document.getElementById("electrolyteTempC").value) || 25;
+      const crit = document.getElementById("cpCriterion").value;
+
+      // Потенциалы электродов сравнения относительно СВЭ (SHE) с температурной поправкой от 25 °C
+      const dT = tempC - 25.0;
+      const offsetsVsShe = {
+        CSE: 316.0 + 0.90 * dT,
+        AGAGCL_SW: 250.0 - 0.60 * dT,
+        AGAGCL_KCL: 197.0 - 1.01 * dT,
+        ZN: -780.0,
+        SHE: 0.0
+      };
+
+      const baseOffset = offsetsVsShe[scale] ?? 316.0;
+      const onShe = eOn + baseOffset;
+      const offShe = eOff + baseOffset;
+      const natShe = eNat + baseOffset;
+
+      const scalesMeta = [
+        { key: "CSE", name: "Cu/CuSO4 — Медно-сульфатный насыщенный (МСЭ)" },
+        { key: "AGAGCL_SW", name: "Ag/AgCl — Морская вода (~3,5% NaCl)" },
+        { key: "AGAGCL_KCL", name: "Ag/AgCl — Насыщенный KCl" },
+        { key: "ZN", name: "Чистый цинк ASTM B418 Type II (морская вода)" },
+        { key: "SHE", name: "СВЭ — Стандартный водородный электрод (SHE)" }
+      ];
+
+      document.getElementById("refMatrixBody").innerHTML = scalesMeta.map(s => {
+        const refPotential = offsetsVsShe[s.key];
+        const convOn = Math.round(onShe - refPotential);
+        const convOff = Math.round(offShe - refPotential);
+        const signRef = refPotential > 0 ? `+${Math.round(refPotential)}` : `${Math.round(refPotential)}`;
+        return `
+          <tr>
+            <td data-label="Электрод сравнения"><strong>${s.name}</strong></td>
+            <td data-label="Эталон vs СВЭ" class="num">${signRef} мВ</td>
+            <td data-label="Включенный E_on" class="num">${convOn > 0 ? "+" + convOn : convOn} мВ</td>
+            <td data-label="Поляризационный E_off IR-Free" class="num"><strong>${convOff > 0 ? "+" + convOff : convOff} мВ</strong></td>
+          </tr>
+        `;
+      }).join("");
+
+      const onCse = Math.round(onShe - offsetsVsShe.CSE);
+      const offCse = Math.round(offShe - offsetsVsShe.CSE);
+      const natCse = Math.round(natShe - offsetsVsShe.CSE);
+      const offAgSw = Math.round(offShe - offsetsVsShe.AGAGCL_SW);
+      const irDropMv = Math.round(eOn - eOff);
+      const polShiftMv = Math.round(Math.abs(offCse - natCse));
+
+      latestEoffCse = offCse;
+      if (latestMto.iMeanA !== undefined) {
+        document.getElementById("svgKipCurrent").textContent =
+          `I_ср = ${fmtRu(latestMto.iMeanA, 2)} А | E_off = ${offCse} мВ МСЭ`;
+      }
+
+      const vBox = document.getElementById("irVerdictBox");
+      let targetLimit = -850;
+      let actualCheckVal = offCse;
+      let scaleName = "Cu/CuSO4 (МСЭ)";
+      let overProtLimit = -1200;
+
+      if (crit === "soil_srb") {
+        targetLimit = -950;
+      } else if (crit === "sea_aerobic") {
+        targetLimit = -800;
+        actualCheckVal = offAgSw;
+        scaleName = "Ag/AgCl (морская вода)";
+        overProtLimit = -1100;
+      } else if (crit === "sea_srb") {
+        targetLimit = -900;
+        actualCheckVal = offAgSw;
+        scaleName = "Ag/AgCl (морская вода)";
+        overProtLimit = -1100;
+      }
+
+      const onCheckVal = (crit === "sea_aerobic" || crit === "sea_srb")
+        ? Math.round(onShe - offsetsVsShe.AGAGCL_SW)
+        : onCse;
+
+      if (actualCheckVal < overProtLimit) {
+        vBox.className = "verdict-banner warn";
+        vBox.innerHTML = `<strong>ПРЕДУПРЕЖДЕНИЕ О ПЕРЕЗАЩИТЕ (РИСК ОТСЛОЕНИЯ ПОКРЫТИЯ):</strong> Потенциал купона <code>IR-Free = ${actualCheckVal} мВ vs ${scaleName}</code> отрицательнее предельно допустимого порога <code>${overProtLimit} мВ</code> по ISO 15589. Омическое падение <code>ΔE_IR = ${irDropMv} мВ</code>, поляризационный сдвиг <code>${polShiftMv} мВ</code>. Рекомендуется ограничить ток через балластный резистор в КИП/шкафу или применить стандартный сплав AZ63B.`;
+      } else if (actualCheckVal <= targetLimit) {
+        vBox.className = "verdict-banner";
+        vBox.innerHTML = `<strong>ЗАЩИТА ОБЕСПЕЧЕНА (ISO 15589 / AMPP SP0169 / DNV-RP-B401):</strong> Истинный потенциал на поляризационном купоне <code>IR-Free = ${actualCheckVal} мВ vs ${scaleName}</code> выполняет норматив <code>≤ ${targetLimit} мВ</code> и не превышает предел <code>${overProtLimit} мВ</code>. Омическая составляющая <code>ΔE_IR = ${irDropMv} мВ</code>, поляризационный сдвиг <code>${polShiftMv} мВ</code>.`;
+      } else if (onCheckVal <= targetLimit && actualCheckVal > targetLimit) {
+        vBox.className = "verdict-banner danger";
+        vBox.innerHTML = `<strong>ВНИМАНИЕ — СКРЫТАЯ НЕДОЗАЩИТА ИЗ-ЗА ОМИЧЕСКОГО ПАДЕНИЯ IR:</strong> Включенный потенциал <code>E_on = ${onCheckVal} мВ</code> кажется достаточным, но после вычета омического падения <code>ΔE_IR = ${irDropMv} мВ</code> истинный потенциал купона <code>IR-Free = ${actualCheckVal} мВ vs ${scaleName}</code> не достигает порога <code>≤ ${targetLimit} мВ</code> (поляризационный сдвиг <code>${polShiftMv} мВ</code>). Требуется увеличение числа протекторов или тока СКЗ.`;
+      } else if (polShiftMv >= 100 && crit === "soil_aerobic") {
+        vBox.className = "verdict-banner warn";
+        vBox.innerHTML = `<strong>ЧАСТИЧНОЕ ВЫПОЛНЕНИЕ ПО КРИТЕРИЮ 100 мВ ПОЛЯРИЗАЦИИ:</strong> Потенциал купона <code>IR-Free = ${actualCheckVal} мВ vs ${scaleName}</code> положительнее <code>-850 мВ</code>, однако поляризационный сдвиг составляет <code>${polShiftMv} мВ ≥ 100 мВ</code> (допустимо по ISO 15589-1 / AMPP SP0169 только при отсутствии СРБ, высоких температур и блуждающих токов).`;
+      } else {
+        vBox.className = "verdict-banner danger";
+        vBox.innerHTML = `<strong>НЕДОСТАТОЧНАЯ КАТОДНАЯ ПОЛЯРИЗАЦИЯ:</strong> Истинный потенциал купона <code>IR-Free = ${actualCheckVal} мВ vs ${scaleName}</code> положительнее требуемого критерия <code>≤ ${targetLimit} мВ</code>, а поляризационный сдвиг равен <code>${polShiftMv} мВ</code>. Увеличьте количество анодов или снизьте сопротивление заземления.`;
+      }
+    }
+
+    // Вспомогательный калькулятор геометрии трубы / днища РВС
+    const geomModeEl = document.getElementById("geomMode");
+    const geomLenWrap = document.getElementById("geomLenWrap");
+    geomModeEl.addEventListener("change", () => {
+      if (geomModeEl.value === "tank") {
+        geomLenWrap.style.display = "none";
+        document.getElementById("geomDia").value = "28.5";
+      } else {
+        geomLenWrap.style.display = "flex";
+        document.getElementById("geomDia").value = "530";
+      }
+    });
+
+    document.getElementById("applyGeomBtn").addEventListener("click", () => {
+      const mode = geomModeEl.value;
+      const dVal = Math.max(0.1, parseFloat(document.getElementById("geomDia").value) || 530);
+      let calcArea = 100;
+      if (mode === "tank") {
+        calcArea = (Math.PI * dVal * dVal) / 4.0;
+      } else {
+        const lVal = Math.max(1, parseFloat(document.getElementById("geomLen").value) || 10000);
+        calcArea = Math.PI * (dVal / 1000.0) * lVal;
+      }
+      document.getElementById("areaM2").value = Math.round(calcArea);
+      runSizingCalc();
+    });
+
+    // Пресеты при смене сценария Модуля 1
+    scenarioSelect.addEventListener("change", () => {
+      const presets = {
+        pipeline_mg: { area: 16650, fc: 2.0, cd: 15, rho: 2500, yr: 20 },
+        offshore_al: { area: 4800, fc: 18.0, cd: 75, rho: 25, yr: 25 },
+        ship_hull: { area: 5200, fc: 15.0, cd: 25, rho: 25, yr: 5 },
+        ac_ribbon: { area: 9500, fc: 2.0, cd: 15, rho: 1800, yr: 25 },
+        tank_mmo: { area: 638, fc: 100.0, cd: 15, rho: 5000, yr: 50 }
+      };
+      const p = presets[scenarioSelect.value];
+      if (p) {
+        document.getElementById("areaM2").value = p.area;
+        document.getElementById("coatBreakPct").value = p.fc;
+        document.getElementById("bareCdMa").value = p.cd;
+        document.getElementById("rhoOhmCm").value = p.rho;
+        document.getElementById("lifeYears").value = p.yr;
+      }
+      populateSkuDropdown();
+      runSizingCalc();
+    });
+
+    document.getElementById("cpSizingForm").addEventListener("submit", e => {
+      e.preventDefault();
+      runSizingCalc();
+    });
+    document.getElementById("refConvForm").addEventListener("submit", e => {
+      e.preventDefault();
+      runRefConverter();
+    });
+
+    document.querySelectorAll("#cpSizingForm input, #cpSizingForm select").forEach(el => {
+      if (el.id !== "scenarioSelect") {
+        el.addEventListener("input", runSizingCalc);
+        el.addEventListener("change", runSizingCalc);
+      }
+    });
+    document.querySelectorAll("#refConvForm input, #refConvForm select").forEach(el => {
+      el.addEventListener("input", runRefConverter);
+      el.addEventListener("change", runRefConverter);
+    });
+
+    // Выгрузка ведомости MTO в CSV (UTF-8 с BOM для корректного открытия кириллицы в Excel)
+    document.getElementById("downloadCsvBtn").addEventListener("click", () => {
+      const m = latestMto;
+      if (!m || !m.item) return;
+      const rows = [
+        ["Параметр спецификации ЭХЗ", "Расчетное значение", "Единица измерения / Примечание"],
+        ["Артикул CathPro", m.item.sku, m.item.name],
+        ["Статус поставки", m.item.roleLabel, "Jiaozuo Huayu Magnesium Co., Ltd. (CathPro)"],
+        ["Площадь защищаемой стали", m.area, "м2"],
+        ["Коэффициент повреждения изоляции", m.fcPct, "%"],
+        ["Удельное сопротивление среды", m.rhoCm, "Ом*см"],
+        ["Проектный срок службы", m.years, "лет"],
+        ["Средний защитный ток", m.iMeanA.toFixed(2), "А"],
+        ["Суммарный электрический заряд", m.qTotalKah.toFixed(1), "кА*ч"],
+        ["Сопротивление растеканию по Г.Б. Дуайту", m.rDwight.toFixed(2), "Ом"],
+        ["Токоотдача одной единицы", m.iUnitA >= 1 ? m.iUnitA.toFixed(2) + " А" : (m.iUnitA * 1000).toFixed(1) + " мА", "на 1 ед."],
+        ["Определяющее количество к поставке", m.qtyDisplay, `По заряду: ${m.nCap}, По току: ${m.nCur}`],
+        ["Масса брутто единицы", m.item.grossKg.toFixed(2), "кг брутто (единая база массы в сборе)"],
+        ["Общая масса брутто партии", m.totalGrossKg.toFixed(1), "кг брутто"],
+        ["Экспортная упаковка", m.crateCount, "фанерные экспортные ящики без фумигации <= 1500 кг брутто"],
+        ["Базис поставки", m.incotermText, "WhatsApp +86 159 7878 1890 | sales@cathprocp.com"]
+      ];
+      const csvBody = "\uFEFF" + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\r\n");
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(new Blob([csvBody], { type: "text/csv;charset=utf-8;" }));
+      link.download = `CathPro_MTO_EHZ_${m.item.sku}.csv`;
+      link.click();
+    });
+
+    populateSkuDropdown();
+    renderCatalogTable();
+    runRefConverter();
+    runSizingCalc();
+  </script>
+</body>
+</html>
