@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>음극방식(CP) 및 희생양극 엔지니어링 설계 계산기 — 해양플랜트·해상풍력(DNV-RP-B401), 선박·밸러스트(IMPA 67), 매설배관(ASTM B843) &amp; 저장탱크(API 651) | CathPro</title>
+  <meta name="description" content="조선소(LNG선·FPSO·컨테이너선 신조 및 Drydock 입거수리)와 해외 플랜트 EPC를 위한 음극방식 설계 계산기 및 희생양극 소요량 계산(MTO) 워크벤치. 해양 알루미늄 양극 DNV-RP-B401, 선박 선체 밸러스트 탱크 희생양극 IMPA 67, 무카드뮴 알루미늄 양극 IMO IHM, 매설 배관 마그네슘 양극 ASTM B843, 아연 리본 양극 교류부식 저감, 저장탱크 바닥 MMO 티타늄 리본 API RP 651 및 기준전극 전위 환산 지원.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/cathodic-protection-calculator-ko/">
+  <meta property="og:title" content="음극방식(CP) 및 희생양극 엔지니어링 설계 계산기 — DNV-RP-B401 · IMPA 67 · ASTM B843 · API 651 | CathPro">
+  <meta property="og:description" content="패러데이 전하용량 + H.B. Dwight / McCoy 분극 전류 이중 검증, Cu/CuSO4 · Ag/AgCl 해수 · 고순도 아연 기준전극 전위 환산기, IR-Free 분극 쿠폰 진단 및 공장 직수출 MTO 산출.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://dongdongddd2.github.io/cathodic-protection-calculator-ko/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "CathPro 음극방식(CP) 및 희생양극 엔지니어링 설계 계산기 (한국어 MTO 워크벤치)",
+        "inLanguage": "ko",
+        "applicationCategory": "EngineeringApplication",
+        "operatingSystem": "All",
+        "url": "https://dongdongddd2.github.io/cathodic-protection-calculator-ko/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Jiaozuo Huayu Magnesium Co., Ltd. (CathPro)",
+          "url": "https://www.cathprocp.com"
+        }
+      },
+      {
+        "@type": "Dataset",
+        "name": "CathPro 음극방식(CP) 및 희생양극 엔지니어링 규격 카탈로그 (단일 조립체 총중량 기준)",
+        "inLanguage": "ko",
+        "description": "해양 알루미늄 양극 DNV-RP-B401, 선박 선체 밸러스트 탱크 희생양극 IMPA 67, 무카드뮴 알루미늄 양극 IMO IHM, 해저배관 브레이슬릿 양극, 매설 배관 마그네슘 양극 ASTM B843, 아연 리본 양극 교류부식 저감 및 저장탱크 바닥 MMO 티타늄 리본 API RP 651의 단위 총중량(kg gross) 기반 기술 데이터셋.",
+        "distribution": {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://dongdongddd2.github.io/cathodic-protection-calculator-ko/ko_cp_catalog_specs.json"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "inLanguage": "ko",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "희생양극 소요량 계산 시 패러데이(Faraday) 전하용량과 H.B. Dwight / McCoy 분극 전류 출력을 왜 동시에 검증해야 합니까?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "설계 수명 동안 필요한 총 전하량(kAh)만 만족하더라도 토양이나 해수 내 단일 양극의 분산저항(R_a)이 높으면 설계 말기 도장 손상 시 필요한 분극 전류(I_final)를 방출하지 못합니다. 따라서 세장형·수직 매설 양극은 H.B. Dwight 공식으로, 선박 외판·밸러스트 탱크·브레이슬릿 등 평면 부착형 양극은 DNV-RP-B401의 McCoy 공식(R_a = 0.315·ρ / √A_a)으로 단위 전류 출력을 계산하여 N = max(N_전하량, N_전류출력)을 최종 MTO 수량으로 채택합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "신조선 및 입거수리(Drydock) 선박에서 IMO IHM 규제 대응을 위해 무카드뮴 알루미늄 양극과 IMPA 67 아연 양극을 어떻게 선택합니까?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "국제해사기구 유해물질목록(IMO IHM) 관리 대상 선박에서는 카드뮴 불순물이 없는 HYAL Al-Zn-In 무카드뮴 알루미늄 양극(설계 전기화학 용량 2,000 Ah/kg) 또는 ASTM B418 Type II 무카드뮴 고순도 아연 양극을 적용합니다. 알루미늄 양극은 동일 전하량 대비 출하 총중량을 약 60% 절감하여 LNG 운반선·컨테이너선·FPSO 선체 및 밸러스트 탱크의 사하중과 Drydock 설치 공수를 크게 줄여줍니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "DNV 형식승인 인증서 TAS0000505의 정확한 인증 대상 범위는 무엇입니까?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "DNV 형식승인 인증서 TAS0000505는 HYAL Al-Zn-In 희생양극 합금 소재 자체만을 대상으로 하며(covers HYAL alloy material only), 완제품 주조 형상 및 현장 설치는 별도로 평가됩니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "매설 배관 마그네슘 양극 ASTM B843과 아연 리본 양극 교류부식 저감, 저장탱크 바닥 MMO 티타늄 리본 API RP 651은 각각 어떤 현장에 적용됩니까?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "비저항 1,500~10,000 Ω·cm 육상 토양 매설 배관에는 75% 석고 / 20% 벤토나이트 / 5% 황산나트륨 백필이 충진된 프리패키지 고전위 마그네슘 양극(ASTM B843 M1C, -1.70~-1.75 V vs Cu/CuSO4)을 적용합니다. 고압 송전선로와 병행하는 배관의 유도 교류전압 완화(ISO 18086)에는 공압출 다이아몬드 아연 리본 양극(ASTM B418 Type II)을 연속 매설하며, 대형 지상 저장탱크(AST) 하부 모래 패드에는 50년 수명 외부전원식 MMO 코팅 티타늄 리본 그리드(API RP 651)를 적용합니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --navy: #0b1426;
+      --navy-mid: #162440;
+      --slate: #1e293b;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --border-strong: #64748b;
+      --accent: #026aa2;
+      --accent-hover: #035382;
+      --accent-soft: #e0f2fe;
+      --wa: #15803d;
+      --wa-hover: #166534;
+      --wa-bg: #f0fdf4;
+      --warn-bg: #fefce8;
+      --warn-border: #ca8a04;
+      --warn-text: #713f12;
+      --danger-bg: #fef2f2;
+      --danger-border: #dc2626;
+      --danger-text: #7f1d1d;
+      --target-size: 44px;
+    }
+    @media (pointer: coarse) {
+      :root { --target-size: 48px; }
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html {
+      scroll-padding-top: 1rem;
+    }
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    :where(a, code, .num, .sku-code) {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    h1, h2, h3, h4 {
+      text-wrap: balance;
+      margin-top: 0;
+      line-height: 1.32;
+      color: var(--navy);
+    }
+    p, li {
+      text-wrap: pretty;
+    }
+    .num {
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .wrap {
+      max-width: 1260px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 1rem;
+      min-inline-size: 0;
+    }
+
+    /* Header */
+    header.topbar {
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 100%);
+      color: #f8fafc;
+      padding: 1.25rem 0 1.45rem;
+      border-bottom: 3px solid #0284c7;
+    }
+    .brand-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 0.85rem;
+    }
+    .std-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 0.3rem 0.65rem;
+      background: rgba(15, 23, 42, 0.75);
+      color: #7dd3fc;
+      border: 1px solid #334e7b;
+      border-radius: 4px;
+    }
+    nav.top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    nav.top-nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 0.35rem 0.68rem;
+      border: 1px solid #3b5278;
+      border-radius: 4px;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+    }
+    nav.top-nav a:hover {
+      background: #1e3357;
+      color: #ffffff;
+    }
+    header.topbar h1 {
+      color: #ffffff;
+      font-size: clamp(1.24rem, 2.3vw, 1.82rem);
+      margin-bottom: 0.5rem;
+    }
+    header.topbar p.lead {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.93rem;
+      max-width: 1020px;
+    }
+    .query-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.8rem;
+    }
+    .query-tags span {
+      font-size: 0.75rem;
+      color: #bae6fd;
+      background: rgba(2, 132, 199, 0.18);
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      border-radius: 3px;
+      padding: 0.18rem 0.5rem;
+    }
+
+    main {
+      padding: 1.4rem 0 3rem;
+    }
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.35rem;
+    }
+    @media (min-width: 990px) {
+      .workbench-grid {
+        grid-template-columns: minmax(0, 450px) minmax(0, 1fr);
+        align-items: start;
+      }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.2rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      min-inline-size: 0;
+    }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      margin-bottom: 0.45rem;
+    }
+    .card h2 {
+      font-size: 1.14rem;
+      margin-bottom: 0.8rem;
+    }
+
+    /* Forms */
+    form {
+      min-inline-size: 0;
+      max-inline-size: 100%;
+    }
+    fieldset {
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 0.9rem;
+      margin: 0 0 0.9rem 0;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+    }
+    legend {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--slate);
+      padding: 0 0.35rem;
+      max-inline-size: 100%;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-bottom: 0.8rem;
+      min-inline-size: 0;
+    }
+    .field:last-child {
+      margin-bottom: 0;
+    }
+    .field-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 0.8rem;
+    }
+    @media (min-width: 480px) {
+      .field-pair {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+    .field-pair .field {
+      margin-bottom: 0;
+    }
+    label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--slate);
+    }
+    .hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    input[type="number"],
+    select {
+      font: inherit;
+      font-size: max(1rem, 16px);
+      padding: 0.5rem 0.65rem;
+      min-height: var(--target-size);
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      background: #ffffff;
+      color: var(--text);
+      width: 100%;
+      max-width: 100%;
+      min-inline-size: 0;
+    }
+    :where(input, select, button, a, summary):focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    details.geom-helper {
+      background: var(--surface-alt);
+      border: 1px dashed #94a3b8;
+      border-radius: 6px;
+      padding: 0.65rem 0.8rem;
+      margin-bottom: 0.85rem;
+    }
+    details.geom-helper summary {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent);
+      cursor: pointer;
+      padding: 0.2rem 0;
+    }
+    .geom-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.6rem;
+      margin-top: 0.65rem;
+    }
+    @media (min-width: 480px) {
+      .geom-row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+    .btn-primary {
+      width: 100%;
+      min-height: 48px;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 5px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0.7rem 1rem;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+    .btn-mini {
+      min-height: 42px;
+      background: var(--slate);
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0.45rem 0.75rem;
+      width: 100%;
+    }
+    .btn-mini:hover {
+      background: var(--navy);
+    }
+
+    /* KPI Results */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.05rem;
+    }
+    @media (min-width: 520px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .kpi {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 0.75rem 0.85rem;
+      min-inline-size: 0;
+    }
+    .kpi.gov {
+      border-left-color: var(--wa);
+      background: var(--wa-bg);
+    }
+    .kpi-lbl {
+      font-size: 0.74rem;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .kpi-val {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 0.18rem;
+    }
+    .kpi-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 0.18rem;
+    }
+
+    .formula-strip {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.83rem;
+      color: var(--slate);
+      margin-bottom: 1.05rem;
+    }
+    .role-pill {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.16rem 0.5rem;
+      border-radius: 4px;
+      margin-right: 0.35rem;
+    }
+    .role-foundry {
+      background: #dcfce7;
+      color: #14532d;
+      border: 1px solid #86efac;
+    }
+    .role-supplier {
+      background: #e0f2fe;
+      color: #0c4a6e;
+      border: 1px solid #7dd3fc;
+    }
+
+    /* High-Conversion Action Panel */
+    .cta-panel {
+      background: var(--wa-bg);
+      border: 2px solid #16a34a;
+      border-radius: 8px;
+      padding: 1.05rem;
+      margin: 1.05rem 0;
+    }
+    .cta-panel h3 {
+      font-size: 1.03rem;
+      color: #14532d;
+      margin-bottom: 0.35rem;
+    }
+    .cta-summary {
+      margin: 0 0 0.8rem 0;
+      font-size: 0.86rem;
+      color: #166534;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .btn-wa,
+    .btn-navy,
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.6rem 0.9rem;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 0.87rem;
+      text-decoration: none;
+      cursor: pointer;
+      text-align: center;
+      min-inline-size: 0;
+    }
+    .btn-wa {
+      background: var(--wa);
+      color: #ffffff;
+      border: none;
+      flex: 1 1 270px;
+    }
+    .btn-wa:hover {
+      background: var(--wa-hover);
+    }
+    .btn-navy {
+      background: var(--navy);
+      color: #ffffff;
+      border: 1px solid var(--navy);
+      flex: 1 1 205px;
+    }
+    .btn-navy:hover {
+      background: #1e293b;
+    }
+    .btn-outline {
+      background: #ffffff;
+      color: var(--navy);
+      border: 1px solid var(--border-strong);
+      flex: 1 1 150px;
+    }
+    .btn-outline:hover {
+      background: #f1f5f9;
+    }
+
+    /* SVG Engineering Schematic */
+    .svg-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.8rem;
+      margin-top: 1rem;
+    }
+    .svg-box svg {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Full-width Modules below */
+    .module-block {
+      margin-top: 1.4rem;
+    }
+    .ref-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.15rem;
+    }
+    @media (min-width: 920px) {
+      .ref-grid {
+        grid-template-columns: minmax(0, 415px) minmax(0, 1fr);
+      }
+    }
+    .verdict-banner {
+      border-radius: 6px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.88rem;
+      border-left: 5px solid var(--wa);
+      background: var(--wa-bg);
+      color: #14532d;
+    }
+    .verdict-banner.warn {
+      border-left-color: var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+    .verdict-banner.danger {
+      border-left-color: var(--danger-border);
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    /* Responsive Tables via Container Queries */
+    .table-wrapper {
+      overflow-x: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #ffffff;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    th, td {
+      padding: 0.6rem 0.7rem;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      vertical-align: top;
+    }
+    thead th {
+      background: var(--slate);
+      color: #ffffff;
+      font-weight: 700;
+    }
+    tbody tr:nth-child(even) {
+      background: var(--surface-alt);
+    }
+    @container (width < 650px) {
+      table, thead, tbody, tr, th, td {
+        display: block;
+      }
+      thead {
+        display: none;
+      }
+      tr {
+        border-bottom: 2px solid var(--border);
+        padding: 0.5rem 0;
+      }
+      td {
+        border: none;
+        padding: 0.28rem 0.75rem;
+      }
+      td::before {
+        content: attr(data-label) ": ";
+        font-weight: 700;
+        color: var(--slate);
+      }
+    }
+
+    /* Official CathPro Links Grid */
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+    .link-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.35rem;
+      padding: 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface-alt);
+      text-decoration: none;
+      color: var(--text);
+      min-height: 48px;
+    }
+    .link-card:hover {
+      border-color: var(--accent);
+      background: #f0f9ff;
+    }
+    .link-card strong {
+      color: var(--accent);
+      font-size: 0.91rem;
+    }
+    .link-card span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .notice-box {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      padding: 0.85rem 1rem;
+      font-size: 0.83rem;
+      color: var(--warn-text);
+      border-radius: 5px;
+      margin-top: 1rem;
+    }
+    .scope-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.9rem;
+      margin-top: 0.9rem;
+    }
+    @media (min-width: 760px) {
+      .scope-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+    .scope-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.95rem;
+      background: var(--surface-alt);
+      font-size: 0.84rem;
+    }
+    .scope-card h3 {
+      font-size: 0.96rem;
+      margin-bottom: 0.45rem;
+    }
+    .scope-card ul {
+      margin: 0;
+      padding-left: 1.15rem;
+    }
+    .scope-card li {
+      margin-bottom: 0.38rem;
+    }
+
+    .faq-list details {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 0.78rem 0;
+    }
+    .faq-list details:last-child {
+      border-bottom: none;
+    }
+    .faq-list summary {
+      font-weight: 700;
+      font-size: 0.93rem;
+      cursor: pointer;
+      color: var(--navy);
+    }
+    .faq-list p {
+      margin: 0.5rem 0 0;
+      font-size: 0.86rem;
+      color: var(--slate);
+    }
+
+    .print-header {
+      display: none;
+    }
+
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding: 2rem 0;
+      font-size: 0.84rem;
+    }
+    footer a {
+      color: #7dd3fc;
+    }
+
+    /* Clean A4 Engineering Calculation Report Print Stylesheet */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm;
+      }
+      body {
+        background: #ffffff;
+        color: #000000;
+        font-size: 10pt;
+      }
+      header.topbar,
+      nav.top-nav,
+      .query-tags,
+      details.geom-helper,
+      .cta-row,
+      .btn-primary,
+      #official-links-section,
+      #faq-section {
+        display: none !important;
+      }
+      .print-header {
+        display: block;
+        border-bottom: 2px solid #0b1426;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+      }
+      .wrap {
+        max-width: 100%;
+        padding: 0;
+      }
+      main {
+        padding: 0;
+      }
+      .workbench-grid,
+      .ref-grid,
+      .scope-grid {
+        display: block;
+      }
+      .card {
+        border: 1px solid #94a3b8;
+        box-shadow: none;
+        margin-bottom: 12px;
+        page-break-inside: avoid;
+      }
+      .table-wrapper {
+        container-type: normal;
+        overflow: visible;
+      }
+      table {
+        display: table !important;
+        font-size: 8.5pt;
+      }
+      thead {
+        display: table-header-group !important;
+      }
+      tbody {
+        display: table-row-group !important;
+      }
+      tr {
+        display: table-row !important;
+      }
+      th, td {
+        display: table-cell !important;
+        border: 1px solid #cbd5e1 !important;
+        padding: 4px 6px !important;
+      }
+      td::before {
+        content: none !important;
+      }
+      thead th {
+        background: #e2e8f0 !important;
+        color: #0f172a !important;
+      }
+      footer {
+        background: #ffffff;
+        color: #334155;
+        border-top: 1px solid #94a3b8;
+        padding: 8px 0 0;
+      }
+      footer a {
+        color: #0f172a;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand-bar">
+        <span class="std-badge">DNV-RP-B401 · IMPA 67 · IMO IHM · ASTM B843 · ASTM B418 · ISO 15589 · API RP 651</span>
+        <nav class="top-nav" aria-label="음극방식 엔지니어링 워크벤치 주요 섹션">
+          <a href="#module-sizing">1. 희생양극·CP 소요량 계산</a>
+          <a href="#module-converter">2. 기준전극 전위 환산 &amp; IR-Free</a>
+          <a href="#module-catalog">3. 총중량 규격 카탈로그</a>
+          <a href="https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" target="_blank" rel="noopener">CathPro 공식 기술사양</a>
+        </nav>
+      </div>
+      <h1>음극방식(CP) 및 희생양극 엔지니어링 설계 계산기 — 해양플랜트·해상풍력(DNV-RP-B401), 선박·밸러스트(IMPA 67), 매설배관(ASTM B843) &amp; 저장탱크(API 651)</h1>
+      <p class="lead">조선소(LNG 운반선·FPSO·컨테이너선 신조 및 Drydock 입거수리 MTO)와 해외 플랜트·정유·담수화·송유관·해상풍력 EPC 실무자를 위한 정밀 워크벤치: <strong>패러데이(Faraday) 전하용량</strong>과 <strong>H.B. Dwight / McCoy 분극 전류</strong> 이중 검증, <code>Cu/CuSO4</code> ↔ <code>Ag/AgCl 해수</code> ↔ <code>고순도 아연</code> 전위 환산 및 단일 조립체 총중량(kg gross) 기반 공장 직수출 견적서를 즉시 산출합니다.</p>
+      <div class="query-tags" aria-label="지원 엔지니어링 설계 분야">
+        <span>음극방식 설계 계산기</span>
+        <span>희생양극 소요량 계산</span>
+        <span>해양 알루미늄 양극 DNV-RP-B401</span>
+        <span>선박 선체 밸러스트 탱크 희생양극 IMPA 67</span>
+        <span>무카드뮴 알루미늄 양극 IMO IHM</span>
+        <span>매설 배관 마그네슘 양극 ASTM B843</span>
+        <span>아연 리본 양극 교류부식 저감</span>
+        <span>저장탱크 바닥 MMO 티타늄 리본 API RP 651</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="print-header">
+      <strong>CathPro 음극방식(CP) 및 희생양극 엔지니어링 설계 계산서 · 자재소요량(MTO) 명세</strong><br>
+      <span>Jiaozuo Huayu Magnesium Co., Ltd. (CathPro) · WhatsApp: +86 159 7878 1890 · sales@cathprocp.com · https://www.cathprocp.com</span>
+    </div>
+
+    <!-- 모듈 1: 이중 기준 설계 계산기 + 원클릭 견적 패널 + 실시간 SVG 계통도 -->
+    <div class="workbench-grid" id="module-sizing">
+      <section class="card" aria-labelledby="m1-heading">
+        <span class="section-tag">모듈 1 · Faraday + Dwight / McCoy 이중 기준 MTO</span>
+        <h2 id="m1-heading">피방식 구조물 제원 및 전해질 환경 입력</h2>
+
+        <details class="geom-helper">
+          <summary>표면적 빠른 계산 도우미: 선박 침수외판 / 배관 외표면(π·D·L) / 저장탱크 바닥판(π·D²/4)</summary>
+          <div class="geom-row">
+            <div class="field">
+              <label for="geomMode">구조물 형상 선택</label>
+              <select id="geomMode" name="geomMode">
+                <option value="ship" selected>선박 침수 선체 면적 L_BP × (2d + B) × C_ws</option>
+                <option value="pipe">매설·해저 배관 외표면적 (외경 D × 연장 L)</option>
+                <option value="tank">지상 저장탱크(AST) 바닥판 면적 (직경 D)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="geomP1" id="geomP1Label">수선간장 L_BP (m)</label>
+              <input type="number" id="geomP1" name="geomP1" value="285" min="0.1" max="500000" step="0.1">
+            </div>
+            <div class="field" id="geomP2Wrap">
+              <label for="geomP2" id="geomP2Label">선폭 B (m)</label>
+              <input type="number" id="geomP2" name="geomP2" value="46.4" min="0.1" max="500000" step="0.1">
+            </div>
+            <div class="field" id="geomP3Wrap">
+              <label for="geomP3" id="geomP3Label">만재 흘수 d (m, C_ws≈0.78)</label>
+              <input type="number" id="geomP3" name="geomP3" value="11.5" min="0.1" max="200" step="0.1">
+            </div>
+          </div>
+          <div style="margin-top:0.65rem;">
+            <button type="button" id="applyGeomBtn" class="btn-mini">계산된 표면적 A (m²) 본 계산기에 적용</button>
+          </div>
+        </details>
+
+        <form id="cpSizingForm" action="#sizingResults" method="GET" aria-labelledby="m1-heading">
+          <fieldset>
+            <legend>적용 현장 시나리오 및 도장·전류밀도 조건</legend>
+            <div class="field">
+              <label for="scenarioSelect">설계 시나리오 및 국제 표준</label>
+              <select id="scenarioSelect" name="scenario">
+                <option value="offshore_al" selected>해양플랜트 자켓 · 해상풍력 · 항만 파일 — 해양 알루미늄 양극 DNV-RP-B401 (Stand-Off)</option>
+                <option value="ship_hull">선박 선체 · 밸러스트 탱크 (신조/Drydock) — 무카드뮴 알루미늄 IMO IHM &amp; 아연 IMPA 67</option>
+                <option value="subsea_bracelet">해저 배관 (Subsea Pipeline) — 반원형 브레이슬릿 알루미늄 양극 DNV-RP-B401 / ISO 15589-2</option>
+                <option value="pipeline_mg">육상 매설 배관 (송유·가스·플랜트) — 매설 배관 마그네슘 양극 ASTM B843 (75/20/5 백필)</option>
+                <option value="ac_ribbon">고압 송전선로 병행 배관 AC 완화 — 아연 리본 양극 교류부식 저감 (ASTM B418 Type II)</option>
+                <option value="tank_mmo">원유·석유화학 지상탱크 하부판 ICCP — 저장탱크 바닥 MMO 티타늄 리본 API RP 651</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="areaM2">피방식 강재 표면적 A (m²)</label>
+              <input type="number" id="areaM2" name="areaM2" value="8500" min="2" max="2000000" step="1" aria-describedby="hint-area" required>
+              <span id="hint-area" class="hint">예: 해상풍력 자켓 1기 ≈ 8,500 m² · 174k LNG선 침수선체 ≈ 15,400 m² · Ø609 mm × 10 km 배관 ≈ 19,130 m².</span>
+            </div>
+
+            <div class="field-pair">
+              <div class="field">
+                <label for="coatMeanPct">평균 도장 손상률 f_c,mean (%)</label>
+                <input type="number" id="coatMeanPct" name="coatMeanPct" value="14.0" min="0.05" max="100" step="0.1" required>
+              </div>
+              <div class="field">
+                <label for="coatFinalPct">말기 도장 손상률 f_c,final (%)</label>
+                <input type="number" id="coatFinalPct" name="coatFinalPct" value="26.0" min="0.05" max="100" step="0.1" required>
+              </div>
+            </div>
+            <p class="hint" style="margin:-0.35rem 0 0.75rem;">평균 손상률은 패러데이 총 전하량(Q) 산출에, 말기 손상률은 설계 말기 분극 전류 출력(Dwight / McCoy) 검증에 적용됩니다.</p>
+
+            <div class="field">
+              <label for="bareCdMa">나강재 기준 설계 방식전류밀도 i_c (mA/m²)</label>
+              <input type="number" id="bareCdMa" name="bareCdMa" value="85" min="0.5" max="350" step="0.5" aria-describedby="hint-cd" required>
+              <span id="hint-cd" class="hint">해수 침수부: 70~110 mA/m² · 선박 도장 외판/밸러스트: 20~35 mA/m² · 육상 매설토양/모래패드: 10~20 mA/m².</span>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>환경 비저항, 설계 수명 및 CathPro 모델·인도조건</legend>
+            <div class="field-pair">
+              <div class="field">
+                <label for="rhoOhmCm">해수 / 해저토 / 토양 비저항 ρ (Ω·cm)</label>
+                <input type="number" id="rhoOhmCm" name="rhoOhmCm" value="25" min="15" max="150000" step="1" required>
+              </div>
+              <div class="field">
+                <label for="lifeYears">설계 방식 수명 T (년)</label>
+                <input type="number" id="lifeYears" name="lifeYears" value="25" min="1" max="60" step="0.5" required>
+              </div>
+            </div>
+            <p class="hint" style="margin:-0.35rem 0 0.75rem;">표준 해수: 20~30 Ω·cm · 해저 퇴적토: 100~150 Ω·cm · 육상 토양: 1,000~10,000 Ω·cm (Drydock 주기는 보통 2.5년 또는 5년).</p>
+
+            <div class="field">
+              <label for="skuSelect">CathPro 표준 규격 선택 (단위 총중량 kg gross 기준)</label>
+              <select id="skuSelect" name="sku"></select>
+            </div>
+
+            <div class="field">
+              <label for="deliveryRoute">수출 인도 경로 및 인코텀즈 (Incoterms)</label>
+              <select id="deliveryRoute" name="deliveryRoute">
+                <option value="KR_EPC_DEFAULT" selected>CIF 부산/울산/인천 또는 해외 EPC 현장 직납 / FOB 칭다오</option>
+                <option value="KR_SHIPYARD">한국 조선소·항만 직수입 (CIF 부산 / 울산 / 인천 / 광양 또는 FOB 칭다오)</option>
+                <option value="OVERSEAS_EPC">한국 EPC 중동·동남아 플랜트 현장 직납 (CIF 담맘 / 제벨알리 / 주롱 / 하이퐁 또는 FOB 칭다오)</option>
+                <option value="USA_PROJECT">미국 프로젝트 목적지 (마그네슘 양극은 FOB 칭다오 또는 EXW Jiaozuo 조건 한정)</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn-primary">소요 수량 및 총중량 MTO 정밀 재계산</button>
+        </form>
+      </section>
+
+      <!-- 우측 패널: 이중 계산 결과 KPI + 원클릭 WhatsApp 공장 직수출 견적 + 실시간 SVG 계통도 -->
+      <section class="card" id="sizingResults" aria-live="polite" aria-labelledby="res-heading">
+        <span class="section-tag">MTO 산출 내역 &amp; 모듈 3 · 공장 직수출 견적 및 계통도</span>
+        <h2 id="res-heading">이중 기준 설계 검증 결과 및 출하 총중량 명세서</h2>
+
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl">최종 설계 소요량 (지배 기준)</div>
+            <div class="kpi-val num" id="outGovQty">68 개</div>
+            <div class="kpi-sub" id="outGovRule">패러데이 전하용량 지배 (68 ≥ 54)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">총 출하 총중량 (Total Gross)</div>
+            <div class="kpi-val num" id="outTotalGross">13,770.0 kg</div>
+            <div class="kpi-sub num" id="outUnitAndCrates">단위 총중량 202.50 kg · 비훈증 합판 크레이트 10개 (≤1,500 kg)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">평균 / 말기 필요 방식전류</div>
+            <div class="kpi-val num" id="outCurrentPair">101.15 / 187.85 A</div>
+            <div class="kpi-sub num" id="outTotalCharge">총 필요 전하량 22,151.9 kAh (25년)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl" id="outResTitle">H.B. Dwight 스탠드오프 저항</div>
+            <div class="kpi-val num" id="outResOhm">0.071 Ω</div>
+            <div class="kpi-sub num" id="outUnitCurrent">단위 출력 3.52 A / 개</div>
+          </div>
+        </div>
+
+        <div class="formula-strip" id="outEngineeringNote">
+          <span id="outRoleBadge" class="role-pill role-foundry">직접 주조 제조사 (Direct Foundry)</span>
+          <span id="outFormulaDetail">CP-AS-183 (HYAL Al-Zn-In 스탠드오프 알루미늄 양극) · 단위 총중량 202.5 kg gross · 비훈증 합판 수출용 크레이트(크레이트당 ≤ 1,500 kg gross) 포장 출하.</span>
+        </div>
+
+        <!-- 고전환 원클릭 액션 패널 -->
+        <div class="cta-panel">
+          <h3>공장 직수출 원클릭 견적 요청 (조선소 입거수리·신조 및 해외 EPC 프로젝트 MTO)</h3>
+          <p class="cta-summary" id="outRfqPreview">견적 MTO 요약: CP-AS-183 × 67 개 (단위 총중량 202.5 kg, 총 출하 총중량 13,567.5 kg gross · 비훈증 합판 수출용 크레이트 10개) | 인도조건: CIF 부산/울산/인천 또는 해외 EPC 현장 직납 / FOB 칭다오.</p>
+          <div class="cta-row">
+            <a id="waRfqBtn" class="btn-wa" href="https://wa.me/8615978781890" target="_blank" rel="noopener">
+              WhatsApp 공장 직수출 즉시 견적 (+86 159 7878 1890)
+            </a>
+            <a id="officialSpecBtn" class="btn-navy" href="https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" target="_blank" rel="noopener">
+              CathPro 공식 제품 기술사양서 보기
+            </a>
+            <a id="mailRfqBtn" class="btn-outline" href="mailto:sales@cathprocp.com">
+              이메일 MTO 발송 (sales@cathprocp.com)
+            </a>
+            <button type="button" id="downloadCsvBtn" class="btn-outline">
+              MTO 내역서 CSV 다운로드
+            </button>
+            <button type="button" id="printReportBtn" class="btn-outline">
+              설계 계산서 인쇄 / PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- 인라인 SVG 엔지니어링 계통도 -->
+        <div class="svg-box">
+          <h3 style="font-size:0.97rem;margin-bottom:0.45rem;">음극방식(CP) 회로 · 기준전극 · IR-Free 분극 쿠폰 엔지니어링 계통도</h3>
+          <svg viewBox="0 0 860 315" role="img" aria-labelledby="svgTitle svgDesc">
+            <title id="svgTitle">음극방식(CP) 구조물, 테스트 스테이션 션트, 기준전극, IR-Free 분극 쿠폰 및 양극 어셈블리 계통도</title>
+            <desc id="svgDesc">피방식 강재 구조물(선체, 해양 자켓, 매설배관, 저장탱크 바닥판)과 정밀 션트 터미널 박스, 건조 출하 Cu/CuSO4 또는 해수 Ag/AgCl 기준전극, IR-Free 분극 쿠폰 및 CathPro 양극 간의 전류·전위 계측 회로도.</desc>
+            <rect x="0" y="0" width="860" height="86" fill="#f8fafc"/>
+            <rect x="0" y="86" width="860" height="229" fill="#edf2f7"/>
+            <line x1="0" y1="86" x2="860" y2="86" stroke="#64748b" stroke-width="2" stroke-dasharray="7 4"/>
+            <text x="16" y="77" font-size="11.5" font-weight="700" fill="#475569">해수면 / 지표면 경계 (Deck / Grade Level)</text>
+            <text x="16" y="107" font-size="11.5" font-weight="700" fill="#334155" id="svgEnvLabel">전해질 비저항: ρ = 25 Ω·cm · 설계 수명 25년</text>
+
+            <!-- 상부 테스트 스테이션 / 모니터링 터미널 -->
+            <rect x="315" y="10" width="230" height="68" rx="5" fill="#0b1426" stroke="#0284c7" stroke-width="2"/>
+            <text x="430" y="29" text-anchor="middle" font-size="12" font-weight="700" fill="#7dd3fc">CP 테스트 스테이션 · 0.01 Ω 션트</text>
+            <text x="430" y="46" text-anchor="middle" font-size="11" fill="#e2e8f0">단자: 구조물 · 쿠폰 · 기준전극 · 양극</text>
+            <text x="430" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#86efac" id="svgTerminalReadout">I_mean = 101.15 A | E_off = -910 mV</text>
+
+            <!-- 좌측 피방식 강구조물 -->
+            <rect x="24" y="168" width="232" height="62" rx="28" fill="#334155" stroke="#0f172a" stroke-width="2.5"/>
+            <text x="140" y="194" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff" id="svgCathodeTitle">피방식 강구조물 (Cathode)</text>
+            <text x="140" y="213" text-anchor="middle" font-size="11" fill="#cbd5e1" id="svgCathodeMeta">A = 8,500 m² · f_c = 14% / 26%</text>
+
+            <!-- 중앙 좌측 IR-Free 분극 쿠폰 -->
+            <rect x="284" y="190" width="128" height="48" rx="5" fill="#ffffff" stroke="#026aa2" stroke-width="2"/>
+            <text x="348" y="210" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">IR-Free 분극 쿠폰</text>
+            <text x="348" y="227" text-anchor="middle" font-size="10.5" fill="#026aa2">CP-COUPON-POL</text>
+
+            <!-- 중앙 우측 기준전극 -->
+            <rect x="438" y="180" width="146" height="58" rx="5" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+            <text x="511" y="200" text-anchor="middle" font-size="11.5" font-weight="700" fill="#713f12">기준전극 (Ref. Cell)</text>
+            <text x="511" y="216" text-anchor="middle" font-size="10.5" fill="#854d0e">Ag/AgCl 해수 · Cu/CuSO4</text>
+            <text x="511" y="231" text-anchor="middle" font-size="10" fill="#713f12">CSE 건조 본체(dry-shipped)</text>
+
+            <!-- 우측 양극 어셈블리 -->
+            <rect x="610" y="150" width="226" height="100" rx="7" fill="#f0fdf4" stroke="#15803d" stroke-width="2.5"/>
+            <rect x="626" y="172" width="194" height="30" rx="4" fill="#15803d"/>
+            <text x="723" y="191" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff" id="svgAnodeSku">CP-AS-183 × 67 개</text>
+            <text x="723" y="220" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d" id="svgAnodeRes">R_a = 0.071 Ω · 3.53 A/개</text>
+            <text x="723" y="238" text-anchor="middle" font-size="10.5" fill="#166534" id="svgAnodeMass">총 출하 총중량: 13,567.5 kg gross</text>
+
+            <!-- 배선 연결선 -->
+            <path d="M 140 168 L 140 126 L 352 126 L 352 78" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+            <path d="M 348 190 L 348 140 L 402 140 L 402 78" fill="none" stroke="#026aa2" stroke-width="2"/>
+            <path d="M 511 180 L 511 140 L 458 140 L 458 78" fill="none" stroke="#ca8a04" stroke-width="2"/>
+            <path d="M 723 150 L 723 126 L 508 126 L 508 78" fill="none" stroke="#15803d" stroke-width="2.4"/>
+
+            <!-- 전해질 내 방식 이온 전류 흐름 화살표 -->
+            <path d="M 610 268 C 475 298, 295 298, 168 234" fill="none" stroke="#15803d" stroke-width="1.9" stroke-dasharray="6 4"/>
+            <polygon points="168,234 179,234 174,243" fill="#15803d"/>
+            <text x="425" y="298" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">전해질(해수·토양·모래패드) 내 방식 이온 전류 경로 (양극 → 피방식 강구조물 표면 분극)</text>
+          </svg>
+        </div>
+      </section>
+    </div>
+
+    <!-- 모듈 2: 기준전극 전위 환산기 (Cu/CuSO4 <-> Ag/AgCl 해수 <-> 고순도 아연) 및 IR-Free 분극 쿠폰 검증 -->
+    <section class="card module-block" id="module-converter" aria-labelledby="m2-heading">
+      <span class="section-tag">모듈 2 · DNV-RP-B401 / ISO 15589-1 / AMPP SP0169 전위 진단</span>
+      <h2 id="m2-heading">기준전극 전위 환산기 (Cu/CuSO4 ↔ Ag/AgCl 해수 ↔ 고순도 아연) 및 IR-Free 분극 쿠폰 판정</h2>
+
+      <div class="ref-grid">
+        <form id="refConvForm" action="#refConvResults" method="GET" aria-labelledby="m2-heading">
+          <fieldset>
+            <legend>현장 계측 전위 및 전해질 온도 입력</legend>
+            <div class="field">
+              <label for="refScale">측정에 사용한 기준전극 종류</label>
+              <select id="refScale" name="refScale">
+                <option value="CSE" selected>Cu/CuSO4 — 포화 황산구리 기준전극 (CSE, +316 mV vs SHE)</option>
+                <option value="AGAGCL_SW">Ag/AgCl 해수 — 은/염화은 해수 기준전극 (3.5% NaCl, +250 mV vs SHE)</option>
+                <option value="ZN">고순도 아연 — ASTM B418 Type II 해수 아연 기준전극 (-780 mV vs SHE)</option>
+                <option value="AGAGCL_KCL">Ag/AgCl 포화 KCl — 내부 전해액형 (+197 mV vs SHE)</option>
+                <option value="SHE">SHE — 표준수소전극 (0 mV 기준)</option>
+              </select>
+            </div>
+
+            <div class="field-pair">
+              <div class="field">
+                <label for="eOnMv">통전 전위 E_on (mV)</label>
+                <input type="number" id="eOnMv" name="eOnMv" value="-1035" min="-3000" max="1000" step="5" required>
+              </div>
+              <div class="field">
+                <label for="eOffMv">순시 차단 E_off IR-Free (mV)</label>
+                <input type="number" id="eOffMv" name="eOffMv" value="-910" min="-3000" max="1000" step="5" required>
+              </div>
+            </div>
+
+            <div class="field-pair">
+              <div class="field">
+                <label for="eNatMv">자연 부식 전위 E_nat (mV)</label>
+                <input type="number" id="eNatMv" name="eNatMv" value="-560" min="-2000" max="500" step="5" required>
+              </div>
+              <div class="field">
+                <label for="electrolyteTempC">전해질 온도 T (°C)</label>
+                <input type="number" id="electrolyteTempC" name="electrolyteTempC" value="25" min="0" max="55" step="1" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="cpCriterion">적용 방식 전위 합격 기준</label>
+              <select id="cpCriterion" name="cpCriterion">
+                <option value="soil_aerobic" selected>육상 호기성 토양·담수 배관: ≤ -850 mV vs Cu/CuSO4 (ISO 15589-1 / AMPP SP0169)</option>
+                <option value="soil_srb">혐기성 황산염환원균(SRB) 토양: ≤ -950 mV vs Cu/CuSO4 (ISO 15589-1)</option>
+                <option value="sea_aerobic">해수 침수 강구조물·선체: ≤ -800 mV vs Ag/AgCl 해수 (DNV-RP-B401)</option>
+                <option value="sea_srb">해저 혐기성 퇴적토(SRB Mud): ≤ -900 mV vs Ag/AgCl 해수 (DNV-RP-B401)</option>
+              </select>
+            </div>
+          </fieldset>
+        </form>
+
+        <div id="refConvResults" aria-live="polite">
+          <div id="irVerdictBox" class="verdict-banner">
+            <strong>방식 기준 만족 (ISO 15589-1 / AMPP SP0169):</strong> 분극 쿠폰 순시 차단 전위 <code>E_off (IR-Free) = -910 mV vs Cu/CuSO4</code>로 목표 기준(<code>≤ -850 mV</code>)을 충족하며 과방식 코팅 박리 한계(<code>≥ -1200 mV</code>) 이내입니다. 토양 IR 전압강하 오차 <code>ΔE_IR = -125 mV</code>, 분극 이동량 <code>350 mV</code>(<code>≥ 100 mV</code>).
+          </div>
+
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="기준전극 5종 스케일 간 전위 동시 환산표">
+            <table>
+              <thead>
+                <tr>
+                  <th>기준전극 스케일</th>
+                  <th>온도 보정 기준전위 (vs SHE)</th>
+                  <th>통전 전위 E_on (mV)</th>
+                  <th>순시 차단 E_off IR-Free (mV)</th>
+                </tr>
+              </thead>
+              <tbody id="refMatrixBody"></tbody>
+            </table>
+          </div>
+          <p class="hint" style="margin:0.6rem 0 0;">참고: 해수 기준 고순도 아연(ASTM B418 Type II) 대비 <code>+250 mV</code> 이하(즉 <code>Ag/AgCl 해수</code> 기준 <code>-800 mV</code> 이하)일 때 탄소강 해수 방식 기준을 만족합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CathPro 공식 인증 6대 핵심 제품 기술 라인업 -->
+    <section class="card module-block" id="official-links-section" aria-labelledby="official-links-heading">
+      <span class="section-tag">CathPro 공식 제품군 기술 문서</span>
+      <h2 id="official-links-heading">조선·해양플랜트 및 해외 EPC 핵심 음극방식 자재 공식 기술사양</h2>
+      <div class="links-grid">
+        <a class="link-card" href="https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" target="_blank" rel="noopener">
+          <strong>해양 알루미늄 양극 DNV-RP-B401 (HYAL Al-Zn-In)</strong>
+          <span>해양플랜트 자켓, 해상풍력 모노파일, 선박 밸러스트·선체용 무카드뮴 알루미늄 양극 (IMO IHM 적합, 직접 주조).</span>
+        </a>
+        <a class="link-card" href="https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html" target="_blank" rel="noopener">
+          <strong>해저 배관 반원형 브레이슬릿 양극 (Subsea Bracelet)</strong>
+          <span>해저 송유·가스배관 외경별 전용 금형 곡률(R_saddle = OD/2) 2분할 볼트/용접형 알루미늄 및 아연 브레이슬릿 양극.</span>
+        </a>
+        <a class="link-card" href="https://www.cathprocp.com/zinc-sacrificial-anodes.html" target="_blank" rel="noopener">
+          <strong>선박 선체 밸러스트 탱크 희생양극 IMPA 67 (아연 양극)</strong>
+          <span>ASTM B418 Type I / Type II 및 MIL-DTL-18001L 규격 신조·입거수리(Drydock) 선체, 씨체스트, 열교환기용 주조 아연 양극.</span>
+        </a>
+        <a class="link-card" href="https://www.cathprocp.com/magnesium-anode-manufacturer-china.html" target="_blank" rel="noopener">
+          <strong>매설 배관 마그네슘 양극 ASTM B843 (M1C / AZ63B)</strong>
+          <span>해외 정유·담수화·가스 플랜트 매설 배관용 75/20/5 백필 프리패키지 고전위 마그네슘 양극 및 사다리꼴 나양극.</span>
+        </a>
+        <a class="link-card" href="https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html" target="_blank" rel="noopener">
+          <strong>아연 리본 양극 교류부식 저감 (ASTM B418 Type II)</strong>
+          <span>고압 송전선로 병행 배관 유도 교류전압 배류 및 플랜트 접지 매트용 99.995% 고순도 공압출 다이아몬드 아연 리본.</span>
+        </a>
+        <a class="link-card" href="https://www.cathprocp.com/mmo-titanium-ribbon-anode.html" target="_blank" rel="noopener">
+          <strong>저장탱크 바닥 MMO 티타늄 리본 API RP 651</strong>
+          <span>원유·석유화학 지상 저장탱크(AST) 하부 모래 패드 그리드용 IrO2-Ta2O5 코팅 ASTM B265 Gr.1 티타늄 리본 및 컨덕터 바.</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 통합 총중량 규격 카탈로그 및 제조사 vs 패키지 공급사 경계 명시 -->
+    <section class="card module-block" id="module-catalog" aria-labelledby="cat-heading">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.8rem;">
+        <div>
+          <span class="section-tag">단일 조립체 총중량(Unit Gross Weight) 데이터베이스</span>
+          <h2 id="cat-heading" style="margin-bottom:0;">CathPro 표준 음극방식 자재 규격 카탈로그</h2>
+        </div>
+        <a href="./ko_cp_catalog_specs.json" class="btn-outline" style="flex:0 0 auto;min-height:42px;padding:0.45rem 0.85rem;">규격 JSON 다운로드 (./ko_cp_catalog_specs.json)</a>
+      </div>
+
+      <div class="table-wrapper" tabindex="0" role="region" aria-label="CathPro 음극방식 자재 단위 총중량 및 전기화학 용량 규격표">
+        <table>
+          <thead>
+            <tr>
+              <th>모델 SKU</th>
+              <th>품목명 및 적용 국제 표준</th>
+              <th>제조·공급 구분</th>
+              <th>공칭 치수 및 사양</th>
+              <th>단위 총중량 (kg gross)</th>
+              <th>공칭 용량 / 출력</th>
+            </tr>
+          </thead>
+          <tbody id="catalogTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- 제조사 vs 패키지 공급사 명확 구분 -->
+      <div class="scope-grid">
+        <div class="scope-card">
+          <h3>직접 주조·압출 제조사 (Foundry Manufacturer — 2001년 설립 자체 공장)</h3>
+          <ul>
+            <li><strong>알루미늄·마그네슘·아연 주조 희생양극:</strong> 해양·선박용 무카드뮴 알루미늄 양극(<code>HYAL Al-Zn-In</code>, <code>DNV-RP-B401 / ISO 15589-2 / IMO IHM</code>), 해저배관 관경별 전용 곡률(<code>R_saddle = OD/2</code>, 타 관경 공용 곡률 금지) 브레이슬릿 양극, 매설 배관용 마그네슘 양극(<code>ASTM B843 M1C / AZ63B</code> 나양극 및 <code>75/20/5</code> 백필 패키지), 선박용 아연 양극(<code>ASTM B418 / MIL-DTL-18001L / IMPA 67</code>)을 직접 주조 생산합니다.</li>
+            <li><strong>공압출 아연 리본 양극:</strong> 교류부식 저감용 다이아몬드 단면 아연 리본(<code>ZR-01 ~ ZR-03</code>, <code>ASTM B418 Type II</code>)을 직접 공압출 생산합니다(현장 시공용 유압 압착 공구는 공급 범위에서 제외됩니다).</li>
+            <li><strong>단일 총중량 및 수출 크레이트 기준:</strong> 모든 도면·MTO·출하 서류는 완제품 조립체 <strong>단위 총중량(Unit Assembly Gross Weight, kg)</strong> 및 <strong>총 출하 총중량(Total Shipment Gross Weight, kg)</strong> 단일 기준으로만 관리되며, <strong>비훈증 합판 수출용 크레이트(크레이트당 ≤ 1,500 kg gross)</strong>로 포장 출하됩니다.</li>
+          </ul>
+        </div>
+        <div class="scope-card">
+          <h3>프로젝트 패키지 공급사 (Project Package Supplier — 일괄 엔지니어링 공급)</h3>
+          <ul>
+            <li><strong>외부전원법(ICCP) MMO 티타늄 자재:</strong> 저장탱크 바닥판용 <code>MMO (IrO2-Ta2O5)</code> 코팅 티타늄 리본 양극(<code>API RP 651 / ASTM B265 Gr.1</code>), 티타늄 컨덕터 바 및 선형·관형 MMO 양극을 배치 품질시험성적서와 함께 프로젝트 패키지로 공급합니다.</li>
+            <li><strong>건조 상태 출하(Dry-Shipped) 기준전극:</strong> <code>Cu/CuSO4</code> 기준전극은 국제 항공·특송 위험물 안전 규정을 준수하기 위해 <strong>전해액이 없는 건조 본체 상태(dry-shipped)</strong>로 발송되어 현장에서 수화·충진하며, 별도의 황산구리 분말 포대나 액상 전해액 용기는 동봉하지 않습니다.</li>
+            <li><strong>테스트 스테이션·분극 쿠폰·정션 박스:</strong> <code>IR-Free</code> 분극 쿠폰, 비방폭 일반 산업용 테스트 스테이션(<code>SS316L / 탄소강 / GRP</code> 외함, 터미널 보드, 연결편 및 정밀 션트 구성 — 방폭 인증 사양 및 원격 무선 단말기 미공급), 구매자 승인 도면 기준 <code>IP66</code> 양극 정션 박스를 일괄 공급합니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- DNV TAS0000505 필수 범위 명시 -->
+      <div class="notice-box">
+        <strong>DNV 형식승인 인증서 적용 범위 및 수출 무역 유의사항:</strong>
+        <a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">DNV 형식승인 인증서 TAS0000505</a>는 HYAL Al-Zn-In 희생양극 합금 소재 자체만을 대상으로 하며(covers HYAL alloy material only), 완제품 주조 형상 및 현장 설치는 별도로 평가됩니다. 모든 희생양극 출하분에는 히트별 Spark OES 분광 화학성분 성적서, 전기화학 성능 시험성적서 및 <code>EN 10204 3.1</code> 밀시트(MTC)가 제공됩니다. 미국 목적지 프로젝트용 마그네슘 양극은 <code>FOB 칭다오</code> 또는 <code>EXW Jiaozuo</code> 조건으로만 공급되며 미국 수입 반덤핑·상계관세는 수입자(매수인) 부담입니다.
+      </div>
+    </section>
+
+    <!-- 엔지니어링 FAQ -->
+    <section class="card module-block" id="faq-section" aria-labelledby="faq-heading">
+      <span class="section-tag">조선·해양 및 해외 EPC 실무 기술 Q&amp;A</span>
+      <h2 id="faq-heading">음극방식 설계 및 자재 조달 핵심 자주 묻는 질문</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>1. 스탠드오프(Stand-Off) 양극의 H.B. Dwight 공식과 선체·브레이슬릿 플러시(Flush) 양극의 McCoy 공식은 어떻게 분기됩니까?</summary>
+          <p>구조물 표면에서 일정 거리 이격되어 전류가 사방으로 방출되는 해양 자켓용 스탠드오프 양극 및 수직 매설 마그네슘 양극은 양극 길이(L)와 등가 반경(r_eq)에 기반한 <strong>H.B. Dwight 저항식</strong>을 적용합니다. 반면 선박 외판, 밸러스트 탱크 바닥/격벽 또는 해저배관 외면에 밀착 설치되는 플러시·브레이슬릿·원반형 양극은 전해질에 노출된 양극 표면적(A_a)이 분산저항을 지배하므로 <code>DNV-RP-B401</code> 권고에 따라 <strong>McCoy 공식</strong>(<code>R_a = 0.315 · ρ / √A_a</code>)으로 단위 전류 출력을 검증합니다.</p>
+        </details>
+        <details>
+          <summary>2. LNG선·컨테이너선 신조 및 입거수리(Drydock) 시 무카드뮴 알루미늄 양극(IMO IHM)이 아연 양극 대비 갖는 이점은 무엇입니까?</summary>
+          <p><code>HYAL Al-Zn-In</code> 무카드뮴 알루미늄 양극은 카드뮴을 함유하지 않아 선박 유해물질목록(<code>IMO IHM</code>) 규제를 완벽히 충족하며, 해수 설계 전기화학 용량이 <code>2,000 Ah/kg</code>으로 아연 양극(<code>780 Ah/kg</code>) 대비 약 2.5배 높습니다. 동일한 5년 Drydock 주기 보호 전하량을 확보할 때 총 출하 총중량(kg gross)과 선체 용접 수량을 대폭 절감할 수 있습니다. 단, 고강도강 수소취성 방지가 요구되거나 발화 위험 구역 등 선주 사양이 아연을 지정한 구역에는 <code>ASTM B418 / IMPA 67</code> 아연 양극을 적용합니다.</p>
+        </details>
+        <details>
+          <summary>3. DNV 형식승인 인증서 TAS0000505의 인증 범위는 어디까지입니까?</summary>
+          <p>DNV 형식승인 인증서 TAS0000505는 HYAL Al-Zn-In 희생양극 합금 소재 자체만을 대상으로 하며(covers HYAL alloy material only), 완제품 주조 형상 및 현장 설치는 별도로 평가됩니다 (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">DNV Approval Finder 인증 원문 확인</a>).</p>
+        </details>
+        <details>
+          <summary>4. 한국 조선소(부산·울산·인천·거제·목포 인근 항만) 직수입 및 중동·동남아 해외 EPC 현장 직납 리드타임과 포장 규격은 어떠합니까?</summary>
+          <p>표준 금형 보유 규격(<code>CP-AS</code>, <code>CP-AF</code>, <code>CP-AH</code>, <code>ZHS</code>, <code>PKG-HP</code>, <code>ZR</code> 시리즈)은 주문 확정 후 신속한 주조·압출 및 분광 검사를 거쳐 칭다오항에서 부산·울산·인천·광양항(<code>CIF</code>) 또는 사우디 담맘·UAE 제벨알리·싱가포르·베트남 등 한국 EPC의 해외 현장 목적항으로 직수출됩니다. 모든 화물은 지게차 및 컨테이너 하역 안전을 위해 크레이트당 최대 총중량 <code>1,500 kg gross</code> 이하의 <strong>비훈증 합판 수출용 크레이트</strong>로 포장됩니다.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>CathPro</strong> — <strong>Jiaozuo Huayu Magnesium Co., Ltd.</strong> (2001년 설립 알루미늄·마그네슘·아연 희생양극 및 아연 리본 직접 주조·압출 제조사 &amp; 음극방식 프로젝트 패키지 공급사).</p>
+      <p>한국 조선·해양 및 해외 EPC 기술 견적 창구: <a href="https://wa.me/8615978781890?text=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%20CathPro%2C%20%EC%9D%8C%EA%B7%B9%EB%B0%A9%EC%8B%9D%20%EC%9E%90%EC%9E%AC%20%EA%B3%B5%EC%9E%A5%20%EC%A7%81%EC%88%98%EC%B6%9C%20%EA%B2%AC%EC%A0%81%20%EC%9A%94%EC%B2%AD%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." target="_blank" rel="noopener">WhatsApp +86 159 7878 1890</a> · 이메일: <a href="mailto:sales@cathprocp.com">sales@cathprocp.com</a> · 공식 웹사이트: <a href="https://www.cathprocp.com" target="_blank" rel="noopener">https://www.cathprocp.com</a> · 데이터셋: <a href="./ko_cp_catalog_specs.json">./ko_cp_catalog_specs.json</a> · <a href="./llms.txt">./llms.txt</a></p>
+      <p style="font-size:0.78rem;color:#94a3b8;margin-bottom:0;">DNV 형식승인 인증서 TAS0000505는 HYAL Al-Zn-In 희생양극 합금 소재 자체만을 대상으로 하며(covers HYAL alloy material only), 완제품 주조 형상 및 현장 설치는 별도로 평가됩니다.</p>
+    </div>
+  </footer>
+
+  <script>
+    const FALLBACK_SKUS = [
+      { sku: "CP-AS-311", scenario_group: "offshore_al", name_ko: "대형 해양플랜트 자켓·해상풍력 스탠드오프 알루미늄 양극 (HYAL Al-Zn-In)", supply_role: "Manufacturer", supply_role_ko: "직접 주조 제조사 (Direct Foundry)", governing_standard: "DNV-RP-B401 / ISO 15589-2", dimensions_mm: "2300 × (220+240) × 230 mm", unit_ko: "개", gross_mass_kg: 336.5, nominal_unit_capacity_kah: 622.0, driving_voltage_v: 0.25, utilization_factor: 0.90, resistance_formula: "dwight_standoff", active_length_m: 2.30, equiv_radius_m: 0.146, exposed_area_m2: 1.62, official_url: "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" },
+      { sku: "CP-AS-183", scenario_group: "offshore_al", name_ko: "해양 자켓·FPSO·해상풍력 하부구조물 스탠드오프 알루미늄 양극 (HYAL Al-Zn-In)", supply_role: "Manufacturer", supply_role_ko: "직접 주조 제조사 (Direct Foundry)", governing_standard: "DNV-RP-B401 / ISO 15589-2", dimensions_mm: "1600 × (200+210) × 220 mm", unit_ko: "개", gross_mass_kg: 202.5, nominal_unit_capacity_kah: 365.2, driving_voltage_v: 0.25, utilization_factor: 0.90, resistance_formula: "dwight_standoff", active_length_m: 1.60, equiv_radius_m: 0.135, exposed_area_m2: 1.04, official_url: "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" },
+      { sku: "CP-AS-127", scenario_group: "offshore_al", name_ko: "해양 구조물·LNG 터미널 돌핀 부두 스탠드오프 알루미늄 양극 (HYAL Al-Zn-In)", supply_role: "Manufacturer", supply_role_ko: "직접 주조 제조사 (Direct Foundry)", governing_standard: "DNV-RP-B401 / ISO 15589-2", dimensions_mm: "1500 × (170+200) × 180 mm", unit_ko: "개", gross_mass_kg: 142.2, nominal_unit_capacity_kah: 254.0, driving_voltage_v: 0.25, utilization_factor: 0.90, resistance_formula: "dwight_standoff", active_length_m: 1.50, equiv_radius_m: 0.116, exposed_area_m2: 0.84, official_url: "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" },
+      { sku: "CP-AE-112", scenario_group: "offshore_al", name_ko: "항만 강관·시트파일 및 해수 취수 설비용 알루미늄 양극 (HYAL Al-Zn-In)", supply_role: "Manufacturer", supply_role_ko: "직접 주조 제조사 (Direct Foundry)", governing_standard: "DNV-RP-B401 / ISO 15589-2", dimensions_mm: "1200 × (200+280) × 150 mm", unit_ko: "개", gross_mass_kg: 120.0, nominal_unit_capacity_kah: 224.0, driving_voltage_v: 0.25, utilization_factor: 0.90, resistance_formula: "dwight_standoff", active_length_m: 1.20, equiv_radius_m: 0.124, exposed_area_m2: 0.72, official_url: "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" },
+      { sku: "CP-AS-52", scenario_group: "offshore_al", name_ko: "항만 강관파일·중형 해양 잔교 스탠드오프 알루미늄 양극 (HYAL Al-Zn-In)", supply_role: "Manufacturer", supply_role_ko: "직접 주조 제조사 (Direct Foundry)", governing_standard: "DNV-RP-B401 / ISO 15589-2", dimensions_mm: "1250 × (115+135) × 130 mm", unit_ko: "개", gross_mass_kg: 55.0, nominal_unit_capacity_kah: 104.0, driving_voltage_v: 0.25, utilization_factor: 0.90, resistance_formula: "dwight_standoff", active_length_m: 1.25, equiv_radius_m: 0.081, exposed_area_m2: 0.49, official_url: "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" },
+      { sku: "CP-AF-21", scenario_group: "ship_hull", name_ko: "선박 밸러스트 탱크·선체 플러시(Flush) 무카드뮴 알루미늄 양극 (IMO IHM 적합)", supply_role: "Manufacturer", supply_role_ko: "직접 주조 제조사 (Direct Foundry)", governing_standard: "DNV-RP-B401 / ISO 9351 / IMPA 67 / IMO IHM", dimensions_mm: "500 × (115+135) × 130 mm", unit_ko: "개", gross_mass_kg: 23.0, nominal_unit_capacity_kah: 41.0, driving_voltage_v: 0.25, utilization_factor: 0.85, resistance_formula: "mccoy_flush", active_length_m: 0.50, equiv_radius_m: 0.081, exposed_area_m2: 0.215, official_url: "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" },
+      { sku: "CP-AF-12", scenario_group: "ship_hull", name_ko: "선박 밸러스트 탱크 세장형 바(Bar) 무카드뮴 알루미늄 양극 (IMO IHM 적합)", supply_role: "Manufacturer", supply_role_ko: "직접 주조 제조사 (Direct Foundry)", governing_standard: "DNV-RP-B401 / ISO 9351 / IMPA 67 / IMO IHM", dimensions_mm: "1000 × (58.5+78.5) × 68 mm", unit_ko: "개", gross_mass_kg: 13.2, nominal_unit_capacity_kah: 24.0, driving_voltage_v: 0.25, utilization_factor: 0.85, resistance_formula: "dwight_standoff", active_length_m: 1.00, equiv_radius_m: 0.045, exposed_area_m2: 0.205, official_url: "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" },
+      { sku: "CP-AH-15", scenario_group: "ship_hull", name_ko: "LNG선·컨테이너선 외판·러더·씨체스트 용접형 무카드뮴 알루미늄 양극 (IMPA 67)", supply_role: "Manufacturer", supply_role_ko: "직접 주조 제조사 (Direct Foundry)", governing_standard: "DNV-RP-B401 / ISO 9351 / IMPA 67 / IMO IHM", dimensions_mm: "800 × 140 × 60 mm", unit_ko: "개", gross_mass_kg: 17.0, nominal_unit_capacity_kah: 30.8, driving_voltage_v: 0.25, utilization_factor: 0.85, resistance_formula: "mccoy_flush", active_length_m: 0.80, equiv_radius_m: 0.058, exposed_area_m2: 0.225, official_url: "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" },
+      { sku: "CP-AH-9", scenario_group: "ship_hull", name_ko: "선박 입거수리(Drydock) 선체·씨체스트 무카드뮴 알루미늄 양극 (IMPA 67)", supply_role: "Manufacturer", supply_role_ko: "직접 주조 제조사 (Direct Foundry)", governing_standard: "DNV-RP-B401 / ISO 9351 / IMPA 67 / IMO IHM", dimensions_mm: "600 × 120 × 50 mm", unit_ko: "개", gross_mass_kg: 10.0, nominal_unit_capacity_kah: 18.0, driving_voltage_v: 0.25, utilization_factor: 0.85, resistance_formula: "mccoy_flush", active_length_m: 0.60, equiv_radius_m: 0.049, exposed_area_m2: 0.144, official_url: "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" },
+      { sku: "CP-AD-11", scenario_group: "ship_hull", name_ko: "선박 해수 열교환기·복수기 워터박스 원반형(Disc) 알루미늄 양극", supply_role: "Manufacturer", supply_role_ko: "직접 주조 제조사 (Direct Foundry)", governing_standard: "DNV-RP-B401 / ISO 9351", dimensions_mm: "Ø300 × 60 mm", unit_ko: "개", gross_mass_kg: 11.5, nominal_unit_capacity_kah: 22.6, driving_voltage_v: 0.25, utilization_factor: 0.85, resistance_formula: "mccoy_flush", active_length_m: 0.30, equiv_radius_m: 0.15, exposed_area_m2: 0.127, official_url: "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" },
+      { sku: "ZHS-42", scenario_group: "ship_hull", name_ko: "선박 외판·밸러스트 탱크 중량 용접형 아연 희생양극 (IMPA 67 / MIL-DTL-18001L)", supply_role: "Manufacturer", supply_role_ko: "직접 주조 제조사 (Direct Foundry)", governing_standard: "ASTM B418 / MIL-DTL-18001L / IMPA 67", dimensions_mm: "152 × 305 × 64 mm", unit_ko: "개", gross_mass_kg: 19.72, nominal_unit_capacity_kah: 14.51, driving_voltage_v: 0.20, utilization_factor: 0.85, resistance_formula: "mccoy_flush", active_length_m: 0.305, equiv_radius_m: 0.062, exposed_area_m2: 0.105, official_url: "https://www.cathprocp.com/zinc-sacrificial-anodes.html" },
+      { sku: "ZHS-23", scenario_group: "ship_hull", name_ko: "선박 선체·씨체스트·트러스터 터널 아연 희생양극 (IMPA 67 / MIL-DTL-18001L)", supply_role: "Manufacturer", supply_role_ko: "직접 주조 제조사 (Direct Foundry)", governing_standard: "ASTM B418 / MIL-DTL-18001L / IMPA 67", dimensions_mm: "152 × 305 × 32 mm", unit_ko: "개", gross_mass_kg: 10.28, nominal_unit_capacity_kah: 7.57, driving_voltage_v: 0.20, utilization_factor: 0.85, resistance_formula: "mccoy_flush", active_length_m: 0.305, equiv_radius_m: 0.044, exposed_area_m2: 0.076, official_url: "https://www.cathprocp.com/zinc-sacrificial-anodes.html" },
+      { sku: "ZN23-001", scenario_group: "ship_hull", name_ko: "밸러스트 탱크 U-볼트 / 용접 겸용 유선형 아연 희생양극", supply_role: "Manufacturer", supply_role_ko: "직접 주조 제조사 (Direct Foundry)", governing_standard: "ASTM B418 Type I / MIL-DTL-18001L", dimensions_mm: "밸러스트 유선형 (U-볼트/용접 스트랩)", unit_ko: "개", gross_mass_kg: 11.4, nominal_unit_capacity_kah: 8.19, driving_voltage_v: 0.20, utilization_factor: 0.85, resistance_formula: "mccoy_flush", active_length_m: 0.38, equiv_radius_m: 0.048, exposed_area_m2: 0.092, official_url: "https://www.cathprocp.com/zinc-sacrificial-anodes.html" },
+      { sku: "AL33-011", scenario_group: "subsea_bracelet", name_ko: "8인치(DN200 / OD 219.1 mm 전용 곡률) 해저배관 반원형 브레이슬릿 알루미늄 양극", supply_role: "Manufacturer", supply_role_ko: "직접 주조 제조사 (Direct Foundry)", governing_standard: "DNV-RP-B401 / ISO 15589-2", dimensions_mm: "2분할 브레이슬릿 (OD 219.1 mm 전용 R_saddle = OD/2)", unit_ko: "세트", gross_mass_kg: 37.5, nominal_unit_capacity_kah: 66.0, driving_voltage_v: 0.25, utilization_factor: 0.80, resistance_formula: "mccoy_flush", active_length_m: 0.40, equiv_radius_m: 0.145, exposed_area_m2: 0.310, official_url: "https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html" },
+      { sku: "CP-AB-88", scenario_group: "subsea_bracelet", name_ko: "해저 송유·가스배관 반원형 브레이슬릿 알루미늄 양극 (OD 569 mm 전용 금형 곡률)", supply_role: "Manufacturer", supply_role_ko: "직접 주조 제조사 (Direct Foundry)", governing_standard: "DNV-RP-B401 / ISO 15589-2", dimensions_mm: "OD 569 × 500 × 38 × 80 mm (전용 R_saddle = OD/2)", unit_ko: "세트", gross_mass_kg: 97.5, nominal_unit_capacity_kah: 175.2, driving_voltage_v: 0.25, utilization_factor: 0.80, resistance_formula: "mccoy_flush", active_length_m: 0.50, equiv_radius_m: 0.284, exposed_area_m2: 0.810, official_url: "https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html" },
+      { sku: "CP-AB-190", scenario_group: "subsea_bracelet", name_ko: "해저배관 후육형 브레이슬릿 알루미늄 양극 (OD 569 × 76T 전용 곡률)", supply_role: "Manufacturer", supply_role_ko: "직접 주조 제조사 (Direct Foundry)", governing_standard: "DNV-RP-B401 / ISO 15589-2", dimensions_mm: "OD 569 × 500 × 76 × 80 mm (전용 R_saddle = OD/2)", unit_ko: "세트", gross_mass_kg: 200.5, nominal_unit_capacity_kah: 381.0, driving_voltage_v: 0.25, utilization_factor: 0.80, resistance_formula: "mccoy_flush", active_length_m: 0.50, equiv_radius_m: 0.284, exposed_area_m2: 0.850, official_url: "https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html" },
+      { sku: "CP-AB-283", scenario_group: "subsea_bracelet", name_ko: "대구경 해저배관 반원형 브레이슬릿 알루미늄 양극 (OD 1034 mm 전용 곡률)", supply_role: "Manufacturer", supply_role_ko: "직접 주조 제조사 (Direct Foundry)", governing_standard: "DNV-RP-B401 / ISO 15589-2", dimensions_mm: "OD 1034 × 520 × 65 × 120 mm (전용 R_saddle = OD/2)", unit_ko: "세트", gross_mass_kg: 311.9, nominal_unit_capacity_kah: 566.0, driving_voltage_v: 0.25, utilization_factor: 0.80, resistance_formula: "mccoy_flush", active_length_m: 0.52, equiv_radius_m: 0.517, exposed_area_m2: 1.560, official_url: "https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html" },
+      { sku: "PKG-HP-17D3", scenario_group: "pipeline_mg", name_ko: "프리패키지 고전위 마그네슘 양극 HP 17D3 (17 lb, 75/20/5 백필 + 3.0 m 리드선)", supply_role: "Manufacturer", supply_role_ko: "직접 주조 제조사 (Direct Foundry)", governing_standard: "ASTM B843 M1C / ASTM G97 / ISO 15589-1", dimensions_mm: "주괴 89×95×654; 코튼백 Ø191×864 mm + 3 m 케이블", unit_ko: "세트", gross_mass_kg: 20.4, nominal_unit_capacity_kah: 8.47, driving_voltage_v: 0.87, utilization_factor: 0.85, resistance_formula: "dwight_vertical", active_length_m: 0.864, equiv_radius_m: 0.0955, exposed_area_m2: 0.52, official_url: "https://www.cathprocp.com/magnesium-anode-manufacturer-china.html" },
+      { sku: "PKG-HP-32D5", scenario_group: "pipeline_mg", name_ko: "프리패키지 고전위 마그네슘 양극 HP 32D5 (32 lb D5, 75/20/5 백필 + 3.0 m 리드선)", supply_role: "Manufacturer", supply_role_ko: "직접 주조 제조사 (Direct Foundry)", governing_standard: "ASTM B843 M1C / ASTM G97 / ISO 15589-1", dimensions_mm: "주괴 140×127×521; 코튼백 Ø203×711 mm + 3 m 케이블", unit_ko: "세트", gross_mass_kg: 33.6, nominal_unit_capacity_kah: 15.95, driving_voltage_v: 0.87, utilization_factor: 0.85, resistance_formula: "dwight_vertical", active_length_m: 0.711, equiv_radius_m: 0.1015, exposed_area_m2: 0.45, official_url: "https://www.cathprocp.com/magnesium-anode-manufacturer-china.html" },
+      { sku: "PKG-HP-32D3", scenario_group: "pipeline_mg", name_ko: "심공 저저항 세장형 프리패키지 고전위 마그네슘 양극 HP 32D3 (32 lb D3)", supply_role: "Manufacturer", supply_role_ko: "직접 주조 제조사 (Direct Foundry)", governing_standard: "ASTM B843 M1C / ASTM G97 / ISO 15589-1", dimensions_mm: "주괴 89×95×1149; 코튼백 Ø165×1346 mm + 3 m 케이블", unit_ko: "세트", gross_mass_kg: 33.6, nominal_unit_capacity_kah: 15.95, driving_voltage_v: 0.87, utilization_factor: 0.85, resistance_formula: "dwight_vertical", active_length_m: 1.346, equiv_radius_m: 0.0825, exposed_area_m2: 0.70, official_url: "https://www.cathprocp.com/magnesium-anode-manufacturer-china.html" },
+      { sku: "PKG-HP-48D5", scenario_group: "pipeline_mg", name_ko: "장수명 플랜트·송유관용 프리패키지 고전위 마그네슘 양극 HP 48D5 (48 lb)", supply_role: "Manufacturer", supply_role_ko: "직접 주조 제조사 (Direct Foundry)", governing_standard: "ASTM B843 M1C / ASTM G97 / ISO 15589-1", dimensions_mm: "주괴 140×146×787; 코튼백 Ø203×965 mm + 3 m 케이블", unit_ko: "세트", gross_mass_kg: 45.0, nominal_unit_capacity_kah: 23.98, driving_voltage_v: 0.87, utilization_factor: 0.85, resistance_formula: "dwight_vertical", active_length_m: 0.965, equiv_radius_m: 0.1015, exposed_area_m2: 0.62, official_url: "https://www.cathprocp.com/magnesium-anode-manufacturer-china.html" },
+      { sku: "HY-MG-S22-01", scenario_group: "pipeline_mg", name_ko: "22 kg 사다리꼴 주배관용 주조 마그네슘 나양극 (M1C / AZ63B)", supply_role: "Manufacturer", supply_role_ko: "직접 주조 제조사 (Direct Foundry)", governing_standard: "ASTM B843 / ASTM G97 / EN 12438", dimensions_mm: "22.0 kg 총중량 사다리꼴 주조품 (도금 강심 일체형)", unit_ko: "개", gross_mass_kg: 22.0, nominal_unit_capacity_kah: 24.2, driving_voltage_v: 0.85, utilization_factor: 0.85, resistance_formula: "dwight_vertical", active_length_m: 0.75, equiv_radius_m: 0.070, exposed_area_m2: 0.36, official_url: "https://www.cathprocp.com/magnesium-anode-manufacturer-china.html" },
+      { sku: "ZR-02", scenario_group: "ac_ribbon", name_ko: "Plus 다이아몬드 공압출 아연 리본 양극 (교류부식 저감용, 표준 61.0 m 코일)", supply_role: "Manufacturer", supply_role_ko: "직접 압출 제조사 (Direct Foundry)", governing_standard: "ASTM B418 Type II / ISO 18086 / AMPP SP0177", dimensions_mm: "15.88 × 22.22 mm (Ø3.43 mm 강선, 표준 61.0 m 릴)", unit_ko: "m", coil_length_m: 61.0, gross_mass_kg: 1.78, nominal_unit_capacity_kah: 1.32, driving_voltage_v: 0.25, utilization_factor: 0.85, resistance_formula: "dwight_horizontal", active_length_m: 1.0, equiv_radius_m: 0.0095, exposed_area_m2: 0.062, official_url: "https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html" },
+      { sku: "ZR-03", scenario_group: "ac_ribbon", name_ko: "Standard 다이아몬드 공압출 아연 리본 양극 (교류부식 저감용, 표준 152.4 m 코일)", supply_role: "Manufacturer", supply_role_ko: "직접 압출 제조사 (Direct Foundry)", governing_standard: "ASTM B418 Type II / ISO 18086 / AMPP SP0177", dimensions_mm: "12.70 × 14.28 mm (Ø3.30 mm 강선, 표준 152.4 m 릴)", unit_ko: "m", coil_length_m: 152.4, gross_mass_kg: 0.89, nominal_unit_capacity_kah: 0.66, driving_voltage_v: 0.25, utilization_factor: 0.85, resistance_formula: "dwight_horizontal", active_length_m: 1.0, equiv_radius_m: 0.0068, exposed_area_m2: 0.043, official_url: "https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html" },
+      { sku: "ZR-01", scenario_group: "ac_ribbon", name_ko: "Super 다이아몬드 대용량 공압출 아연 리본 양극 (고밀도 교류배류용, 표준 30.5 m 코일)", supply_role: "Manufacturer", supply_role_ko: "직접 압출 제조사 (Direct Foundry)", governing_standard: "ASTM B418 Type II / ISO 18086 / AMPP SP0177", dimensions_mm: "25.40 × 31.75 mm (Ø4.70 mm 강선, 표준 30.5 m 릴)", unit_ko: "m", coil_length_m: 30.5, gross_mass_kg: 3.57, nominal_unit_capacity_kah: 2.64, driving_voltage_v: 0.25, utilization_factor: 0.85, resistance_formula: "dwight_horizontal", active_length_m: 1.0, equiv_radius_m: 0.0143, exposed_area_m2: 0.091, official_url: "https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html" },
+      { sku: "CP-MMO-RIB-0635", scenario_group: "tank_mmo", name_ko: "저장탱크 바닥판 MMO 코팅 티타늄 리본 양극 (6.35 × 0.635 mm, 152 m 코일)", supply_role: "Supplier", supply_role_ko: "프로젝트 패키지 공급사 (Project Package Supplier)", governing_standard: "API RP 651 / ASTM B265 Gr.1 / NACE TM0108", dimensions_mm: "6.35 × 0.635 mm, 152 m 코일 (정격 28 mA/m, 50년)", unit_ko: "코일 (152 m)", coil_length_m: 152.0, rated_ma_per_m: 28.0, gross_mass_kg: 3.08, nominal_unit_capacity_kah: 0.0, driving_voltage_v: 2.0, utilization_factor: 1.0, resistance_formula: "api651_grid", active_length_m: 152.0, equiv_radius_m: 0.002, exposed_area_m2: 2.12, official_url: "https://www.cathprocp.com/mmo-titanium-ribbon-anode.html" },
+      { sku: "CP-MMO-RIB-1270", scenario_group: "tank_mmo", name_ko: "저장탱크 바닥판 광폭 MMO 코팅 티타늄 리본 양극 (12.7 × 0.635 mm, 76 m 코일)", supply_role: "Supplier", supply_role_ko: "프로젝트 패키지 공급사 (Project Package Supplier)", governing_standard: "API RP 651 / ASTM B265 Gr.1 / NACE TM0108", dimensions_mm: "12.70 × 0.635 mm, 76 m 코일 (12.7×0.9 mm 컨덕터 바 매칭)", unit_ko: "코일 (76 m)", coil_length_m: 76.0, rated_ma_per_m: 56.0, gross_mass_kg: 3.08, nominal_unit_capacity_kah: 0.0, driving_voltage_v: 2.0, utilization_factor: 1.0, resistance_formula: "api651_grid", active_length_m: 76.0, equiv_radius_m: 0.004, exposed_area_m2: 2.02, official_url: "https://www.cathprocp.com/mmo-titanium-ribbon-anode.html" },
+      { sku: "CP-REF-CSE-PERM", scenario_group: "monitoring", name_ko: "영구매설 및 휴대용 Cu/CuSO4 포화 황산구리 기준전극 (건조 본체 항공·특송 출하)", supply_role: "Supplier", supply_role_ko: "프로젝트 패키지 공급사 (Project Package Supplier)", governing_standard: "ISO 15589-1 / AMPP SP0169", dimensions_mm: "30년 수명 영구매설 셀 + 보습 백필 백 (건조 상태 dry-shipped)", unit_ko: "세트", gross_mass_kg: 3.14, nominal_unit_capacity_kah: 0.0, driving_voltage_v: 0.0, utilization_factor: 1.0, resistance_formula: "monitoring", active_length_m: 0.25, equiv_radius_m: 0.04, exposed_area_m2: 0.05, official_url: "https://www.cathprocp.com/cu-cuso4-reference-electrodes.html" },
+      { sku: "CP-REF-AGAGCL-SW", scenario_group: "monitoring", name_ko: "해양 구조물·밸러스트 탱크 영구 설치용 Ag/AgCl 해수 기준전극", supply_role: "Supplier", supply_role_ko: "프로젝트 패키지 공급사 (Project Package Supplier)", governing_standard: "DNV-RP-B401 / EN 12496", dimensions_mm: "소결 Ag/AgCl 센서 (±5 mV 안정도) + 해양 보호 하우징", unit_ko: "세트", gross_mass_kg: 2.13, nominal_unit_capacity_kah: 0.0, driving_voltage_v: 0.0, utilization_factor: 1.0, resistance_formula: "monitoring", active_length_m: 0.22, equiv_radius_m: 0.03, exposed_area_m2: 0.04, official_url: "https://www.cathprocp.com/models/permanent-ag-agcl-seawater-reference-electrode.html" },
+      { sku: "CP-COUPON-POL", scenario_group: "monitoring", name_ko: "매설배관 IR-Free 순시 차단 분극 전위 측정용 쿠폰 및 토양 프로브", supply_role: "Supplier", supply_role_ko: "프로젝트 패키지 공급사 (Project Package Supplier)", governing_standard: "ISO 15589-1 / AMPP SP0169 / EN 13509", dimensions_mm: "10 cm² / 100 cm² 탄소강 시편 + 이중 리드 케이블", unit_ko: "세트", gross_mass_kg: 1.34, nominal_unit_capacity_kah: 0.0, driving_voltage_v: 0.0, utilization_factor: 1.0, resistance_formula: "monitoring", active_length_m: 0.30, equiv_radius_m: 0.025, exposed_area_m2: 0.01, official_url: "https://www.cathprocp.com/polarization-coupons-probes.html" },
+      { sku: "CP-TS-SS316L", scenario_group: "monitoring", name_ko: "SS316L 음극방식 테스트 스테이션 및 정밀 션트 터미널 포스트", supply_role: "Supplier", supply_role_ko: "프로젝트 패키지 공급사 (Project Package Supplier)", governing_standard: "ISO 15589-1 / AMPP SP0169", dimensions_mm: "비방폭 일반 산업용 SS316L 외함 + 4~12단자 + 0.01 Ω 션트", unit_ko: "세트", gross_mass_kg: 7.28, nominal_unit_capacity_kah: 0.0, driving_voltage_v: 0.0, utilization_factor: 1.0, resistance_formula: "monitoring", active_length_m: 1.20, equiv_radius_m: 0.06, exposed_area_m2: 0.30, official_url: "https://www.cathprocp.com/cathodic-protection-test-stations.html" },
+      { sku: "CP-JB-SHUNT-316L", scenario_group: "monitoring", name_ko: "IP66 SS316L / GRP 양극 정션 박스 및 본딩 박스 (승인 회로도 맞춤 제작)", supply_role: "Supplier", supply_role_ko: "프로젝트 패키지 공급사 (Project Package Supplier)", governing_standard: "IEC 60529 IP66 / ISO 15589-1", dimensions_mm: "구매자 승인 회로도 기준 구리 버스바 및 채널별 0.01 Ω 션트", unit_ko: "세트", gross_mass_kg: 12.88, nominal_unit_capacity_kah: 0.0, driving_voltage_v: 0.0, utilization_factor: 1.0, resistance_formula: "monitoring", active_length_m: 0.50, equiv_radius_m: 0.15, exposed_area_m2: 0.45, official_url: "https://www.cathprocp.com/junction-bonding-boxes.html" }
+    ];
+
+    let catalogSkus = FALLBACK_SKUS.slice();
+    let currentMto = {};
+
+    const SCENARIO_PRESETS = {
+      offshore_al: { area: 8500, fcMean: 14.0, fcFinal: 26.0, cd: 85, rho: 25, years: 25, defaultSku: "CP-AS-183", cathodeTitle: "해양 자켓 / 해상풍력 하부구조물" },
+      ship_hull: { area: 15400, fcMean: 8.0, fcFinal: 15.0, cd: 25, rho: 25, years: 5, defaultSku: "CP-AH-15", cathodeTitle: "선박 침수 외판 / 밸러스트 탱크" },
+      subsea_bracelet: { area: 14200, fcMean: 3.5, fcFinal: 7.5, cd: 65, rho: 30, years: 25, defaultSku: "CP-AB-88", cathodeTitle: "해저 송유·가스배관 (Subsea Pipe)" },
+      pipeline_mg: { area: 19130, fcMean: 2.0, fcFinal: 4.0, cd: 15, rho: 2500, years: 20, defaultSku: "PKG-HP-32D5", cathodeTitle: "육상 매설 배관 (3LPE / FBE 코팅)" },
+      ac_ribbon: { area: 9500, fcMean: 1.5, fcFinal: 3.0, cd: 15, rho: 1800, years: 25, defaultSku: "ZR-02", cathodeTitle: "고압 송전선로 병행 배관 (AC 완화)" },
+      tank_mmo: { area: 1256, fcMean: 65.0, fcFinal: 85.0, cd: 15, rho: 4000, years: 50, defaultSku: "CP-MMO-RIB-0635", cathodeTitle: "지상 저장탱크 바닥판 (Ø40 m AST)" }
+    };
+
+    const scenarioEl = document.getElementById("scenarioSelect");
+    const skuEl = document.getElementById("skuSelect");
+    const deliveryEl = document.getElementById("deliveryRoute");
+
+    function fmtNum(val, digits = 1) {
+      return Number(val).toLocaleString("ko-KR", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    }
+
+    function renderCatalogTable() {
+      const tbody = document.getElementById("catalogTableBody");
+      tbody.innerHTML = catalogSkus.map(s => {
+        const isFoundry = s.supply_role === "Manufacturer";
+        const badgeCls = isFoundry ? "role-pill role-foundry" : "role-pill role-supplier";
+        const capText = s.nominal_unit_capacity_kah > 0
+          ? `${fmtNum(s.nominal_unit_capacity_kah, 2)} kAh / ${s.unit_ko}`
+          : (s.rated_ma_per_m ? `정격 ${s.rated_ma_per_m} mA/m (ICCP)` : "계측·분배 패키지");
+        return `
+          <tr>
+            <td data-label="모델 SKU"><a href="${s.official_url}" target="_blank" rel="noopener" class="sku-code num" style="font-weight:700;color:#026aa2;">${s.sku}</a></td>
+            <td data-label="품목명 및 표준"><strong>${s.name_ko}</strong><br><span class="hint">${s.governing_standard}</span></td>
+            <td data-label="제조·공급 구분"><span class="${badgeCls}">${s.supply_role_ko}</span></td>
+            <td data-label="공칭 치수 및 사양" class="num">${s.dimensions_mm}</td>
+            <td data-label="단위 총중량 (kg gross)" class="num"><strong>${fmtNum(s.gross_mass_kg, 2)} kg</strong> / ${s.unit_ko}</td>
+            <td data-label="공칭 용량 / 출력" class="num">${capText}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function populateSkuOptions() {
+      const sc = scenarioEl.value;
+      const preset = SCENARIO_PRESETS[sc] || SCENARIO_PRESETS.offshore_al;
+      const list = catalogSkus.filter(s => s.scenario_group === sc);
+      skuEl.innerHTML = "";
+      list.forEach(s => {
+        const opt = document.createElement("option");
+        opt.value = s.sku;
+        opt.textContent = `${s.sku} — 단위 총중량 ${s.gross_mass_kg} kg/${s.unit_ko} · ${s.dimensions_mm}`;
+        if (s.sku === preset.defaultSku) opt.selected = true;
+        skuEl.appendChild(opt);
+      });
+    }
+
+    function getDeliveryLabel(item) {
+      const route = deliveryEl.value;
+      const isMg = item.scenario_group === "pipeline_mg";
+      if (route === "USA_PROJECT") {
+        if (isMg) {
+          return "FOB 칭다오 또는 EXW Jiaozuo 조건 한정 (미국 목적지 마그네슘 양극 반덤핑·상계관세 수입자 부담)";
+        }
+        return "CIF 미국 목적항 또는 FOB 칭다오 / EXW Jiaozuo";
+      }
+      if (route === "KR_SHIPYARD") {
+        return "CIF 부산/울산/인천/광양 또는 FOB 칭다오";
+      }
+      if (route === "OVERSEAS_EPC") {
+        return "해외 EPC 현장 직납 (CIF 담맘/제벨알리/주롱/하이퐁) 또는 FOB 칭다오";
+      }
+      return "CIF 부산/울산/인천 또는 해외 EPC 현장 직납 / FOB 칭다오";
+    }
+
+    function calculateSizing() {
+      const sc = scenarioEl.value;
+      const preset = SCENARIO_PRESETS[sc] || SCENARIO_PRESETS.offshore_al;
+      const area = Math.max(1, parseFloat(document.getElementById("areaM2").value) || preset.area);
+      const fcMean = Math.max(0.05, parseFloat(document.getElementById("coatMeanPct").value) || preset.fcMean) / 100.0;
+      const fcFinal = Math.max(fcMean, (parseFloat(document.getElementById("coatFinalPct").value) || preset.fcFinal) / 100.0);
+      const cdMa = Math.max(0.5, parseFloat(document.getElementById("bareCdMa").value) || preset.cd);
+      const rhoCm = Math.max(10, parseFloat(document.getElementById("rhoOhmCm").value) || preset.rho);
+      const years = Math.max(0.5, parseFloat(document.getElementById("lifeYears").value) || preset.years);
+
+      const item = catalogSkus.find(s => s.sku === skuEl.value) || catalogSkus[1];
+      const rhoM = rhoCm / 100.0;
+
+      const iMean = area * fcMean * (cdMa / 1000.0);
+      const iFinal = area * fcFinal * (cdMa / 1000.0);
+      const qKah = (iMean * years * 8760.0) / 1000.0;
+
+      let nCap = 1;
+      let nCur = 1;
+      let nGov = 1;
+      let rAnode = 0;
+      let iUnit = 0;
+      let resTitle = "H.B. Dwight 양극 저항";
+      let ruleText = "";
+      let extraNote = "";
+
+      if (item.resistance_formula === "api651_grid") {
+        // API RP 651 storage tank bottom MMO titanium ribbon grid sizing
+        const spacingM = 1.2;
+        const gridLenM = Math.max(20, Math.ceil(area / spacingM));
+        const ratedAmpPerM = (item.rated_ma_per_m || 28.0) / 1000.0;
+        const curLenM = Math.max(20, Math.ceil(iFinal / ratedAmpPerM));
+        const govLenM = Math.max(gridLenM, curLenM);
+        const coilLen = item.coil_length_m || 152.0;
+        nCap = Math.max(1, Math.ceil(gridLenM / coilLen));
+        nCur = Math.max(1, Math.ceil(curLenM / coilLen));
+        nGov = Math.max(nCap, nCur);
+        rAnode = (rhoM / (2 * Math.PI * govLenM)) * Math.max(1.2, Math.log((4 * govLenM) / 0.004) - 1.0);
+        iUnit = ratedAmpPerM * coilLen;
+        resTitle = "API 651 그리드 합성 저항";
+        const condBarM = Math.ceil(2.2 * Math.sqrt(area));
+        ruleText = gridLenM >= curLenM
+          ? `1.2 m 그리드 간격 지배 (리본 ${fmtNum(govLenM, 0)} m)`
+          : `정격 전류밀도 지배 (리본 ${fmtNum(govLenM, 0)} m)`;
+        extraNote = ` · 직교 티타늄 컨덕터 바 권장량 약 ${fmtNum(condBarM, 0)} m`;
+      } else if (item.resistance_formula === "dwight_horizontal") {
+        // Co-extruded diamond zinc ribbon (unit = 1 m, continuous horizontal trench)
+        nCap = Math.max(10, Math.ceil(qKah / (item.utilization_factor * item.nominal_unit_capacity_kah)));
+        const segL = 100.0;
+        const depthH = 1.0;
+        const diam = 2.0 * (item.equiv_radius_m || 0.0095);
+        const r100 = (rhoM / (2 * Math.PI * segL)) * Math.max(1.5, Math.log((4 * segL * segL) / (diam * 2 * depthH)) - 2.0 + (2 * depthH) / segL);
+        rAnode = r100;
+        const ampPerM = (item.driving_voltage_v / Math.max(0.01, r100)) / segL;
+        iUnit = ampPerM;
+        nCur = Math.max(10, Math.ceil(iFinal / Math.max(0.0005, ampPerM)));
+        nGov = Math.max(nCap, nCur);
+        resTitle = "Dwight 100m 트렌치 저항";
+        const coilsEq = Math.ceil(nGov / (item.coil_length_m || 61.0));
+        ruleText = nCur > nCap
+          ? `Dwight 배류 전류 지배 (${fmtNum(nCur, 0)} > ${fmtNum(nCap, 0)} m)`
+          : `패러데이 전하량 지배 (${fmtNum(nCap, 0)} ≥ ${fmtNum(nCur, 0)} m)`;
+        extraNote = ` · 표준 ${item.coil_length_m} m 릴 기준 약 ${coilsEq}롤 상당`;
+      } else {
+        // Sacrificial cast anodes: Faraday + (H.B. Dwight OR McCoy)
+        nCap = Math.max(1, Math.ceil(qKah / (item.utilization_factor * item.nominal_unit_capacity_kah)));
+        if (item.resistance_formula === "mccoy_flush") {
+          resTitle = "McCoy 노출면적 저항";
+          const areaAnode = Math.max(0.02, item.exposed_area_m2 || 0.15);
+          rAnode = (0.315 * rhoM) / Math.sqrt(areaAnode);
+        } else if (item.resistance_formula === "dwight_vertical") {
+          resTitle = "H.B. Dwight 수직 접지저항";
+          const L = Math.max(0.2, item.active_length_m || 0.8);
+          const d = Math.max(0.04, 2.0 * (item.equiv_radius_m || 0.09));
+          rAnode = (rhoM / (2 * Math.PI * L)) * Math.max(0.8, Math.log((8 * L) / d) - 1.0);
+        } else {
+          resTitle = "H.B. Dwight 스탠드오프 저항";
+          const L = Math.max(0.25, item.active_length_m || 1.5);
+          const r = Math.max(0.02, item.equiv_radius_m || 0.12);
+          rAnode = (rhoM / (2 * Math.PI * L)) * Math.max(0.8, Math.log((4 * L) / r) - 1.0);
+        }
+        iUnit = item.driving_voltage_v / Math.max(0.005, rAnode);
+        nCur = Math.max(1, Math.ceil(iFinal / Math.max(0.001, iUnit)));
+        nGov = Math.max(nCap, nCur);
+        ruleText = nCur > nCap
+          ? `말기 분극전류 지배 (${nCur.toLocaleString("ko-KR")} > ${nCap.toLocaleString("ko-KR")})`
+          : `패러데이 전하용량 지배 (${nCap.toLocaleString("ko-KR")} ≥ ${nCur.toLocaleString("ko-KR")})`;
+      }
+
+      const totGrossKg = nGov * item.gross_mass_kg;
+      const crates = Math.max(1, Math.ceil(totGrossKg / 1500.0));
+      const deliveryLabel = getDeliveryLabel(item);
+
+      document.getElementById("outGovQty").textContent = `${nGov.toLocaleString("ko-KR")} ${item.unit_ko}`;
+      document.getElementById("outGovRule").textContent = ruleText;
+      document.getElementById("outTotalGross").textContent = `${fmtNum(totGrossKg, 1)} kg`;
+      document.getElementById("outUnitAndCrates").textContent = `단위 총중량 ${fmtNum(item.gross_mass_kg, 2)} kg · 비훈증 합판 크레이트 ${crates}개 (≤1,500 kg)`;
+      document.getElementById("outCurrentPair").textContent = `${fmtNum(iMean, 2)} / ${fmtNum(iFinal, 2)} A`;
+      document.getElementById("outTotalCharge").textContent = item.resistance_formula === "api651_grid"
+        ? `50년 ICCP 외부전원 운전 (설계 ${years}년)`
+        : `총 필요 전하량 ${fmtNum(qKah, 1)} kAh (${years}년)`;
+      document.getElementById("outResTitle").textContent = resTitle;
+      document.getElementById("outResOhm").textContent = `${rAnode >= 10 ? fmtNum(rAnode, 2) : fmtNum(rAnode, 3)} Ω`;
+
+      const unitOutLabel = item.resistance_formula === "dwight_horizontal"
+        ? `미터당 배류 ${fmtNum(iUnit * 1000, 1)} mA/m (ΔE = ${item.driving_voltage_v} V)`
+        : (iUnit >= 1
+            ? `단위 출력 ${fmtNum(iUnit, 2)} A / ${item.unit_ko}`
+            : `단위 출력 ${fmtNum(iUnit * 1000, 1)} mA / ${item.unit_ko}`);
+      document.getElementById("outUnitCurrent").textContent = unitOutLabel;
+
+      const roleBadge = document.getElementById("outRoleBadge");
+      const isFoundry = item.supply_role === "Manufacturer";
+      roleBadge.textContent = item.supply_role_ko;
+      roleBadge.className = isFoundry ? "role-pill role-foundry" : "role-pill role-supplier";
+
+      document.getElementById("outFormulaDetail").textContent =
+        `${item.sku} (${item.name_ko}) · 적용표준 ${item.governing_standard} · 단위 총중량 ${fmtNum(item.gross_mass_kg, 2)} kg gross${extraNote} · 비훈증 합판 수출용 크레이트(≤ 1,500 kg gross) 출하.`;
+
+      const previewText =
+        `견적 MTO 요약: ${item.sku} × ${nGov.toLocaleString("ko-KR")} ${item.unit_ko} (단위 총중량 ${fmtNum(item.gross_mass_kg, 2)} kg, 총 출하 총중량 ${fmtNum(totGrossKg, 1)} kg gross · 비훈증 합판 수출용 크레이트 ${crates}개)${extraNote} | 인도조건: ${deliveryLabel}.`;
+      document.getElementById("outRfqPreview").textContent = previewText;
+
+      const waMsg =
+        `안녕하세요 CathPro, 음극방식 자재 공장 직수출 견적(${deliveryLabel}) 요청드립니다: ${item.sku} x ${nGov} ${item.unit_ko} (${totGrossKg.toFixed(1)} kg gross, 단위 총중량 ${item.gross_mass_kg} kg, 비훈증 합판 수출용 크레이트 ${crates}개) | 규격: ${item.governing_standard} | 보호면적: ${area} m2, 비저항: ${rhoCm} ohm-cm, 수명: ${years}년.`;
+      document.getElementById("waRfqBtn").href = `https://wa.me/8615978781890?text=${encodeURIComponent(waMsg)}`;
+      document.getElementById("officialSpecBtn").href = item.official_url;
+      document.getElementById("mailRfqBtn").href =
+        `mailto:sales@cathprocp.com?subject=${encodeURIComponent("[CathPro MTO 견적요청] " + item.sku + " x " + nGov + " " + item.unit_ko + " (" + totGrossKg.toFixed(1) + " kg gross)")}&body=${encodeURIComponent(waMsg)}`;
+
+      // Update live SVG engineering schematic
+      document.getElementById("svgEnvLabel").textContent = `전해질 비저항: ρ = ${rhoCm.toLocaleString("ko-KR")} Ω·cm · 설계 수명 ${years}년`;
+      document.getElementById("svgCathodeTitle").textContent = preset.cathodeTitle;
+      document.getElementById("svgCathodeMeta").textContent = `A = ${area.toLocaleString("ko-KR")} m² · f_c = ${(fcMean * 100).toFixed(1)}% / ${(fcFinal * 100).toFixed(1)}%`;
+      document.getElementById("svgAnodeSku").textContent = `${item.sku} × ${nGov.toLocaleString("ko-KR")} ${item.unit_ko}`;
+      document.getElementById("svgAnodeRes").textContent = `R_a = ${rAnode >= 10 ? rAnode.toFixed(2) : rAnode.toFixed(3)} Ω · ${iUnit >= 1 ? iUnit.toFixed(2) + " A" : (iUnit * 1000).toFixed(1) + " mA"}`;
+      document.getElementById("svgAnodeMass").textContent = `총 출하 총중량: ${fmtNum(totGrossKg, 1)} kg gross`;
+      const curEoff = document.getElementById("eOffMv") ? document.getElementById("eOffMv").value : "-910";
+      document.getElementById("svgTerminalReadout").textContent = `I_mean = ${iMean.toFixed(2)} A | E_off = ${curEoff} mV`;
+
+      currentMto = {
+        item,
+        area,
+        fcMeanPct: (fcMean * 100).toFixed(1),
+        fcFinalPct: (fcFinal * 100).toFixed(1),
+        cdMa,
+        rhoCm,
+        years,
+        iMean,
+        iFinal,
+        qKah,
+        resTitle,
+        rAnode,
+        nCap,
+        nCur,
+        nGov,
+        totGrossKg,
+        crates,
+        deliveryLabel
+      };
+    }
+
+    // Module 2: Reference Electrode Potential Converter & IR-Free Coupon Evaluator
+    function calculatePotentialMatrix() {
+      const scale = document.getElementById("refScale").value;
+      const eOn = parseFloat(document.getElementById("eOnMv").value) || -1035;
+      const eOff = parseFloat(document.getElementById("eOffMv").value) || -910;
+      const eNat = parseFloat(document.getElementById("eNatMv").value) || -560;
+      const tempC = parseFloat(document.getElementById("electrolyteTempC").value) || 25;
+      const crit = document.getElementById("cpCriterion").value;
+
+      const dT = tempC - 25.0;
+      const refOffsetsVsShe = {
+        CSE: { name: "Cu/CuSO4 포화 황산구리 (CSE)", mv: 316.0 + 0.90 * dT },
+        AGAGCL_SW: { name: "Ag/AgCl 해수 (3.5% NaCl Seawater)", mv: 250.0 - 0.65 * dT },
+        ZN: { name: "고순도 아연 (ASTM B418 Type II 해수)", mv: -780.0 + 0.20 * dT },
+        AGAGCL_KCL: { name: "Ag/AgCl 포화 KCl", mv: 197.0 - 1.01 * dT },
+        SHE: { name: "SHE 표준수소전극", mv: 0.0 }
+      };
+
+      const baseOffset = refOffsetsVsShe[scale].mv;
+      const eOnShe = eOn + baseOffset;
+      const eOffShe = eOff + baseOffset;
+      const eNatShe = eNat + baseOffset;
+
+      const tbody = document.getElementById("refMatrixBody");
+      tbody.innerHTML = Object.keys(refOffsetsVsShe).map(k => {
+        const ref = refOffsetsVsShe[k];
+        const convOn = Math.round(eOnShe - ref.mv);
+        const convOff = Math.round(eOffShe - ref.mv);
+        const refStr = `${ref.mv >= 0 ? "+" : ""}${ref.mv.toFixed(1)} mV`;
+        return `
+          <tr>
+            <td data-label="기준전극 스케일"><strong>${ref.name}</strong></td>
+            <td data-label="기준전위 (vs SHE)" class="num">${refStr}</td>
+            <td data-label="통전 E_on (mV)" class="num">${convOn} mV</td>
+            <td data-label="순시 차단 E_off (mV)" class="num"><strong>${convOff} mV</strong></td>
+          </tr>
+        `;
+      }).join("");
+
+      const eOffCse = Math.round(eOffShe - refOffsetsVsShe.CSE.mv);
+      const eOffAgSw = Math.round(eOffShe - refOffsetsVsShe.AGAGCL_SW.mv);
+      const irDropMv = Math.round(eOn - eOff);
+      const polShiftMv = Math.round(Math.abs(eOffShe - eNatShe));
+
+      let targetMv = -850;
+      let limitNegMv = -1200;
+      let evalVal = eOffCse;
+      let unitScaleName = "Cu/CuSO4";
+      let stdName = "ISO 15589-1 / AMPP SP0169";
+
+      if (crit === "soil_srb") {
+        targetMv = -950;
+        limitNegMv = -1200;
+        evalVal = eOffCse;
+        unitScaleName = "Cu/CuSO4";
+        stdName = "ISO 15589-1 (혐기성 SRB 토양)";
+      } else if (crit === "sea_aerobic") {
+        targetMv = -800;
+        limitNegMv = -1100;
+        evalVal = eOffAgSw;
+        unitScaleName = "Ag/AgCl 해수";
+        stdName = "DNV-RP-B401 (해수 침수부)";
+      } else if (crit === "sea_srb") {
+        targetMv = -900;
+        limitNegMv = -1100;
+        evalVal = eOffAgSw;
+        unitScaleName = "Ag/AgCl 해수";
+        stdName = "DNV-RP-B401 (해저 SRB 퇴적토)";
+      }
+
+      const box = document.getElementById("irVerdictBox");
+      if (evalVal > targetMv && polShiftMv < 100) {
+        box.className = "verdict-banner danger";
+        box.innerHTML =
+          `<strong>방식 미달 — 추가 양극 또는 출력 증설 필요 (${stdName}):</strong> 순시 차단 전위 <code>E_off = ${evalVal} mV vs ${unitScaleName}</code>로 목표 기준(<code>≤ ${targetMv} mV</code>)보다 양(+)의 방향이며 분극 이동량(<code>${polShiftMv} mV</code>)도 <code>100 mV</code> 미만입니다. (IR 강하 오차 <code>ΔE_IR = ${irDropMv} mV</code>)`;
+      } else if (evalVal < limitNegMv) {
+        box.className = "verdict-banner warn";
+        box.innerHTML =
+          `<strong>과방식 주의 — 수소취성 / 도장 음극박리 경계 초과 (${stdName}):</strong> 순시 차단 전위 <code>E_off = ${evalVal} mV vs ${unitScaleName}</code>로 음(-)의 한계치(<code>${limitNegMv} mV</code>)보다 과도하게 분극되었습니다. 고강도강 수소취성 또는 3LPE/에폭시 도막 박리 방지를 위해 전위 제한을 검토하십시오.`;
+      } else {
+        box.className = "verdict-banner";
+        box.innerHTML =
+          `<strong>방식 기준 만족 (${stdName}):</strong> 분극 쿠폰 순시 차단 전위 <code>E_off (IR-Free) = ${evalVal} mV vs ${unitScaleName}</code>로 목표 기준(<code>≤ ${targetMv} mV</code>)을 충족하며 과방식 한계(<code>≥ ${limitNegMv} mV</code>) 이내입니다. IR 전압강하 오차 <code>ΔE_IR = ${irDropMv} mV</code>, 분극 이동량 <code>${polShiftMv} mV</code>.`;
+      }
+
+      const svgTerm = document.getElementById("svgTerminalReadout");
+      if (svgTerm && currentMto.iMean !== undefined) {
+        svgTerm.textContent = `I_mean = ${currentMto.iMean.toFixed(2)} A | E_off = ${eOff} mV`;
+      }
+    }
+
+    // Geometry Helper Logic
+    const geomModeEl = document.getElementById("geomMode");
+    function updateGeomLabels() {
+      const m = geomModeEl.value;
+      const l1 = document.getElementById("geomP1Label");
+      const l2 = document.getElementById("geomP2Label");
+      const w2 = document.getElementById("geomP2Wrap");
+      const w3 = document.getElementById("geomP3Wrap");
+      const p1 = document.getElementById("geomP1");
+      const p2 = document.getElementById("geomP2");
+      const p3 = document.getElementById("geomP3");
+      if (m === "ship") {
+        l1.textContent = "수선간장 L_BP (m)";
+        l2.textContent = "선폭 B (m)";
+        p1.value = "285";
+        p2.value = "46.4";
+        p3.value = "11.5";
+        w2.hidden = false;
+        w3.hidden = false;
+      } else if (m === "pipe") {
+        l1.textContent = "배관 외경 D (mm)";
+        l2.textContent = "배관 연장 L (m)";
+        p1.value = "609.6";
+        p2.value = "10000";
+        w2.hidden = false;
+        w3.hidden = true;
+      } else {
+        l1.textContent = "저장탱크 바닥판 직경 D (m)";
+        p1.value = "40";
+        w2.hidden = true;
+        w3.hidden = true;
+      }
+    }
+    geomModeEl.addEventListener("change", updateGeomLabels);
+
+    document.getElementById("applyGeomBtn").addEventListener("click", () => {
+      const m = geomModeEl.value;
+      const v1 = Math.max(0.1, parseFloat(document.getElementById("geomP1").value) || 1);
+      const v2 = Math.max(0.1, parseFloat(document.getElementById("geomP2").value) || 1);
+      const v3 = Math.max(0.1, parseFloat(document.getElementById("geomP3").value) || 1);
+      let calcArea = 1000;
+      if (m === "ship") {
+        calcArea = Math.round(v1 * (2.0 * v3 + v2) * 0.78);
+      } else if (m === "pipe") {
+        calcArea = Math.round(Math.PI * (v1 / 1000.0) * v2);
+      } else {
+        calcArea = Math.round((Math.PI * v1 * v1) / 4.0);
+      }
+      document.getElementById("areaM2").value = String(Math.max(2, calcArea));
+      calculateSizing();
+    });
+
+    scenarioEl.addEventListener("change", () => {
+      const p = SCENARIO_PRESETS[scenarioEl.value];
+      if (p) {
+        document.getElementById("areaM2").value = p.area;
+        document.getElementById("coatMeanPct").value = p.fcMean;
+        document.getElementById("coatFinalPct").value = p.fcFinal;
+        document.getElementById("bareCdMa").value = p.cd;
+        document.getElementById("rhoOhmCm").value = p.rho;
+        document.getElementById("lifeYears").value = p.years;
+      }
+      populateSkuOptions();
+      calculateSizing();
+    });
+
+    document.getElementById("cpSizingForm").addEventListener("submit", e => {
+      e.preventDefault();
+      calculateSizing();
+    });
+    document.getElementById("refConvForm").addEventListener("submit", e => {
+      e.preventDefault();
+      calculatePotentialMatrix();
+    });
+
+    document.querySelectorAll("#cpSizingForm input, #cpSizingForm select").forEach(el => {
+      if (el.id === "scenarioSelect") return;
+      el.addEventListener("input", calculateSizing);
+      el.addEventListener("change", calculateSizing);
+    });
+
+    document.querySelectorAll("#refConvForm input, #refConvForm select").forEach(el => {
+      el.addEventListener("input", calculatePotentialMatrix);
+      el.addEventListener("change", calculatePotentialMatrix);
+    });
+
+    // CSV MTO Export (UTF-8 with BOM for Korean Excel compatibility)
+    document.getElementById("downloadCsvBtn").addEventListener("click", () => {
+      const c = currentMto;
+      if (!c || !c.item) return;
+      const dnvNote = "DNV 형식승인 인증서 TAS0000505는 HYAL Al-Zn-In 희생양극 합금 소재 자체만을 대상으로 하며(covers HYAL alloy material only), 완제품 주조 형상 및 현장 설치는 별도로 평가됩니다.";
+      const rows = [
+        ["항목", "산출값", "단위 / 적용 기준"],
+        ["CathPro 모델 SKU", c.item.sku, c.item.name_ko],
+        ["제조·공급 구분", c.item.supply_role_ko, c.item.governing_standard],
+        ["피방식 강재 표면적 A", c.area, "m2"],
+        ["도장 손상률 (평균 / 말기)", `${c.fcMeanPct}% / ${c.fcFinalPct}%`, `나강재 전류밀도 ${c.cdMa} mA/m2`],
+        ["전해질 비저항 / 설계 수명", `${c.rhoCm} ohm-cm`, `${c.years} 년`],
+        ["평균 / 말기 필요 방식전류", `${c.iMean.toFixed(2)} / ${c.iFinal.toFixed(2)}`, "A"],
+        ["총 필요 전하량 Q", c.qKah.toFixed(1), "kAh"],
+        [c.resTitle, c.rAnode.toFixed(3), "ohm"],
+        ["최종 설계 소요 수량 (MTO)", c.nGov, c.item.unit_ko],
+        ["단위 총중량 (Unit Assembly Gross Weight)", c.item.gross_mass_kg.toFixed(2), `kg gross / ${c.item.unit_ko}`],
+        ["총 출하 총중량 (Total Shipment Gross Weight)", c.totGrossKg.toFixed(1), "kg gross"],
+        ["비훈증 합판 수출용 크레이트 수량", c.crates, "크레이트당 <= 1,500 kg gross"],
+        ["희망 수출 인도 조건", c.deliveryLabel, "칭다오항 선적 / 직수출"],
+        ["DNV 인증 범위 고지", dnvNote, "https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505"],
+        ["공장 직수출 견적 연락처", "WhatsApp +86 159 7878 1890", "sales@cathprocp.com | https://www.cathprocp.com"]
+      ];
+      const csvBody = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+      const blob = new Blob(["\uFEFF" + csvBody], { type: "text/csv;charset=utf-8;" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `CathPro_CP_MTO_${c.item.sku}.csv`;
+      link.click();
+    });
+
+    document.getElementById("printReportBtn").addEventListener("click", () => {
+      window.print();
+    });
+
+    // Initial deterministic render + relative JSON catalog hydration
+    renderCatalogTable();
+    populateSkuOptions();
+    calculateSizing();
+    calculatePotentialMatrix();
+
+    fetch("./ko_cp_catalog_specs.json")
+      .then(r => (r.ok ? r.json() : null))
+      .then(data => {
+        if (data && Array.isArray(data.skus) && data.skus.length > 0) {
+          const prevSku = skuEl.value;
+          catalogSkus = data.skus;
+          renderCatalogTable();
+          populateSkuOptions();
+          if (catalogSkus.some(s => s.sku === prevSku && s.scenario_group === scenarioEl.value)) {
+            skuEl.value = prevSku;
+          }
+          calculateSizing();
+        }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>

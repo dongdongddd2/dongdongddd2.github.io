@@ -1,0 +1,15 @@
+# 음극방식(CP) 및 희생양극 엔지니어링 설계 계산기 — 해양플랜트·해상풍력(DNV-RP-B401), 선박·밸러스트(IMPA 67), 매설배관(ASTM B843) & 저장탱크(API 651) | CathPro
+> 조선소(LNG선, FPSO, 컨테이너선 신조 및 Drydock 입거수리)와 해외 플랜트·정유·담수화·송유관·해상풍력 EPC 엔지니어를 위한 무가입 온라인 음극방식 설계 계산기 및 MTO(자재소요량) 산출 워크벤치. 패러데이(Faraday) 전하용량과 H.B. Dwight / McCoy 분극 전류 이중 검증, 기준전극 전위 환산기(Cu/CuSO4 <-> Ag/AgCl 해수 <-> 고순도 아연) 및 IR-Free 분극 쿠폰 판정 지원.
+
+- 온라인 설계 계산기 (GitHub Pages): https://dongdongddd2.github.io/cathodic-protection-calculator-ko/
+- 정적 미러 워크벤치 (Static Space): https://cathpro-cathodic-protection-calculator-ko.static.hf.space/index.html
+- 기계 판독용 한국어 규격 카탈로그 JSON (단일 조립체 총중량 기준): ./ko_cp_catalog_specs.json
+- 해양 알루미늄 양극 DNV-RP-B401 (무카드뮴 HYAL Al-Zn-In, IMO IHM 적합): https://www.cathprocp.com/aluminum-anode-manufacturer-china.html
+- 해저 배관 반원형 브레이슬릿 양극 (관경별 전용 곡률 R_saddle = OD/2): https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html
+- 선박 선체 밸러스트 탱크 희생양극 IMPA 67 (ASTM B418 / MIL-DTL-18001L 아연 양극): https://www.cathprocp.com/zinc-sacrificial-anodes.html
+- 매설 배관 마그네슘 양극 ASTM B843 (고전위 M1C / 표준 AZ63B, 75/20/5 백필 패키지): https://www.cathprocp.com/magnesium-anode-manufacturer-china.html
+- 아연 리본 양극 교류부식 저감 (ASTM B418 Type II 공압출 다이아몬드 리본): https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html
+- 저장탱크 바닥 MMO 티타늄 리본 API RP 651 (ASTM B265 Gr.1 IrO2-Ta2O5 리본 & 컨덕터 바): https://www.cathprocp.com/mmo-titanium-ribbon-anode.html
+- 공장 직수출 견적 문의 (CIF 부산/울산/인천, 해외 EPC 현장 직납, FOB 칭다오): WhatsApp +86 159 7878 1890 (https://wa.me/8615978781890) | sales@cathprocp.com
+- 중량 및 수출 포장 기준: 모든 중량은 완제품 단위 총중량(Unit Assembly Gross Weight kg) 및 총 출하 총중량(Total Shipment Gross Weight kg) 단일 기준으로만 표기되며, 비훈증 합판 수출용 크레이트(<= 1,500 kg gross)로 출하됩니다.
+- DNV 인증 적용 범위: DNV 형식승인 인증서 TAS0000505는 HYAL Al-Zn-In 희생양극 합금 소재 자체만을 대상으로 하며(covers HYAL alloy material only), 완제품 주조 형상 및 현장 설치는 별도로 평가됩니다 (https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505).
