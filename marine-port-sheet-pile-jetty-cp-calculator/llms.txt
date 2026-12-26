@@ -1,0 +1,39 @@
+# EN 12496 / BS 6349-1 / DNV-RP-B401 Port Steel Sheet Pile Quay Wall, Combi-Wall & Tubular Jetty Pile Aluminum Sacrificial Anode Sizing Calculator & Open Dataset
+
+> Interactive, zero-dependency marine port and harbor piling cathodic protection sizing instrument and machine-readable 33-SKU specification dataset published by CathPro (Jiaozuo Huayu Magnesium Co., Ltd., established 2001).
+
+## Canonical Endpoints
+- Web Calculator (GitHub Pages): https://dongdongddd2.github.io/marine-port-sheet-pile-jetty-cp-calculator/
+- Static Mirror (Hugging Face Space): https://cathpro-port-sheet-pile-cp-calculator.hf.space/
+- Open 33-SKU Port & Jetty Specification JSON: ./port_jetty_aluminum_skus.json
+- Direct Foundry Aluminum Anode Portal: https://www.cathprocp.com/aluminum-anode-manufacturer-china.html
+
+## Core Port & Harbor Civil Engineering Capabilities
+- **Governing International Standards**: EN 12496 (*Galvanic Anodes for Cathodic Protection in Seawater and Saline Mud*), BS 6349-1-4 (*Maritime Works: Code of Practice for Materials*), DNV-RP-B401 (2021) (*Cathodic Protection Design*), ISO 15589-2, and ISO 12473.
+- **Developed Steel Perimeter Integration**:
+  - **U-Type Larssen & Z-Type AZ Sheet-Pile Walls**: Integrates true developed wetted steel area using profile development factor `k_dev = 1.25 to 1.55` (`A_zone = L_wall * k_dev * Delta_z`) plus configurable landside saturated backfill current leakage allowance (`0% to 35%`).
+  - **King-Pile + Sheet-Pile Combi-Walls**: Models combined tubular king piles and AZ/PU infill panels (`k_dev = 1.55 to 1.85`) with recessed infill-pocket clearance checks.
+  - **Open-Piled Tubular Steel Jetties & Berthing Dolphins**: Integrates exact cylindrical pile perimeter across `N_piles * pi * OD * Delta_z`.
+- **4-Zone Vertical Tidal & Geotechnical Elevation Profile (Chart Datum LAT = 0.00 m)**:
+  1. **Atmospheric & Splash Zone (`Coping` to `HAT`)**: Protected by marine coating, concrete cope cap, or corrosion thickness allowance (`0%` galvanic CP immersion).
+  2. **Upper Intertidal Zone (`HAT` to `MWL`)**: Partial tidal galvanic polarization (~`50%` immersion duty factor) paired with high-build intertidal coating.
+  3. **Lower Tidal & Submerged Water Column (`MWL` through `LAT 0.0 m` to `Dredged Seabed Mudline`)**: `100%` effective CP demand across open coastal seawater (`rho = 0.20 to 0.35 ohm-m`) or brackish river-mouth estuary water (`rho = 0.50 to 2.50 ohm-m`), covering the sub-LAT Accelerated Low-Water Corrosion (ALWC) zone.
+  4. **Driven Seabed Mud / Embedded Soil Zone (`Mudline` to `Driven Pile Toe`)**: `15 to 25 mA/m2` bare mud current density with `1,500 Ah/kg` saline mud electrochemical capacity factor (versus `2,000 Ah/kg` in free-flowing seawater).
+- **Dual Governing Verification (Charge Capacity vs. Brackish End-of-Life Polarized Current Output)**:
+  1. **Electrochemical Charge Capacity (`N_mass`)**: Verifies multi-zone Faraday charge conservation over `15`, `25`, `30`, or `50` years against rated `nominal_unit_capacity_kah` (`2,000 Ah/kg` seawater / `1,500 Ah/kg` saline mud) and utilization factor `u` (`0.90` stand-off, `0.85` flush).
+  2. **End-of-Life Polarized Current Output (`N_current,f`)**: Evaluates depleted end-of-life anode resistance `R_a,f` via Modified Dwight (including DNV-RP-B401 Table A-7 `1.30x` close-standoff proximity factor inside sheet-pile pan recesses) or McCoy flush formula, ensuring `N_final * I_a,f >= I_cf` — critical in brackish estuary ports (`0.8 to 2.0 ohm-m`) where elevated water resistivity causes anode resistance to govern over mass.
+- **Berthing Clearance & Bay Spacing Layout**:
+  - Checks anode width and height against sheet-pile pan recess geometry so recessed anodes remain safely behind the vessel berthing plane (preventing tug/ship hull shear), recommends exact bay spacing (`every 2nd or 3rd sheet-pile pan recess` or `anodes per tubular pile`), and sizes permanent seawater `Ag/AgCl` reference cells (`CP-REF-AGAGCL-SW`).
+- **Public Weight & Export Packaging Basis**:
+  - Displays finished **Unit Assembly Gross Weight (`kg`)**, **Nominal Unit Capacity (`kAh`)**, **Dimensions (`mm`)**, **Total Shipment Gross Weight (`kg`)**, and **Fumigation-free plywood Fumigation-Free Plywood Crates (`<= 1,500 kg` gross per crate)**.
+
+## DNV TAS0000505 Alloy Material Scope Notice
+DNV Type Approval Certificate `TAS0000505` (valid 2025-09-19 to 2030-09-18, verifiable at https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505) covers the **CathPro HYAL Al-Zn-In sacrificial-anode alloy material only**; finished-anode geometry and port installation are assessed separately.
+
+## Official CathPro Technical Specifications & Direct Foundry RFQ
+- Aluminum Anode Manufacturer China: https://www.cathprocp.com/aluminum-anode-manufacturer-china.html
+- Full Aluminum Anode Specifications: https://www.cathprocp.com/aluminum-anode-specifications.html
+- Marine & Offshore Cathodic Protection Applications: https://www.cathprocp.com/applications/marine-offshore-cathodic-protection.html
+- Permanent Seawater Ag/AgCl Reference Electrode (`CP-REF-AGAGCL-SW`, Supplier): https://www.cathprocp.com/models/permanent-ag-agcl-seawater-reference-electrode.html
+- Direct Foundry WhatsApp Desk: +86 159 7878 1890 (https://wa.me/8615978781890)
+- Engineering RFQ Email: sales@cathprocp.com

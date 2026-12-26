@@ -1,0 +1,3712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>EN 12496 / BS 6349-1 / DNV-RP-B401 Port Sheet Pile Quay Wall &amp; Marine Tubular Jetty Anode Sizing Calculator | CathPro</title>
+  <meta name="description" content="Interactive EN 12496, BS 6349-1-4, ISO 15589-2 &amp; DNV-RP-B401 port steel sheet pile quay wall, combi-wall, and tubular jetty pile aluminum sacrificial anode calculator. Integrates U-type Larssen &amp; Z-type AZ perimeter development factor k_dev, 4 tidal/seawater/mud zones, brackish river-mouth Modified Dwight end-of-life current check, pan-recess berthing clearance, and 33 verified CathPro SKUs.">
+  <meta name="keywords" content="sheet pile cathodic protection calculator, marine jetty tubular pile anode sizing, port berth harbor pier sacrificial anode, EN 12496, BS 6349, ISO 15589-2, DNV-RP-B401, U-type Z-type Larssen steel sheet pile surface area factor, aluminum anodes for marine piles, brackish estuary port cathodic protection, Ag/AgCl seawater reference electrode">
+  <meta name="author" content="CathPro Engineering Desk (Jiaozuo Huayu Magnesium Co., Ltd.)">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://dongdongddd2.github.io/marine-port-sheet-pile-jetty-cp-calculator/">
+
+  <!-- OpenGraph & Twitter Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="EN 12496 / BS 6349-1 / DNV-RP-B401 Port Steel Sheet Pile &amp; Tubular Jetty CP Calculator">
+  <meta property="og:description" content="Multi-zone harbor quay wall, combi-wall &amp; tubular jetty aluminum sacrificial anode sizing tool: U/Z sheet-pile perimeter factor k_dev, HAT/MWL/LAT/Mudline/Toe integration, brackish river-port Dwight resistance check, and pan-recess spacing.">
+  <meta property="og:url" content="https://dongdongddd2.github.io/marine-port-sheet-pile-jetty-cp-calculator/">
+  <meta property="og:site_name" content="CathPro Marine &amp; Port Cathodic Protection">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Port Steel Sheet Pile Quay Wall &amp; Tubular Jetty Anode Calculator (EN 12496 / BS 6349)">
+  <meta name="twitter:description" content="4-zone tidal/submerged/mud integration, brackish estuary Modified Dwight current verification, pan-recess clearance check, SVG elevation cross-section, and 33 verified CathPro SKUs.">
+
+  <!-- Structured Data: SoftwareApplication + Dataset + FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "EN 12496 / BS 6349-1 / DNV-RP-B401 Port Steel Sheet Pile Quay Wall, Combi-Wall & Tubular Jetty Pile Multi-Zone Aluminum Sacrificial Anode Sizing Calculator",
+        "applicationCategory": "EngineeringApplication",
+        "operatingSystem": "All (Browser-Native Zero-Dependency Web Application)",
+        "url": "https://dongdongddd2.github.io/marine-port-sheet-pile-jetty-cp-calculator/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "U-type Larssen and Z-type AZ steel sheet pile developed perimeter factor (k_dev = 1.25 to 1.55), king-pile combi-walls (1.55 to 1.85), and tubular jetty piles (N * pi * OD)",
+          "4-zone vertical tidal and geotechnical elevation integration from Coping, HAT, MWL, and LAT 0.0 m down to Dredged Seabed Mudline and Driven Pile Toe",
+          "Dual governing verification: Faraday charge capacity (2,000 Ah/kg seawater vs 1,500 Ah/kg driven mud) and end-of-life Modified Dwight / McCoy polarized current output in coastal seawater (0.20-0.35 ohm-m) and brackish river-mouth estuaries (0.50-2.50 ohm-m)",
+          "Sheet-pile pan recess vessel-berthing clearance check, bay spacing recommender, dynamic SVG elevation cross-section, and 33 verified CathPro SKUs"
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "CathPro (Jiaozuo Huayu Magnesium Co., Ltd.)",
+          "url": "https://www.cathprocp.com",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+86-159-7878-1890",
+            "email": "sales@cathprocp.com",
+            "contactType": "Foundry Engineering & Export Sales"
+          }
+        }
+      },
+      {
+        "@type": "Dataset",
+        "name": "CathPro Open Marine Port Sheet-Pile Quay Wall, Combi-Wall & Tubular Jetty HYAL Aluminum Anode & Ag/AgCl Monitoring Specification Dataset",
+        "description": "Machine-readable engineering specifications for 32 CathPro Harbor Pier, Flush, and Stand-Off HYAL Al-Zn-In sacrificial aluminum anodes (unit assembly gross weight, nominal kAh capacity, dimensions, utilization factors) plus permanent seawater Ag/AgCl reference electrode CP-REF-AGAGCL-SW.",
+        "url": "https://dongdongddd2.github.io/marine-port-sheet-pile-jetty-cp-calculator/port_jetty_aluminum_skus.json",
+        "distribution": {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "./port_jetty_aluminum_skus.json"
+        },
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "creator": {
+          "@type": "Organization",
+          "name": "CathPro (Jiaozuo Huayu Magnesium Co., Ltd.)",
+          "url": "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How is the developed wetted steel surface area of U-type Larssen and Z-type AZ sheet-pile quay walls calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Corrugated steel sheet-pile walls expose 25% to 55% more wetted surface area than their planar quay length L_wall. Multiply planar berth length L_wall by the section perimeter development factor k_dev (1.26 for shallow AZ 13-770 / AZ 18-700, 1.35 for medium AZ 26-700 / AZ 36-700N, 1.46 for deep AZ 42-700N / AZ 50, 1.38 for standard PU 18 / PU 22 Larssen U-piles, 1.52 for deep PU 32 Larssen U-piles, and 1.55-1.85 for tubular king-pile + sheet-pile combi-walls), then integrate across each vertical elevation zone."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does end-of-life Modified Dwight current output govern over anode mass in brackish river-mouth and estuary ports?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In open coastal seawater (resistivity 0.20-0.35 ohm-m), anodic resistance is low and Faraday charge capacity often governs bare or lightly coated quay walls. In brackish river-mouth estuaries (resistivity 0.80-2.00 ohm-m), anode-to-water resistance R_a,f scales linearly with resistivity rho, cutting single-anode end-of-life current output I_a,f = Delta_E / R_a,f by 3x to 7x. Distributed slender anodes (such as CP-AS-52 or CP-AE-43) placed in every 2nd or 3rd sheet-pile pan recess satisfy end-of-life polarization demand with up to 50% lower total shipment gross weight than fewer heavy block anodes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where should sacrificial anodes be positioned on port sheet-pile walls to protect against Accelerated Low-Water Corrosion (ALWC) without vessel berthing damage?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Anodes must be submerged below Lowest Astronomical Tide (typically top of upper anode tier at -0.5 m to -1.5 m LAT) so they remain continuously immersed and deliver high local polarization density across the vulnerable sub-LAT ALWC microbial zone. To prevent berthing vessels, tugs, and fenders from shearing anodes off, anodes are tucked inside the concave U-pile or Z-pile pan recess behind the outer flange berthing line (applying the 1.30x close-standoff proximity resistance factor per DNV-RP-B401 Table A-7 when clear stand-off is 150-250 mm)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is the driven seabed mud zone below the dredge line accounted for in BS 6349-1-4 and EN 12496 port CP design?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Steel piling driven below the dredged seabed mudline down to the pile toe draws 15 to 25 mA/m2 (0.015-0.025 A/m2) bare-steel current density from the water-column anode bank, plus an optional 10%-25% landside saturated soil backfill leakage allowance on earth-retaining quay walls. Per EN 12496 and DNV-RP-B401, HYAL Al-Zn-In alloy electrochemical efficiency is 2,000 Ah/kg in free-flowing seawater (<= 30 deg C) and derates to 1,500 Ah/kg in saline seabed mud or silted lower-basin zones."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the exact certification scope of DNV Type Approval Certificate TAS0000505?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "DNV Type Approval Certificate TAS0000505 (valid 2025-09-19 to 2030-09-18) covers the CathPro HYAL Al-Zn-In sacrificial-anode alloy material only; finished-anode geometry and port installation are assessed separately."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg-canvas: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --navy-950: #09101d;
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --navy-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --border-strong: #94a3b8;
+      --border-base: #cbd5e1;
+      --border-light: #e2e8f0;
+      --teal-600: #0284c7;
+      --teal-700: #0369a1;
+      --teal-50: #f0f9ff;
+      --teal-100: #e0f2fe;
+      --emerald-700: #15803d;
+      --emerald-800: #166534;
+      --emerald-50: #f0fdf4;
+      --emerald-200: #bbf7d0;
+      --amber-800: #92400e;
+      --amber-700: #b45309;
+      --amber-50: #fffbeb;
+      --amber-200: #fde68a;
+      --red-700: #b91c1c;
+      --red-50: #fef2f2;
+      --red-200: #fecaca;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 10px;
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --target-min: 48px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      color: var(--navy-900);
+      line-height: 1.55;
+      overflow-wrap: break-word;
+    }
+
+    h1, h2, h3, h4 {
+      margin-block: 0 0.5rem;
+      line-height: 1.25;
+      color: var(--navy-900);
+      text-wrap: balance;
+    }
+
+    p, li {
+      text-wrap: pretty;
+    }
+
+    :where(a, code, .wrap-anywhere) {
+      overflow-wrap: anywhere;
+    }
+
+    img, svg {
+      max-inline-size: 100%;
+      block-size: auto;
+    }
+
+    .mono, .num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      clip-path: inset(50%);
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      border: 0;
+      white-space: nowrap;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--teal-600);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1380px;
+      margin-inline: auto;
+      padding-inline: clamp(0.75rem, 2.4vw, 1.75rem);
+    }
+
+    /* Header */
+    .site-header {
+      background-color: var(--navy-900);
+      color: #f8fafc;
+      border-block-end: 2px solid var(--teal-600);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem 1.25rem;
+      padding-block: 0.75rem;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      min-inline-size: 0;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.08rem;
+      min-block-size: var(--target-min);
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: var(--teal-600);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .std-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      background: var(--navy-800);
+      color: #7dd3fc;
+      border: 1px solid #334155;
+    }
+
+    .header-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem 0.45rem;
+    }
+
+    .header-nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.45rem 0.6rem;
+      border-radius: var(--radius-sm);
+      min-block-size: var(--target-min);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .header-nav a:hover {
+      color: #ffffff;
+      background: var(--navy-800);
+    }
+
+    .header-nav .wa-top-btn {
+      background: var(--emerald-700);
+      color: #ffffff;
+      font-weight: 600;
+      padding-inline: 0.8rem;
+    }
+
+    .header-nav .wa-top-btn:hover {
+      background: var(--emerald-800);
+    }
+
+    /* Hero Band */
+    .hero-band {
+      background: linear-gradient(180deg, #0f172a 0%, #172554 100%);
+      color: #f8fafc;
+      padding-block: 1.35rem 1.25rem;
+      border-block-end: 1px solid var(--border-base);
+    }
+
+    .hero-band h1 {
+      color: #ffffff;
+      font-size: clamp(1.28rem, 2.5vw, 1.88rem);
+      font-weight: 700;
+      margin-block-end: 0.5rem;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 0.9rem;
+      color: #cbd5e1;
+      font-size: 0.94rem;
+      max-width: 96ch;
+    }
+
+    .scope-notice {
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid #38bdf8;
+      border-inline-start: 4px solid #38bdf8;
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.85rem;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      line-height: 1.45;
+    }
+
+    .scope-notice a {
+      color: #7dd3fc;
+      font-weight: 600;
+    }
+
+    /* Preset Bar */
+    .preset-section {
+      padding-block: 0.95rem 0.25rem;
+    }
+
+    .preset-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate-600);
+      margin-block-end: 0.5rem;
+      display: block;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+      gap: 0.5rem;
+    }
+
+    .preset-btn {
+      appearance: none;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-base);
+      border-radius: var(--radius-md);
+      padding: 0.55rem 0.7rem;
+      min-block-size: var(--target-min);
+      text-align: left;
+      cursor: pointer;
+      color: var(--navy-900);
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.15rem;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--teal-600);
+      background: var(--teal-50);
+    }
+
+    .preset-btn[aria-pressed="true"] {
+      border: 2px solid var(--teal-600);
+      background: var(--teal-50);
+    }
+
+    .preset-btn strong {
+      font-size: 0.85rem;
+      color: var(--navy-900);
+      display: block;
+    }
+
+    .preset-btn span {
+      font-size: 0.73rem;
+      color: var(--slate-600);
+      font-family: var(--font-mono);
+    }
+
+    /* Two-column workbench */
+    .workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.2rem;
+      padding-block: 0.9rem 2rem;
+      align-items: start;
+    }
+
+    @media (min-width: 1020px) {
+      .workbench {
+        grid-template-columns: minmax(0, 4.7fr) minmax(0, 7.3fr);
+      }
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-base);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: clamp(0.85rem, 2vw, 1.3rem);
+      min-inline-size: 0;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.45rem;
+      border-block-end: 1px solid var(--border-light);
+      padding-block-end: 0.65rem;
+      margin-block-end: 0.95rem;
+    }
+
+    .panel-header h2 {
+      font-size: 1.08rem;
+      margin: 0;
+    }
+
+    .panel-tag {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--teal-700);
+      background: var(--teal-50);
+      border: 1px solid #bae6fd;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    /* Form Controls */
+    form {
+      margin: 0;
+    }
+
+    fieldset {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.8rem;
+      margin: 0 0 0.95rem;
+      background: #fcfdff;
+      min-inline-size: 0;
+    }
+
+    legend {
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--navy-800);
+      padding-inline: 0.35rem;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.7rem;
+    }
+
+    @media (min-width: 520px) {
+      .field-grid.cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .field-grid.cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      min-inline-size: 0;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--navy-800);
+    }
+
+    .field .hint {
+      font-size: 0.73rem;
+      color: var(--slate-600);
+      line-height: 1.35;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    select {
+      width: 100%;
+      max-width: 100%;
+      min-block-size: var(--target-min);
+      padding: 0.55rem 0.65rem;
+      border: 1px solid #768396;
+      border-radius: var(--radius-sm);
+      background-color: #ffffff;
+      color: var(--navy-900);
+      font-family: inherit;
+      font-size: max(1rem, 1em);
+    }
+
+    input[type="number"] {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Life radio pills */
+    .life-pills {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.4rem;
+      margin-block-end: 0.45rem;
+    }
+
+    .life-pill-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--navy-900);
+      border-radius: var(--radius-sm);
+      min-block-size: var(--target-min);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0.35rem 0.25rem;
+    }
+
+    .life-pill-btn:hover {
+      border-color: var(--teal-600);
+      background: var(--teal-50);
+    }
+
+    .life-pill-btn[aria-pressed="true"] {
+      background: var(--navy-900);
+      color: #ffffff;
+      border-color: var(--navy-900);
+    }
+
+    .btn-secondary {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      width: 100%;
+      min-block-size: var(--target-min);
+      padding: 0.6rem 0.85rem;
+      border: 1px solid var(--teal-700);
+      border-radius: var(--radius-sm);
+      background: var(--teal-50);
+      color: var(--teal-700);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-secondary:hover {
+      background: var(--teal-100);
+    }
+
+    /* Alerts */
+    .alert-box {
+      border-radius: var(--radius-md);
+      padding: 0.7rem 0.85rem;
+      font-size: 0.84rem;
+      margin-block-end: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .alert-warn {
+      background: var(--amber-50);
+      border: 1px solid var(--amber-200);
+      border-inline-start: 4px solid var(--amber-700);
+      color: var(--amber-800);
+    }
+
+    .alert-err {
+      background: var(--red-50);
+      border: 1px solid var(--red-200);
+      border-inline-start: 4px solid var(--red-700);
+      color: var(--red-700);
+    }
+
+    .alert-ok {
+      background: var(--emerald-50);
+      border: 1px solid var(--emerald-200);
+      border-inline-start: 4px solid var(--emerald-700);
+      color: var(--emerald-800);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+      gap: 0.65rem;
+      margin-block-end: 1rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-base);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.85rem;
+      min-inline-size: 0;
+    }
+
+    .kpi-card.kpi-governing {
+      background: #0f172a;
+      color: #f8fafc;
+      border-color: #0284c7;
+    }
+
+    .kpi-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate-600);
+      display: block;
+      margin-block-end: 0.2rem;
+    }
+
+    .kpi-card.kpi-governing .kpi-label {
+      color: #7dd3fc;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      line-height: 1.2;
+      display: block;
+    }
+
+    .kpi-card.kpi-governing .kpi-value {
+      color: #ffffff;
+    }
+
+    .kpi-sub {
+      font-size: 0.76rem;
+      color: var(--slate-600);
+      margin-block-start: 0.25rem;
+      display: block;
+      line-height: 1.35;
+    }
+
+    .kpi-card.kpi-governing .kpi-sub {
+      color: #cbd5e1;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+    }
+
+    .badge-current {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+    }
+
+    .badge-mass {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #38bdf8;
+    }
+
+    .badge-fit-ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .badge-fit-warn {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    /* SVG Cross-Section Box */
+    .svg-card {
+      background: #ffffff;
+      border: 1px solid var(--border-base);
+      border-radius: var(--radius-md);
+      padding: 0.75rem;
+      margin-block-end: 1.1rem;
+    }
+
+    .svg-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      margin-block-end: 0.5rem;
+    }
+
+    .svg-header h3 {
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    .svg-wrap {
+      width: 100%;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      background: #f8fafc;
+      overflow: hidden;
+    }
+
+    .svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Responsive Data Tables (Modern Web Guidance container-query stacked cards) */
+    .section-block {
+      margin-block-start: 1.15rem;
+    }
+
+    .section-block h3 {
+      font-size: 0.98rem;
+      margin-block-end: 0.45rem;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      border: 1px solid var(--border-base);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.82rem;
+    }
+
+    table.data-table caption {
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--slate-600);
+      padding: 0.55rem 0.75rem;
+      background: var(--bg-subtle);
+      border-block-end: 1px solid var(--border-light);
+    }
+
+    table.data-table thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: var(--navy-900);
+      color: #f8fafc;
+    }
+
+    table.data-table thead th {
+      padding: 0.55rem 0.65rem;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.76rem;
+      border-block-end: 1px solid var(--navy-700);
+      white-space: nowrap;
+    }
+
+    table.data-table tbody th,
+    table.data-table tbody td {
+      padding: 0.55rem 0.65rem;
+      border-block-end: 1px solid var(--border-light);
+      vertical-align: middle;
+      text-align: left;
+    }
+
+    table.data-table tbody th {
+      font-weight: 700;
+      color: var(--navy-900);
+      background: #ffffff;
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+    }
+
+    table.data-table tbody tr.row-selected th,
+    table.data-table tbody tr.row-selected td {
+      background: var(--teal-50);
+    }
+
+    table.data-table tbody tr.row-total th,
+    table.data-table tbody tr.row-total td {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      border-block-top: 2px solid var(--border-strong);
+    }
+
+    .row-select-btn {
+      appearance: none;
+      min-block-size: 40px;
+      padding: 0.35rem 0.65rem;
+      border-radius: 5px;
+      border: 1px solid var(--teal-600);
+      background: #ffffff;
+      color: var(--teal-700);
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    @media (pointer: coarse) {
+      .row-select-btn {
+        min-block-size: 44px;
+      }
+    }
+
+    .row-select-btn[aria-pressed="true"] {
+      background: var(--teal-600);
+      color: #ffffff;
+    }
+
+    @container (width < 680px) {
+      table.data-table,
+      table.data-table tbody,
+      table.data-table tr,
+      table.data-table th,
+      table.data-table td {
+        display: block;
+        width: 100%;
+      }
+
+      table.data-table thead {
+        display: none;
+      }
+
+      table.data-table tbody tr {
+        border-block-end: 2px solid var(--border-base);
+        padding: 0.45rem 0.65rem;
+      }
+
+      table.data-table tbody th {
+        position: static;
+        padding: 0.35rem 0;
+        border-block-end: 1px dashed var(--border-base);
+        font-size: 0.88rem;
+      }
+
+      table.data-table tbody td {
+        padding: 0.3rem 0;
+        border-block-end: none;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0.4rem;
+      }
+
+      table.data-table tbody td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--slate-600);
+        font-size: 0.76rem;
+      }
+    }
+
+    /* High-Conversion Direct Foundry Action Panel */
+    .cta-panel {
+      margin-block-start: 1.25rem;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border: 2px solid var(--teal-600);
+      border-radius: var(--radius-lg);
+      padding: clamp(0.95rem, 2.2vw, 1.35rem);
+    }
+
+    .cta-panel h3 {
+      color: #ffffff;
+      font-size: 1.12rem;
+      margin-block-end: 0.35rem;
+    }
+
+    .cta-summary {
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      margin: 0 0 0.9rem;
+    }
+
+    .cta-primary-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.65rem;
+      margin-block-end: 0.75rem;
+    }
+
+    @media (min-width: 680px) {
+      .cta-primary-row {
+        grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      }
+    }
+
+    .btn-whatsapp-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.5rem;
+      min-block-size: 52px;
+      padding: 0.75rem 1rem;
+      background: #16a34a;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border-radius: var(--radius-md);
+      border: 1px solid #22c55e;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-whatsapp-cta:hover {
+      background: #15803d;
+    }
+
+    .btn-email-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-block-size: 52px;
+      padding: 0.75rem 1rem;
+      background: var(--teal-600);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border-radius: var(--radius-md);
+      border: 1px solid #38bdf8;
+    }
+
+    .btn-email-cta:hover {
+      background: var(--teal-700);
+    }
+
+    .cta-tools-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+      gap: 0.5rem;
+      margin-block-end: 0.95rem;
+    }
+
+    .btn-tool {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-block-size: var(--target-min);
+      padding: 0.5rem 0.75rem;
+      background: rgba(255, 255, 255, 0.09);
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-tool:hover {
+      background: rgba(255, 255, 255, 0.17);
+      border-color: #7dd3fc;
+    }
+
+    .official-links-box {
+      border-block-start: 1px solid #334155;
+      padding-block-start: 0.8rem;
+    }
+
+    .official-links-title {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+      font-weight: 700;
+      margin-block-end: 0.45rem;
+      display: block;
+    }
+
+    .official-links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: 0.45rem;
+    }
+
+    .official-link-item {
+      display: flex;
+      align-items: center;
+      min-block-size: var(--target-min);
+      padding: 0.45rem 0.65rem;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid #334155;
+      border-radius: var(--radius-sm);
+      color: #7dd3fc;
+      text-decoration: none;
+      font-size: 0.81rem;
+      font-weight: 600;
+    }
+
+    .official-link-item:hover {
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+
+    /* Engineering Reference & FAQ Bottom Section */
+    .ref-section {
+      padding-block: 0.5rem 2.5rem;
+    }
+
+    .ref-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.2rem;
+    }
+
+    @media (min-width: 960px) {
+      .ref-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .formula-box {
+      background: var(--bg-subtle);
+      border-inline-start: 3px solid var(--teal-600);
+      padding: 0.65rem 0.8rem;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      margin-block: 0.5rem;
+      overflow-x: auto;
+    }
+
+    details.faq-item {
+      border: 1px solid var(--border-base);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      margin-block-end: 0.55rem;
+      padding: 0.2rem 0.85rem;
+    }
+
+    details.faq-item summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      min-block-size: var(--target-min);
+      display: flex;
+      align-items: center;
+      color: var(--navy-900);
+    }
+
+    details.faq-item p {
+      margin: 0 0 0.8rem;
+      font-size: 0.86rem;
+      color: var(--slate-600);
+    }
+
+    .site-footer {
+      background: var(--navy-950);
+      color: #cbd5e1;
+      padding-block: 1.5rem;
+      padding-bottom: max(1.5rem, env(safe-area-inset-bottom, 0px));
+      font-size: 0.82rem;
+      border-block-start: 2px solid var(--teal-700);
+    }
+
+    .site-footer a {
+      color: #7dd3fc;
+    }
+
+    /* Print Engineering Calculation Sheet */
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+        font-size: 10.5pt;
+      }
+      .site-header,
+      .preset-section,
+      .cta-tools-row,
+      .btn-secondary,
+      .row-select-btn {
+        display: none !important;
+      }
+      .hero-band {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding-block: 0.4rem !important;
+      }
+      .hero-band h1, .hero-subtitle {
+        color: #000000 !important;
+      }
+      .scope-notice {
+        background: #f8fafc !important;
+        color: #000000 !important;
+        border: 1px solid #334155 !important;
+      }
+      .workbench {
+        display: block !important;
+      }
+      .panel {
+        box-shadow: none !important;
+        border: 1px solid #94a3b8 !important;
+        margin-block-end: 0.8rem !important;
+        break-inside: avoid;
+      }
+      .kpi-card.kpi-governing {
+        background: #f1f5f9 !important;
+        color: #000000 !important;
+      }
+      .kpi-card.kpi-governing .kpi-label,
+      .kpi-card.kpi-governing .kpi-value,
+      .kpi-card.kpi-governing .kpi-sub {
+        color: #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a class="brand-badge" href="https://www.cathprocp.com/aluminum-anode-manufacturer-china.html">
+          <span class="brand-mark" aria-hidden="true">CP</span>
+          <span>CathPro Port &amp; Marine Engineering</span>
+        </a>
+        <span class="std-pill">EN 12496 &middot; BS 6349-1-4 &middot; DNV-RP-B401 &middot; ISO 15589-2</span>
+      </div>
+      <nav class="header-nav" aria-label="Calculator sections and foundry links">
+        <a href="#workbench">Sizing Workbench</a>
+        <a href="#sku-matrix">32-Anode Comparison</a>
+        <a href="#methodology">Sheet-Pile Factors</a>
+        <a href="./port_jetty_aluminum_skus.json">Open 33-SKU JSON</a>
+        <a class="wa-top-btn" href="https://wa.me/8615978781890" target="_blank" rel="noopener">WhatsApp Foundry: +86 159 7878 1890</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero-band">
+    <div class="container">
+      <h1>Port Steel Sheet Pile Quay Wall, Combi-Wall &amp; Tubular Jetty Multi-Zone Aluminum Sacrificial Anode Sizing Calculator</h1>
+      <p class="hero-subtitle">
+        Integrates U-type Larssen &amp; Z-type AZ steel sheet-pile perimeter development factors (<span class="mono">k_dev = 1.25&ndash;1.55</span>), combi-wall pockets, and marine tubular jetty piles (<span class="mono">N &times; &pi; &times; OD</span>) across 4 tidal, seawater/estuary, and driven seabed mud zones over 15 to 50 years, verifying both <strong>Faraday Charge Capacity (kAh)</strong> and <strong>End-of-Life Modified Dwight Polarized Current Output (I_a,f)</strong>.
+      </p>
+      <div class="scope-notice">
+        <strong>DNV TAS0000505 Alloy Material Scope Notice:</strong> DNV Type Approval Certificate <a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">TAS0000505</a> (valid 2025-09-19 to 2030-09-18) covers the <strong>CathPro HYAL Al-Zn-In sacrificial-anode alloy material only</strong>; finished-anode geometry and port installation are assessed separately under EN 12496, BS 6349-1-4, ISO 15589-2, or DNV-RP-B401.
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="preset-section container" aria-labelledby="preset-heading">
+      <span id="preset-heading" class="preset-label">Quick-Load Civil &amp; Marine Port Benchmarks</span>
+      <div class="preset-grid" id="preset-bar">
+        <button type="button" class="preset-btn" data-preset="az_container" aria-pressed="true">
+          <strong>1. Container Berth Z-Sheet Pile</strong>
+          <span>300m AZ-42 (k=1.46) &middot; 30 yr &middot; 0.28 &Omega;&middot;m</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="brackish_larssen" aria-pressed="false">
+          <strong>2. Brackish River-Mouth U-Pile</strong>
+          <span>220m Larssen (k=1.38) &middot; 25 yr &middot; 1.10 &Omega;&middot;m</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="lng_tubular_jetty" aria-pressed="false">
+          <strong>3. LNG Tubular Steel Jetty</strong>
+          <span>84 &times; &Oslash;1219mm Piles &middot; 30 yr &middot; Cat III</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="combi_bulk_50yr" aria-pressed="false">
+          <strong>4. Combi-Wall Bulk Berth (50 yr)</strong>
+          <span>400m King+AZ (k=1.68) &middot; BS 6349 50 yr</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="alwc_ferry_retrofit" aria-pressed="false">
+          <strong>5. Ferry Quay ALWC Bare Retrofit</strong>
+          <span>140m Bare U-Pile &middot; 15 yr &middot; Flush Pan</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="coastal_pier_piles" aria-pressed="false">
+          <strong>6. Coastal Finger Pier Piles</strong>
+          <span>36 &times; &Oslash;610mm Piles &middot; 25 yr &middot; 0.22 &Omega;&middot;m</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="container workbench" id="workbench">
+      <!-- LEFT COLUMN: ENGINEERING INPUTS -->
+      <section class="panel" aria-labelledby="inputs-heading">
+        <div class="panel-header">
+          <h2 id="inputs-heading">1. Port Structure &amp; Environmental Basis</h2>
+          <span class="panel-tag">EN 12496 / BS 6349-1-4</span>
+        </div>
+
+        <form id="cp-form" action="#results-heading" method="get" novalidate>
+          <!-- Fieldset A: Structural Geometry -->
+          <fieldset>
+            <legend>A. Berth Piling Geometry &amp; Perimeter Factor</legend>
+            <div class="field-grid">
+              <div class="field">
+                <label for="struct-type">Marine Structure Type</label>
+                <select id="struct-type" name="struct_type">
+                  <option value="sheet_pile">Steel Sheet-Pile Quay Wall (U-Type Larssen / Z-Type AZ)</option>
+                  <option value="combi_wall">King-Pile + Sheet-Pile Combi-Wall (Tubular King + AZ/PU Infill)</option>
+                  <option value="tubular_jetty">Open-Piled Tubular Steel Jetty / Berthing Dolphin (N &times; &pi; &times; OD)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Wall inputs (Sheet-Pile & Combi-Wall) -->
+            <div id="wall-geom-fields" style="margin-top: 0.7rem;">
+              <div class="field-grid">
+                <div class="field">
+                  <label for="pile-profile">Sheet-Pile / Combi-Wall Section Profile</label>
+                  <select id="pile-profile" name="pile_profile">
+                    <option value="az_heavy" selected>Heavy Z-Section (AZ 42-700N / AZ 46 / AZ 50 &mdash; k_dev = 1.46)</option>
+                    <option value="az_med">Medium Z-Section (AZ 26-700 / AZ 36-700N &mdash; k_dev = 1.35)</option>
+                    <option value="az_shallow">Shallow Z-Section (AZ 13-770 / AZ 18-700 &mdash; k_dev = 1.26)</option>
+                    <option value="u_std">Standard U-Type Larssen (PU 18 / PU 22 / Larssen 603-605 &mdash; k_dev = 1.38)</option>
+                    <option value="u_deep">Deep U-Type Larssen (PU 28 / PU 32 / Larssen 606-607 &mdash; k_dev = 1.52)</option>
+                    <option value="combi_std">Tubular King-Pile + Double AZ Infill Combi-Wall (k_dev = 1.68)</option>
+                    <option value="custom_wall">Custom Developed Perimeter Factor k_dev</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-grid cols-2" style="margin-top: 0.65rem;">
+                <div class="field">
+                  <label for="wall-length">Planar Berth Length L_wall (m)</label>
+                  <input type="number" id="wall-length" name="wall_length" value="300" min="5" max="10000" step="5" required>
+                </div>
+                <div class="field">
+                  <label for="k-dev">Development Factor k_dev (m&sup2;/m&sup2;)</label>
+                  <input type="number" id="k-dev" name="k_dev" value="1.46" min="1.00" max="2.50" step="0.01" required>
+                </div>
+                <div class="field">
+                  <label for="bay-pitch">Pan / Module Center Pitch p_bay (m)</label>
+                  <input type="number" id="bay-pitch" name="bay_pitch" value="1.40" min="0.50" max="6.00" step="0.05" required>
+                  <span class="hint">1.20 m U-pile; 1.40 m double AZ; 2.80 m combi</span>
+                </div>
+                <div class="field">
+                  <label for="pan-width">Clear Pan Recess Width w_pan (mm)</label>
+                  <input type="number" id="pan-width" name="pan_width" value="380" min="120" max="1200" step="10" required>
+                  <span class="hint">Checks flush berthing fender clearance</span>
+                </div>
+              </div>
+              <div class="field-grid" style="margin-top: 0.65rem;">
+                <div class="field">
+                  <label for="landside-pct">Landside Saturated Backfill Leakage Allowance (%)</label>
+                  <input type="number" id="landside-pct" name="landside_pct" value="15" min="0" max="50" step="1" required>
+                  <span class="hint">BS 6349-1-4 interlock &amp; toe current leakage into rear saturated fill (10%&ndash;20% typical)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tubular pile inputs -->
+            <div id="tubular-geom-fields" style="margin-top: 0.7rem;" hidden>
+              <div class="field-grid cols-2">
+                <div class="field">
+                  <label for="pile-count">Total Tubular Steel Piles N_piles (pcs)</label>
+                  <input type="number" id="pile-count" name="pile_count" value="84" min="1" max="5000" step="1">
+                </div>
+                <div class="field">
+                  <label for="pile-od">Tubular Pile Outer Diameter OD (mm)</label>
+                  <input type="number" id="pile-od" name="pile_od" value="1219.2" min="200" max="4500" step="10">
+                  <span class="hint">e.g. 914.4 (36&Prime;), 1066.8 (42&Prime;), 1219.2 (48&Prime;)</span>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Fieldset B: 4-Zone Vertical Tidal & Geotechnical Elevations -->
+          <fieldset>
+            <legend>B. 4-Zone Elevations vs. LAT = 0.00 m Chart Datum</legend>
+            <div class="field-grid cols-3">
+              <div class="field">
+                <label for="z-cope">Coping / Deck (m)</label>
+                <input type="number" id="z-cope" name="z_cope" value="5.5" min="0.5" max="25" step="0.1" required>
+              </div>
+              <div class="field">
+                <label for="z-hat">HAT High Tide (m)</label>
+                <input type="number" id="z-hat" name="z_hat" value="3.6" min="0.1" max="18" step="0.1" required>
+              </div>
+              <div class="field">
+                <label for="z-mwl">MWL Mean Tide (m)</label>
+                <input type="number" id="z-mwl" name="z_mwl" value="1.8" min="0.0" max="15" step="0.1" required>
+              </div>
+            </div>
+            <div class="field-grid cols-3" style="margin-top: 0.65rem;">
+              <div class="field">
+                <label for="z-mud">Seabed Mudline (m)</label>
+                <input type="number" id="z-mud" name="z_mud" value="-15.0" min="-60" max="-0.5" step="0.5" required>
+              </div>
+              <div class="field">
+                <label for="z-toe">Driven Pile Toe (m)</label>
+                <input type="number" id="z-toe" name="z_toe" value="-23.0" min="-90" max="-1.0" step="0.5" required>
+              </div>
+              <div class="field">
+                <label for="tidal-duty">Upper Tidal CP Duty</label>
+                <input type="number" id="tidal-duty" name="tidal_duty" value="0.50" min="0.20" max="1.00" step="0.05" required>
+              </div>
+            </div>
+            <span class="hint" style="display:block; margin-top:0.4rem;">LAT is fixed at 0.00 m. Anodes are positioned below LAT &minus; 0.5 m for 100% tidal immersion &amp; ALWC coverage.</span>
+          </fieldset>
+
+          <!-- Fieldset C: Port Water, Salinity & Design Life -->
+          <fieldset>
+            <legend>C. Design Life, Water Resistivity &amp; Current Densities</legend>
+            <div class="field">
+              <label for="design-life">Target Design Service Life t_f (Years)</label>
+              <div class="life-pills" role="group" aria-label="Standard port design life presets">
+                <button type="button" class="life-pill-btn" data-life="15" aria-pressed="false">15 yr</button>
+                <button type="button" class="life-pill-btn" data-life="25" aria-pressed="false">25 yr</button>
+                <button type="button" class="life-pill-btn" data-life="30" aria-pressed="true">30 yr</button>
+                <button type="button" class="life-pill-btn" data-life="50" aria-pressed="false">50 yr</button>
+              </div>
+              <input type="number" id="design-life" name="design_life" value="30" min="5" max="60" step="1" required>
+            </div>
+
+            <div class="field" style="margin-top: 0.7rem;">
+              <label for="env-preset">Harbor / Estuary Water Environment Preset</label>
+              <select id="env-preset" name="env_preset">
+                <option value="tropical">Tropical Coastal Harbor (&gt;20 &deg;C, &rho; = 0.20 &Omega;&middot;m)</option>
+                <option value="subtropical">Sub-Tropical Seaport (12&ndash;20 &deg;C, &rho; = 0.25 &Omega;&middot;m)</option>
+                <option value="temperate" selected>Temperate Coastal Container Port (7&ndash;12 &deg;C, &rho; = 0.28 &Omega;&middot;m)</option>
+                <option value="cold">Cold / Sub-Arctic Marine Berth (&lt;7 &deg;C, &rho; = 0.35 &Omega;&middot;m)</option>
+                <option value="alwc">ALWC High-Risk Harbor Basin (Elevated Low-Water Demand, &rho; = 0.28 &Omega;&middot;m)</option>
+                <option value="brackish_mid">Brackish Tidal Estuary Port (Mixed Salinity, &rho; = 0.85 &Omega;&middot;m)</option>
+                <option value="brackish_river">River-Mouth Brackish Berth (High Resistivity, &rho; = 1.10 &Omega;&middot;m)</option>
+                <option value="upper_estuary">Upper Estuary Low-Salinity Approach (&rho; = 1.80 &Omega;&middot;m)</option>
+                <option value="custom_env">Custom Water Resistivity &amp; Current Densities</option>
+              </select>
+            </div>
+
+            <div class="field-grid cols-2" style="margin-top: 0.65rem;">
+              <div class="field">
+                <label for="rho-water">Water Resistivity &rho; (&Omega;&middot;m)</label>
+                <input type="number" id="rho-water" name="rho_water" value="0.28" min="0.15" max="5.00" step="0.01" required>
+                <span class="hint">0.20&ndash;0.35 seawater; 0.50&ndash;2.50 brackish</span>
+              </div>
+              <div class="field">
+                <label for="driving-v">Driving Voltage &Delta;E (V)</label>
+                <input type="number" id="driving-v" name="driving_v" value="0.25" min="0.15" max="0.35" step="0.01" required>
+                <span class="hint">&minus;0.80 V steel vs &minus;1.05 V HYAL (Ag/AgCl)</span>
+              </div>
+            </div>
+
+            <div class="field-grid cols-2" style="margin-top: 0.65rem;">
+              <div class="field">
+                <label for="i-ci">Bare Water Initial i_ci (mA/m&sup2;)</label>
+                <input type="number" id="i-ci" name="i_ci" value="180" min="40" max="400" step="5" required>
+              </div>
+              <div class="field">
+                <label for="i-cm">Bare Water Mean i_cm (mA/m&sup2;)</label>
+                <input type="number" id="i-cm" name="i_cm" value="90" min="30" max="250" step="5" required>
+              </div>
+              <div class="field">
+                <label for="i-cf">Bare Water Final i_cf (mA/m&sup2;)</label>
+                <input type="number" id="i-cf" name="i_cf" value="120" min="35" max="300" step="5" required>
+              </div>
+              <div class="field">
+                <label for="i-mud">Driven Mud Bare i_mud (mA/m&sup2;)</label>
+                <input type="number" id="i-mud" name="i_mud" value="20" min="10" max="45" step="1" required>
+              </div>
+            </div>
+
+            <div class="field" style="margin-top: 0.65rem;">
+              <label for="silt-mode">Electrochemical Capacity &amp; Seabed Siltation Basis</label>
+              <select id="silt-mode" name="silt_mode">
+                <option value="split" selected>Zone-Split Port Standard (2,000 Ah/kg Water Charge; 1,500 Ah/kg Mud/Silt Charge)</option>
+                <option value="seawater_all">All Anodes &ge;1.0 m Above Dredge Line (2,000 Ah/kg Free-Water Efficiency)</option>
+                <option value="mud_all">High-Siltation Harbor Basin Derated (1,500 Ah/kg All-Zone Efficiency)</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <!-- Fieldset D: Coating System & Anode Selection -->
+          <fieldset>
+            <legend>D. Piling Coating System, Mounting &amp; HYAL Anode SKU</legend>
+            <div class="field">
+              <label for="coating-preset">Multi-Zone Piling Coating Strategy (DNV-RP-B401 / EN 12496)</label>
+              <select id="coating-preset" name="coating_preset">
+                <option value="cat2_mudline" selected>Category II Marine Epoxy (350 &mu;m) to Mudline + Bare Driven Toe</option>
+                <option value="tidal_only">Upper Tidal Coated (Cat III Splash/Tidal) + Bare Submerged &amp; Driven Steel</option>
+                <option value="bare_all">Unpainted / Bare Steel Piling Across All Zones (f_c = 1.00)</option>
+                <option value="cat3_full">Category III High-Build Epoxy (450 &mu;m) to Mudline + Abraded Driven Toe</option>
+                <option value="custom_coat">Custom Per-Zone Coating Breakdown Parameters (a, b)</option>
+              </select>
+            </div>
+
+            <div id="custom-coat-fields" style="margin-top: 0.65rem;" hidden>
+              <div class="field-grid cols-2">
+                <div class="field">
+                  <label for="a-tidal">Zone 1 Tidal Initial a_1</label>
+                  <input type="number" id="a-tidal" value="0.02" min="0.00" max="1.00" step="0.01">
+                </div>
+                <div class="field">
+                  <label for="b-tidal">Zone 1 Tidal Yearly b_1 (1/yr)</label>
+                  <input type="number" id="b-tidal" value="0.018" min="0.000" max="0.200" step="0.002">
+                </div>
+                <div class="field">
+                  <label for="a-sub">Zone 2 Water Initial a_2</label>
+                  <input type="number" id="a-sub" value="1.00" min="0.00" max="1.00" step="0.01">
+                </div>
+                <div class="field">
+                  <label for="b-sub">Zone 2 Water Yearly b_2 (1/yr)</label>
+                  <input type="number" id="b-sub" value="0.000" min="0.000" max="0.200" step="0.002">
+                </div>
+                <div class="field">
+                  <label for="a-mud">Zone 3 Driven Mud a_3</label>
+                  <input type="number" id="a-mud" value="1.00" min="0.00" max="1.00" step="0.01">
+                </div>
+                <div class="field">
+                  <label for="b-mud">Zone 3 Driven Mud b_3 (1/yr)</label>
+                  <input type="number" id="b-mud" value="0.000" min="0.000" max="0.200" step="0.002">
+                </div>
+              </div>
+            </div>
+
+            <div class="field" style="margin-top: 0.65rem;">
+              <label for="mount-method">Anode Mounting &amp; Proximity Configuration</label>
+              <select id="mount-method" name="mount_method">
+                <option value="pan_recess" selected>Recessed Stand-Off Inside Sheet-Pile Pan (150&ndash;250 mm clear, 1.30&times; Dwight proximity)</option>
+                <option value="open_standoff">Open Stand-Off / Angled Jetty Pile Trap (&ge;300 mm clear, 1.00&times; unshielded Dwight)</option>
+                <option value="direct_flush">Direct Flush-Mounted Pan Web / Pile Face (McCoy exposed surface formula, u = 0.85)</option>
+              </select>
+            </div>
+
+            <div class="field" style="margin-top: 0.65rem;">
+              <label for="sku-select">Selected CathPro HYAL Aluminum Sacrificial Anode SKU</label>
+              <select id="sku-select" name="sku"></select>
+            </div>
+
+            <div style="margin-top: 0.7rem;">
+              <button type="button" id="btn-auto-optimize" class="btn-secondary">
+                Auto-Select Minimum Shipment Gross Weight SKU
+              </button>
+            </div>
+          </fieldset>
+        </form>
+      </section>
+
+      <!-- RIGHT COLUMN: LIVE SIZING RESULTS, DYNAMIC SVG & HIGH-CONVERSION RFQ -->
+      <section class="panel" aria-labelledby="results-heading">
+        <div class="panel-header">
+          <h2 id="results-heading">2. Multi-Zone Sizing Verification &amp; Berth Layout</h2>
+          <span class="panel-tag" id="governing-mode-tag">Dual Mass + Dwight Current Check</span>
+        </div>
+
+        <div id="status-banner" class="alert-box alert-ok" role="status" aria-live="polite"></div>
+
+        <!-- 6 Governing KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card kpi-governing">
+            <span class="kpi-label">Governing Anode Quantity</span>
+            <span class="kpi-value" id="kpi-qty">-- pcs</span>
+            <span class="kpi-sub" id="kpi-qty-sub">N_mass: -- | N_cur,f: --</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Total Shipment Gross Weight</span>
+            <span class="kpi-value" id="kpi-gross">-- kg</span>
+            <span class="kpi-sub" id="kpi-crates">-- plywood crates (&le;1,500 kg/crate)</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Active Wetted + Mud Area</span>
+            <span class="kpi-value" id="kpi-area">-- m&sup2;</span>
+            <span class="kpi-sub" id="kpi-perim">Developed P_eff: -- m&sup2;/m</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Mean / EoL Current Demand</span>
+            <span class="kpi-value" id="kpi-current">-- / -- A</span>
+            <span class="kpi-sub" id="kpi-cur-cap">Installed EoL Output: -- A</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Total Charge Demand</span>
+            <span class="kpi-value" id="kpi-charge">-- kAh</span>
+            <span class="kpi-sub" id="kpi-charge-cap">Installed Net Rated Cap: -- kAh</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Recommended Berth Spacing</span>
+            <span class="kpi-value" id="kpi-spacing" style="font-size:1.05rem;">--</span>
+            <span class="kpi-sub" id="kpi-fitment">--</span>
+          </div>
+        </div>
+
+        <!-- Dynamic SVG Elevation Cross-Section & Plan Recess Diagram -->
+        <div class="svg-card">
+          <div class="svg-header">
+            <h3 id="svg-title">Dynamic Berth Elevation Cross-Section &amp; Pan-Recess Clearance</h3>
+            <span class="mono" style="font-size:0.75rem; color:var(--slate-600);" id="svg-ref-note">+ CP-REF-AGAGCL-SW Monitoring</span>
+          </div>
+          <div class="svg-wrap" id="svg-container" role="img" aria-label="Dynamic port quay wall or tubular jetty elevation cross-section showing HAT, MWL, LAT, submerged anode tiers, seabed mudline, driven pile toe, and permanent Ag/AgCl reference electrode monitoring post"></div>
+        </div>
+
+        <!-- 4-Zone Vertical Elevation & Current Demand Table -->
+        <div class="section-block">
+          <h3 id="zone-table-heading">4-Zone Tidal, Submerged &amp; Driven Seabed Integration</h3>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="zone-table-heading">
+            <table class="data-table">
+              <caption>Zone-by-zone steel surface area, coating breakdown, current demand, and Faraday charge over design life</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Vertical Zone (vs LAT 0.0 m)</th>
+                  <th scope="col">&Delta;z (m)</th>
+                  <th scope="col">Steel Area (m&sup2;)</th>
+                  <th scope="col">f_cm / f_cf</th>
+                  <th scope="col">I_ci (A)</th>
+                  <th scope="col">I_cm (A)</th>
+                  <th scope="col">I_cf (A)</th>
+                  <th scope="col">Charge Q (kAh)</th>
+                </tr>
+              </thead>
+              <tbody id="zone-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Multi-SKU Comparison Matrix -->
+        <div class="section-block" id="sku-matrix">
+          <h3 id="sku-table-heading">CathPro Harbor Pier, Flush &amp; Stand-Off HYAL Anode Comparison</h3>
+          <p style="font-size:0.81rem; color:var(--slate-600); margin:0 0 0.55rem;">
+            Public specifications report finished <strong>Unit Assembly Gross Weight (kg)</strong>, <strong>Nominal Unit Capacity (kAh)</strong>, <strong>Dimensions (mm)</strong>, and <strong>Total Shipment Gross Weight (kg)</strong> in fumigation-free plywood crates (&le;1,500 kg gross/crate). Click any SKU row to load it into the MTO quote builder.
+          </p>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="sku-table-heading">
+            <table class="data-table">
+              <caption>Side-by-side mass vs. end-of-life current sizing across verified CathPro port and jetty HYAL aluminum anodes</caption>
+              <thead>
+                <tr>
+                  <th scope="col">CathPro SKU</th>
+                  <th scope="col">Body Dimensions (mm)</th>
+                  <th scope="col">Unit Gross (kg)</th>
+                  <th scope="col">Nom. Cap. (kAh)</th>
+                  <th scope="col">R_a,f (&Omega;) / I_a,f (A)</th>
+                  <th scope="col">N_mass / N_cur,f</th>
+                  <th scope="col">Governing Qty</th>
+                  <th scope="col">Total Gross &amp; Crates</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody id="sku-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- High-Conversion Direct Foundry Action Panel -->
+        <div class="cta-panel" aria-labelledby="cta-heading">
+          <h3 id="cta-heading">Direct Foundry Port MTO Quotation &amp; Submittal Package</h3>
+          <p class="cta-summary" id="cta-dynamic-summary">
+            Ready for direct foundry quotation from Jiaozuo Huayu Magnesium Co., Ltd. (CathPro, est. 2001): EN 10204 3.1 heat chemical/electrochemical certificates, pan-recess weld-strap shop drawings, and FOB Qingdao / CIF port container loading plan.
+          </p>
+          <div class="cta-primary-row">
+            <a id="cta-whatsapp" class="btn-whatsapp-cta" href="https://wa.me/8615978781890" target="_blank" rel="noopener">
+              1-Click WhatsApp Direct Foundry Port MTO Quote (+86 159 7878 1890)
+            </a>
+            <a id="cta-mailto" class="btn-email-cta" href="mailto:sales@cathprocp.com">
+              Email Pre-Filled Port MTO to sales@cathprocp.com
+            </a>
+          </div>
+          <div class="cta-tools-row">
+            <button type="button" id="btn-export-csv" class="btn-tool">Export Port BOM &amp; Calc CSV</button>
+            <button type="button" id="btn-print-sheet" class="btn-tool">Print / Save PDF Calc Sheet</button>
+            <a class="btn-tool" href="./port_jetty_aluminum_skus.json" download="port_jetty_aluminum_skus.json">Download 33-SKU JSON Dataset</a>
+          </div>
+
+          <div class="official-links-box">
+            <span class="official-links-title">Verified CathPro Technical Specifications &amp; Monitoring Hardware</span>
+            <div class="official-links-grid">
+              <a class="official-link-item" href="https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" target="_blank" rel="noopener">
+                Aluminum Anode Foundry China (Direct Mill) &rarr;
+              </a>
+              <a class="official-link-item" href="https://www.cathprocp.com/aluminum-anode-specifications.html" target="_blank" rel="noopener">
+                Full HYAL Aluminum Anode Dimension Tables &rarr;
+              </a>
+              <a class="official-link-item" href="https://www.cathprocp.com/applications/marine-offshore-cathodic-protection.html" target="_blank" rel="noopener">
+                Marine, Harbor &amp; Offshore CP Engineering &rarr;
+              </a>
+              <a class="official-link-item" href="https://www.cathprocp.com/models/permanent-ag-agcl-seawater-reference-electrode.html" target="_blank" rel="noopener">
+                Permanent Seawater Ag/AgCl Reference Cell &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ENGINEERING REFERENCE, SHEET-PILE DEVELOPMENT FACTORS & FAQ -->
+    <section class="container ref-section" id="methodology" aria-labelledby="method-heading">
+      <div class="panel">
+        <div class="panel-header">
+          <h2 id="method-heading">3. Port Sheet-Pile Surface Factors, Governing Equations &amp; Engineering FAQ</h2>
+          <span class="panel-tag">EN 12496 &middot; BS 6349-1-4 &middot; ISO 15589-2 &middot; DNV-RP-B401</span>
+        </div>
+
+        <div class="ref-grid">
+          <div>
+            <h3>U-Type Larssen &amp; Z-Type AZ Sheet-Pile Development Factors (k_dev)</h3>
+            <p style="font-size:0.85rem; color:var(--slate-600);">
+              Planar bulkhead elevation drawings underestimate submerged steel area by 25% to 85%. Multiply planar wall length <span class="mono">L_wall</span> by the section development factor <span class="mono">k_dev</span> (single-side developed steel contour per planar meter) before integrating zone currents:
+            </p>
+            <div class="table-wrapper" tabindex="0" role="region" aria-label="Steel sheet pile surface area development factors">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Piling Profile Series</th>
+                    <th scope="col">k_dev Factor</th>
+                    <th scope="col">Pan Pitch (m)</th>
+                    <th scope="col">Recess Clear w_pan</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">AZ 13-770 / AZ 18-700 (Shallow Z)</th>
+                    <td class="num" data-label="k_dev Factor">1.26</td>
+                    <td class="num" data-label="Pan Pitch (m)">1.40</td>
+                    <td class="num" data-label="Recess Clear w_pan">360&ndash;410 mm</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">AZ 26-700 / AZ 36-700N (Medium Z)</th>
+                    <td class="num" data-label="k_dev Factor">1.35</td>
+                    <td class="num" data-label="Pan Pitch (m)">1.40</td>
+                    <td class="num" data-label="Recess Clear w_pan">350&ndash;390 mm</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">AZ 42-700N / AZ 46 / AZ 50 (Heavy Z)</th>
+                    <td class="num" data-label="k_dev Factor">1.46</td>
+                    <td class="num" data-label="Pan Pitch (m)">1.40</td>
+                    <td class="num" data-label="Recess Clear w_pan">340&ndash;380 mm</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">PU 18 / PU 22 / Larssen 603-605 (U-Pile)</th>
+                    <td class="num" data-label="k_dev Factor">1.38</td>
+                    <td class="num" data-label="Pan Pitch (m)">1.20</td>
+                    <td class="num" data-label="Recess Clear w_pan">310&ndash;350 mm</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">PU 28 / PU 32 / Larssen 606-607 (Deep U)</th>
+                    <td class="num" data-label="k_dev Factor">1.52</td>
+                    <td class="num" data-label="Pan Pitch (m)">1.20</td>
+                    <td class="num" data-label="Recess Clear w_pan">300&ndash;340 mm</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Tubular King-Pile + Double AZ Combi-Wall</th>
+                    <td class="num" data-label="k_dev Factor">1.68 (1.55&ndash;1.85)</td>
+                    <td class="num" data-label="Pan Pitch (m)">2.80&ndash;3.10</td>
+                    <td class="num" data-label="Recess Clear w_pan">440&ndash;550 mm</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h3>Governing Dual-Check Equations (Capacity vs. Brackish Current)</h3>
+            <div class="formula-box">
+              P_eff = L_wall &times; k_dev &nbsp;&nbsp;[or N_piles &times; &pi; &times; (OD / 1000)]<br>
+              I_cm,tot = (I_cm,tidal + I_cm,water + I_cm,mud) &times; (1 + &alpha;_land)<br>
+              Q_eq,2000 (kAh) = Q_water &times; (2000 / &epsilon;_w) + Q_mud &times; (2000 / &epsilon;_m)<br>
+              N_mass = ceil( Q_eq,2000 / (u &times; C_nom,kAh) )
+            </div>
+            <div class="formula-box">
+              R_a,f (Dwight) = k_prox &times; [&rho; / (2&pi; L_f)] &times; [ln(4 L_f / r_f) &minus; 1]<br>
+              R_a,f (McCoy Flush) = 0.315 &times; &rho; / sqrt(A_f)<br>
+              I_a,f = &Delta;E / R_a,f &nbsp;&rarr;&nbsp; N_cur,f = ceil( I_cf,tot / I_a,f )<br>
+              <strong>N_final = max( N_mass , N_cur,f )</strong>
+            </div>
+            <p style="font-size:0.83rem; color:var(--slate-600); margin-block-start:0.55rem;">
+              <strong>Monitoring Note:</strong> Companion permanent seawater <span class="mono">Ag/AgCl</span> reference cells (<span class="mono">CP-REF-AGAGCL-SW</span>, <span class="mono">&plusmn;5 mV</span> stability, <span class="mono">2.13 kg</span> unit gross weight, supplied by CathPro as <em>Supplier &mdash; Documented Project Package</em>) are sized at 1 monitoring station per 75&ndash;100 m of quay wall (minimum 2 cells per structure: sub-LAT ALWC zone and dredged mudline zone).
+            </p>
+          </div>
+        </div>
+
+        <div style="margin-top: 1.2rem;">
+          <h3>Frequently Asked Port &amp; Jetty Cathodic Protection Engineering Questions</h3>
+          <details class="faq-item" open>
+            <summary>Why does end-of-life Modified Dwight current output govern over mass in brackish river-mouth ports (0.8&ndash;2.0 &Omega;&middot;m)?</summary>
+            <p>
+              In open coastal seawater (&rho; = 0.20&ndash;0.35 &Omega;&middot;m), depleted anodic resistance R_a,f is typically 0.10&ndash;0.22 &Omega;, delivering 1.1&ndash;2.5 A per anode at &Delta;E = 0.25 V. In river-mouth container terminals and tidal estuaries where freshwater mixing raises resistivity to 0.80&ndash;2.00 &Omega;&middot;m, R_a,f increases proportionally by 3&times; to 7&times;. Sizing by total kAh charge capacity alone leaves the berth severely under-polarized at end-of-life. Switching from heavy block anodes to distributed slender stand-off anodes (such as CP-AS-52 or CP-AE-43) across alternating sheet-pile pan recesses satisfies end-of-life polarization while cutting total shipment gross tonnage by up to 50%.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>How do recessed pan mounts protect anodes from berthing ships and prevent Accelerated Low-Water Corrosion (ALWC)?</summary>
+            <p>
+              Accelerated Low-Water Corrosion (ALWC) attacks steel sheet piling concentrated just below LAT (+0.5 m to &minus;1.5 m LAT). Positioning the upper anode tier at &minus;1.0 m to &minus;1.5 m LAT inside the concave U-pile or Z-pile pan trough keeps the entire anode assembly recessed behind the outer berthing flange face so ship hulls, tugs, and fenders cannot shear the anodes off. Because steel flanges surround three sides of the pan trough at 150&ndash;250 mm clearance, applying the 1.30&times; close-standoff proximity multiplier (DNV-RP-B401 Table A-7) prevents unconservative current overestimation.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>What is the certification scope of DNV Type Approval Certificate TAS0000505?</summary>
+            <p>
+              DNV Type Approval Certificate TAS0000505 (valid 2025-09-19 to 2030-09-18, verifiable at approvalfinder.dnv.com) covers the CathPro HYAL Al-Zn-In sacrificial-anode alloy material only; finished-anode geometry, mounting core fabrication details, and port installation design are assessed separately.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p style="margin:0 0 0.45rem;">
+        <strong>CathPro Marine &amp; Port Cathodic Protection</strong> &mdash; Direct Foundry: Jiaozuo Huayu Magnesium Co., Ltd. (Established 2001) &middot; WhatsApp: <a href="https://wa.me/8615978781890">+86 159 7878 1890</a> &middot; Email: <a href="mailto:sales@cathprocp.com">sales@cathprocp.com</a> &middot; Portal: <a href="https://www.cathprocp.com">www.cathprocp.com</a>
+      </p>
+      <p style="margin:0; color:#94a3b8; font-size:0.77rem;">
+        Scope Notice: DNV Type Approval Certificate <a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">TAS0000505</a> covers the CathPro HYAL Al-Zn-In sacrificial-anode alloy material only; finished-anode geometry and port installation are assessed separately. All public weights represent finished Unit Assembly Gross Weight (kg) packed in Fumigation-free plywood fumigation-free export plywood crates (&le;1,500 kg gross/crate). Built with Modern Web Guidance responsive patterns.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+
+    const ALL_SKUS = [
+  {
+    "sku": "CP-AE-112",
+    "category": "sacrificial_aluminum_anode",
+    "product_family": "Harbor Pier & Subsea Structural Anode",
+    "supply_role": "Manufacturer (Direct Foundry)",
+    "alloy_system": "HYAL Al-Zn-In Sacrificial Aluminum Alloy (alloy material only certified under DNV TAS0000505)",
+    "governing_standard": "EN 12496 / BS 6349-1-4 / DNV-RP-B401 (2021) / ISO 15589-2",
+    "environment": "Seawater & Marine Sediment (Mud)",
+    "dimensions_spec": "Anode Body L × (Top+Bottom) × H (mm): 1200 × (200+280) × 150",
+    "gross_mass_kg": 120.0,
+    "seawater_capacity_ah_per_kg": 2000.0,
+    "sediment_capacity_ah_per_kg": 1500.0,
+    "nominal_unit_capacity_kah": 224.0,
+    "closed_circuit_potential_v": "-1.05 to -1.10 V vs Ag/AgCl/seawater",
+    "mounting": "Tubular pipe core, weld-on steel flat-bar strap, or half-shell bracelet per drawing",
+    "port_mounting_suitability": "Wide-pan AZ/Larssen recess, combi-wall infill pocket, or tubular dolphin pile stand-off",
+    "application": "Port Sheet Pile / Subsea Template",
+    "export_packaging_rule": "Fumigation-free plywood crate (<= 1,500 kg gross mass per crate)",
+    "page_url": "https://www.cathprocp.com/aluminum-anode-specifications.html",
+    "geometry_type": "standoff",
+    "resistance_formula": "Modified Dwight Slender Formula (DNV-RP-B401 Table A-7 / EN 12496)",
+    "default_utilization_u": 0.9,
+    "length_mm": 1200.0,
+    "top_width_mm": 200.0,
+    "bottom_width_mm": 280.0,
+    "height_mm": 150.0
+  },
+  {
+    "sku": "CP-AE-76",
+    "category": "sacrificial_aluminum_anode",
+    "product_family": "Harbor Pier & Subsea Structural Anode",
+    "supply_role": "Manufacturer (Direct Foundry)",
+    "alloy_system": "HYAL Al-Zn-In Sacrificial Aluminum Alloy (alloy material only certified under DNV TAS0000505)",
+    "governing_standard": "EN 12496 / BS 6349-1-4 / DNV-RP-B401 (2021) / ISO 15589-2",
+    "environment": "Seawater & Marine Sediment (Mud)",
+    "dimensions_spec": "Anode Body L × (Top+Bottom) × H (mm): 800 × (200+280) × 150",
+    "gross_mass_kg": 80.0,
+    "seawater_capacity_ah_per_kg": 2000.0,
+    "sediment_capacity_ah_per_kg": 1500.0,
+    "nominal_unit_capacity_kah": 152.4,
+    "closed_circuit_potential_v": "-1.05 to -1.10 V vs Ag/AgCl/seawater",
+    "mounting": "Tubular pipe core, weld-on steel flat-bar strap, or half-shell bracelet per drawing",
+    "port_mounting_suitability": "Wide-pan AZ/Larssen recess, combi-wall infill pocket, or tubular dolphin pile stand-off",
+    "application": "Port Sheet Pile / Subsea Template",
+    "export_packaging_rule": "Fumigation-free plywood crate (<= 1,500 kg gross mass per crate)",
+    "page_url": "https://www.cathprocp.com/aluminum-anode-specifications.html",
+    "geometry_type": "standoff",
+    "resistance_formula": "Modified Dwight Slender Formula (DNV-RP-B401 Table A-7 / EN 12496)",
+    "default_utilization_u": 0.9,
+    "length_mm": 800.0,
+    "top_width_mm": 200.0,
+    "bottom_width_mm": 280.0,
+    "height_mm": 150.0
+  },
+  {
+    "sku": "CP-AE-43",
+    "category": "sacrificial_aluminum_anode",
+    "product_family": "Harbor Pier & Subsea Structural Anode",
+    "supply_role": "Manufacturer (Direct Foundry)",
+    "alloy_system": "HYAL Al-Zn-In Sacrificial Aluminum Alloy (alloy material only certified under DNV TAS0000505)",
+    "governing_standard": "EN 12496 / BS 6349-1-4 / DNV-RP-B401 (2021) / ISO 15589-2",
+    "environment": "Seawater & Marine Sediment (Mud)",
+    "dimensions_spec": "Anode Body L × (Top+Bottom) × H (mm): 1000 × (115+135) × 130",
+    "gross_mass_kg": 46.0,
+    "seawater_capacity_ah_per_kg": 2000.0,
+    "sediment_capacity_ah_per_kg": 1500.0,
+    "nominal_unit_capacity_kah": 86.4,
+    "closed_circuit_potential_v": "-1.05 to -1.10 V vs Ag/AgCl/seawater",
+    "mounting": "Tubular pipe core, weld-on steel flat-bar strap, or half-shell bracelet per drawing",
+    "port_mounting_suitability": "Recessed stand-off inside U/Z sheet-pile pan trough or angled trap on tubular jetty piles",
+    "application": "Port Sheet Pile / Subsea Template",
+    "export_packaging_rule": "Fumigation-free plywood crate (<= 1,500 kg gross mass per crate)",
+    "page_url": "https://www.cathprocp.com/aluminum-anode-specifications.html",
+    "geometry_type": "standoff",
+    "resistance_formula": "Modified Dwight Slender Formula (DNV-RP-B401 Table A-7 / EN 12496)",
+    "default_utilization_u": 0.9,
+    "length_mm": 1000.0,
+    "top_width_mm": 115.0,
+    "bottom_width_mm": 135.0,
+    "height_mm": 130.0
+  },
+  {
+    "sku": "CP-AE-22",
+    "category": "sacrificial_aluminum_anode",
+    "product_family": "Harbor Pier & Subsea Structural Anode",
+    "supply_role": "Manufacturer (Direct Foundry)",
+    "alloy_system": "HYAL Al-Zn-In Sacrificial Aluminum Alloy (alloy material only certified under DNV TAS0000505)",
+    "governing_standard": "EN 12496 / BS 6349-1-4 / DNV-RP-B401 (2021) / ISO 15589-2",
+    "environment": "Seawater & Marine Sediment (Mud)",
+    "dimensions_spec": "Anode Body L × (Top+Bottom) × H (mm): 500 × (115+135) × 130",
+    "gross_mass_kg": 23.0,
+    "seawater_capacity_ah_per_kg": 2000.0,
+    "sediment_capacity_ah_per_kg": 1500.0,
+    "nominal_unit_capacity_kah": 43.0,
+    "closed_circuit_potential_v": "-1.05 to -1.10 V vs Ag/AgCl/seawater",
+    "mounting": "Tubular pipe core, weld-on steel flat-bar strap, or half-shell bracelet per drawing",
+    "port_mounting_suitability": "Recessed stand-off inside U/Z sheet-pile pan trough or angled trap on tubular jetty piles",
+    "application": "Port Sheet Pile / Subsea Template",
+    "export_packaging_rule": "Fumigation-free plywood crate (<= 1,500 kg gross mass per crate)",
+    "page_url": "https://www.cathprocp.com/aluminum-anode-specifications.html",
+    "geometry_type": "standoff",
+    "resistance_formula": "Modified Dwight Slender Formula (DNV-RP-B401 Table A-7 / EN 12496)",
+    "default_utilization_u": 0.9,
+    "length_mm": 500.0,
+    "top_width_mm": 115.0,
+    "bottom_width_mm": 135.0,
+    "height_mm": 130.0
+  },
+  {
+    "sku": "CP-AE-19",
+    "category": "sacrificial_aluminum_anode",
+    "product_family": "Harbor Pier & Subsea Structural Anode",
+    "supply_role": "Manufacturer (Direct Foundry)",
+    "alloy_system": "HYAL Al-Zn-In Sacrificial Aluminum Alloy (alloy material only certified under DNV TAS0000505)",
+    "governing_standard": "EN 12496 / BS 6349-1-4 / DNV-RP-B401 (2021) / ISO 15589-2",
+    "environment": "Seawater & Marine Sediment (Mud)",
+    "dimensions_spec": "Anode Body L × (Top+Bottom) × H (mm): 1000 × (80+100) × 80",
+    "gross_mass_kg": 20.0,
+    "seawater_capacity_ah_per_kg": 2000.0,
+    "sediment_capacity_ah_per_kg": 1500.0,
+    "nominal_unit_capacity_kah": 38.0,
+    "closed_circuit_potential_v": "-1.05 to -1.10 V vs Ag/AgCl/seawater",
+    "mounting": "Tubular pipe core, weld-on steel flat-bar strap, or half-shell bracelet per drawing",
+    "port_mounting_suitability": "Recessed stand-off inside U/Z sheet-pile pan trough or angled trap on tubular jetty piles",
+    "application": "Port Sheet Pile / Subsea Template",
+    "export_packaging_rule": "Fumigation-free plywood crate (<= 1,500 kg gross mass per crate)",
+    "page_url": "https://www.cathprocp.com/aluminum-anode-specifications.html",
+    "geometry_type": "standoff",
+    "resistance_formula": "Modified Dwight Slender Formula (DNV-RP-B401 Table A-7 / EN 12496)",
+    "default_utilization_u": 0.9,
+    "length_mm": 1000.0,
+    "top_width_mm": 80.0,
+    "bottom_width_mm": 100.0,
+    "height_mm": 80.0
+  },
+  {
+    "sku": "CP-AE-15",
+    "category": "sacrificial_aluminum_anode",
+    "product_family": "Harbor Pier & Subsea Structural Anode",
+    "supply_role": "Manufacturer (Direct Foundry)",
+    "alloy_system": "HYAL Al-Zn-In Sacrificial Aluminum Alloy (alloy material only certified under DNV TAS0000505)",
+    "governing_standard": "EN 12496 / BS 6349-1-4 / DNV-RP-B401 (2021) / ISO 15589-2",
+    "environment": "Seawater & Marine Sediment (Mud)",
+    "dimensions_spec": "Anode Body L × (Top+Bottom) × H (mm): 500 × (105+135) × 100",
+    "gross_mass_kg": 16.0,
+    "seawater_capacity_ah_per_kg": 2000.0,
+    "sediment_capacity_ah_per_kg": 1500.0,
+    "nominal_unit_capacity_kah": 30.4,
+    "closed_circuit_potential_v": "-1.05 to -1.10 V vs Ag/AgCl/seawater",
+    "mounting": "Tubular pipe core, weld-on steel flat-bar strap, or half-shell bracelet per drawing",
+    "port_mounting_suitability": "Recessed stand-off inside U/Z sheet-pile pan trough or angled trap on tubular jetty piles",
+    "application": "Port Sheet Pile / Subsea Template",
+    "export_packaging_rule": "Fumigation-free plywood crate (<= 1,500 kg gross mass per crate)",
+    "page_url": "https://www.cathprocp.com/aluminum-anode-specifications.html",
+    "geometry_type": "standoff",
+    "resistance_formula": "Modified Dwight Slender Formula (DNV-RP-B401 Table A-7 / EN 12496)",
+    "default_utilization_u": 0.9,
+    "length_mm": 500.0,
+    "top_width_mm": 105.0,
+    "bottom_width_mm": 135.0,
+    "height_mm": 100.0
+  },
+  {
+    "sku": "CP-AE-9",
+    "category": "sacrificial_aluminum_anode",
+    "product_family": "Harbor Pier & Subsea Structural Anode",
+    "supply_role": "Manufacturer (Direct Foundry)",
+    "alloy_system": "HYAL Al-Zn-In Sacrificial Aluminum Alloy (alloy material only certified under DNV TAS0000505)",
+    "governing_standard": "EN 12496 / BS 6349-1-4 / DNV-RP-B401 (2021) / ISO 15589-2",
+    "environment": "Seawater & Marine Sediment (Mud)",
+    "dimensions_spec": "Anode Body L × (Top+Bottom) × H (mm): 500 × (80+100) × 80",
+    "gross_mass_kg": 10.0,
+    "seawater_capacity_ah_per_kg": 2000.0,
+    "sediment_capacity_ah_per_kg": 1500.0,
+    "nominal_unit_capacity_kah": 18.8,
+    "closed_circuit_potential_v": "-1.05 to -1.10 V vs Ag/AgCl/seawater",
+    "mounting": "Tubular pipe core, weld-on steel flat-bar strap, or half-shell bracelet per drawing",
+    "port_mounting_suitability": "Recessed stand-off inside U/Z sheet-pile pan trough or angled trap on tubular jetty piles",
+    "application": "Port Sheet Pile / Subsea Template",
+    "export_packaging_rule": "Fumigation-free plywood crate (<= 1,500 kg gross mass per crate)",
+    "page_url": "https://www.cathprocp.com/aluminum-anode-specifications.html",
+    "geometry_type": "standoff",
+    "resistance_formula": "Modified Dwight Slender Formula (DNV-RP-B401 Table A-7 / EN 12496)",
+    "default_utilization_u": 0.9,
+    "length_mm": 500.0,
+    "top_width_mm": 80.0,
+    "bottom_width_mm": 100.0,
+    "height_mm": 80.0
+  },
+  {
+    "sku": "CP-AE-6",
+    "category": "sacrificial_aluminum_anode",
+    "product_family": "Harbor Pier & Subsea Structural Anode",
+    "supply_role": "Manufacturer (Direct Foundry)",
+    "alloy_system": "HYAL Al-Zn-In Sacrificial Aluminum Alloy (alloy material only certified under DNV TAS0000505)",
+    "governing_standard": "EN 12496 / BS 6349-1-4 / DNV-RP-B401 (2021) / ISO 15589-2",
+    "environment": "Seawater & Marine Sediment (Mud)",
+    "dimensions_spec": "Anode Body L × (Top+Bottom) × H (mm): 400 × (110+120) × 50",
+    "gross_mass_kg": 7.0,
+    "seawater_capacity_ah_per_kg": 2000.0,
+    "sediment_capacity_ah_per_kg": 1500.0,
+    "nominal_unit_capacity_kah": 12.8,
+    "closed_circuit_potential_v": "-1.05 to -1.10 V vs Ag/AgCl/seawater",
+    "mounting": "Tubular pipe core, weld-on steel flat-bar strap, or half-shell bracelet per drawing",
+    "port_mounting_suitability": "Weld-on or bolt-on flush inside U/Z sheet-pile pan web or narrow fender clearance recess",
+    "application": "Port Sheet Pile / Subsea Template",
+    "export_packaging_rule": "Fumigation-free plywood crate (<= 1,500 kg gross mass per crate)",
+    "page_url": "https://www.cathprocp.com/aluminum-anode-specifications.html",
+    "geometry_type": "flush",
+    "resistance_formula": "McCoy Exposed Surface Formula (DNV-RP-B401 Table A-7 / EN 12496)",
+    "default_utilization_u": 0.85,
+    "length_mm": 400.0,
+    "top_width_mm": 110.0,
+    "bottom_width_mm": 120.0,
+    "height_mm": 50.0
+  },
+  {
+    "sku": "CP-AE-5",
+    "category": "sacrificial_aluminum_anode",
+    "product_family": "Harbor Pier & Subsea Structural Anode",
+    "supply_role": "Manufacturer (Direct Foundry)",
+    "alloy_system": "HYAL Al-Zn-In Sacrificial Aluminum Alloy (alloy material only certified under DNV TAS0000505)",
+    "governing_standard": "EN 12496 / BS 6349-1-4 / DNV-RP-B401 (2021) / ISO 15589-2",
+    "environment": "Seawater & Marine Sediment (Mud)",
+    "dimensions_spec": "Anode Body L × (Top+Bottom) × H (mm): 300 × (140+160) × 40",
+    "gross_mass_kg": 5.0,
+    "seawater_capacity_ah_per_kg": 2000.0,
+    "sediment_capacity_ah_per_kg": 1500.0,
+    "nominal_unit_capacity_kah": 9.0,
+    "closed_circuit_potential_v": "-1.05 to -1.10 V vs Ag/AgCl/seawater",
+    "mounting": "Tubular pipe core, weld-on steel flat-bar strap, or half-shell bracelet per drawing",
+    "port_mounting_suitability": "Weld-on or bolt-on flush inside U/Z sheet-pile pan web or narrow fender clearance recess",
+    "application": "Port Sheet Pile / Subsea Template",
+    "export_packaging_rule": "Fumigation-free plywood crate (<= 1,500 kg gross mass per crate)",
+    "page_url": "https://www.cathprocp.com/aluminum-anode-specifications.html",
+    "geometry_type": "flush",
+    "resistance_formula": "McCoy Exposed Surface Formula (DNV-RP-B401 Table A-7 / EN 12496)",
+    "default_utilization_u": 0.85,
+    "length_mm": 300.0,
+    "top_width_mm": 140.0,
+    "bottom_width_mm": 160.0,
+    "height_mm": 40.0
+  },
+  {
+    "sku": "CP-AE-3",
+    "category": "sacrificial_aluminum_anode",
+    "product_family": "Harbor Pier & Subsea Structural Anode",
+    "supply_role": "Manufacturer (Direct Foundry)",
+    "alloy_system": "HYAL Al-Zn-In Sacrificial Aluminum Alloy (alloy material only certified under DNV TAS0000505)",
+    "governing_standard": "EN 12496 / BS 6349-1-4 / DNV-RP-B401 (2021) / ISO 15589-2",
+    "environment": "Seawater & Marine Sediment (Mud)",
+    "dimensions_spec": "Anode Body L × (Top+Bottom) × H (mm): 200 × (90+110) × 40",
+    "gross_mass_kg": 3.0,
+    "seawater_capacity_ah_per_kg": 2000.0,
+    "sediment_capacity_ah_per_kg": 1500.0,
+    "nominal_unit_capacity_kah": 5.6,
+    "closed_circuit_potential_v": "-1.05 to -1.10 V vs Ag/AgCl/seawater",
+    "mounting": "Tubular pipe core, weld-on steel flat-bar strap, or half-shell bracelet per drawing",
+    "port_mounting_suitability": "Weld-on or bolt-on flush inside U/Z sheet-pile pan web or narrow fender clearance recess",
+    "application": "Port Sheet Pile / Subsea Template",
+    "export_packaging_rule": "Fumigation-free plywood crate (<= 1,500 kg gross mass per crate)",
+    "page_url": "https://www.cathprocp.com/aluminum-anode-specifications.html",
+    "geometry_type": "flush",
+    "resistance_formula": "McCoy Exposed Surface Formula (DNV-RP-B401 Table A-7 / EN 12496)",
+    "default_utilization_u": 0.85,
+    "length_mm": 200.0,
+    "top_width_mm": 90.0,
+    "bottom_width_mm": 110.0,
+    "height_mm": 40.0
+  },
+  {
+    "sku": "CP-AS-114",
+    "category": "sacrificial_aluminum_anode",
+    "product_family": "Stand-Off Offshore & Jetty Medium Anode",
+    "supply_role": "Manufacturer (Direct Foundry)",
+    "alloy_system": "HYAL Al-Zn-In Sacrificial Aluminum Alloy (alloy material only certified under DNV TAS0000505)",
+    "governing_standard": "EN 12496 / BS 6349-1-4 / DNV-RP-B401 (2021) / ISO 15589-2",
+    "environment": "Seawater & Marine Sediment (Mud)",
+    "dimensions_spec": "Anode Body L × (Top+Bottom) × H (mm): 1500 × (148+178) × 170",
+    "gross_mass_kg": 121.0,
+    "seawater_capacity_ah_per_kg": 2000.0,
+    "sediment_capacity_ah_per_kg": 1500.0,
+    "nominal_unit_capacity_kah": 228.0,
+    "closed_circuit_potential_v": "-1.05 to -1.10 V vs Ag/AgCl/seawater",
+    "mounting": "Tubular pipe core, weld-on steel flat-bar strap, or half-shell bracelet per drawing",
+    "port_mounting_suitability": "Recessed stand-off inside U/Z sheet-pile pan trough or angled trap on tubular jetty piles",
+    "application": "Offshore Jacket / Harbour Jetty Piling",
+    "export_packaging_rule": "Fumigation-free plywood crate (<= 1,500 kg gross mass per crate)",
+    "page_url": "https://www.cathprocp.com/aluminum-anode-specifications.html",
+    "geometry_type": "standoff",
+    "resistance_formula": "Modified Dwight Slender Formula (DNV-RP-B401 Table A-7 / EN 12496)",
+    "default_utilization_u": 0.9,
+    "length_mm": 1500.0,
+    "top_width_mm": 148.0,
+    "bottom_width_mm": 178.0,
+    "height_mm": 170.0
+  },
+  {
+    "sku": "CP-AS-80",
+    "category": "sacrificial_aluminum_anode",
+    "product_family": "Stand-Off Offshore & Jetty Medium Anode",
+    "supply_role": "Manufacturer (Direct Foundry)",
+    "alloy_system": "HYAL Al-Zn-In Sacrificial Aluminum Alloy (alloy material only certified under DNV TAS0000505)",
+    "governing_standard": "EN 12496 / BS 6349-1-4 / DNV-RP-B401 (2021) / ISO 15589-2",
+    "environment": "Seawater & Marine Sediment (Mud)",
+    "dimensions_spec": "Anode Body L × (Top+Bottom) × H (mm): 850 × (180+220) × 180",
+    "gross_mass_kg": 84.5,
+    "seawater_capacity_ah_per_kg": 2000.0,
+    "sediment_capacity_ah_per_kg": 1500.0,
+    "nominal_unit_capacity_kah": 160.0,
+    "closed_circuit_potential_v": "-1.05 to -1.10 V vs Ag/AgCl/seawater",
+    "mounting": "Tubular pipe core, weld-on steel flat-bar strap, or half-shell bracelet per drawing",
+    "port_mounting_suitability": "Wide-pan AZ/Larssen recess, combi-wall infill pocket, or tubular dolphin pile stand-off",
+    "application": "Offshore Jacket / Harbour Jetty Piling",
+    "export_packaging_rule": "Fumigation-free plywood crate (<= 1,500 kg gross mass per crate)",
+    "page_url": "https://www.cathprocp.com/aluminum-anode-specifications.html",
+    "geometry_type": "standoff",
+    "resistance_formula": "Modified Dwight Slender Formula (DNV-RP-B401 Table A-7 / EN 12496)",
+    "default_utilization_u": 0.9,
+    "length_mm": 850.0,
+    "top_width_mm": 180.0,
+    "bottom_width_mm": 220.0,
+    "height_mm": 180.0
+  },
+  {
+    "sku": "CP-AS-76",
+    "category": "sacrificial_aluminum_anode",
+    "product_family": "Stand-Off Offshore & Jetty Medium Anode",
+    "supply_role": "Manufacturer (Direct Foundry)",
+    "alloy_system": "HYAL Al-Zn-In Sacrificial Aluminum Alloy (alloy material only certified under DNV TAS0000505)",
+    "governing_standard": "EN 12496 / BS 6349-1-4 / DNV-RP-B401 (2021) / ISO 15589-2",
+    "environment": "Seawater & Marine Sediment (Mud)",
+    "dimensions_spec": "Anode Body L × (Top+Bottom) × H (mm): 800 × (200+280) × 150",
+    "gross_mass_kg": 80.0,
+    "seawater_capacity_ah_per_kg": 2000.0,
+    "sediment_capacity_ah_per_kg": 1500.0,
+    "nominal_unit_capacity_kah": 152.0,
+    "closed_circuit_potential_v": "-1.05 to -1.10 V vs Ag/AgCl/seawater",
+    "mounting": "Tubular pipe core, weld-on steel flat-bar strap, or half-shell bracelet per drawing",
+    "port_mounting_suitability": "Wide-pan AZ/Larssen recess, combi-wall infill pocket, or tubular dolphin pile stand-off",
+    "application": "Offshore Jacket / Harbour Jetty Piling",
+    "export_packaging_rule": "Fumigation-free plywood crate (<= 1,500 kg gross mass per crate)",
+    "page_url": "https://www.cathprocp.com/aluminum-anode-specifications.html",
+    "geometry_type": "standoff",
+    "resistance_formula": "Modified Dwight Slender Formula (DNV-RP-B401 Table A-7 / EN 12496)",
+    "default_utilization_u": 0.9,
+    "length_mm": 800.0,
+    "top_width_mm": 200.0,
+    "bottom_width_mm": 280.0,
+    "height_mm": 150.0
+  },
+  {
+    "sku": "CP-AS-68",
+    "category": "sacrificial_aluminum_anode",
+    "product_family": "Stand-Off Offshore & Jetty Medium Anode",
+    "supply_role": "Manufacturer (Direct Foundry)",
+    "alloy_system": "HYAL Al-Zn-In Sacrificial Aluminum Alloy (alloy material only certified under DNV TAS0000505)",
+    "governing_standard": "EN 12496 / BS 6349-1-4 / DNV-RP-B401 (2021) / ISO 15589-2",
+    "environment": "Seawater & Marine Sediment (Mud)",
+    "dimensions_spec": "Anode Body L × (Top+Bottom) × H (mm): 700 × (160+220) × 180",
+    "gross_mass_kg": 72.0,
+    "seawater_capacity_ah_per_kg": 2000.0,
+    "sediment_capacity_ah_per_kg": 1500.0,
+    "nominal_unit_capacity_kah": 137.0,
+    "closed_circuit_potential_v": "-1.05 to -1.10 V vs Ag/AgCl/seawater",
+    "mounting": "Tubular pipe core, weld-on steel flat-bar strap, or half-shell bracelet per drawing",
+    "port_mounting_suitability": "Wide-pan AZ/Larssen recess, combi-wall infill pocket, or tubular dolphin pile stand-off",
+    "application": "Offshore Jacket / Harbour Jetty Piling",
+    "export_packaging_rule": "Fumigation-free plywood crate (<= 1,500 kg gross mass per crate)",
+    "page_url": "https://www.cathprocp.com/aluminum-anode-specifications.html",
+    "geometry_type": "standoff",
+    "resistance_formula": "Modified Dwight Slender Formula (DNV-RP-B401 Table A-7 / EN 12496)",
+    "default_utilization_u": 0.9,
+    "length_mm": 700.0,
+    "top_width_mm": 160.0,
+    "bottom_width_mm": 220.0,
+    "height_mm": 180.0
+  },
+  {
+    "sku": "CP-AS-52",
+    "category": "sacrificial_aluminum_anode",
+    "product_family": "Stand-Off Offshore & Jetty Medium Anode",
+    "supply_role": "Manufacturer (Direct Foundry)",
+    "alloy_system": "HYAL Al-Zn-In Sacrificial Aluminum Alloy (alloy material only certified under DNV TAS0000505)",
+    "governing_standard": "EN 12496 / BS 6349-1-4 / DNV-RP-B401 (2021) / ISO 15589-2",
+    "environment": "Seawater & Marine Sediment (Mud)",
+    "dimensions_spec": "Anode Body L × (Top+Bottom) × H (mm): 1250 × (115+135) × 130",
+    "gross_mass_kg": 55.0,
+    "seawater_capacity_ah_per_kg": 2000.0,
+    "sediment_capacity_ah_per_kg": 1500.0,
+    "nominal_unit_capacity_kah": 104.0,
+    "closed_circuit_potential_v": "-1.05 to -1.10 V vs Ag/AgCl/seawater",
+    "mounting": "Tubular pipe core, weld-on steel flat-bar strap, or half-shell bracelet per drawing",
+    "port_mounting_suitability": "Recessed stand-off inside U/Z sheet-pile pan trough or angled trap on tubular jetty piles",
+    "application": "Offshore Jacket / Harbour Jetty Piling",
+    "export_packaging_rule": "Fumigation-free plywood crate (<= 1,500 kg gross mass per crate)",
+    "page_url": "https://www.cathprocp.com/aluminum-anode-specifications.html",
+    "geometry_type": "standoff",
+    "resistance_formula": "Modified Dwight Slender Formula (DNV-RP-B401 Table A-7 / EN 12496)",
+    "default_utilization_u": 0.9,
+    "length_mm": 1250.0,
+    "top_width_mm": 115.0,
+    "bottom_width_mm": 135.0,
+    "height_mm": 130.0
+  },
+  {
+    "sku": "CP-AS-43",
+    "category": "sacrificial_aluminum_anode",
+    "product_family": "Stand-Off Offshore & Jetty Medium Anode",
+    "supply_role": "Manufacturer (Direct Foundry)",
+    "alloy_system": "HYAL Al-Zn-In Sacrificial Aluminum Alloy (alloy material only certified under DNV TAS0000505)",
+    "governing_standard": "EN 12496 / BS 6349-1-4 / DNV-RP-B401 (2021) / ISO 15589-2",
+    "environment": "Seawater & Marine Sediment (Mud)",
+    "dimensions_spec": "Anode Body L × (Top+Bottom) × H (mm): 1000 × (115+135) × 130",
+    "gross_mass_kg": 45.0,
+    "seawater_capacity_ah_per_kg": 2000.0,
+    "sediment_capacity_ah_per_kg": 1500.0,
+    "nominal_unit_capacity_kah": 85.2,
+    "closed_circuit_potential_v": "-1.05 to -1.10 V vs Ag/AgCl/seawater",
+    "mounting": "Tubular pipe core, weld-on steel flat-bar strap, or half-shell bracelet per drawing",
+    "port_mounting_suitability": "Recessed stand-off inside U/Z sheet-pile pan trough or angled trap on tubular jetty piles",
+    "application": "Offshore Jacket / Harbour Jetty Piling",
+    "export_packaging_rule": "Fumigation-free plywood crate (<= 1,500 kg gross mass per crate)",
+    "page_url": "https://www.cathprocp.com/aluminum-anode-specifications.html",
+    "geometry_type": "standoff",
+    "resistance_formula": "Modified Dwight Slender Formula (DNV-RP-B401 Table A-7 / EN 12496)",
+    "default_utilization_u": 0.9,
+    "length_mm": 1000.0,
+    "top_width_mm": 115.0,
+    "bottom_width_mm": 135.0,
+    "height_mm": 130.0
+  },
+  {
+    "sku": "CP-AS-33",
+    "category": "sacrificial_aluminum_anode",
+    "product_family": "Stand-Off Offshore & Jetty Medium Anode",
+    "supply_role": "Manufacturer (Direct Foundry)",
+    "alloy_system": "HYAL Al-Zn-In Sacrificial Aluminum Alloy (alloy material only certified under DNV TAS0000505)",
+    "governing_standard": "EN 12496 / BS 6349-1-4 / DNV-RP-B401 (2021) / ISO 15589-2",
+    "environment": "Seawater & Marine Sediment (Mud)",
+    "dimensions_spec": "Anode Body L × (Top+Bottom) × H (mm): 750 × (115+135) × 130",
+    "gross_mass_kg": 35.0,
+    "seawater_capacity_ah_per_kg": 2000.0,
+    "sediment_capacity_ah_per_kg": 1500.0,
+    "nominal_unit_capacity_kah": 66.0,
+    "closed_circuit_potential_v": "-1.05 to -1.10 V vs Ag/AgCl/seawater",
+    "mounting": "Tubular pipe core, weld-on steel flat-bar strap, or half-shell bracelet per drawing",
+    "port_mounting_suitability": "Recessed stand-off inside U/Z sheet-pile pan trough or angled trap on tubular jetty piles",
+    "application": "Offshore Jacket / Harbour Jetty Piling",
+    "export_packaging_rule": "Fumigation-free plywood crate (<= 1,500 kg gross mass per crate)",
+    "page_url": "https://www.cathprocp.com/aluminum-anode-specifications.html",
+    "geometry_type": "standoff",
+    "resistance_formula": "Modified Dwight Slender Formula (DNV-RP-B401 Table A-7 / EN 12496)",
+    "default_utilization_u": 0.9,
+    "length_mm": 750.0,
+    "top_width_mm": 115.0,
+    "bottom_width_mm": 135.0,
+    "height_mm": 130.0
+  },
+  {
+    "sku": "CP-AS-22",
+    "category": "sacrificial_aluminum_anode",
+    "product_family": "Stand-Off Offshore & Jetty Medium Anode",
+    "supply_role": "Manufacturer (Direct Foundry)",
+    "alloy_system": "HYAL Al-Zn-In Sacrificial Aluminum Alloy (alloy material only certified under DNV TAS0000505)",
+    "governing_standard": "EN 12496 / BS 6349-1-4 / DNV-RP-B401 (2021) / ISO 15589-2",
+    "environment": "Seawater & Marine Sediment (Mud)",
+    "dimensions_spec": "Anode Body L × (Top+Bottom) × H (mm): 500 × (115+135) × 130",
+    "gross_mass_kg": 23.0,
+    "seawater_capacity_ah_per_kg": 2000.0,
+    "sediment_capacity_ah_per_kg": 1500.0,
+    "nominal_unit_capacity_kah": 44.0,
+    "closed_circuit_potential_v": "-1.05 to -1.10 V vs Ag/AgCl/seawater",
+    "mounting": "Tubular pipe core, weld-on steel flat-bar strap, or half-shell bracelet per drawing",
+    "port_mounting_suitability": "Recessed stand-off inside U/Z sheet-pile pan trough or angled trap on tubular jetty piles",
+    "application": "Offshore Jacket / Harbour Jetty Piling",
+    "export_packaging_rule": "Fumigation-free plywood crate (<= 1,500 kg gross mass per crate)",
+    "page_url": "https://www.cathprocp.com/aluminum-anode-specifications.html",
+    "geometry_type": "standoff",
+    "resistance_formula": "Modified Dwight Slender Formula (DNV-RP-B401 Table A-7 / EN 12496)",
+    "default_utilization_u": 0.9,
+    "length_mm": 500.0,
+    "top_width_mm": 115.0,
+    "bottom_width_mm": 135.0,
+    "height_mm": 130.0
+  },
+  {
+    "sku": "CP-AF-21",
+    "category": "sacrificial_aluminum_anode",
+    "product_family": "Flush-Mounted Structural & Ballast Tank Anode",
+    "supply_role": "Manufacturer (Direct Foundry)",
+    "alloy_system": "HYAL Al-Zn-In Sacrificial Aluminum Alloy (alloy material only certified under DNV TAS0000505)",
+    "governing_standard": "EN 12496 / BS 6349-1-4 / DNV-RP-B401 (2021) / ISO 15589-2",
+    "environment": "Seawater & Marine Sediment (Mud)",
+    "dimensions_spec": "Anode Body L × (Top+Bottom) × H (mm): 500 × (115+135) × 130",
+    "gross_mass_kg": 23.0,
+    "seawater_capacity_ah_per_kg": 2000.0,
+    "sediment_capacity_ah_per_kg": 1500.0,
+    "nominal_unit_capacity_kah": 41.0,
+    "closed_circuit_potential_v": "-1.05 to -1.10 V vs Ag/AgCl/seawater",
+    "mounting": "Tubular pipe core, weld-on steel flat-bar strap, or half-shell bracelet per drawing",
+    "port_mounting_suitability": "Weld-on or bolt-on flush inside U/Z sheet-pile pan web or narrow fender clearance recess",
+    "application": "Ship Ballast Tank / Hull Structure",
+    "export_packaging_rule": "Fumigation-free plywood crate (<= 1,500 kg gross mass per crate)",
+    "page_url": "https://www.cathprocp.com/aluminum-anode-specifications.html",
+    "geometry_type": "flush",
+    "resistance_formula": "McCoy Exposed Surface Formula (DNV-RP-B401 Table A-7 / EN 12496)",
+    "default_utilization_u": 0.85,
+    "length_mm": 500.0,
+    "top_width_mm": 115.0,
+    "bottom_width_mm": 135.0,
+    "height_mm": 130.0
+  },
+  {
+    "sku": "CP-AF-20",
+    "category": "sacrificial_aluminum_anode",
+    "product_family": "Flush-Mounted Structural & Ballast Tank Anode",
+    "supply_role": "Manufacturer (Direct Foundry)",
+    "alloy_system": "HYAL Al-Zn-In Sacrificial Aluminum Alloy (alloy material only certified under DNV TAS0000505)",
+    "governing_standard": "EN 12496 / BS 6349-1-4 / DNV-RP-B401 (2021) / ISO 15589-2",
+    "environment": "Seawater & Marine Sediment (Mud)",
+    "dimensions_spec": "Anode Body L × (Top+Bottom) × H (mm): 1500 × (65+75) × 70",
+    "gross_mass_kg": 21.5,
+    "seawater_capacity_ah_per_kg": 2000.0,
+    "sediment_capacity_ah_per_kg": 1500.0,
+    "nominal_unit_capacity_kah": 39.6,
+    "closed_circuit_potential_v": "-1.05 to -1.10 V vs Ag/AgCl/seawater",
+    "mounting": "Tubular pipe core, weld-on steel flat-bar strap, or half-shell bracelet per drawing",
+    "port_mounting_suitability": "Weld-on or bolt-on flush inside U/Z sheet-pile pan web or narrow fender clearance recess",
+    "application": "Ship Ballast Tank / Hull Structure",
+    "export_packaging_rule": "Fumigation-free plywood crate (<= 1,500 kg gross mass per crate)",
+    "page_url": "https://www.cathprocp.com/aluminum-anode-specifications.html",
+    "geometry_type": "flush",
+    "resistance_formula": "McCoy Exposed Surface Formula (DNV-RP-B401 Table A-7 / EN 12496)",
+    "default_utilization_u": 0.85,
+    "length_mm": 1500.0,
+    "top_width_mm": 65.0,
+    "bottom_width_mm": 75.0,
+    "height_mm": 70.0
+  },
+  {
+    "sku": "CP-AF-18",
+    "category": "sacrificial_aluminum_anode",
+    "product_family": "Flush-Mounted Structural & Ballast Tank Anode",
+    "supply_role": "Manufacturer (Direct Foundry)",
+    "alloy_system": "HYAL Al-Zn-In Sacrificial Aluminum Alloy (alloy material only certified under DNV TAS0000505)",
+    "governing_standard": "EN 12496 / BS 6349-1-4 / DNV-RP-B401 (2021) / ISO 15589-2",
+    "environment": "Seawater & Marine Sediment (Mud)",
+    "dimensions_spec": "Anode Body L × (Top+Bottom) × H (mm): 500 × (110+130) × 120",
+    "gross_mass_kg": 20.0,
+    "seawater_capacity_ah_per_kg": 2000.0,
+    "sediment_capacity_ah_per_kg": 1500.0,
+    "nominal_unit_capacity_kah": 36.0,
+    "closed_circuit_potential_v": "-1.05 to -1.10 V vs Ag/AgCl/seawater",
+    "mounting": "Tubular pipe core, weld-on steel flat-bar strap, or half-shell bracelet per drawing",
+    "port_mounting_suitability": "Weld-on or bolt-on flush inside U/Z sheet-pile pan web or narrow fender clearance recess",
+    "application": "Ship Ballast Tank / Hull Structure",
+    "export_packaging_rule": "Fumigation-free plywood crate (<= 1,500 kg gross mass per crate)",
+    "page_url": "https://www.cathprocp.com/aluminum-anode-specifications.html",
+    "geometry_type": "flush",
+    "resistance_formula": "McCoy Exposed Surface Formula (DNV-RP-B401 Table A-7 / EN 12496)",
+    "default_utilization_u": 0.85,
+    "length_mm": 500.0,
+    "top_width_mm": 110.0,
+    "bottom_width_mm": 130.0,
+    "height_mm": 120.0
+  },
+  {
+    "sku": "CP-AF-12",
+    "category": "sacrificial_aluminum_anode",
+    "product_family": "Flush-Mounted Structural & Ballast Tank Anode",
+    "supply_role": "Manufacturer (Direct Foundry)",
+    "alloy_system": "HYAL Al-Zn-In Sacrificial Aluminum Alloy (alloy material only certified under DNV TAS0000505)",
+    "governing_standard": "EN 12496 / BS 6349-1-4 / DNV-RP-B401 (2021) / ISO 15589-2",
+    "environment": "Seawater & Marine Sediment (Mud)",
+    "dimensions_spec": "Anode Body L × (Top+Bottom) × H (mm): 1000 × (58.5+78.5) × 68",
+    "gross_mass_kg": 13.2,
+    "seawater_capacity_ah_per_kg": 2000.0,
+    "sediment_capacity_ah_per_kg": 1500.0,
+    "nominal_unit_capacity_kah": 24.0,
+    "closed_circuit_potential_v": "-1.05 to -1.10 V vs Ag/AgCl/seawater",
+    "mounting": "Tubular pipe core, weld-on steel flat-bar strap, or half-shell bracelet per drawing",
+    "port_mounting_suitability": "Weld-on or bolt-on flush inside U/Z sheet-pile pan web or narrow fender clearance recess",
+    "application": "Ship Ballast Tank / Hull Structure",
+    "export_packaging_rule": "Fumigation-free plywood crate (<= 1,500 kg gross mass per crate)",
+    "page_url": "https://www.cathprocp.com/aluminum-anode-specifications.html",
+    "geometry_type": "flush",
+    "resistance_formula": "McCoy Exposed Surface Formula (DNV-RP-B401 Table A-7 / EN 12496)",
+    "default_utilization_u": 0.85,
+    "length_mm": 1000.0,
+    "top_width_mm": 58.5,
+    "bottom_width_mm": 78.5,
+    "height_mm": 68.0
+  },
+  {
+    "sku": "CP-AF-9",
+    "category": "sacrificial_aluminum_anode",
+    "product_family": "Flush-Mounted Structural & Ballast Tank Anode",
+    "supply_role": "Manufacturer (Direct Foundry)",
+    "alloy_system": "HYAL Al-Zn-In Sacrificial Aluminum Alloy (alloy material only certified under DNV TAS0000505)",
+    "governing_standard": "EN 12496 / BS 6349-1-4 / DNV-RP-B401 (2021) / ISO 15589-2",
+    "environment": "Seawater & Marine Sediment (Mud)",
+    "dimensions_spec": "Anode Body L × (Top+Bottom) × H (mm): 800 × (56+74) × 65",
+    "gross_mass_kg": 10.0,
+    "seawater_capacity_ah_per_kg": 2000.0,
+    "sediment_capacity_ah_per_kg": 1500.0,
+    "nominal_unit_capacity_kah": 18.0,
+    "closed_circuit_potential_v": "-1.05 to -1.10 V vs Ag/AgCl/seawater",
+    "mounting": "Tubular pipe core, weld-on steel flat-bar strap, or half-shell bracelet per drawing",
+    "port_mounting_suitability": "Weld-on or bolt-on flush inside U/Z sheet-pile pan web or narrow fender clearance recess",
+    "application": "Ship Ballast Tank / Hull Structure",
+    "export_packaging_rule": "Fumigation-free plywood crate (<= 1,500 kg gross mass per crate)",
+    "page_url": "https://www.cathprocp.com/aluminum-anode-specifications.html",
+    "geometry_type": "flush",
+    "resistance_formula": "McCoy Exposed Surface Formula (DNV-RP-B401 Table A-7 / EN 12496)",
+    "default_utilization_u": 0.85,
+    "length_mm": 800.0,
+    "top_width_mm": 56.0,
+    "bottom_width_mm": 74.0,
+    "height_mm": 65.0
+  },
+  {
+    "sku": "CP-AF-8",
+    "category": "sacrificial_aluminum_anode",
+    "product_family": "Flush-Mounted Structural & Ballast Tank Anode",
+    "supply_role": "Manufacturer (Direct Foundry)",
+    "alloy_system": "HYAL Al-Zn-In Sacrificial Aluminum Alloy (alloy material only certified under DNV TAS0000505)",
+    "governing_standard": "EN 12496 / BS 6349-1-4 / DNV-RP-B401 (2021) / ISO 15589-2",
+    "environment": "Seawater & Marine Sediment (Mud)",
+    "dimensions_spec": "Anode Body L × (Top+Bottom) × H (mm): 1150 × (48+54) × 51",
+    "gross_mass_kg": 9.0,
+    "seawater_capacity_ah_per_kg": 2000.0,
+    "sediment_capacity_ah_per_kg": 1500.0,
+    "nominal_unit_capacity_kah": 15.2,
+    "closed_circuit_potential_v": "-1.05 to -1.10 V vs Ag/AgCl/seawater",
+    "mounting": "Tubular pipe core, weld-on steel flat-bar strap, or half-shell bracelet per drawing",
+    "port_mounting_suitability": "Weld-on or bolt-on flush inside U/Z sheet-pile pan web or narrow fender clearance recess",
+    "application": "Ship Ballast Tank / Hull Structure",
+    "export_packaging_rule": "Fumigation-free plywood crate (<= 1,500 kg gross mass per crate)",
+    "page_url": "https://www.cathprocp.com/aluminum-anode-specifications.html",
+    "geometry_type": "flush",
+    "resistance_formula": "McCoy Exposed Surface Formula (DNV-RP-B401 Table A-7 / EN 12496)",
+    "default_utilization_u": 0.85,
+    "length_mm": 1150.0,
+    "top_width_mm": 48.0,
+    "bottom_width_mm": 54.0,
+    "height_mm": 51.0
+  },
+  {
+    "sku": "CP-AF-5",
+    "category": "sacrificial_aluminum_anode",
+    "product_family": "Flush-Mounted Structural & Ballast Tank Anode",
+    "supply_role": "Manufacturer (Direct Foundry)",
+    "alloy_system": "HYAL Al-Zn-In Sacrificial Aluminum Alloy (alloy material only certified under DNV TAS0000505)",
+    "governing_standard": "EN 12496 / BS 6349-1-4 / DNV-RP-B401 (2021) / ISO 15589-2",
+    "environment": "Seawater & Marine Sediment (Mud)",
+    "dimensions_spec": "Anode Body L × (Top+Bottom) × H (mm): 250 × (85+100) × 85",
+    "gross_mass_kg": 5.0,
+    "seawater_capacity_ah_per_kg": 2000.0,
+    "sediment_capacity_ah_per_kg": 1500.0,
+    "nominal_unit_capacity_kah": 9.6,
+    "closed_circuit_potential_v": "-1.05 to -1.10 V vs Ag/AgCl/seawater",
+    "mounting": "Tubular pipe core, weld-on steel flat-bar strap, or half-shell bracelet per drawing",
+    "port_mounting_suitability": "Weld-on or bolt-on flush inside U/Z sheet-pile pan web or narrow fender clearance recess",
+    "application": "Ship Ballast Tank / Hull Structure",
+    "export_packaging_rule": "Fumigation-free plywood crate (<= 1,500 kg gross mass per crate)",
+    "page_url": "https://www.cathprocp.com/aluminum-anode-specifications.html",
+    "geometry_type": "flush",
+    "resistance_formula": "McCoy Exposed Surface Formula (DNV-RP-B401 Table A-7 / EN 12496)",
+    "default_utilization_u": 0.85,
+    "length_mm": 250.0,
+    "top_width_mm": 85.0,
+    "bottom_width_mm": 100.0,
+    "height_mm": 85.0
+  },
+  {
+    "sku": "CP-AF-3",
+    "category": "sacrificial_aluminum_anode",
+    "product_family": "Flush-Mounted Structural & Ballast Tank Anode",
+    "supply_role": "Manufacturer (Direct Foundry)",
+    "alloy_system": "HYAL Al-Zn-In Sacrificial Aluminum Alloy (alloy material only certified under DNV TAS0000505)",
+    "governing_standard": "EN 12496 / BS 6349-1-4 / DNV-RP-B401 (2021) / ISO 15589-2",
+    "environment": "Seawater & Marine Sediment (Mud)",
+    "dimensions_spec": "Anode Body L × (Top+Bottom) × H (mm): 200 × (70+90) × 70",
+    "gross_mass_kg": 3.0,
+    "seawater_capacity_ah_per_kg": 2000.0,
+    "sediment_capacity_ah_per_kg": 1500.0,
+    "nominal_unit_capacity_kah": 5.6,
+    "closed_circuit_potential_v": "-1.05 to -1.10 V vs Ag/AgCl/seawater",
+    "mounting": "Tubular pipe core, weld-on steel flat-bar strap, or half-shell bracelet per drawing",
+    "port_mounting_suitability": "Weld-on or bolt-on flush inside U/Z sheet-pile pan web or narrow fender clearance recess",
+    "application": "Ship Ballast Tank / Hull Structure",
+    "export_packaging_rule": "Fumigation-free plywood crate (<= 1,500 kg gross mass per crate)",
+    "page_url": "https://www.cathprocp.com/aluminum-anode-specifications.html",
+    "geometry_type": "flush",
+    "resistance_formula": "McCoy Exposed Surface Formula (DNV-RP-B401 Table A-7 / EN 12496)",
+    "default_utilization_u": 0.85,
+    "length_mm": 200.0,
+    "top_width_mm": 70.0,
+    "bottom_width_mm": 90.0,
+    "height_mm": 70.0
+  },
+  {
+    "sku": "CP-AS-311",
+    "category": "sacrificial_aluminum_anode",
+    "product_family": "Stand-Off Offshore Platform Heavy Anode",
+    "supply_role": "Manufacturer (Direct Foundry)",
+    "alloy_system": "HYAL Al-Zn-In Sacrificial Aluminum Alloy (alloy material only certified under DNV TAS0000505)",
+    "governing_standard": "EN 12496 / BS 6349-1-4 / DNV-RP-B401 (2021) / ISO 15589-2",
+    "environment": "Seawater & Marine Sediment (Mud)",
+    "dimensions_spec": "Anode Body L × (Top+Bottom) × H (mm): 2300 × (220+240) × 230",
+    "gross_mass_kg": 336.5,
+    "seawater_capacity_ah_per_kg": 2000.0,
+    "sediment_capacity_ah_per_kg": 1500.0,
+    "nominal_unit_capacity_kah": 622.0,
+    "closed_circuit_potential_v": "-1.05 to -1.10 V vs Ag/AgCl/seawater",
+    "mounting": "Tubular pipe core, weld-on steel flat-bar strap, or half-shell bracelet per drawing",
+    "port_mounting_suitability": "Deep-water combi-wall pocket, large-diameter tubular jetty pile, or dolphin substructure",
+    "application": "Offshore Platform Jacket / Subsea Structure",
+    "export_packaging_rule": "Fumigation-free plywood crate (<= 1,500 kg gross mass per crate)",
+    "page_url": "https://www.cathprocp.com/aluminum-anode-specifications.html",
+    "geometry_type": "standoff",
+    "resistance_formula": "Modified Dwight Slender Formula (DNV-RP-B401 Table A-7 / EN 12496)",
+    "default_utilization_u": 0.9,
+    "length_mm": 2300.0,
+    "top_width_mm": 220.0,
+    "bottom_width_mm": 240.0,
+    "height_mm": 230.0
+  },
+  {
+    "sku": "CP-AS-183",
+    "category": "sacrificial_aluminum_anode",
+    "product_family": "Stand-Off Offshore Platform Heavy Anode",
+    "supply_role": "Manufacturer (Direct Foundry)",
+    "alloy_system": "HYAL Al-Zn-In Sacrificial Aluminum Alloy (alloy material only certified under DNV TAS0000505)",
+    "governing_standard": "EN 12496 / BS 6349-1-4 / DNV-RP-B401 (2021) / ISO 15589-2",
+    "environment": "Seawater & Marine Sediment (Mud)",
+    "dimensions_spec": "Anode Body L × (Top+Bottom) × H (mm): 1600 × (200+210) × 220",
+    "gross_mass_kg": 202.5,
+    "seawater_capacity_ah_per_kg": 2000.0,
+    "sediment_capacity_ah_per_kg": 1500.0,
+    "nominal_unit_capacity_kah": 365.2,
+    "closed_circuit_potential_v": "-1.05 to -1.10 V vs Ag/AgCl/seawater",
+    "mounting": "Tubular pipe core, weld-on steel flat-bar strap, or half-shell bracelet per drawing",
+    "port_mounting_suitability": "Deep-water combi-wall pocket, large-diameter tubular jetty pile, or dolphin substructure",
+    "application": "Offshore Platform Jacket / Subsea Structure",
+    "export_packaging_rule": "Fumigation-free plywood crate (<= 1,500 kg gross mass per crate)",
+    "page_url": "https://www.cathprocp.com/aluminum-anode-specifications.html",
+    "geometry_type": "standoff",
+    "resistance_formula": "Modified Dwight Slender Formula (DNV-RP-B401 Table A-7 / EN 12496)",
+    "default_utilization_u": 0.9,
+    "length_mm": 1600.0,
+    "top_width_mm": 200.0,
+    "bottom_width_mm": 210.0,
+    "height_mm": 220.0
+  },
+  {
+    "sku": "CP-AS-170",
+    "category": "sacrificial_aluminum_anode",
+    "product_family": "Stand-Off Offshore Platform Heavy Anode",
+    "supply_role": "Manufacturer (Direct Foundry)",
+    "alloy_system": "HYAL Al-Zn-In Sacrificial Aluminum Alloy (alloy material only certified under DNV TAS0000505)",
+    "governing_standard": "EN 12496 / BS 6349-1-4 / DNV-RP-B401 (2021) / ISO 15589-2",
+    "environment": "Seawater & Marine Sediment (Mud)",
+    "dimensions_spec": "Anode Body L × (Top+Bottom) × H (mm): 1600 × (200+210) × 205",
+    "gross_mass_kg": 190.0,
+    "seawater_capacity_ah_per_kg": 2000.0,
+    "sediment_capacity_ah_per_kg": 1500.0,
+    "nominal_unit_capacity_kah": 339.0,
+    "closed_circuit_potential_v": "-1.05 to -1.10 V vs Ag/AgCl/seawater",
+    "mounting": "Tubular pipe core, weld-on steel flat-bar strap, or half-shell bracelet per drawing",
+    "port_mounting_suitability": "Deep-water combi-wall pocket, large-diameter tubular jetty pile, or dolphin substructure",
+    "application": "Offshore Platform Jacket / Subsea Structure",
+    "export_packaging_rule": "Fumigation-free plywood crate (<= 1,500 kg gross mass per crate)",
+    "page_url": "https://www.cathprocp.com/aluminum-anode-specifications.html",
+    "geometry_type": "standoff",
+    "resistance_formula": "Modified Dwight Slender Formula (DNV-RP-B401 Table A-7 / EN 12496)",
+    "default_utilization_u": 0.9,
+    "length_mm": 1600.0,
+    "top_width_mm": 200.0,
+    "bottom_width_mm": 210.0,
+    "height_mm": 205.0
+  },
+  {
+    "sku": "CP-AS-127",
+    "category": "sacrificial_aluminum_anode",
+    "product_family": "Stand-Off Offshore Platform Heavy Anode",
+    "supply_role": "Manufacturer (Direct Foundry)",
+    "alloy_system": "HYAL Al-Zn-In Sacrificial Aluminum Alloy (alloy material only certified under DNV TAS0000505)",
+    "governing_standard": "EN 12496 / BS 6349-1-4 / DNV-RP-B401 (2021) / ISO 15589-2",
+    "environment": "Seawater & Marine Sediment (Mud)",
+    "dimensions_spec": "Anode Body L × (Top+Bottom) × H (mm): 1500 × (170+200) × 180",
+    "gross_mass_kg": 142.2,
+    "seawater_capacity_ah_per_kg": 2000.0,
+    "sediment_capacity_ah_per_kg": 1500.0,
+    "nominal_unit_capacity_kah": 254.0,
+    "closed_circuit_potential_v": "-1.05 to -1.10 V vs Ag/AgCl/seawater",
+    "mounting": "Tubular pipe core, weld-on steel flat-bar strap, or half-shell bracelet per drawing",
+    "port_mounting_suitability": "Deep-water combi-wall pocket, large-diameter tubular jetty pile, or dolphin substructure",
+    "application": "Offshore Platform Jacket / Subsea Structure",
+    "export_packaging_rule": "Fumigation-free plywood crate (<= 1,500 kg gross mass per crate)",
+    "page_url": "https://www.cathprocp.com/aluminum-anode-specifications.html",
+    "geometry_type": "standoff",
+    "resistance_formula": "Modified Dwight Slender Formula (DNV-RP-B401 Table A-7 / EN 12496)",
+    "default_utilization_u": 0.9,
+    "length_mm": 1500.0,
+    "top_width_mm": 170.0,
+    "bottom_width_mm": 200.0,
+    "height_mm": 180.0
+  },
+  {
+    "sku": "CP-AS-59",
+    "category": "sacrificial_aluminum_anode",
+    "product_family": "Stand-Off Offshore Platform Heavy Anode",
+    "supply_role": "Manufacturer (Direct Foundry)",
+    "alloy_system": "HYAL Al-Zn-In Sacrificial Aluminum Alloy (alloy material only certified under DNV TAS0000505)",
+    "governing_standard": "EN 12496 / BS 6349-1-4 / DNV-RP-B401 (2021) / ISO 15589-2",
+    "environment": "Seawater & Marine Sediment (Mud)",
+    "dimensions_spec": "Anode Body L × (Top+Bottom) × H (mm): 900 × (150+170) × 160",
+    "gross_mass_kg": 67.2,
+    "seawater_capacity_ah_per_kg": 2000.0,
+    "sediment_capacity_ah_per_kg": 1500.0,
+    "nominal_unit_capacity_kah": 118.2,
+    "closed_circuit_potential_v": "-1.05 to -1.10 V vs Ag/AgCl/seawater",
+    "mounting": "Tubular pipe core, weld-on steel flat-bar strap, or half-shell bracelet per drawing",
+    "port_mounting_suitability": "Recessed stand-off inside U/Z sheet-pile pan trough or angled trap on tubular jetty piles",
+    "application": "Offshore Platform Jacket / Subsea Structure",
+    "export_packaging_rule": "Fumigation-free plywood crate (<= 1,500 kg gross mass per crate)",
+    "page_url": "https://www.cathprocp.com/aluminum-anode-specifications.html",
+    "geometry_type": "standoff",
+    "resistance_formula": "Modified Dwight Slender Formula (DNV-RP-B401 Table A-7 / EN 12496)",
+    "default_utilization_u": 0.9,
+    "length_mm": 900.0,
+    "top_width_mm": 150.0,
+    "bottom_width_mm": 170.0,
+    "height_mm": 160.0
+  },
+  {
+    "sku": "A1TD-1",
+    "category": "sacrificial_aluminum_anode",
+    "product_family": "Standoff Offshore Jacket Aluminum Anode",
+    "supply_role": "Manufacturer (Direct Foundry)",
+    "alloy_system": "HYAL Al-Zn-In Sacrificial Aluminum Alloy (alloy material only certified under DNV TAS0000505)",
+    "governing_standard": "EN 12496 / BS 6349-1-4 / DNV-RP-B401 (2021) / ISO 15589-2",
+    "environment": "Offshore Platform Jackets & Piles",
+    "dimensions_spec": "Slender trapezoidal standoff casting on ASTM A106/API 5L tubular pipe insert",
+    "gross_mass_kg": 162.0,
+    "seawater_capacity_ah_per_kg": 2000.0,
+    "sediment_capacity_ah_per_kg": 1500.0,
+    "nominal_unit_capacity_kah": 290.0,
+    "closed_circuit_potential_v": "-1.05 to -1.10 V vs Ag/AgCl/seawater",
+    "mounting": "Factory-cast steel insert with EN 10204 3.1 heat traceability",
+    "port_mounting_suitability": "Deep-water combi-wall pocket, large-diameter tubular jetty pile, or dolphin substructure",
+    "application": "Offshore Platform Jackets & Piles",
+    "export_packaging_rule": "Fumigation-free plywood crate (<= 1,500 kg gross mass per crate)",
+    "page_url": "https://www.cathprocp.com/models/a1td-1-standoff-offshore-aluminum-anode.html",
+    "geometry_type": "standoff",
+    "resistance_formula": "Modified Dwight Slender Formula (DNV-RP-B401 Table A-7 / EN 12496)",
+    "default_utilization_u": 0.9,
+    "length_mm": 1800.0,
+    "top_width_mm": 160.0,
+    "bottom_width_mm": 185.0,
+    "height_mm": 165.0
+  },
+  {
+    "sku": "CP-REF-AGAGCL-SW",
+    "category": "monitoring_reference_electrode",
+    "product_family": "Permanent Seawater Ag/AgCl Reference Electrode",
+    "supply_role": "Supplier (Documented Project Package)",
+    "element_system": "Sintered Ag/AgCl element in protective perforated marine housing",
+    "governing_standard": "DNV-RP-B401 / EN 12496 / BS 6349-1-4",
+    "environment": "Harbor Quay Walls, Sheet-Pile Berths, Tubular Jetties & Seawater Structures",
+    "dimensions_spec": "+/-5 mV stability vs calibrated seawater Ag/AgCl standard",
+    "gross_mass_kg": 2.13,
+    "nominal_unit_capacity_kah": 0.0,
+    "potential_stability": "+/-5 mV vs calibrated seawater Ag/AgCl standard",
+    "mounting": "Conduit-routed or bracketed permanent sub-LAT & mudline monitoring cell wired to coping test post",
+    "application": "Permanent IR-included & polarization monitoring of port sheet-pile walls and marine jetty piles",
+    "export_packaging_rule": "Fumigation-free plywood crate / protective instrument carton (<= 1,500 kg gross per crate)",
+    "page_url": "https://www.cathprocp.com/models/permanent-ag-agcl-seawater-reference-electrode.html"
+  }
+];
+
+    const ANODE_SKUS = ALL_SKUS.filter(function (s) {
+      return s.category === 'sacrificial_aluminum_anode';
+    });
+    const REF_CELL_SKU = ALL_SKUS.find(function (s) {
+      return s.sku === 'CP-REF-AGAGCL-SW';
+    });
+
+    const PILE_PROFILES = {
+      az_heavy:   { k_dev: 1.46, pitch: 1.40, pan_w: 380, struct: 'sheet_pile' },
+      az_med:     { k_dev: 1.35, pitch: 1.40, pan_w: 370, struct: 'sheet_pile' },
+      az_shallow: { k_dev: 1.26, pitch: 1.40, pan_w: 390, struct: 'sheet_pile' },
+      u_std:      { k_dev: 1.38, pitch: 1.20, pan_w: 340, struct: 'sheet_pile' },
+      u_deep:     { k_dev: 1.52, pitch: 1.20, pan_w: 320, struct: 'sheet_pile' },
+      combi_std:  { k_dev: 1.68, pitch: 2.80, pan_w: 480, struct: 'combi_wall' }
+    };
+
+    const ENV_PRESETS = {
+      tropical:       { rho: 0.20, ici: 150, icm: 70,  icf: 90,  imud: 20 },
+      subtropical:    { rho: 0.25, ici: 170, icm: 80,  icf: 110, imud: 20 },
+      temperate:      { rho: 0.28, ici: 180, icm: 90,  icf: 120, imud: 20 },
+      cold:           { rho: 0.35, ici: 230, icm: 115, icf: 160, imud: 25 },
+      alwc:           { rho: 0.28, ici: 220, icm: 115, icf: 150, imud: 25 },
+      brackish_mid:   { rho: 0.85, ici: 140, icm: 75,  icf: 100, imud: 20 },
+      brackish_river: { rho: 1.10, ici: 130, icm: 70,  icf: 95,  imud: 20 },
+      upper_estuary:  { rho: 1.80, ici: 115, icm: 65,  icf: 85,  imud: 18 }
+    };
+
+    const COATING_PRESETS = {
+      tidal_only:   { a1: 0.02, b1: 0.018, a2: 1.00, b2: 0.000, a3: 1.00, b3: 0.000 },
+      bare_all:     { a1: 1.00, b1: 0.000, a2: 1.00, b2: 0.000, a3: 1.00, b3: 0.000 },
+      cat2_mudline: { a1: 0.05, b1: 0.030, a2: 0.05, b2: 0.025, a3: 1.00, b3: 0.000 },
+      cat3_full:    { a1: 0.02, b1: 0.018, a2: 0.02, b2: 0.012, a3: 0.20, b3: 0.010 }
+    };
+
+    const SCENARIO_PRESETS = {
+      az_container: {
+        struct_type: 'sheet_pile', pile_profile: 'az_heavy',
+        wall_length: 300, k_dev: 1.46, bay_pitch: 1.40, pan_width: 380, landside_pct: 15,
+        z_cope: 5.5, z_hat: 3.6, z_mwl: 1.8, z_mud: -15.0, z_toe: -23.0, tidal_duty: 0.50,
+        design_life: 30, env_preset: 'temperate', rho: 0.28, dv: 0.25,
+        ici: 180, icm: 90, icf: 120, imud: 20, silt_mode: 'split',
+        coating_preset: 'cat2_mudline', mount_method: 'pan_recess', sku: 'CP-AE-112'
+      },
+      brackish_larssen: {
+        struct_type: 'sheet_pile', pile_profile: 'u_std',
+        wall_length: 220, k_dev: 1.38, bay_pitch: 1.20, pan_width: 340, landside_pct: 15,
+        z_cope: 4.8, z_hat: 3.2, z_mwl: 1.6, z_mud: -11.5, z_toe: -19.0, tidal_duty: 0.50,
+        design_life: 25, env_preset: 'brackish_river', rho: 1.10, dv: 0.25,
+        ici: 130, icm: 70, icf: 95, imud: 20, silt_mode: 'split',
+        coating_preset: 'cat3_full', mount_method: 'pan_recess', sku: 'CP-AS-52'
+      },
+      lng_tubular_jetty: {
+        struct_type: 'tubular_jetty', pile_profile: 'az_heavy',
+        pile_count: 84, pile_od: 1219.2,
+        z_cope: 6.5, z_hat: 4.0, z_mwl: 2.0, z_mud: -16.5, z_toe: -28.0, tidal_duty: 0.50,
+        design_life: 30, env_preset: 'subtropical', rho: 0.25, dv: 0.25,
+        ici: 170, icm: 80, icf: 110, imud: 20, silt_mode: 'split',
+        coating_preset: 'cat3_full', mount_method: 'open_standoff', sku: 'CP-AS-114'
+      },
+      combi_bulk_50yr: {
+        struct_type: 'combi_wall', pile_profile: 'combi_std',
+        wall_length: 400, k_dev: 1.68, bay_pitch: 2.80, pan_width: 480, landside_pct: 15,
+        z_cope: 6.0, z_hat: 4.2, z_mwl: 2.1, z_mud: -18.0, z_toe: -28.0, tidal_duty: 0.50,
+        design_life: 50, env_preset: 'temperate', rho: 0.28, dv: 0.25,
+        ici: 180, icm: 90, icf: 120, imud: 20, silt_mode: 'split',
+        coating_preset: 'cat3_full', mount_method: 'pan_recess', sku: 'CP-AS-183'
+      },
+      alwc_ferry_retrofit: {
+        struct_type: 'sheet_pile', pile_profile: 'u_std',
+        wall_length: 140, k_dev: 1.38, bay_pitch: 1.20, pan_width: 340, landside_pct: 12,
+        z_cope: 4.5, z_hat: 3.0, z_mwl: 1.5, z_mud: -9.5, z_toe: -16.0, tidal_duty: 0.50,
+        design_life: 15, env_preset: 'alwc', rho: 0.28, dv: 0.25,
+        ici: 220, icm: 115, icf: 150, imud: 25, silt_mode: 'split',
+        coating_preset: 'bare_all', mount_method: 'pan_recess', sku: 'CP-AE-76'
+      },
+      coastal_pier_piles: {
+        struct_type: 'tubular_jetty', pile_profile: 'az_heavy',
+        pile_count: 36, pile_od: 609.6,
+        z_cope: 4.2, z_hat: 2.4, z_mwl: 1.2, z_mud: -6.5, z_toe: -13.5, tidal_duty: 0.50,
+        design_life: 25, env_preset: 'tropical', rho: 0.20, dv: 0.25,
+        ici: 150, icm: 70, icf: 90, imud: 20, silt_mode: 'seawater_all',
+        coating_preset: 'cat2_mudline', mount_method: 'open_standoff', sku: 'CP-AE-43'
+      }
+    };
+
+    function $(id) {
+      return document.getElementById(id);
+    }
+
+    function fmt(n, dec) {
+      return Number(n).toLocaleString('en-US', {
+        minimumFractionDigits: dec,
+        maximumFractionDigits: dec
+      });
+    }
+
+    function safeCeil(val) {
+      if (val <= 0) return 0;
+      const nearest = Math.round(val);
+      if (nearest > 0 && Math.abs(val - nearest) <= 1e-9) return nearest;
+      return Math.max(1, Math.ceil(val));
+    }
+
+    function populateSkuSelect() {
+      const sel = $('sku-select');
+      sel.innerHTML = '';
+      const groups = {};
+      ANODE_SKUS.forEach(function (s) {
+        if (!groups[s.product_family]) groups[s.product_family] = [];
+        groups[s.product_family].push(s);
+      });
+      Object.keys(groups).forEach(function (fam) {
+        const og = document.createElement('optgroup');
+        og.label = fam;
+        groups[fam].forEach(function (s) {
+          const opt = document.createElement('option');
+          opt.value = s.sku;
+          opt.textContent = s.sku + ' | ' + s.gross_mass_kg.toFixed(1) + ' kg Gross | ' + s.nominal_unit_capacity_kah.toFixed(1) + ' kAh | ' + s.length_mm + 'x' + s.bottom_width_mm + 'x' + s.height_mm + ' mm';
+          og.appendChild(opt);
+        });
+        sel.appendChild(og);
+      });
+      sel.value = 'CP-AE-112';
+    }
+
+    function calcAnodePerformance(skuObj, rho, dv, mountMethod) {
+      const forceFlush = (mountMethod === 'direct_flush') || (skuObj.geometry_type === 'flush');
+      const u = forceFlush ? 0.85 : skuObj.default_utilization_u;
+      const Li = skuObj.length_mm / 1000.0;
+      const tw = skuObj.top_width_mm / 1000.0;
+      const bw = skuObj.bottom_width_mm / 1000.0;
+      const H = skuObj.height_mm / 1000.0;
+      const slant = Math.hypot((bw - tw) / 2.0, H);
+
+      let Rai, Raf, formulaLabel;
+      if (forceFlush) {
+        const Ai = Li * (tw + 2.0 * slant) + (tw + bw) * H;
+        const Af = Ai * (1.0 - 0.5 * u);
+        Rai = (0.315 * rho) / Math.sqrt(Ai);
+        Raf = (0.315 * rho) / Math.sqrt(Af);
+        formulaLabel = 'McCoy Flush';
+      } else {
+        const kProx = (mountMethod === 'pan_recess') ? 1.30 : 1.00;
+        const perim = tw + bw + 2.0 * slant;
+        const ri = perim / (2.0 * Math.PI);
+        const Lf = 0.90 * Li;
+        const rf = ri * Math.sqrt(((1.0 - u) * 0.91 + 0.09) / 0.90);
+        const termI = Math.max(0.35, Math.log((4.0 * Li) / ri) - 1.0);
+        const termF = Math.max(0.35, Math.log((4.0 * Lf) / rf) - 1.0);
+        Rai = kProx * (rho / (2.0 * Math.PI * Li)) * termI;
+        Raf = kProx * (rho / (2.0 * Math.PI * Lf)) * termF;
+        formulaLabel = (kProx > 1.01) ? 'Dwight (1.3x Pan)' : 'Modified Dwight';
+      }
+
+      const Iai = dv / Rai;
+      const Iaf = dv / Raf;
+      return {
+        u: u,
+        Rai: Rai,
+        Raf: Raf,
+        Iai: Iai,
+        Iaf: Iaf,
+        formulaLabel: formulaLabel
+      };
+    }
+
+    function readModelInputs() {
+      const structType = $('struct-type').value;
+      const wallLength = Math.max(1, parseFloat($('wall-length').value) || 300);
+      const kDev = Math.max(1.0, parseFloat($('k-dev').value) || 1.46);
+      const bayPitch = Math.max(0.4, parseFloat($('bay-pitch').value) || 1.40);
+      const panWidth = Math.max(100, parseFloat($('pan-width').value) || 380);
+      const landsidePct = (structType === 'tubular_jetty') ? 0 : Math.max(0, parseFloat($('landside-pct').value) || 0);
+      const pileCount = Math.max(1, Math.round(parseFloat($('pile-count').value) || 84));
+      const pileOd = Math.max(100, parseFloat($('pile-od').value) || 1219.2);
+
+      const zCope = parseFloat($('z-cope').value);
+      const zHat = parseFloat($('z-hat').value);
+      const zMwl = parseFloat($('z-mwl').value);
+      const zMud = parseFloat($('z-mud').value);
+      const zToe = parseFloat($('z-toe').value);
+      const tidalDuty = Math.min(1.0, Math.max(0.1, parseFloat($('tidal-duty').value) || 0.50));
+
+      const tf = Math.max(1, parseFloat($('design-life').value) || 30);
+      const rho = Math.max(0.10, parseFloat($('rho-water').value) || 0.28);
+      const dv = Math.max(0.05, parseFloat($('driving-v').value) || 0.25);
+
+      const ici = (Math.max(1, parseFloat($('i-ci').value) || 180)) / 1000.0;
+      const icm = (Math.max(1, parseFloat($('i-cm').value) || 90)) / 1000.0;
+      const icf = (Math.max(1, parseFloat($('i-cf').value) || 120)) / 1000.0;
+      const imud = (Math.max(1, parseFloat($('i-mud').value) || 20)) / 1000.0;
+      const siltMode = $('silt-mode').value;
+
+      const coatPreset = $('coating-preset').value;
+      let a1, b1, a2, b2, a3, b3;
+      if (coatPreset !== 'custom_coat' && COATING_PRESETS[coatPreset]) {
+        const cp = COATING_PRESETS[coatPreset];
+        a1 = cp.a1; b1 = cp.b1;
+        a2 = cp.a2; b2 = cp.b2;
+        a3 = cp.a3; b3 = cp.b3;
+      } else {
+        a1 = Math.min(1, Math.max(0, parseFloat($('a-tidal').value) || 0));
+        b1 = Math.max(0, parseFloat($('b-tidal').value) || 0);
+        a2 = Math.min(1, Math.max(0, parseFloat($('a-sub').value) || 0));
+        b2 = Math.max(0, parseFloat($('b-sub').value) || 0);
+        a3 = Math.min(1, Math.max(0, parseFloat($('a-mud').value) || 0));
+        b3 = Math.max(0, parseFloat($('b-mud').value) || 0);
+      }
+
+      const mountMethod = $('mount-method').value;
+      const selectedSkuCode = $('sku-select').value || 'CP-AE-112';
+
+      return {
+        structType: structType,
+        wallLength: wallLength,
+        kDev: kDev,
+        bayPitch: bayPitch,
+        panWidth: panWidth,
+        landsidePct: landsidePct,
+        pileCount: pileCount,
+        pileOd: pileOd,
+        zCope: isNaN(zCope) ? 5.5 : zCope,
+        zHat: isNaN(zHat) ? 3.6 : zHat,
+        zMwl: isNaN(zMwl) ? 1.8 : zMwl,
+        zMud: isNaN(zMud) ? -15.0 : zMud,
+        zToe: isNaN(zToe) ? -23.0 : zToe,
+        tidalDuty: tidalDuty,
+        tf: tf,
+        rho: rho,
+        dv: dv,
+        ici: ici,
+        icm: icm,
+        icf: icf,
+        imud: imud,
+        siltMode: siltMode,
+        a1: a1, b1: b1, a2: a2, b2: b2, a3: a3, b3: b3,
+        mountMethod: mountMethod,
+        selectedSkuCode: selectedSkuCode
+      };
+    }
+
+    function solveStructureDemand(inp) {
+      const elevErrors = [];
+      if (inp.zCope < inp.zHat) elevErrors.push('Coping elevation must be >= HAT.');
+      if (inp.zHat < inp.zMwl) elevErrors.push('HAT must be >= MWL.');
+      if (inp.zMwl < 0) elevErrors.push('MWL must be >= LAT (0.0 m).');
+      if (inp.zMud >= 0) elevErrors.push('Seabed Mudline must be below LAT (< 0.0 m).');
+      if (inp.zToe >= inp.zMud) elevErrors.push('Driven Pile Toe must be deeper than Seabed Mudline.');
+
+      let pEff, totalUnits, unitLabel;
+      if (inp.structType === 'tubular_jetty') {
+        pEff = inp.pileCount * Math.PI * (inp.pileOd / 1000.0);
+        totalUnits = inp.pileCount;
+        unitLabel = 'piles';
+      } else {
+        pEff = inp.wallLength * inp.kDev;
+        totalUnits = Math.max(1, Math.round(inp.wallLength / inp.bayPitch));
+        unitLabel = (inp.structType === 'combi_wall') ? 'combi bays' : 'sheet-pile pans';
+      }
+
+      const dz0 = Math.max(0, inp.zCope - inp.zHat);
+      const dz1 = Math.max(0, inp.zHat - inp.zMwl);
+      const dz2 = Math.max(0, inp.zMwl - inp.zMud);
+      const dz3 = Math.max(0, inp.zMud - inp.zToe);
+
+      const A0 = pEff * dz0;
+      const A1 = pEff * dz1;
+      const A2 = pEff * dz2;
+      const A3 = pEff * dz3;
+      const activeArea = A1 + A2 + A3;
+
+      const fci1 = Math.min(1.0, inp.a1);
+      const fcm1 = Math.min(1.0, inp.a1 + 0.5 * inp.b1 * inp.tf);
+      const fcf1 = Math.min(1.0, inp.a1 + inp.b1 * inp.tf);
+
+      const fci2 = Math.min(1.0, inp.a2);
+      const fcm2 = Math.min(1.0, inp.a2 + 0.5 * inp.b2 * inp.tf);
+      const fcf2 = Math.min(1.0, inp.a2 + inp.b2 * inp.tf);
+
+      const fci3 = Math.min(1.0, inp.a3);
+      const fcm3 = Math.min(1.0, inp.a3 + 0.5 * inp.b3 * inp.tf);
+      const fcf3 = Math.min(1.0, inp.a3 + inp.b3 * inp.tf);
+
+      const Ici1 = A1 * inp.ici * fci1 * inp.tidalDuty;
+      const Icm1 = A1 * inp.icm * fcm1 * inp.tidalDuty;
+      const Icf1 = A1 * inp.icf * fcf1 * inp.tidalDuty;
+
+      const Ici2 = A2 * inp.ici * fci2;
+      const Icm2 = A2 * inp.icm * fcm2;
+      const Icf2 = A2 * inp.icf * fcf2;
+
+      const Ici3 = A3 * inp.imud * fci3;
+      const Icm3 = A3 * inp.imud * fcm3;
+      const Icf3 = A3 * inp.imud * fcf3;
+
+      const kLand = 1.0 + (inp.landsidePct / 100.0);
+      const landFactorOnly = inp.landsidePct / 100.0;
+
+      const IciLand = (Ici1 + Ici2 + Ici3) * landFactorOnly;
+      const IcmLand = (Icm1 + Icm2 + Icm3) * landFactorOnly;
+      const IcfLand = (Icf1 + Icf2 + Icf3) * landFactorOnly;
+
+      const IciTot = (Ici1 + Ici2 + Ici3) * kLand;
+      const IcmTot = (Icm1 + Icm2 + Icm3) * kLand;
+      const IcfTot = (Icf1 + Icf2 + Icf3) * kLand;
+
+      const hours = inp.tf * 8760.0;
+      const Q1 = (Icm1 * hours) / 1000.0;
+      const Q2 = (Icm2 * hours) / 1000.0;
+      const Q3 = (Icm3 * hours) / 1000.0;
+      const QLand = (IcmLand * hours) / 1000.0;
+
+      const QWaterTot = ((Icm1 + Icm2) * kLand * hours) / 1000.0;
+      const QMudTot = (Icm3 * kLand * hours) / 1000.0;
+      const QTot = QWaterTot + QMudTot;
+
+      let epsWater = 2000.0;
+      let epsMud = 1500.0;
+      if (inp.siltMode === 'seawater_all') {
+        epsWater = 2000.0;
+        epsMud = 2000.0;
+      } else if (inp.siltMode === 'mud_all') {
+        epsWater = 1500.0;
+        epsMud = 1500.0;
+      }
+
+      const QEq2000 = QWaterTot * (2000.0 / epsWater) + QMudTot * (2000.0 / epsMud);
+
+      const refCellCount = (inp.structType === 'tubular_jetty')
+        ? Math.max(2, Math.ceil(inp.pileCount / 28))
+        : Math.max(2, Math.ceil(inp.wallLength / 90.0) * 2);
+
+      return {
+        elevErrors: elevErrors,
+        pEff: pEff,
+        totalUnits: totalUnits,
+        unitLabel: unitLabel,
+        dz0: dz0, dz1: dz1, dz2: dz2, dz3: dz3,
+        A0: A0, A1: A1, A2: A2, A3: A3, activeArea: activeArea,
+        fcm1: fcm1, fcf1: fcf1,
+        fcm2: fcm2, fcf2: fcf2,
+        fcm3: fcm3, fcf3: fcf3,
+        Ici1: Ici1, Icm1: Icm1, Icf1: Icf1, Q1: Q1,
+        Ici2: Ici2, Icm2: Icm2, Icf2: Icf2, Q2: Q2,
+        Ici3: Ici3, Icm3: Icm3, Icf3: Icf3, Q3: Q3,
+        IciLand: IciLand, IcmLand: IcmLand, IcfLand: IcfLand, QLand: QLand,
+        IciTot: IciTot, IcmTot: IcmTot, IcfTot: IcfTot,
+        QWaterTot: QWaterTot, QMudTot: QMudTot, QTot: QTot,
+        epsWater: epsWater, epsMud: epsMud, QEq2000: QEq2000,
+        refCellCount: refCellCount
+      };
+    }
+
+    function sizeSkuForDemand(skuObj, inp, dem) {
+      const perf = calcAnodePerformance(skuObj, inp.rho, inp.dv, inp.mountMethod);
+      const effUnitCap2000 = perf.u * skuObj.nominal_unit_capacity_kah;
+      const nMass = safeCeil(dem.QEq2000 / effUnitCap2000);
+      const nCurF = safeCeil(dem.IcfTot / perf.Iaf);
+      const nCurI = safeCeil(dem.IciTot / perf.Iai);
+      const nFinal = Math.max(nMass, nCurF);
+      const governs = (nCurF > nMass) ? 'EoL Polarized Current' : 'Charge Capacity (kAh)';
+
+      const totalGrossKg = nFinal * skuObj.gross_mass_kg;
+      const crateCount = Math.max(1, Math.ceil(totalGrossKg / 1500.0));
+      const installedEoLCurrent = nFinal * perf.Iaf;
+      const installedEffCap = nFinal * effUnitCap2000 * (dem.QTot / Math.max(0.01, dem.QEq2000));
+
+      // Pan fitment & bay spacing recommendation
+      let panFits = true;
+      let fitText = '';
+      let spacingShort = '';
+      let tiersUsed = 1;
+
+      if (inp.structType === 'tubular_jetty') {
+        const perPile = nFinal / inp.pileCount;
+        tiersUsed = Math.max(1, Math.min(4, Math.ceil(perPile)));
+        if (perPile >= 1.0) {
+          spacingShort = perPile.toFixed(1) + ' pcs / tubular pile';
+        } else {
+          const everyNPiles = Math.max(1, Math.floor(inp.pileCount / nFinal));
+          spacingShort = '1 pc every ' + everyNPiles + (everyNPiles === 1 ? ' pile' : ' piles');
+        }
+        fitText = 'Leeward / inter-pile angled stand-off shear trap';
+      } else {
+        const reqClearWidth = skuObj.bottom_width_mm + 60;
+        panFits = (reqClearWidth <= inp.panWidth);
+        fitText = panFits
+          ? ('Fits ' + inp.panWidth + ' mm pan (' + skuObj.bottom_width_mm + ' mm body + clearance)')
+          : ('Wide body (' + skuObj.bottom_width_mm + ' mm) > ' + inp.panWidth + ' mm pan — mount on combi pocket / fender guard');
+
+        const subDepth = Math.max(1.5, (-inp.zMud) - 1.0);
+        const maxVertTiers = Math.max(1, Math.min(4, Math.floor(subDepth / ((skuObj.length_mm / 1000.0) + 0.9))));
+        const pans = dem.totalUnits;
+
+        if (nFinal <= pans) {
+          tiersUsed = 1;
+          const step = Math.max(1, Math.floor(pans / nFinal));
+          const ccM = (step * inp.bayPitch).toFixed(2);
+          if (step >= 3) {
+            spacingShort = '1 tier x every ' + step + 'th pan (' + ccM + ' m c/c)';
+          } else if (step === 2) {
+            spacingShort = '1 tier x every 2nd pan (' + ccM + ' m c/c)';
+          } else {
+            spacingShort = '1 tier (' + nFinal + ' of ' + pans + ' pans, ' + inp.bayPitch.toFixed(2) + ' m c/c)';
+          }
+        } else {
+          const neededTiersSingleCol = Math.ceil(nFinal / pans);
+          if (neededTiersSingleCol <= maxVertTiers) {
+            tiersUsed = Math.max(2, neededTiersSingleCol);
+            const activeBays = Math.min(pans, Math.ceil(nFinal / tiersUsed));
+            const step = Math.max(1, Math.floor(pans / activeBays));
+            const ccM = (step * inp.bayPitch).toFixed(2);
+            if (step >= 2) {
+              spacingShort = tiersUsed + ' tiers x every ' + (step === 2 ? '2nd' : (step === 3 ? '3rd' : step + 'th')) + ' pan (' + ccM + ' m)';
+            } else {
+              spacingShort = tiersUsed + ' vertical tiers (' + activeBays + ' of ' + pans + ' bays)';
+            }
+          } else {
+            tiersUsed = maxVertTiers;
+            const perPan = (nFinal / pans).toFixed(1);
+            spacingShort = perPan + ' pcs/pan (' + maxVertTiers + ' tiers paired; or select larger SKU)';
+          }
+        }
+      }
+
+      return {
+        sku: skuObj,
+        perf: perf,
+        nMass: nMass,
+        nCurI: nCurI,
+        nCurF: nCurF,
+        nFinal: nFinal,
+        governs: governs,
+        totalGrossKg: totalGrossKg,
+        crateCount: crateCount,
+        installedEoLCurrent: installedEoLCurrent,
+        installedEffCap: installedEffCap,
+        panFits: panFits,
+        fitText: fitText,
+        spacingShort: spacingShort,
+        tiersUsed: tiersUsed
+      };
+    }
+
+    function renderCrossSectionSvg(inp, dem, res) {
+      // Elevation mapping to Y pixels (viewBox 0 0 880 510)
+      const yTop = 52;
+      const yBot = 468;
+      const zMax = Math.max(inp.zCope + 1.0, 4.0);
+      const zMin = Math.min(inp.zToe - 1.5, -10.0);
+      const span = Math.max(5.0, zMax - zMin);
+
+      function yOf(z) {
+        return Math.round((yTop + ((zMax - z) / span) * (yBot - yTop)) * 10) / 10;
+      }
+
+      const yCope = yOf(inp.zCope);
+      const yHat = yOf(inp.zHat);
+      const yMwl = yOf(inp.zMwl);
+      const yLat = yOf(0.0);
+      const yMud = yOf(inp.zMud);
+      const yToe = yOf(inp.zToe);
+
+      const isJetty = (inp.structType === 'tubular_jetty');
+      const isCombi = (inp.structType === 'combi_wall');
+
+      // Anode tier elevations distributed cleanly from sub-LAT ALWC zone down toward Mudline + 1.5 m
+      const tiers = Math.max(1, Math.min(4, res.tiersUsed));
+      const waterCol = Math.max(2.0, -inp.zMud);
+      const zTierTop = -Math.min(1.6, Math.max(0.9, waterCol * 0.13));
+      const zTierBot = Math.min(zTierTop - 1.2, inp.zMud + Math.max(1.4, waterCol * 0.12));
+      const tierZs = [];
+      if (tiers === 1) {
+        tierZs.push(-Math.min(waterCol * 0.42, Math.max(1.4, waterCol - 1.2)));
+      } else {
+        for (let k = 0; k < tiers; k++) {
+          const frac = k / (tiers - 1);
+          tierZs.push(zTierTop + frac * (zTierBot - zTierTop));
+        }
+      }
+
+      const anodeHpx = Math.max(18, Math.min(42, ((res.sku.length_mm / 1000.0) / span) * (yBot - yTop) * 1.4));
+      let anodeSvgNodes = '';
+      const wallX = isJetty ? 330 : 300;
+
+      tierZs.forEach(function (zt, idx) {
+        const yc = yOf(zt);
+        const ya = yc - anodeHpx / 2;
+        if (isJetty) {
+          // Angled stand-off trap on tubular pile
+          anodeSvgNodes +=
+            '<path d="M ' + (wallX + 24) + ' ' + (ya + 3) + ' L ' + (wallX + 38) + ' ' + (ya + 6) +
+            ' M ' + (wallX + 24) + ' ' + (ya + anodeHpx - 3) + ' L ' + (wallX + 38) + ' ' + (ya + anodeHpx - 6) + '" stroke="#334155" stroke-width="2.5"/>' +
+            '<rect x="' + (wallX + 38) + '" y="' + ya.toFixed(1) + '" width="12" height="' + anodeHpx.toFixed(1) + '" rx="2" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/>' +
+            '<text x="' + (wallX + 57) + '" y="' + (yc + 4).toFixed(1) + '" font-family="monospace" font-size="11" fill="#0c4a6e" font-weight="700">Tier ' + (idx + 1) + ': ' + res.sku.sku + ' (' + zt.toFixed(1) + 'm LAT)</text>';
+        } else {
+          // Recessed inside sheet-pile pan behind berthing line (wallX - 18 is berth outer flange, wallX - 2 is pan web)
+          anodeSvgNodes +=
+            '<line x1="' + (wallX - 3) + '" y1="' + (ya + 4).toFixed(1) + '" x2="' + (wallX - 11) + '" y2="' + (ya + 4).toFixed(1) + '" stroke="#1e293b" stroke-width="2"/>' +
+            '<line x1="' + (wallX - 3) + '" y1="' + (ya + anodeHpx - 4).toFixed(1) + '" x2="' + (wallX - 11) + '" y2="' + (ya + anodeHpx - 4).toFixed(1) + '" stroke="#1e293b" stroke-width="2"/>' +
+            '<rect x="' + (wallX - 20) + '" y="' + ya.toFixed(1) + '" width="10" height="' + anodeHpx.toFixed(1) + '" rx="2" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5"/>' +
+            '<text x="' + (wallX - 32) + '" y="' + (yc + 4).toFixed(1) + '" text-anchor="end" font-family="monospace" font-size="11" fill="#0c4a6e" font-weight="700">Tier ' + (idx + 1) + ': ' + res.sku.sku + ' (' + zt.toFixed(1) + 'm)</text>';
+        }
+      });
+
+      // Reference cell position (sub-LAT ALWC monitoring zone)
+      const zRef = Math.max(inp.zMud + 1.5, -2.0);
+      const yRef = yOf(zRef);
+      const refX = isJetty ? (wallX - 34) : (wallX + 16);
+
+      // Structure drawing
+      let structSvg = '';
+      if (isJetty) {
+        structSvg =
+          // Seawater & Mud backgrounds across full width
+          '<rect x="55" y="' + yHat + '" width="505" height="' + Math.max(2, yMwl - yHat) + '" fill="#e0f2fe" opacity="0.65"/>' +
+          '<rect x="55" y="' + yMwl + '" width="505" height="' + Math.max(2, yMud - yMwl) + '" fill="#bae6fd" opacity="0.72"/>' +
+          '<rect x="55" y="' + yMud + '" width="505" height="' + Math.max(2, yBot - yMud) + '" fill="#d6d3d1" opacity="0.88"/>' +
+          // Concrete jetty deck
+          '<rect x="210" y="' + (yCope - 18) + '" width="260" height="22" rx="3" fill="#64748b" stroke="#334155" stroke-width="1.5"/>' +
+          '<text x="340" y="' + (yCope - 3) + '" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#ffffff">Reinforced Concrete Jetty Deck</text>' +
+          // Two tubular steel piles
+          '<rect x="' + (wallX - 24) + '" y="' + (yCope + 4) + '" width="48" height="' + Math.max(10, yToe - yCope - 4) + '" fill="#475569" stroke="#0f172a" stroke-width="2"/>' +
+          '<rect x="425" y="' + (yCope + 4) + '" width="34" height="' + Math.max(10, yToe - yCope - 4) + '" fill="#64748b" stroke="#1e293b" stroke-width="1.5" opacity="0.75"/>';
+      } else {
+        structSvg =
+          // Waterside (left: x 55 to wallX)
+          '<rect x="55" y="' + yHat + '" width="' + (wallX - 55) + '" height="' + Math.max(2, yMwl - yHat) + '" fill="#e0f2fe" opacity="0.65"/>' +
+          '<rect x="55" y="' + yMwl + '" width="' + (wallX - 55) + '" height="' + Math.max(2, yMud - yMwl) + '" fill="#bae6fd" opacity="0.75"/>' +
+          '<rect x="55" y="' + yMud + '" width="505" height="' + Math.max(2, yBot - yMud) + '" fill="#d6d3d1" opacity="0.9"/>' +
+          // Landside backfill behind quay wall (right: wallX to 560, Cope to Mudline)
+          '<rect x="' + wallX + '" y="' + yCope + '" width="' + (560 - wallX) + '" height="' + Math.max(2, yMud - yCope) + '" fill="#e7e5e4"/>' +
+          '<text x="436" y="' + (((yCope + yMud) / 2) - 6).toFixed(1) + '" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#57534e">Landside Saturated Granular Fill</text>' +
+          '<text x="436" y="' + (((yCope + yMud) / 2) + 10).toFixed(1) + '" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#78716c">(+' + inp.landsidePct + '% Interlock &amp; Toe CP Leakage)</text>' +
+          // Tie-rod & anchor plate
+          '<line x1="' + wallX + '" y1="' + (yHat + 12) + '" x2="515" y2="' + (yHat + 12) + '" stroke="#475569" stroke-width="2" stroke-dasharray="6,3"/>' +
+          '<rect x="515" y="' + (yHat - 2) + '" width="10" height="28" fill="#334155"/>' +
+          // Concrete cope cap
+          '<rect x="' + (wallX - 30) + '" y="' + (yCope - 16) + '" width="56" height="24" rx="2" fill="#64748b" stroke="#1e293b" stroke-width="1.5"/>' +
+          // Outer berthing flange plane (dashed fender clearance line at wallX - 24)
+          '<line x1="' + (wallX - 24) + '" y1="' + (yCope + 8) + '" x2="' + (wallX - 24) + '" y2="' + yToe + '" stroke="#0f172a" stroke-width="2.5"/>' +
+          // Recessed pan web at wallX
+          '<line x1="' + wallX + '" y1="' + (yCope + 8) + '" x2="' + wallX + '" y2="' + yToe + '" stroke="#334155" stroke-width="4"/>' +
+          '<rect x="' + (wallX - 24) + '" y="' + (yCope + 8) + '" width="24" height="' + Math.max(10, yToe - yCope - 8) + '" fill="#94a3b8" opacity="0.28"/>' +
+          // Rubber fender on cope
+          '<rect x="' + (wallX - 38) + '" y="' + ((yCope + yHat) / 2 - 12).toFixed(1) + '" width="12" height="26" rx="3" fill="#0f172a"/>' +
+          '<text x="' + (wallX - 44) + '" y="' + ((yCope + yHat) / 2 + 4).toFixed(1) + '" text-anchor="end" font-family="sans-serif" font-size="10" fill="#334155" font-weight="700">Fender Face</text>';
+      }
+
+      // Coping monitoring test post + Ag/AgCl cell conduit
+      const postX = isJetty ? (wallX - 18) : (wallX + 16);
+      const postY = yCope - 36;
+      const monitoringSvg =
+        '<rect x="' + (postX - 9) + '" y="' + postY + '" width="18" height="20" rx="2" fill="#f59e0b" stroke="#78350f" stroke-width="1.5"/>' +
+        '<line x1="' + postX + '" y1="' + (postY + 20) + '" x2="' + refX + '" y2="' + yRef + '" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4,2"/>' +
+        '<circle cx="' + refX + '" cy="' + yRef + '" r="5.5" fill="#f59e0b" stroke="#78350f" stroke-width="1.5"/>' +
+        '<text x="' + (postX + 14) + '" y="' + (postY + 12) + '" font-family="monospace" font-size="10.5" font-weight="700" fill="#92400e">CP Test Post + Ag/AgCl Conduit</text>';
+
+      // Right-hand Plan-View Inset (x: 585..862, y: 42..478)
+      let planInset =
+        '<rect x="582" y="38" width="282" height="442" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>' +
+        '<text x="723" y="62" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Plan Detail &amp; Governing Summary</text>';
+
+      if (isJetty) {
+        planInset +=
+          '<circle cx="675" cy="145" r="36" fill="#cbd5e1" stroke="#0f172a" stroke-width="3"/>' +
+          '<circle cx="785" cy="145" r="36" fill="#cbd5e1" stroke="#0f172a" stroke-width="3"/>' +
+          '<text x="675" y="149" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#0f172a">&Oslash;' + Math.round(inp.pileOd) + '</text>' +
+          '<rect x="716" y="138" width="16" height="14" rx="2" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/>' +
+          '<line x1="711" y1="145" x2="716" y2="145" stroke="#0f172a" stroke-width="2"/>' +
+          '<line x1="600" y1="95" x2="846" y2="95" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,3"/>' +
+          '<text x="723" y="88" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#b91c1c">Vessel Berthing Face (Anode Sheltered)</text>';
+      } else if (isCombi) {
+        planInset +=
+          '<line x1="598" y1="95" x2="848" y2="95" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,3"/>' +
+          '<text x="723" y="87" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#b91c1c">Outer King-Pile Berthing Plane</text>' +
+          '<circle cx="642" cy="136" r="34" fill="#cbd5e1" stroke="#0f172a" stroke-width="3"/>' +
+          '<circle cx="804" cy="136" r="34" fill="#cbd5e1" stroke="#0f172a" stroke-width="3"/>' +
+          '<path d="M 676 142 L 696 164 L 750 164 L 770 142" fill="none" stroke="#1e293b" stroke-width="4"/>' +
+          '<rect x="708" y="143" width="30" height="14" rx="2" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5"/>' +
+          '<text x="723" y="184" text-anchor="middle" font-family="monospace" font-size="10" fill="#0369a1" font-weight="700">Pocket Recessed HYAL Anode</text>';
+      } else {
+        planInset +=
+          '<line x1="598" y1="96" x2="848" y2="96" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,3"/>' +
+          '<text x="723" y="88" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#b91c1c">Vessel Hull / Fender Plane (Zero Protrusion)</text>' +
+          '<path d="M 598 104 L 626 104 L 644 156 L 694 156 L 712 104 L 744 104 L 762 156 L 812 156 L 830 104 L 848 104" fill="none" stroke="#0f172a" stroke-width="3.8" stroke-linejoin="round"/>' +
+          '<rect x="655" y="134" width="28" height="14" rx="2" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5"/>' +
+          '<rect x="773" y="134" width="28" height="14" rx="2" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>' +
+          '<text x="669" y="175" text-anchor="middle" font-family="monospace" font-size="10" fill="#0369a1" font-weight="700">Active Pan</text>' +
+          '<text x="787" y="175" text-anchor="middle" font-family="monospace" font-size="10" fill="#64748b">Tie-Rod Pan</text>';
+      }
+
+      const fitColor = res.panFits ? '#15803d' : '#b45309';
+      planInset +=
+        '<rect x="596" y="200" width="254" height="264" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>' +
+        '<text x="608" y="222" font-family="monospace" font-size="11" font-weight="700" fill="#0f172a">SKU: ' + res.sku.sku + ' (' + res.sku.gross_mass_kg.toFixed(1) + ' kg Gross)</text>' +
+        '<text x="608" y="242" font-family="monospace" font-size="10.5" fill="#334155">Nom. Cap: ' + res.sku.nominal_unit_capacity_kah.toFixed(1) + ' kAh (u=' + res.perf.u.toFixed(2) + ')</text>' +
+        '<text x="608" y="262" font-family="monospace" font-size="10.5" fill="#334155">Water &rho;: ' + inp.rho.toFixed(2) + ' &Omega;&middot;m | Life: ' + inp.tf + ' yr</text>' +
+        '<text x="608" y="282" font-family="monospace" font-size="10.5" fill="#334155">EoL R_a,f: ' + res.perf.Raf.toFixed(4) + ' &Omega; (' + res.perf.formulaLabel + ')</text>' +
+        '<text x="608" y="302" font-family="monospace" font-size="10.5" fill="#334155">EoL I_a,f: ' + res.perf.Iaf.toFixed(3) + ' A/pc @ &Delta;E=' + inp.dv.toFixed(2) + 'V</text>' +
+        '<line x1="608" y1="314" x2="838" y2="314" stroke="#cbd5e1"/>' +
+        '<text x="608" y="334" font-family="monospace" font-size="11" font-weight="700" fill="#0369a1">N_mass: ' + res.nMass + ' pcs | N_cur,f: ' + res.nCurF + ' pcs</text>' +
+        '<text x="608" y="355" font-family="monospace" font-size="12" font-weight="800" fill="#0f172a">GOVERNING: ' + res.nFinal + ' pcs (' + (res.nCurF > res.nMass ? 'Current' : 'Mass') + ')</text>' +
+        '<text x="608" y="376" font-family="monospace" font-size="10.5" font-weight="700" fill="#0f172a">Total Gross: ' + fmt(res.totalGrossKg, 1) + ' kg (' + res.crateCount + ' crates)</text>' +
+        '<text x="608" y="397" font-family="monospace" font-size="10" font-weight="700" fill="' + fitColor + '">' + (res.panFits ? 'Recess Check: FLUSH SAFE' : 'Recess Check: WIDE / GUARD REQ') + '</text>' +
+        '<text x="608" y="418" font-family="monospace" font-size="10" fill="#475569">Layout: ' + res.spacingShort + '</text>' +
+        '<text x="608" y="439" font-family="monospace" font-size="10" fill="#92400e">Ag/AgCl Cells: ' + dem.refCellCount + ' pcs CP-REF-AGAGCL-SW</text>';
+
+      // Datum lines & labels
+      function datumLine(y, label, color, dash) {
+        return '<line x1="55" y1="' + y + '" x2="560" y2="' + y + '" stroke="' + color + '" stroke-width="1.3" ' + (dash ? 'stroke-dasharray="' + dash + '"' : '') + '/>' +
+               '<text x="60" y="' + (y - 4) + '" font-family="monospace" font-size="10.5" font-weight="700" fill="' + color + '">' + label + '</text>';
+      }
+
+      const svgHtml =
+        '<svg viewBox="0 0 880 500" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect width="880" height="500" fill="#f8fafc"/>' +
+        structSvg +
+        datumLine(yCope, 'Coping +' + inp.zCope.toFixed(1) + 'm', '#334155', '3,3') +
+        datumLine(yHat,  'HAT +' + inp.zHat.toFixed(1) + 'm (Intertidal)', '#0369a1', '5,3') +
+        datumLine(yMwl,  'MWL +' + inp.zMwl.toFixed(1) + 'm', '#0284c7', '4,2') +
+        datumLine(yLat,  'LAT 0.0m (ALWC Critical Sub-LAT Zone)', '#1d4ed8', '') +
+        datumLine(yMud,  'Dredged Seabed Mudline ' + inp.zMud.toFixed(1) + 'm', '#57534e', '') +
+        datumLine(yToe,  'Driven Pile Toe ' + inp.zToe.toFixed(1) + 'm (15-25 mA/m2 Mud)', '#44403c', '4,3') +
+        anodeSvgNodes +
+        monitoringSvg +
+        planInset +
+        '</svg>';
+
+      $('svg-container').innerHTML = svgHtml;
+    }
+
+    function updateCalculator() {
+      const inp = readModelInputs();
+      const dem = solveStructureDemand(inp);
+      const selectedObj = ANODE_SKUS.find(function (s) { return s.sku === inp.selectedSkuCode; }) || ANODE_SKUS[0];
+      const res = sizeSkuForDemand(selectedObj, inp, dem);
+
+      // Status / engineering alert banner
+      const banner = $('status-banner');
+      if (dem.elevErrors.length > 0) {
+        banner.className = 'alert-box alert-err';
+        banner.textContent = 'Elevation Datum Check: ' + dem.elevErrors.join(' ');
+      } else if (inp.rho > 2.50) {
+        banner.className = 'alert-box alert-warn';
+        banner.textContent = 'High-Resistivity Freshwater / Upper-River Alert (\u03c1 = ' + inp.rho.toFixed(2) + ' \u03a9\u00b7m > 2.50 \u03a9\u00b7m): Verify minimum chloride concentration per EN 12496 so Al-Zn-In does not passivate; end-of-life Dwight resistance strongly governs (' + res.nCurF + ' pcs current vs ' + res.nMass + ' pcs mass).';
+      } else if (res.nCurF > res.nMass) {
+        banner.className = 'alert-box alert-warn';
+        banner.textContent = 'End-of-Life Polarized Current Governs (' + res.nCurF + ' pcs required for ' + fmt(dem.IcfTot, 1) + ' A final demand at \u03c1 = ' + inp.rho.toFixed(2) + ' \u03a9\u00b7m vs ' + res.nMass + ' pcs by charge mass). Click "Auto-Select Minimum Shipment Gross Weight SKU" to test more slender distributed anodes.';
+      } else {
+        banner.className = 'alert-box alert-ok';
+        banner.textContent = 'Faraday Charge Capacity Governs (' + res.nMass + ' pcs of ' + res.sku.sku + ' for ' + fmt(dem.QTot, 1) + ' kAh over ' + inp.tf + ' years; delivers ' + fmt(res.installedEoLCurrent, 1) + ' A end-of-life capacity vs ' + fmt(dem.IcfTot, 1) + ' A final demand). ' + res.fitText + '.';
+      }
+
+      // KPI Cards
+      $('kpi-qty').textContent = fmt(res.nFinal, 0) + ' pcs (' + res.sku.sku + ')';
+      $('kpi-qty-sub').innerHTML =
+        'N_mass: ' + fmt(res.nMass, 0) + ' | N_cur,f: ' + fmt(res.nCurF, 0) + ' &middot; <span class="badge ' +
+        (res.nCurF > res.nMass ? 'badge-current' : 'badge-mass') + '">' + res.governs + '</span>';
+
+      $('kpi-gross').textContent = fmt(res.totalGrossKg, 1) + ' kg';
+      $('kpi-crates').textContent = fmt(res.totalGrossKg / 1000.0, 2) + ' t gross \u00b7 ' + res.crateCount + ' plywood crates (\u22641,500 kg)';
+
+      $('kpi-area').textContent = fmt(dem.activeArea, 1) + ' m\u00b2';
+      $('kpi-perim').textContent = (inp.structType === 'tubular_jetty')
+        ? (inp.pileCount + ' piles \u00d7 \u03c0 \u00d7 ' + (inp.pileOd / 1000.0).toFixed(3) + ' m = ' + fmt(dem.pEff, 2) + ' m\u00b2/m')
+        : ('L ' + fmt(inp.wallLength, 0) + ' m \u00d7 k_dev ' + inp.kDev.toFixed(2) + ' = ' + fmt(dem.pEff, 2) + ' m\u00b2/m (' + dem.totalUnits + ' ' + dem.unitLabel + ')');
+
+      $('kpi-current').textContent = fmt(dem.IcmTot, 1) + ' / ' + fmt(dem.IcfTot, 1) + ' A';
+      $('kpi-cur-cap').textContent = 'Installed EoL Output: ' + fmt(res.installedEoLCurrent, 1) + ' A (' + fmt(res.perf.Iaf, 3) + ' A/pc)';
+
+      $('kpi-charge').textContent = fmt(dem.QTot, 1) + ' kAh';
+      $('kpi-charge-cap').textContent = 'Water ' + fmt(dem.epsWater, 0) + ' / Mud ' + fmt(dem.epsMud, 0) + ' Ah/kg basis';
+
+      $('kpi-spacing').textContent = res.spacingShort;
+      $('kpi-fitment').innerHTML =
+        '<span class="badge ' + (res.panFits ? 'badge-fit-ok' : 'badge-fit-warn') + '">' +
+        (res.panFits ? 'Pan Clearance OK' : 'Check Recess Width') + '</span> + ' + dem.refCellCount + ' Ag/AgCl cells';
+
+      // Render SVG
+      renderCrossSectionSvg(inp, dem, res);
+
+      // Render 4-Zone Breakdown Table
+      const zRows = [
+        {
+          name: 'Zone 0: Coping (+' + inp.zCope.toFixed(1) + 'm) to HAT (+' + inp.zHat.toFixed(1) + 'm) [Splash/Coating]',
+          dz: dem.dz0, area: dem.A0, fc: 'Coating / Cope Only', ici: 0, icm: 0, icf: 0, q: 0
+        },
+        {
+          name: 'Zone 1: Upper Intertidal HAT (+' + inp.zHat.toFixed(1) + 'm) to MWL (+' + inp.zMwl.toFixed(1) + 'm) [' + Math.round(inp.tidalDuty * 100) + '% duty]',
+          dz: dem.dz1, area: dem.A1, fc: dem.fcm1.toFixed(3) + ' / ' + dem.fcf1.toFixed(3),
+          ici: dem.Ici1, icm: dem.Icm1, icf: dem.Icf1, q: dem.Q1
+        },
+        {
+          name: 'Zone 2: Lower Tidal & Seawater MWL (+' + inp.zMwl.toFixed(1) + 'm) to Mudline (' + inp.zMud.toFixed(1) + 'm)',
+          dz: dem.dz2, area: dem.A2, fc: dem.fcm2.toFixed(3) + ' / ' + dem.fcf2.toFixed(3),
+          ici: dem.Ici2, icm: dem.Icm2, icf: dem.Icf2, q: dem.Q2
+        },
+        {
+          name: 'Zone 3: Driven Seabed Mud (' + inp.zMud.toFixed(1) + 'm) to Pile Toe (' + inp.zToe.toFixed(1) + 'm)',
+          dz: dem.dz3, area: dem.A3, fc: dem.fcm3.toFixed(3) + ' / ' + dem.fcf3.toFixed(3),
+          ici: dem.Ici3, icm: dem.Icm3, icf: dem.Icf3, q: dem.Q3
+        }
+      ];
+
+      if (inp.landsidePct > 0) {
+        zRows.push({
+          name: 'Landside Saturated Backfill Interlock/Toe Leakage (+' + inp.landsidePct.toFixed(0) + '%)',
+          dz: 0, area: 0, fc: '+' + inp.landsidePct.toFixed(0) + '% allowance',
+          ici: dem.IciLand, icm: dem.IcmLand, icf: dem.IcfLand, q: dem.QLand, isLand: true
+        });
+      }
+
+      let zHtml = '';
+      zRows.forEach(function (r) {
+        zHtml +=
+          '<tr>' +
+          '<th scope="row">' + r.name + '</th>' +
+          '<td class="num" data-label="\u0394z (m)">' + (r.isLand ? '&mdash;' : fmt(r.dz, 2)) + '</td>' +
+          '<td class="num" data-label="Steel Area (m\u00b2)">' + (r.isLand ? '&mdash;' : fmt(r.area, 1)) + '</td>' +
+          '<td class="num" data-label="f_cm / f_cf">' + r.fc + '</td>' +
+          '<td class="num" data-label="I_ci (A)">' + fmt(r.ici, 2) + '</td>' +
+          '<td class="num" data-label="I_cm (A)">' + fmt(r.icm, 2) + '</td>' +
+          '<td class="num" data-label="I_cf (A)">' + fmt(r.icf, 2) + '</td>' +
+          '<td class="num" data-label="Charge Q (kAh)">' + fmt(r.q, 1) + '</td>' +
+          '</tr>';
+      });
+      zHtml +=
+        '<tr class="row-total">' +
+        '<th scope="row">Total Port Structure Galvanic CP Demand (' + inp.tf + ' yr)</th>' +
+        '<td class="num" data-label="\u0394z Active (m)">' + fmt(dem.dz1 + dem.dz2 + dem.dz3, 2) + '</td>' +
+        '<td class="num" data-label="Active Area (m\u00b2)">' + fmt(dem.activeArea, 1) + '</td>' +
+        '<td class="num" data-label="Water / Mud Cap">' + fmt(dem.epsWater, 0) + '/' + fmt(dem.epsMud, 0) + ' Ah/kg</td>' +
+        '<td class="num" data-label="Total I_ci (A)">' + fmt(dem.IciTot, 2) + '</td>' +
+        '<td class="num" data-label="Total I_cm (A)">' + fmt(dem.IcmTot, 2) + '</td>' +
+        '<td class="num" data-label="Total I_cf (A)">' + fmt(dem.IcfTot, 2) + '</td>' +
+        '<td class="num" data-label="Total Q (kAh)">' + fmt(dem.QTot, 1) + '</td>' +
+        '</tr>';
+      $('zone-tbody').innerHTML = zHtml;
+
+      // Render All-32 Anode Comparison Matrix (sorted cleanly with selected first or practical port order)
+      const evaluated = ANODE_SKUS.map(function (s) {
+        return sizeSkuForDemand(s, inp, dem);
+      });
+
+      // Filter or sort: keep practical unit counts (<= 5000) prioritized by pan fit + total gross mass, while keeping selected SKU visible
+      evaluated.sort(function (a, b) {
+        if (a.sku.sku === res.sku.sku) return -1;
+        if (b.sku.sku === res.sku.sku) return 1;
+        const aPractical = (a.nFinal >= 4 && a.nFinal <= Math.max(1200, dem.totalUnits * 4) && a.panFits) ? 0 : 1;
+        const bPractical = (b.nFinal >= 4 && b.nFinal <= Math.max(1200, dem.totalUnits * 4) && b.panFits) ? 0 : 1;
+        if (aPractical !== bPractical) return aPractical - bPractical;
+        return a.totalGrossKg - b.totalGrossKg;
+      });
+
+      let sHtml = '';
+      evaluated.slice(0, 14).forEach(function (item) {
+        const isSel = (item.sku.sku === res.sku.sku);
+        const dimShort = item.sku.length_mm + ' \u00d7 (' + item.sku.top_width_mm + '+' + item.sku.bottom_width_mm + ') \u00d7 ' + item.sku.height_mm;
+        sHtml +=
+          '<tr class="' + (isSel ? 'row-selected' : '') + '">' +
+          '<th scope="row">' + item.sku.sku + '<br><span style="font-weight:400;font-size:0.72rem;color:#64748b;">' + item.sku.product_family.replace(' Anode', '') + '</span></th>' +
+          '<td class="num" data-label="Dimensions (mm)">' + dimShort + '</td>' +
+          '<td class="num" data-label="Unit Gross (kg)">' + fmt(item.sku.gross_mass_kg, 1) + '</td>' +
+          '<td class="num" data-label="Nom. Cap. (kAh)">' + fmt(item.sku.nominal_unit_capacity_kah, 1) + '</td>' +
+          '<td class="num" data-label="R_a,f / I_a,f">' + item.perf.Raf.toFixed(3) + ' \u03a9 / ' + item.perf.Iaf.toFixed(2) + ' A</td>' +
+          '<td class="num" data-label="N_mass / N_cur,f">' + fmt(item.nMass, 0) + ' / ' + fmt(item.nCurF, 0) + '</td>' +
+          '<td class="num" data-label="Governing Qty"><strong>' + fmt(item.nFinal, 0) + ' pcs</strong><br><span style="font-size:0.71rem;color:#475569;">' + (item.nCurF > item.nMass ? 'Current' : 'Capacity') + '</span></td>' +
+          '<td class="num" data-label="Total Gross & Crates"><strong>' + fmt(item.totalGrossKg, 1) + ' kg</strong><br><span style="font-size:0.71rem;color:#475569;">' + item.crateCount + ' crates</span></td>' +
+          '<td data-label="Select"><button type="button" class="row-select-btn" data-select-sku="' + item.sku.sku + '" aria-pressed="' + (isSel ? 'true' : 'false') + '">' + (isSel ? 'Selected' : 'Use SKU') + '</button></td>' +
+          '</tr>';
+      });
+      $('sku-tbody').innerHTML = sHtml;
+
+      // Update WhatsApp & Mailto High-Conversion Links
+      const structDesc = (inp.structType === 'tubular_jetty')
+        ? ('Tubular Steel Jetty (' + inp.pileCount + ' piles x OD ' + inp.pileOd + ' mm)')
+        : ((inp.structType === 'combi_wall' ? 'Combi-Wall Quay' : 'Steel Sheet-Pile Quay Wall') + ' (L=' + inp.wallLength + ' m, k_dev=' + inp.kDev.toFixed(2) + ')');
+
+      const mtoMsg =
+        'Hello CathPro Foundry Desk, please quote direct factory FOB/CIF pricing for our Port CP MTO:\n' +
+        '- Structure: ' + structDesc + '\n' +
+        '- Elevations (vs LAT): HAT +' + inp.zHat.toFixed(1) + 'm, MWL +' + inp.zMwl.toFixed(1) + 'm, Mudline ' + inp.zMud.toFixed(1) + 'm, Toe ' + inp.zToe.toFixed(1) + 'm\n' +
+        '- Water Resistivity: ' + inp.rho.toFixed(2) + ' ohm-m | Design Life: ' + inp.tf + ' years\n' +
+        '- Selected HYAL Anode SKU: ' + res.sku.sku + ' (' + res.sku.dimensions_spec + ', Unit Gross ' + res.sku.gross_mass_kg.toFixed(1) + ' kg, ' + res.sku.nominal_unit_capacity_kah.toFixed(1) + ' kAh)\n' +
+        '- Governing Quantity: ' + res.nFinal + ' pcs (' + res.governs + ') | Layout: ' + res.spacingShort + '\n' +
+        '- Total Anode Shipment Gross Weight: ' + fmt(res.totalGrossKg, 1) + ' kg (' + res.crateCount + ' fumigation-free plywood crates <=1,500 kg/crate)\n' +
+        '- Companion Seawater Reference Cells: ' + dem.refCellCount + ' pcs CP-REF-AGAGCL-SW (2.13 kg unit gross)';
+
+      $('cta-whatsapp').href = 'https://wa.me/8615978781890?text=' + encodeURIComponent(mtoMsg);
+      $('cta-mailto').href =
+        'mailto:sales@cathprocp.com?subject=' +
+        encodeURIComponent('Port CP MTO Inquiry: ' + res.nFinal + ' pcs ' + res.sku.sku + ' (' + fmt(res.totalGrossKg, 1) + ' kg Gross) - ' + structDesc) +
+        '&body=' + encodeURIComponent(mtoMsg);
+
+      $('cta-dynamic-summary').textContent =
+        'Active Port MTO: ' + res.nFinal + ' pcs CathPro ' + res.sku.sku + ' (' + fmt(res.totalGrossKg, 1) + ' kg total gross weight in ' +
+        res.crateCount + ' Fumigation-free plywood plywood crates) + ' + dem.refCellCount + ' pcs CP-REF-AGAGCL-SW permanent Ag/AgCl monitoring cells (' +
+        fmt(dem.refCellCount * (REF_CELL_SKU ? REF_CELL_SKU.gross_mass_kg : 2.13), 2) + ' kg gross) for ' + inp.tf + '-year protection (' + res.spacingShort + ').';
+
+      window.__latestPortCalc = { inp: inp, dem: dem, res: res, structDesc: structDesc };
+    }
+
+    function autoSelectMinimumGrossSku() {
+      const inp = readModelInputs();
+      const dem = solveStructureDemand(inp);
+      const maxReasonableQty = (inp.structType === 'tubular_jetty')
+        ? Math.max(400, inp.pileCount * 5)
+        : Math.max(600, dem.totalUnits * 4);
+
+      let best = null;
+      ANODE_SKUS.forEach(function (s) {
+        const cand = sizeSkuForDemand(s, inp, dem);
+        if (inp.structType !== 'tubular_jetty' && !cand.panFits) return;
+        if (cand.nFinal > maxReasonableQty) return;
+        if (!best || cand.totalGrossKg < best.totalGrossKg) {
+          best = cand;
+        }
+      });
+
+      if (!best) {
+        ANODE_SKUS.forEach(function (s) {
+          const cand = sizeSkuForDemand(s, inp, dem);
+          if (!best || cand.totalGrossKg < best.totalGrossKg) best = cand;
+        });
+      }
+
+      if (best) {
+        $('sku-select').value = best.sku.sku;
+        updateCalculator();
+      }
+    }
+
+    function exportCsvBom() {
+      const state = window.__latestPortCalc;
+      if (!state) return;
+      const inp = state.inp;
+      const dem = state.dem;
+      const res = state.res;
+      const refGross = dem.refCellCount * (REF_CELL_SKU ? REF_CELL_SKU.gross_mass_kg : 2.13);
+
+      const rows = [
+        ['CathPro Port Sheet-Pile Quay Wall & Tubular Jetty CP Sizing Calculation & MTO'],
+        ['Governing Standards', 'EN 12496 / BS 6349-1-4 / DNV-RP-B401 (2021) / ISO 15589-2'],
+        ['DNV Scope Notice', 'DNV TAS0000505 covers CathPro HYAL Al-Zn-In sacrificial-anode alloy material only; finished-anode geometry and port installation are assessed separately.'],
+        ['Direct Foundry Contact', 'WhatsApp +86 159 7878 1890 | sales@cathprocp.com | https://www.cathprocp.com'],
+        [],
+        ['PARAMETER', 'VALUE', 'UNIT / BASIS'],
+        ['Structure Type', state.structDesc, inp.structType],
+        ['Effective Developed Perimeter P_eff', dem.pEff.toFixed(2), 'm2 per m elevation'],
+        ['Active Protected Steel Area (Zones 1-3)', dem.activeArea.toFixed(2), 'm2'],
+        ['Design Service Life t_f', inp.tf, 'years'],
+        ['Water Resistivity rho', inp.rho.toFixed(2), 'ohm-m'],
+        ['Mean Current Demand I_cm,tot', dem.IcmTot.toFixed(2), 'A'],
+        ['End-of-Life Current Demand I_cf,tot', dem.IcfTot.toFixed(2), 'A'],
+        ['Total Charge Demand Q_tot', dem.QTot.toFixed(2), 'kAh'],
+        [],
+        ['BILL OF MATERIALS (PUBLIC GROSS WEIGHT BASIS)', 'SKU', 'SUPPLY ROLE', 'DIMENSIONS / SPEC', 'UNIT ASSEMBLY GROSS (kg)', 'NOMINAL UNIT CAP (kAh)', 'GOVERNING QTY (pcs)', 'TOTAL SHIPMENT GROSS (kg)', 'PLYWOOD CRATES (<=1500 kg)', 'RECOMMENDED SPACING'],
+        [
+          'HYAL Sacrificial Aluminum Anode',
+          res.sku.sku,
+          res.sku.supply_role,
+          res.sku.dimensions_spec,
+          res.sku.gross_mass_kg.toFixed(1),
+          res.sku.nominal_unit_capacity_kah.toFixed(1),
+          res.nFinal,
+          res.totalGrossKg.toFixed(1),
+          res.crateCount,
+          res.spacingShort + ' (' + res.governs + ')'
+        ],
+        [
+          'Permanent Seawater Ag/AgCl Reference Cell',
+          'CP-REF-AGAGCL-SW',
+          'Supplier (Documented Project Package)',
+          '+/-5 mV stability vs calibrated seawater Ag/AgCl standard',
+          '2.13',
+          'N/A (Monitoring)',
+          dem.refCellCount,
+          refGross.toFixed(2),
+          1,
+          'Sub-LAT ALWC & mudline conduit monitoring stations'
+        ]
+      ];
+
+      const csvContent = rows.map(function (r) {
+        return r.map(function (cell) {
+          const s = String(cell === undefined || cell === null ? '' : cell);
+          return '"' + s.replace(/"/g, '""') + '"';
+        }).join(',');
+      }).join('\r\n');
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'CathPro_Port_CP_MTO_' + res.sku.sku + '_' + res.nFinal + 'pcs.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function applyScenarioPreset(key) {
+      const p = SCENARIO_PRESETS[key];
+      if (!p) return;
+
+      $('struct-type').value = p.struct_type;
+      $('wall-geom-fields').hidden = (p.struct_type === 'tubular_jetty');
+      $('tubular-geom-fields').hidden = (p.struct_type !== 'tubular_jetty');
+
+      if (p.pile_profile) $('pile-profile').value = p.pile_profile;
+      if (p.wall_length !== undefined) $('wall-length').value = p.wall_length;
+      if (p.k_dev !== undefined) $('k-dev').value = p.k_dev;
+      if (p.bay_pitch !== undefined) $('bay-pitch').value = p.bay_pitch;
+      if (p.pan_width !== undefined) $('pan-width').value = p.pan_width;
+      if (p.landside_pct !== undefined) $('landside-pct').value = p.landside_pct;
+      if (p.pile_count !== undefined) $('pile-count').value = p.pile_count;
+      if (p.pile_od !== undefined) $('pile-od').value = p.pile_od;
+
+      $('z-cope').value = p.z_cope;
+      $('z-hat').value = p.z_hat;
+      $('z-mwl').value = p.z_mwl;
+      $('z-mud').value = p.z_mud;
+      $('z-toe').value = p.z_toe;
+      $('tidal-duty').value = p.tidal_duty;
+
+      $('design-life').value = p.design_life;
+      document.querySelectorAll('.life-pill-btn').forEach(function (btn) {
+        btn.setAttribute('aria-pressed', String(parseInt(btn.dataset.life, 10) === p.design_life));
+      });
+
+      $('env-preset').value = p.env_preset;
+      $('rho-water').value = p.rho;
+      $('driving-v').value = p.dv;
+      $('i-ci').value = p.ici;
+      $('i-cm').value = p.icm;
+      $('i-cf').value = p.icf;
+      $('i-mud').value = p.imud;
+      $('silt-mode').value = p.silt_mode;
+
+      $('coating-preset').value = p.coating_preset;
+      $('custom-coat-fields').hidden = (p.coating_preset !== 'custom_coat');
+      $('mount-method').value = p.mount_method;
+      $('sku-select').value = p.sku;
+
+      document.querySelectorAll('.preset-btn').forEach(function (btn) {
+        btn.setAttribute('aria-pressed', String(btn.dataset.preset === key));
+      });
+
+      updateCalculator();
+    }
+
+    // Wire events
+    populateSkuSelect();
+
+    $('struct-type').addEventListener('change', function () {
+      const st = $('struct-type').value;
+      $('wall-geom-fields').hidden = (st === 'tubular_jetty');
+      $('tubular-geom-fields').hidden = (st !== 'tubular_jetty');
+      if (st === 'combi_wall') {
+        $('pile-profile').value = 'combi_std';
+        $('k-dev').value = 1.68;
+        $('bay-pitch').value = 2.80;
+        $('pan-width').value = 480;
+      } else if (st === 'sheet_pile' && $('pile-profile').value === 'combi_std') {
+        $('pile-profile').value = 'az_heavy';
+        $('k-dev').value = 1.46;
+        $('bay-pitch').value = 1.40;
+        $('pan-width').value = 380;
+      } else if (st === 'tubular_jetty') {
+        $('mount-method').value = 'open_standoff';
+      }
+      updateCalculator();
+    });
+
+    $('pile-profile').addEventListener('change', function () {
+      const prof = PILE_PROFILES[$('pile-profile').value];
+      if (prof) {
+        $('k-dev').value = prof.k_dev;
+        $('bay-pitch').value = prof.pitch;
+        $('pan-width').value = prof.pan_w;
+        $('struct-type').value = prof.struct;
+      }
+      updateCalculator();
+    });
+
+    $('env-preset').addEventListener('change', function () {
+      const ep = ENV_PRESETS[$('env-preset').value];
+      if (ep) {
+        $('rho-water').value = ep.rho;
+        $('i-ci').value = ep.ici;
+        $('i-cm').value = ep.icm;
+        $('i-cf').value = ep.icf;
+        $('i-mud').value = ep.imud;
+      }
+      updateCalculator();
+    });
+
+    $('coating-preset').addEventListener('change', function () {
+      const val = $('coating-preset').value;
+      $('custom-coat-fields').hidden = (val !== 'custom_coat');
+      if (COATING_PRESETS[val]) {
+        const cp = COATING_PRESETS[val];
+        $('a-tidal').value = cp.a1; $('b-tidal').value = cp.b1;
+        $('a-sub').value = cp.a2;   $('b-sub').value = cp.b2;
+        $('a-mud').value = cp.a3;   $('b-mud').value = cp.b3;
+      }
+      updateCalculator();
+    });
+
+    document.querySelectorAll('.life-pill-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const yrs = parseInt(btn.dataset.life, 10);
+        $('design-life').value = yrs;
+        document.querySelectorAll('.life-pill-btn').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+        updateCalculator();
+      });
+    });
+
+    document.querySelectorAll('.preset-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyScenarioPreset(btn.dataset.preset);
+      });
+    });
+
+    $('cp-form').addEventListener('input', function (e) {
+      if (e.target && e.target.id === 'design-life') {
+        const v = parseInt(e.target.value, 10);
+        document.querySelectorAll('.life-pill-btn').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(parseInt(b.dataset.life, 10) === v));
+        });
+      }
+      updateCalculator();
+    });
+
+    $('cp-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      updateCalculator();
+    });
+
+    $('sku-tbody').addEventListener('click', function (e) {
+      const btn = e.target.closest('[data-select-sku]');
+      if (!btn) return;
+      $('sku-select').value = btn.getAttribute('data-select-sku');
+      updateCalculator();
+    });
+
+    $('btn-auto-optimize').addEventListener('click', autoSelectMinimumGrossSku);
+    $('btn-export-csv').addEventListener('click', exportCsvBom);
+    $('btn-print-sheet').addEventListener('click', function () { window.print(); });
+
+    // Initial render
+    applyScenarioPreset('az_container');
+  })();
+  </script>
+</body>
+</html>
