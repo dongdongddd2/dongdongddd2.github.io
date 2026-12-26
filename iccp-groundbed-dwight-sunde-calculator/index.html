@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ICCP Groundbed Resistance, Wenner-Barnes Soil Resistivity &amp; Transformer-Rectifier Calculator | EN 12496 &amp; ISO 15589-1</title>
+  <meta name="description" content="Zero-dependency EN 12496, ISO 15589-1 &amp; NACE SP0572 impressed current cathodic protection (ICCP) groundbed design calculator. Solve ASTM G57 Wenner 4-pin &amp; Barnes layer soil resistivity, shallow vertical bank vs horizontal trench vs deep-well MMO tubular &amp; HSCI anode resistance (Dwight + Sunde crowding), coke breeze tonnage, IEC 60228 cable drop, and transformer-rectifier rating.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/iccp-groundbed-dwight-sunde-calculator/">
+  <meta property="og:title" content="ICCP Shallow &amp; Deep-Well Groundbed Resistance, Wenner-Barnes Soil &amp; Rectifier Sizing Calculator">
+  <meta property="og:description" content="Interactive Dwight-Sunde solver for shallow vertical banks, horizontal coke trenches, and 15-120 m deep-well anode beds with MMO titanium vs ASTM A518 Gr.3 HSCI comparison, coke breeze MTO, and T/R sizing.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dongdongddd2.github.io/iccp-groundbed-dwight-sunde-calculator/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "EN 12496 / ISO 15589-1 ICCP Groundbed Resistance, Wenner-Barnes Soil Resistivity & Transformer-Rectifier Calculator",
+        "applicationCategory": "EngineeringApplication",
+        "operatingSystem": "All",
+        "url": "https://dongdongddd2.github.io/iccp-groundbed-dwight-sunde-calculator/",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Jiaozuo Huayu Magnesium Co., Ltd. (CathPro)",
+          "url": "https://www.cathprocp.com"
+        }
+      },
+      {
+        "@type": "Dataset",
+        "name": "CathPro ICCP MMO Tubular, Canister, ASTM A518 Grade 3 HSCI, CP Cable & Rectifier Specification Dataset",
+        "description": "Machine-readable engineering parameters for ASTM B338 IrO2-Ta2O5 MMO tubular/canister anodes, ASTM A518 Grade 3 Cr-bearing high-silicon cast iron anodes, calcined fluid petroleum coke breeze, IEC 60228 PVDF/HMWPE & XLPE/PVC cables, shunt junction boxes, and transformer-rectifiers.",
+        "url": "https://dongdongddd2.github.io/iccp-groundbed-dwight-sunde-calculator/iccp_mmo_hsci_specs.json",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "creator": {
+          "@type": "Organization",
+          "name": "Jiaozuo Huayu Magnesium Co., Ltd. (CathPro)",
+          "url": "https://www.cathprocp.com"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When should an impressed current groundbed use a deep-well anode bed versus a shallow vertical or horizontal groundbed?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Shallow vertical distributed banks (2-4 m depth) or horizontal continuous coke trenches (1-2.5 m depth) are preferred where surface soil resistivity is low (<50 ohm-m) and ample right-of-way space exists. Deep-well vertical anode beds (15-120 m depth per NACE SP0572) are selected when Barnes layer analysis reveals dry or high-resistivity upper soil overlying a conductive deep aquifer, where right-of-way footprint is restricted, or inside congested compressor stations and tank farms to minimize near-field stray-current shielding."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is the Barnes layer method required in addition to ASTM G57 Wenner 4-pin bulk soil resistivity?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Wenner apparent resistivity rho(a) = 2 * pi * a * R averages the entire soil hemisphere from surface grade down to pin spacing depth a. By subtracting parallel layer conductances (1/R_layer = 1/R_n - 1/R_{n-1}), the Barnes layer method isolates the true resistivity of each discrete depth stratum so deep-well active coke zones and shallow trenches are sized using the actual soil stratum they occupy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are Dwight single-rod resistance and Sunde mutual interference combined for a vertical anode bank?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Each vertical anode column has an internal anode-to-coke radial resistance R_int = (rho_coke / (2*pi*L_a)) * ln(D_c / d_a) plus Dwight vertical coke-to-earth resistance R_v = (rho_soil / (2*pi*L_c)) * (ln(8*L_c / D_c) - 1). For N parallel columns spaced at S meters, overlapping soil potential cones add Sunde's mutual crowding resistance (rho_soil / (pi * S * N)) * ln(0.656 * N)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is a cathodic protection transformer-rectifier voltage and current output rated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Total DC operating voltage equals V_req = I_tot * (R_bed + R_cable + R_pipe) + E_back, where E_back is approximately 2.0 V galvanic back-EMF between carbonaceous coke breeze and polarized steel. Standardized transformer-rectifier DC voltage and current ratings are selected with at least a 25% engineering margin above V_req and I_tot, keeping open-circuit DC output within ISO 15589-1 safety limits (typically <=50 V DC)."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --navy: #0f172a;
+      --slate: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --wa: #15803d;
+      --wa-hover: #166534;
+      --amber-bg: #fffbeb;
+      --amber-bd: #d97706;
+      --amber-tx: #92400e;
+      --red-bg: #fef2f2;
+      --red-bd: #dc2626;
+      --red-tx: #991b1b;
+      --pass-bg: #f0fdf4;
+      --pass-bd: #16a34a;
+      --target-size: 44px;
+    }
+    @media (pointer: coarse) {
+      :root { --target-size: 48px; }
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      line-height: 1.55;
+      overflow-wrap: break-word;
+      accent-color: var(--accent);
+    }
+    :where(a, code) {
+      overflow-wrap: anywhere;
+    }
+    h1, h2, h3, h4 {
+      text-wrap: balance;
+      margin-top: 0;
+      line-height: 1.25;
+    }
+    p, li {
+      text-wrap: pretty;
+    }
+    .num {
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .wrap {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* Top Header */
+    header.topbar {
+      background: var(--navy);
+      color: #f8fafc;
+      padding: 1.2rem 0 1.35rem;
+      border-bottom: 3px solid var(--accent);
+    }
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      background: var(--slate);
+      color: #7dd3fc;
+      border: 1px solid #334155;
+      border-radius: 4px;
+    }
+    .top-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .top-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.82rem;
+      padding: 0.3rem 0.6rem;
+      border: 1px solid #334155;
+      border-radius: 4px;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .top-links a:hover {
+      background: var(--slate);
+      color: #ffffff;
+    }
+    header h1 {
+      font-size: clamp(1.28rem, 2.5vw, 1.85rem);
+      margin-bottom: 0.45rem;
+      color: #ffffff;
+    }
+    header p.sub {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      max-width: 980px;
+    }
+
+    main {
+      padding: 1.35rem 0 3rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.15rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      min-inline-size: 0;
+    }
+    .module-banner {
+      margin-bottom: 1.35rem;
+    }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+    }
+    .sec-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--accent-dark);
+      background: #e0f2fe;
+      padding: 0.22rem 0.58rem;
+      border-radius: 4px;
+    }
+
+    /* Module A: Wenner & Barnes */
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.9rem;
+    }
+    .btn-chip {
+      background: var(--surface-alt);
+      color: var(--slate);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.4rem 0.7rem;
+      font-size: 0.81rem;
+      font-weight: 600;
+      min-height: 38px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .btn-chip:hover {
+      background: #e2e8f0;
+      border-color: #94a3b8;
+    }
+    .wenner-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.1rem;
+    }
+    @media (min-width: 960px) {
+      .wenner-layout {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: start;
+      }
+    }
+    .pin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+    .pin-box {
+      background: var(--bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 5px;
+      padding: 0.75rem;
+      min-inline-size: 0;
+    }
+    .pin-box-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--slate);
+      margin-bottom: 0.5rem;
+    }
+    .apply-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.75rem;
+    }
+    .btn-apply {
+      background: var(--navy);
+      color: #ffffff;
+      border: 1px solid var(--navy);
+      border-radius: 4px;
+      padding: 0.5rem 0.8rem;
+      font-size: 0.83rem;
+      font-weight: 700;
+      min-height: var(--target-size);
+      cursor: pointer;
+      flex: 1 1 210px;
+    }
+    .btn-apply.alt {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
+    .btn-apply:hover {
+      opacity: 0.93;
+    }
+
+    /* Main 2-column Grid */
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.35rem;
+    }
+    @media (min-width: 980px) {
+      .grid-main {
+        grid-template-columns: 435px minmax(0, 1fr);
+        align-items: start;
+      }
+    }
+
+    /* Form Controls */
+    fieldset {
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 0.85rem;
+      margin: 0 0 0.95rem 0;
+      min-inline-size: 0;
+    }
+    legend {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--slate);
+      padding: 0 0.35rem;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-bottom: 0.75rem;
+      min-inline-size: 0;
+    }
+    .field:last-child {
+      margin-bottom: 0;
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
+    }
+    .row-2:last-child {
+      margin-bottom: 0;
+    }
+    .row-2 .field {
+      margin-bottom: 0;
+    }
+    label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--slate);
+    }
+    .hint {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    input[type="number"], select {
+      font: inherit;
+      font-size: max(0.95rem, 16px);
+      padding: 0.5rem 0.65rem;
+      min-height: var(--target-size);
+      border: 1px solid #64748b;
+      border-radius: 4px;
+      background: #ffffff;
+      color: var(--navy);
+      width: 100%;
+      max-inline-size: 100%;
+    }
+    input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible, .table-wrapper:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .radio-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      min-height: var(--target-size);
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+      background: #ffffff;
+    }
+    .radio-opt:has(input:checked) {
+      border-color: var(--accent);
+      background: #f0f9ff;
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+    .radio-opt input {
+      width: 1.15rem;
+      height: 1.15rem;
+      margin-top: 0.15rem;
+      flex: none;
+      accent-color: var(--accent);
+    }
+    @supports not (accent-color: auto) {
+      .radio-opt input:checked {
+        outline: 2px solid var(--accent);
+      }
+    }
+    .btn-primary {
+      width: 100%;
+      min-height: 48px;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0.7rem 1rem;
+    }
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+    }
+    .kpi {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 4px;
+      padding: 0.75rem;
+      min-inline-size: 0;
+    }
+    .kpi.pass {
+      border-left-color: var(--pass-bd);
+      background: var(--pass-bg);
+    }
+    .kpi.warn {
+      border-left-color: var(--amber-bd);
+      background: var(--amber-bg);
+    }
+    .kpi.alert {
+      border-left-color: var(--red-bd);
+      background: var(--red-bg);
+    }
+    .kpi-lbl {
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .kpi-val {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 0.15rem;
+    }
+    .kpi-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.18rem;
+    }
+
+    /* SVG & Verification Area */
+    .viz-panel {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin: 1rem 0 1.2rem;
+    }
+    @media (min-width: 760px) {
+      .viz-panel {
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: start;
+      }
+    }
+    .svg-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.7rem;
+      min-inline-size: 0;
+    }
+    .svg-box svg {
+      width: 100%;
+      max-inline-size: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-caption {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+      text-align: center;
+    }
+    .check-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.84rem;
+      color: var(--slate);
+    }
+    .check-list li {
+      margin-bottom: 0.45rem;
+    }
+    .alert-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.1rem 0.42rem;
+      border-radius: 3px;
+      margin-right: 0.3rem;
+      text-transform: uppercase;
+    }
+    .pill-ok { background: #dcfce7; color: #166534; }
+    .pill-warn { background: #fef3c7; color: #92400e; }
+    .pill-err { background: #fee2e2; color: #991b1b; }
+
+    /* High-Conversion CTA Panel */
+    .cta-panel {
+      background: #f0fdf4;
+      border: 2px solid #16a34a;
+      border-radius: 6px;
+      padding: 1.05rem;
+      margin: 1.2rem 0;
+    }
+    .cta-panel h3 {
+      font-size: 1.03rem;
+      color: #14532d;
+      margin-bottom: 0.35rem;
+    }
+    .cta-summary {
+      margin: 0 0 0.85rem 0;
+      font-size: 0.85rem;
+      color: #166534;
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 4px;
+      padding: 0.55rem 0.7rem;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.75rem;
+    }
+    .btn-wa, .btn-link, .btn-sec {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0.6rem 0.9rem;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.87rem;
+      text-decoration: none;
+      cursor: pointer;
+      text-align: center;
+      max-inline-size: 100%;
+    }
+    .btn-wa {
+      background: var(--wa);
+      color: #ffffff;
+      border: none;
+      flex: 1 1 260px;
+    }
+    .btn-wa:hover {
+      background: var(--wa-hover);
+    }
+    .btn-link {
+      background: var(--navy);
+      color: #ffffff;
+      border: 1px solid var(--navy);
+      flex: 1 1 200px;
+    }
+    .btn-sec {
+      background: #ffffff;
+      color: var(--navy);
+      border: 1px solid var(--border);
+      flex: 1 1 145px;
+    }
+    .btn-sec:hover {
+      background: var(--surface-alt);
+    }
+    .spec-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding-top: 0.6rem;
+      border-top: 1px dashed #86efac;
+    }
+    .spec-links a {
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: #14532d;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      border-radius: 4px;
+      padding: 0.32rem 0.6rem;
+      text-decoration: none;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .spec-links a:hover {
+      background: #bbf7d0;
+    }
+
+    /* Responsive Tables (Container Queries per Modern Web Guidance) */
+    .table-wrapper {
+      overflow-x: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-top: 0.65rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    caption {
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 0.55rem 0.75rem;
+      background: var(--surface-alt);
+      color: var(--slate);
+      border-bottom: 1px solid var(--border);
+    }
+    th, td {
+      padding: 0.55rem 0.7rem;
+      border-bottom: 1px solid var(--border-soft);
+      text-align: left;
+      vertical-align: top;
+    }
+    thead th {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+      background: var(--slate);
+      color: #ffffff;
+      font-weight: 700;
+    }
+    tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+    @container (width < 580px) {
+      table, thead, tbody, tr, th, td {
+        display: block;
+      }
+      thead {
+        display: none;
+      }
+      tr {
+        border-bottom: 2px solid var(--border);
+        padding: 0.45rem 0;
+      }
+      td {
+        border: none;
+        padding: 0.25rem 0.75rem;
+      }
+      td::before {
+        content: attr(data-label) ": ";
+        font-weight: 700;
+        color: var(--slate);
+      }
+    }
+
+    .note-strip {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--muted);
+      padding: 0.75rem 0.95rem;
+      font-size: 0.82rem;
+      color: #334155;
+      border-radius: 4px;
+      margin-top: 1.05rem;
+    }
+
+    /* Engineering Reference Section */
+    .ref-section {
+      margin-top: 1.5rem;
+    }
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 1rem;
+      margin-top: 0.85rem;
+    }
+    .eq-box {
+      background: var(--bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 5px;
+      padding: 0.85rem;
+      font-size: 0.84rem;
+    }
+    .eq-code {
+      display: block;
+      background: var(--navy);
+      color: #e0f2fe;
+      padding: 0.5rem 0.65rem;
+      border-radius: 4px;
+      font-size: 0.79rem;
+      margin: 0.45rem 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding: 1.85rem 0;
+      font-size: 0.83rem;
+    }
+    footer a {
+      color: #7dd3fc;
+    }
+
+    /* Print Stylesheet */
+    @media print {
+      body { background: #ffffff; color: #000000; font-size: 11pt; }
+      header.topbar { background: #ffffff; color: #000000; border-bottom: 2px solid #000000; padding: 0.5rem 0; }
+      header h1, header p.sub { color: #000000; }
+      .top-links, .preset-bar, .apply-row, .btn-primary, .cta-row, .spec-links { display: none !important; }
+      .grid-main, .wenner-layout, .viz-panel { display: block; }
+      .card { border: 1px solid #94a3b8; box-shadow: none; margin-bottom: 0.8rem; break-inside: avoid; }
+      .cta-panel { border: 1px solid #000000; background: #ffffff; }
+      footer { background: #ffffff; color: #000000; border-top: 1px solid #94a3b8; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand-row">
+        <span class="badge">EN 12496 · ISO 15589-1 · NACE SP0572 · ASTM G57</span>
+        <nav class="top-links" aria-label="CathPro ICCP navigation">
+          <a href="https://dongdongddd2.github.io/">All CP Calculators</a>
+          <a href="https://www.cathprocp.com/mmo-tubular-titanium-anodes.html" target="_blank" rel="noopener">MMO Tubular Anodes</a>
+          <a href="https://www.cathprocp.com/high-silicon-cast-iron-anodes.html" target="_blank" rel="noopener">HSCI Anodes</a>
+          <a href="https://www.cathprocp.com/cathodic-protection-rectifiers.html" target="_blank" rel="noopener">Rectifiers</a>
+          <a href="./iccp_mmo_hsci_specs.json">Open .JSON Dataset</a>
+        </nav>
+      </div>
+      <h1>Impressed Current (ICCP) Shallow, Horizontal &amp; Deep-Well Groundbed Resistance, Soil Resistivity &amp; Transformer-Rectifier Calculator</h1>
+      <p class="sub">Convert ASTM G57 Wenner 4-pin readings into Barnes subsurface soil layers, solve Dwight + Sunde mutual-interference groundbed resistance across 3 geometries, compare ASTM B338 MMO titanium vs ASTM A518 Gr.3 Cr-bearing HSCI anodes, and size coke breeze tonnage, IEC 60228 DC cables, and transformer-rectifiers.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- MODULE A: WENNER 4-PIN & BARNES LAYER SOIL RESISTIVITY -->
+    <section class="card module-banner" aria-labelledby="modA-title">
+      <div class="sec-head">
+        <h2 id="modA-title" style="font-size:1.12rem;margin:0;">Module A. ASTM G57 Wenner 4-Pin &amp; Barnes Three-Layer Soil Resistivity Solver</h2>
+        <span class="sec-tag">ρ(a) = 2π·a·R &amp; 1/R_L = 1/R_n − 1/R_{n−1}</span>
+      </div>
+      <div class="preset-bar" role="group" aria-label="Field soil stratigraphy presets">
+        <button type="button" class="btn-chip" id="presetDeep">Preset 1: Arid Topsoil over Deep Moist Clay Aquifer (Deep-Well Favorable)</button>
+        <button type="button" class="btn-chip" id="presetUniform">Preset 2: Uniform Alluvial Loam (Shallow Vertical Bank)</button>
+        <button type="button" class="btn-chip" id="presetBedrock">Preset 3: Moist Surface Loam over Crystalline Bedrock (Shallow Trench)</button>
+      </div>
+
+      <div class="wenner-layout">
+        <div>
+          <div class="pin-grid">
+            <div class="pin-box">
+              <div class="pin-box-title">Layer 1 (Shallow Trench Zone)</div>
+              <div class="field">
+                <label for="pinA1">Pin Spacing a₁ (m)</label>
+                <input type="number" id="pinA1" value="2.0" min="0.5" max="30" step="0.5">
+              </div>
+              <div class="field">
+                <label for="pinR1">4-Pin Meter Reading R₁ (Ω)</label>
+                <input type="number" id="pinR1" value="22.0" min="0.01" max="2000" step="0.1">
+              </div>
+            </div>
+            <div class="pin-box">
+              <div class="pin-box-title">Layer 2 (Vertical Bank Zone)</div>
+              <div class="field">
+                <label for="pinA2">Pin Spacing a₂ (m)</label>
+                <input type="number" id="pinA2" value="6.0" min="1.0" max="60" step="0.5">
+              </div>
+              <div class="field">
+                <label for="pinR2">4-Pin Meter Reading R₂ (Ω)</label>
+                <input type="number" id="pinR2" value="5.40" min="0.01" max="2000" step="0.05">
+              </div>
+            </div>
+            <div class="pin-box">
+              <div class="pin-box-title">Layer 3 (Deep-Well Active Zone)</div>
+              <div class="field">
+                <label for="pinA3">Pin Spacing a₃ (m)</label>
+                <input type="number" id="pinA3" value="25.0" min="3.0" max="150" step="1.0">
+              </div>
+              <div class="field">
+                <label for="pinR3">4-Pin Meter Reading R₃ (Ω)</label>
+                <input type="number" id="pinR3" value="0.48" min="0.005" max="2000" step="0.02">
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="wenner-caption">
+            <table>
+              <caption id="wenner-caption">Wenner Apparent Bulk Resistivity vs. Barnes Isolated Layer Resistivity</caption>
+              <thead>
+                <tr>
+                  <th>Depth Horizon (m)</th>
+                  <th>Pin R (Ω)</th>
+                  <th>Wenner Bulk ρ_app</th>
+                  <th>Barnes R_layer (Ω)</th>
+                  <th>Barnes True Layer ρ_L</th>
+                </tr>
+              </thead>
+              <tbody id="wennerTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="apply-row">
+            <button type="button" class="btn-apply" id="applyShallowBtn">Apply Shallow Stratum ρ_L to Groundbed</button>
+            <button type="button" class="btn-apply alt" id="applyDeepBtn">Apply Deep Stratum ρ_L3 &amp; Switch to Deep-Well</button>
+          </div>
+        </div>
+
+        <div class="svg-box">
+          <svg id="wennerSvg" viewBox="0 0 460 255" role="img" aria-label="ASTM G57 Wenner 4-pin electrode array and Barnes 3-layer soil resistivity cross-section"></svg>
+          <div class="svg-caption" id="barnesVerdict">Barnes Stratigraphy Verdict: Deep water-bearing stratum shows lower resistivity than dry topsoil.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN WORKBENCH: MODULE B + MODULE C -->
+    <div class="grid-main">
+      <!-- LEFT COLUMN: INPUT PARAMETERS -->
+      <section class="card" aria-labelledby="modB-title">
+        <div class="sec-head">
+          <h2 id="modB-title" style="font-size:1.12rem;margin:0;">Module B &amp; C. Groundbed, Anode &amp; Loop Inputs</h2>
+        </div>
+
+        <form id="iccp-form" action="#iccp-results" method="GET">
+          <fieldset>
+            <legend>1. Groundbed Geometry Architecture</legend>
+            <div class="radio-group">
+              <label class="radio-opt" for="geoVert">
+                <input type="radio" id="geoVert" name="geo" value="vertical" checked>
+                <span><strong>Shallow Vertical Distributed Bank</strong> (N augered Ø200-350 mm coke columns at spacing S; Dwight + Sunde crowding)</span>
+              </label>
+              <label class="radio-opt" for="geoHoriz">
+                <input type="radio" id="geoHoriz" name="geo" value="horizontal">
+                <span><strong>Shallow Horizontal Continuous Coke Trench</strong> (Compacted coke prism W × H × L buried at depth h)</span>
+              </label>
+              <label class="radio-opt" for="geoDeep">
+                <input type="radio" id="geoDeep" name="geo" value="deepwell">
+                <span><strong>Deep-Well Vertical Anode Borehole</strong> (15-120 m drilled well, fluid petcoke + PVDF/HMWPE leads + all-vent pipe)</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>2. ICCP Current Demand, Soil &amp; Coke Backfill</legend>
+            <div class="row-2">
+              <div class="field">
+                <label for="reqCurrent">Total CP Current, I_tot (A)</label>
+                <input type="number" id="reqCurrent" value="25.0" min="0.5" max="300" step="0.5" required>
+              </div>
+              <div class="field">
+                <label for="designLife">Design Service Life (Years)</label>
+                <input type="number" id="designLife" value="25" min="5" max="50" step="1" required>
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="soilRho">Active Zone Soil ρ_soil (Ω·m)</label>
+                <input type="number" id="soilRho" value="35.0" min="0.2" max="5000" step="0.5" required>
+                <span class="hint num" id="soilRhoCmHint">= 3,500 Ω·cm</span>
+              </div>
+              <div class="field">
+                <label for="cokeRho">Coke Breeze ρ_coke (Ω·m)</label>
+                <input type="number" id="cokeRho" value="0.25" min="0.05" max="2.0" step="0.05" required>
+                <span class="hint">Fluid petcoke ~0.15 · Met coke ~0.25</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="cokeDensity">Compacted Coke Breeze Bulk Density (kg/m³)</label>
+              <input type="number" id="cokeDensity" value="1100" min="850" max="1350" step="25" required>
+              <span class="hint">Standard calcined/metallurgical coke breeze: 1,050-1,150 kg/m³ (25 kg bags).</span>
+            </div>
+          </fieldset>
+
+          <!-- Geometry 1: Shallow Vertical Bank -->
+          <fieldset id="fsVertical">
+            <legend>3A. Shallow Vertical Distributed Bank Dimensions</legend>
+            <div class="row-2">
+              <div class="field">
+                <label for="vCount">Number of Anodes, N (pcs)</label>
+                <input type="number" id="vCount" value="10" min="1" max="80" step="1">
+              </div>
+              <div class="field">
+                <label for="vSpacing">Anode Spacing, S (m)</label>
+                <input type="number" id="vSpacing" value="5.0" min="1.5" max="25" step="0.5">
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="vColDia">Coke Column Dia, D_c (mm)</label>
+                <input type="number" id="vColDia" value="250" min="150" max="500" step="10">
+              </div>
+              <div class="field">
+                <label for="vColLen">Active Coke Length, L_c (m)</label>
+                <input type="number" id="vColLen" value="2.5" min="1.0" max="6.0" step="0.1">
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Geometry 2: Horizontal Trench -->
+          <fieldset id="fsHorizontal" hidden>
+            <legend>3B. Shallow Horizontal Coke Trench Dimensions</legend>
+            <div class="row-2">
+              <div class="field">
+                <label for="hCount">Anodes in Trench, N (pcs)</label>
+                <input type="number" id="hCount" value="10" min="1" max="80" step="1">
+              </div>
+              <div class="field">
+                <label for="hLen">Active Trench Length, L_t (m)</label>
+                <input type="number" id="hLen" value="40" min="4" max="300" step="1">
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="hWidth">Coke Trench Width, W (m)</label>
+                <input type="number" id="hWidth" value="0.40" min="0.20" max="1.20" step="0.05">
+              </div>
+              <div class="field">
+                <label for="hHeight">Coke Bed Thickness, H (m)</label>
+                <input type="number" id="hHeight" value="0.40" min="0.20" max="1.20" step="0.05">
+              </div>
+            </div>
+            <div class="field">
+              <label for="hDepth">Trench Centerline Burial Depth, h (m)</label>
+              <input type="number" id="hDepth" value="1.50" min="0.6" max="5.0" step="0.1">
+            </div>
+          </fieldset>
+
+          <!-- Geometry 3: Deep-Well Borehole -->
+          <fieldset id="fsDeepwell" hidden>
+            <legend>3C. Deep-Well Vertical Borehole (NACE SP0572)</legend>
+            <div class="row-2">
+              <div class="field">
+                <label for="dCount">MMO / HSCI Anodes, N (pcs)</label>
+                <input type="number" id="dCount" value="8" min="2" max="30" step="1">
+              </div>
+              <div class="field">
+                <label for="dDia">Borehole Diameter, D_w (mm)</label>
+                <input type="number" id="dDia" value="216" min="150" max="350" step="2">
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="dTotalDepth">Total Well Depth, H_well (m)</label>
+                <input type="number" id="dTotalDepth" value="65" min="15" max="180" step="1">
+              </div>
+              <div class="field">
+                <label for="dInactDepth">Top Inactive Zone, H_inact (m)</label>
+                <input type="number" id="dInactDepth" value="25" min="5" max="140" step="1">
+              </div>
+            </div>
+            <span class="hint num" id="deepActiveHint">Active Fluid-Coke Column Length L_active = 40.0 m</span>
+          </fieldset>
+
+          <fieldset>
+            <legend>4. Anode Technology &amp; Model Selection</legend>
+            <div class="field">
+              <label for="anodeSku">Primary Groundbed Anode Model</label>
+              <select id="anodeSku">
+                <optgroup label="MMO Coated Ti Tubular (ASTM B338 Gr.1/2 + IrO2-Ta2O5)">
+                  <option value="CP-MMO-T1610">CP-MMO-T1610 · Ø16×1000 mm (5.03 A @ 100 A/m², 3.5 kg gross)</option>
+                  <option value="CP-MMO-T1910">CP-MMO-T1910 · Ø19×1000 mm (5.97 A @ 100 A/m², 3.5 kg gross)</option>
+                  <option value="CP-MMO-T2505">CP-MMO-T2505 · Ø25×500 mm (3.93 A @ 100 A/m², 3.5 kg gross)</option>
+                  <option value="CP-MMO-T2510" selected>CP-MMO-T2510 · Ø25×1000 mm EPC Std (7.85 A @ 100 A/m², 3.5 kg gross)</option>
+                  <option value="CP-MMO-T2515">CP-MMO-T2515 · Ø25×1500 mm (11.78 A @ 100 A/m², 3.5 kg gross)</option>
+                  <option value="CP-MMO-T3210">CP-MMO-T3210 · Ø32×1000 mm EPC Std (10.05 A @ 100 A/m², 3.5 kg gross)</option>
+                  <option value="CP-MMO-T3215">CP-MMO-T3215 · Ø32×1500 mm (15.08 A @ 100 A/m², 3.5 kg gross)</option>
+                </optgroup>
+                <optgroup label="Pre-Packaged MMO Coke-Breeze Canisters (Shallow Bed)">
+                  <option value="CP-MMO-C1215">CP-MMO-C1215 · Ø125×1500 mm Canister (Ø25×1000 Tube, 24 kg gross)</option>
+                  <option value="CP-MMO-C1515">CP-MMO-C1515 · Ø150×1500 mm EPC Std Canister (Ø25×1000 Tube, 34 kg gross)</option>
+                  <option value="CP-MMO-C2015">CP-MMO-C2015 · Ø200×1500 mm Heavy Canister (Ø32×1000 Tube, 58 kg gross)</option>
+                </optgroup>
+                <optgroup label="ASTM A518 Grade 3 Cr-Bearing High-Silicon Cast Iron (HSCI)">
+                  <option value="CP-HSCI-T5715">CP-HSCI-T5715 · Ø57×1500 mm Tubular HSCI (5.37 A max, 29.5 kg gross)</option>
+                  <option value="CP-HSCI-T7021">CP-HSCI-T7021 · Ø67×2135 mm Heavy Tubular HSCI (8.99 A max, 49.3 kg gross)</option>
+                  <option value="CP-HSCI-S5115">CP-HSCI-S5115 · Ø51×1524 mm Solid Rod HSCI (4.88 A max, 22.0 kg gross)</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="field">
+              <label for="hsciRate">HSCI Consumption Rate in Coke Breeze (kg/A·yr)</label>
+              <select id="hsciRate">
+                <option value="0.25">0.25 kg / (A·yr) — Compacted Low-Resistivity Calcined Petcoke</option>
+                <option value="0.35" selected>0.35 kg / (A·yr) — Standard Engineering Design Basis (ASTM A518 Gr.3)</option>
+                <option value="0.50">0.50 kg / (A·yr) — Conservative High-Chloride / Brackish Groundbed</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>5. IEC 60228 DC Cables &amp; Rectifier Circuit</legend>
+            <div class="row-2">
+              <div class="field">
+                <label for="tailInsul">Anode Lead Insulation</label>
+                <select id="tailInsul">
+                  <option value="PVDF/HMWPE" selected>PVDF / HMWPE (Cl₂ Resistant)</option>
+                  <option value="XLPE/PVC">XLPE / PVC Dual-Layer</option>
+                  <option value="HMWPE">HMWPE Direct-Burial</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="tailMm2">Anode Lead Copper (mm²)</label>
+                <select id="tailMm2">
+                  <option value="6">6 mm² (~10 AWG)</option>
+                  <option value="10" selected>10 mm² (~8 AWG)</option>
+                  <option value="16">16 mm² (~6 AWG)</option>
+                </select>
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="hdrLen">Header + Neg Drain Run (m)</label>
+                <input type="number" id="hdrLen" value="120" min="10" max="2000" step="5">
+              </div>
+              <div class="field">
+                <label for="hdrMm2">Main Header Copper (mm²)</label>
+                <select id="hdrMm2">
+                  <option value="16">16 mm² (~6 AWG)</option>
+                  <option value="25" selected>25 mm² (~4 AWG)</option>
+                  <option value="35">35 mm² (~2 AWG)</option>
+                  <option value="50">50 mm² (~1/0 AWG)</option>
+                  <option value="70">70 mm² (~2/0 AWG)</option>
+                  <option value="95">95 mm² (~3/0 AWG)</option>
+                </select>
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="pipeRes">Structure Resistance R_pipe (Ω)</label>
+                <input type="number" id="pipeRes" value="0.15" min="0.01" max="5.0" step="0.02">
+              </div>
+              <div class="field">
+                <label for="backEmf">Galvanic Back-EMF (V)</label>
+                <input type="number" id="backEmf" value="2.0" min="1.5" max="3.0" step="0.1">
+              </div>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn-primary">Compute Groundbed Resistance, Coke MTO &amp; Rectifier Rating</button>
+        </form>
+      </section>
+
+      <!-- RIGHT COLUMN: RESULTS, DYNAMIC SVG, COMPARISON & CONVERSION -->
+      <section class="card" id="iccp-results" aria-live="polite">
+        <div class="sec-head">
+          <h2 style="font-size:1.15rem;margin:0;">ICCP Groundbed Engineering Results &amp; Package MTO</h2>
+          <span class="sec-tag" id="activeGeoBadge">Shallow Vertical Distributed Bank</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi pass" id="kpiCardRes">
+            <div class="kpi-lbl">Groundbed Resistance R_bed</div>
+            <div class="kpi-val num" id="kpiRbed">1.24 Ω</div>
+            <div class="kpi-sub num" id="kpiRsplit">Earth 1.08 + Sunde 0.15 + Coke 0.01 Ω</div>
+          </div>
+          <div class="kpi pass" id="kpiCardLife">
+            <div class="kpi-lbl">Anode Loading &amp; Life</div>
+            <div class="kpi-val num" id="kpiLife">31+ yr</div>
+            <div class="kpi-sub num" id="kpiAnodeLoad">2.50 A/pcs · 31.8 A/m² (32% rated)</div>
+          </div>
+          <div class="kpi" id="kpiCardCoke">
+            <div class="kpi-lbl">Coke Breeze Backfill</div>
+            <div class="kpi-val num" id="kpiCokeKg">1,345 kg</div>
+            <div class="kpi-sub num" id="kpiCokeBags">57 × 25 kg Bags (1.22 m³ active)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">IEC 60228 DC Cable Drop</div>
+            <div class="kpi-val num" id="kpiVdrop">2.42 V</div>
+            <div class="kpi-sub num" id="kpiRcable">R_cable 0.097 Ω · 420 m total Cu</div>
+          </div>
+          <div class="kpi" id="kpiCardVreq">
+            <div class="kpi-lbl">Operating Loop Voltage</div>
+            <div class="kpi-val num" id="kpiVreq">39.1 V</div>
+            <div class="kpi-sub num" id="kpiVformula">25A × (1.24+0.10+0.15Ω) + 2.0V</div>
+          </div>
+          <div class="kpi pass" id="kpiCardTr">
+            <div class="kpi-lbl">Transformer-Rectifier (+25%)</div>
+            <div class="kpi-val num" id="kpiTrRating">50 V / 35 A</div>
+            <div class="kpi-sub num" id="kpiTrPower">0.98 kW DC (~1.47 kVA AC Input)</div>
+          </div>
+        </div>
+
+        <!-- Dynamic SVG Groundbed Cross-Section + Verification Checklist -->
+        <div class="viz-panel">
+          <div class="svg-box">
+            <svg id="groundbedSvg" viewBox="0 0 480 300" role="img" aria-label="Dynamic ICCP groundbed elevation schematic"></svg>
+            <div class="svg-caption" id="svgCaption">Elevation Schematic: T/R + Shunt Junction Box + Coke Breeze Columns + Protected Pipeline</div>
+          </div>
+          <div>
+            <h3 style="font-size:0.98rem;margin-bottom:0.5rem;">Design Checks &amp; Governing Constraints</h3>
+            <ul class="check-list" id="engChecks"></ul>
+          </div>
+        </div>
+
+        <!-- HIGH-CONVERSION ACTION PANEL -->
+        <div class="cta-panel">
+          <h3>Request Documented ICCP Groundbed Material Package Quotation</h3>
+          <p class="cta-summary num" id="pkgSummaryText">Shallow Vertical Bank Package: CP-MMO-T2510 × 10 pcs + Coke Breeze 1,425 kg (57 × 25kg bags) + PVDF/HMWPE 10mm² + XLPE/PVC 25mm² + 10-Ch Shunt Junction Box + 50V/40A Rectifier.</p>
+          <div class="cta-row">
+            <a id="waQuoteBtn" class="btn-wa" href="https://wa.me/8615978781890?text=Hello%20CathPro" target="_blank" rel="noopener">
+              1-Click WhatsApp ICCP Package Quote (+86 159 7878 1890)
+            </a>
+            <a id="primarySpecBtn" class="btn-link" href="https://www.cathprocp.com/mmo-tubular-titanium-anodes.html" target="_blank" rel="noopener">
+              Selected Anode Official Specs
+            </a>
+          </div>
+          <div class="cta-row" style="margin-bottom:0.65rem;">
+            <a id="mailQuoteBtn" class="btn-sec" href="mailto:sales@cathprocp.com">Email MTO (sales@cathprocp.com)</a>
+            <button type="button" id="exportCsvBtn" class="btn-sec">Export CSV BOM</button>
+            <button type="button" id="printReportBtn" class="btn-sec">Print / PDF Report</button>
+          </div>
+          <div class="spec-links" aria-label="Verified official CathPro ICCP specification pages">
+            <a href="https://www.cathprocp.com/mmo-tubular-titanium-anodes.html" target="_blank" rel="noopener">MMO Tubular Titanium Anodes</a>
+            <a href="https://www.cathprocp.com/high-silicon-cast-iron-anodes.html" target="_blank" rel="noopener">High-Silicon Cast Iron (HSCI)</a>
+            <a href="https://www.cathprocp.com/cathodic-protection-rectifiers.html" target="_blank" rel="noopener">CP Transformer-Rectifiers</a>
+            <a href="https://www.cathprocp.com/cp-cables-splice-welding-materials.html" target="_blank" rel="noopener">CP Cables &amp; Splices</a>
+            <a href="https://www.cathprocp.com/junction-bonding-boxes.html" target="_blank" rel="noopener">Anode Shunt Junction Boxes</a>
+          </div>
+        </div>
+
+        <!-- MMO vs HSCI Head-to-Head Comparison -->
+        <h3 style="font-size:1.02rem;margin-top:1.25rem;margin-bottom:0.35rem;">MMO Coated Titanium (ASTM B338) vs. Cr-Bearing HSCI (ASTM A518 Gr.3) Comparison</h3>
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cmp-caption">
+          <table>
+            <caption id="cmp-caption">Side-by-Side Anode Comparison at Current Design Load</caption>
+            <thead>
+              <tr>
+                <th>Anode Option</th>
+                <th>Qty &amp; Unit Gross</th>
+                <th>Total Shipping Gross</th>
+                <th>Anode J_s (A/m²)</th>
+                <th>Calculated Anode Life</th>
+              </tr>
+            </thead>
+            <tbody id="compareBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Complete ICCP Package Bill of Materials -->
+        <h3 style="font-size:1.02rem;margin-top:1.35rem;margin-bottom:0.35rem;">Complete ICCP Groundbed Bill of Materials (MTO)</h3>
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="bom-caption">
+          <table>
+            <caption id="bom-caption">Project Material Take-Off — Supplier (Documented Project Package)</caption>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Component &amp; Governing Specification</th>
+                <th>MTO Qty</th>
+                <th>Unit</th>
+                <th>Est. Gross (kg)</th>
+                <th>CathPro Supply Role &amp; Technical Notes</th>
+              </tr>
+            </thead>
+            <tbody id="bomBody"></tbody>
+          </table>
+        </div>
+
+        <div class="note-strip">
+          <strong>Supply Role &amp; Hardware Scope Boundary:</strong> CathPro (<strong>Jiaozuo Huayu Magnesium Co., Ltd.</strong>, Est. 2001) supplies documented impressed current cathodic protection material packages (MMO coated titanium tubular and pre-packaged canister anodes, ASTM A518 Grade 3 Cr-bearing high-silicon cast iron anodes, calcined fluid and metallurgical coke breeze in 25 kg export bags, PVDF/HMWPE and XLPE/PVC cables, junction boxes, permanent reference cells, and transformer-rectifiers) as <strong>Supplier (Documented Project Package)</strong> alongside in-house foundry sacrificial anodes. <strong>Anode Junction Boxes &amp; Test Stations</strong> are custom-built strictly to buyer-approved circuit drawings with electrolytic copper busbars, calibrated shunts, and standard weatherproof cable glands. Permanent <code>Cu/CuSO4</code> reference electrodes are exported in <strong>dry-shipped sealed cavity state</strong> for on-site hydration. All weights are reported strictly as finished gross mass packed in Fumigation-free plywood fumigation-free crates (≤1,500 kg gross/crate).
+        </div>
+      </section>
+    </div>
+
+    <!-- ENGINEERING REFERENCE & EQUATION GUIDE -->
+    <section class="card ref-section" aria-labelledby="ref-title">
+      <h2 id="ref-title" style="font-size:1.12rem;margin-bottom:0.4rem;">Engineering Reference: Deep-Well vs. Shallow ICCP Groundbed Design Equations</h2>
+      <p style="margin:0;font-size:0.86rem;color:var(--muted);">Analytical closed-form expressions implemented in this solver per ISO 15589-1, EN 12496, NACE SP0572, ASTM G57, H.B. Dwight (1936), and E.D. Sunde (1949).</p>
+      <div class="ref-grid">
+        <div class="eq-box">
+          <h3 style="font-size:0.93rem;margin-bottom:0.35rem;">1. Wenner 4-Pin &amp; Barnes Layer Inversion</h3>
+          <code class="eq-code">ρ_app(a) = 2π · a · R<br>1 / R_L,n = 1 / R_n − 1 / R_{n−1}<br>ρ_L,n = 2π · (a_n − a_{n−1}) · R_L,n</code>
+          <p style="margin:0;">Converts surface 4-pin readings into isolated stratum resistivities so deep-well boreholes (`15–120 m`) use deep aquifer resistivity rather than dry topsoil averages.</p>
+        </div>
+        <div class="eq-box">
+          <h3 style="font-size:0.93rem;margin-bottom:0.35rem;">2. Vertical Bank Dwight + Sunde Crowding</h3>
+          <code class="eq-code">R_int,1 = [ρ_coke / (2π·L_a)] · ln(D_c / d_a)<br>R_v,1 = [ρ_soil / (2π·L_c)] · [ln(8·L_c / D_c) − 1]<br>R_bed = (R_int,1 + R_v,1)/N + [ρ_soil / (π·S·N)]·ln(0.656·N)</code>
+          <p style="margin:0;">Increasing anode spacing <code>S</code> reduces Sunde's mutual potential-cone crowding term without adding extra anodes or coke tonnage.</p>
+        </div>
+        <div class="eq-box">
+          <h3 style="font-size:0.93rem;margin-bottom:0.35rem;">3. Deep-Well &amp; Chlorine Cable Protection</h3>
+          <code class="eq-code">R_deep = R_int,1/N + [ρ_soil/(2π·L_act)]·[ln(4L_act/D_w) − 1 + Φ(L_act, H_inact)]</code>
+          <p style="margin:0;">Deep anode beds require pumped calcined fluid petroleum coke, a perforated Ø25 mm all-vent gas-release pipe, and unspliced <strong>PVDF/HMWPE</strong> dual-jacket cables immune to nascent chlorine attack.</p>
+        </div>
+        <div class="eq-box">
+          <h3 style="font-size:0.93rem;margin-bottom:0.35rem;">4. Loop Voltage &amp; T/R Output Sizing</h3>
+          <code class="eq-code">V_req = I_tot · (R_bed + R_cable + R_pipe) + 2.0 V<br>V_TR ≥ 1.25 · V_req,   I_TR ≥ 1.25 · I_tot</code>
+          <p style="margin:0;">Includes <code>2.0 V</code> carbon-to-steel galvanic back-EMF, IEC 60228 stranded copper header/tail resistance, and a 25% seasonal soil-drying margin.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p style="margin:0 0 0.45rem 0;"><strong>CathPro</strong> · International Cathodic Protection Brand of <strong>Jiaozuo Huayu Magnesium Co., Ltd.</strong> (Established 2001 · Jiaozuo, Henan, China).</p>
+      <p style="margin:0;">ICCP Project Package &amp; Sacrificial Foundry Desk: <a href="https://wa.me/8615978781890?text=Hello%20CathPro%2C%20please%20quote%20our%20ICCP%20groundbed%20material%20package.">WhatsApp +86 159 7878 1890</a> · <a href="mailto:sales@cathprocp.com">sales@cathprocp.com</a> · <a href="https://www.cathprocp.com">www.cathprocp.com</a> · <a href="./iccp_mmo_hsci_specs.json">Machine-Readable JSON Specs</a></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const ANODE_DB = {
+        "CP-MMO-T1610": { sku: "CP-MMO-T1610", kind: "mmo_tube", label: "MMO Coated Ti Tubular Anode Ø16×1000 mm (ASTM B338 Gr.1/2)", odM: 0.016, lenM: 1.00, areaM2: 0.0503, ratedA: 5.03, maxCd: 100.0, grossKg: 3.5, url: "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html" },
+        "CP-MMO-T1910": { sku: "CP-MMO-T1910", kind: "mmo_tube", label: "MMO Coated Ti Tubular Anode Ø19×1000 mm (ASTM B338 Gr.1/2)", odM: 0.019, lenM: 1.00, areaM2: 0.0597, ratedA: 5.97, maxCd: 100.0, grossKg: 3.5, url: "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html" },
+        "CP-MMO-T2505": { sku: "CP-MMO-T2505", kind: "mmo_tube", label: "MMO Coated Ti Tubular Anode Ø25×500 mm (ASTM B338 Gr.1/2)", odM: 0.025, lenM: 0.50, areaM2: 0.0393, ratedA: 3.93, maxCd: 100.0, grossKg: 3.5, url: "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html" },
+        "CP-MMO-T2510": { sku: "CP-MMO-T2510", kind: "mmo_tube", label: "MMO Coated Ti Tubular Anode Ø25×1000 mm EPC Standard (ASTM B338)", odM: 0.025, lenM: 1.00, areaM2: 0.0785, ratedA: 7.85, maxCd: 100.0, grossKg: 3.5, url: "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html" },
+        "CP-MMO-T2515": { sku: "CP-MMO-T2515", kind: "mmo_tube", label: "MMO Coated Ti Tubular Anode Ø25×1500 mm (ASTM B338 Gr.1/2)", odM: 0.025, lenM: 1.50, areaM2: 0.1178, ratedA: 11.78, maxCd: 100.0, grossKg: 3.5, url: "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html" },
+        "CP-MMO-T3210": { sku: "CP-MMO-T3210", kind: "mmo_tube", label: "MMO Coated Ti Tubular Anode Ø32×1000 mm EPC Standard (ASTM B338)", odM: 0.032, lenM: 1.00, areaM2: 0.1005, ratedA: 10.05, maxCd: 100.0, grossKg: 3.5, url: "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html" },
+        "CP-MMO-T3215": { sku: "CP-MMO-T3215", kind: "mmo_tube", label: "MMO Coated Ti Tubular Anode Ø32×1500 mm (ASTM B338 Gr.1/2)", odM: 0.032, lenM: 1.50, areaM2: 0.1508, ratedA: 15.08, maxCd: 100.0, grossKg: 3.5, url: "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html" },
+        "CP-MMO-C1215": { sku: "CP-MMO-C1215", kind: "mmo_can", label: "Pre-Packaged MMO Coke Canister Ø125×1500 mm (Ø25×1000 Tube)", odM: 0.025, lenM: 1.00, canOdM: 0.125, canLenM: 1.50, factoryCokeKg: 20.0, areaM2: 0.0785, ratedA: 7.85, maxCd: 100.0, grossKg: 24.0, url: "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html" },
+        "CP-MMO-C1515": { sku: "CP-MMO-C1515", kind: "mmo_can", label: "Pre-Packaged MMO Coke Canister Ø150×1500 mm EPC Std (Ø25×1000 Tube)", odM: 0.025, lenM: 1.00, canOdM: 0.150, canLenM: 1.50, factoryCokeKg: 29.5, areaM2: 0.0785, ratedA: 7.85, maxCd: 100.0, grossKg: 34.0, url: "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html" },
+        "CP-MMO-C2015": { sku: "CP-MMO-C2015", kind: "mmo_can", label: "Pre-Packaged MMO Coke Canister Ø200×1500 mm (Ø32×1000 Tube)", odM: 0.032, lenM: 1.00, canOdM: 0.200, canLenM: 1.50, factoryCokeKg: 52.0, areaM2: 0.1005, ratedA: 10.05, maxCd: 100.0, grossKg: 58.0, url: "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html" },
+        "CP-HSCI-T5715": { sku: "CP-HSCI-T5715", kind: "hsci", label: "ASTM A518 Gr.3 Cr-Bearing HSCI Tubular Anode Ø57×1500 mm", odM: 0.057, lenM: 1.50, areaM2: 0.2686, ratedA: 5.37, maxCd: 20.0, util: 0.80, grossKg: 29.5, url: "https://www.cathprocp.com/high-silicon-cast-iron-anodes.html" },
+        "CP-HSCI-T7021": { sku: "CP-HSCI-T7021", kind: "hsci", label: "ASTM A518 Gr.3 Heavy Cr-Bearing HSCI Tubular Anode Ø67×2135 mm", odM: 0.067, lenM: 2.135, areaM2: 0.4494, ratedA: 8.99, maxCd: 20.0, util: 0.80, grossKg: 49.28, url: "https://www.cathprocp.com/high-silicon-cast-iron-anodes.html" },
+        "CP-HSCI-S5115": { sku: "CP-HSCI-S5115", kind: "hsci", label: "ASTM A518 Gr.3 Cr-Bearing HSCI Solid Rod Anode Ø51×1524 mm", odM: 0.051, lenM: 1.524, areaM2: 0.2442, ratedA: 4.88, maxCd: 20.0, util: 0.72, grossKg: 22.0, url: "https://www.cathprocp.com/high-silicon-cast-iron-anodes.html" }
+      };
+
+      // IEC 60228 Class 2 stranded copper DC resistance @ ~30°C operating soil/duct temp (1.0393 * R_20)
+      const CABLE_R_OHM_KM = {
+        "6": 3.20,
+        "10": 1.90,
+        "16": 1.20,
+        "25": 0.756,
+        "35": 0.545,
+        "50": 0.402,
+        "70": 0.279,
+        "95": 0.201
+      };
+      const CABLE_KG_KM = {
+        "6": 88,
+        "10": 135,
+        "16": 205,
+        "25": 310,
+        "35": 420,
+        "50": 575,
+        "70": 795,
+        "95": 1080
+      };
+
+      const STD_VOLTS = [12, 18, 24, 30, 36, 48, 50, 60, 75, 100];
+      const STD_AMPS = [5, 10, 15, 20, 25, 30, 35, 40, 50, 60, 75, 100, 125, 150, 200, 250, 300];
+
+      let latestBarnes = { rhoShallow: 138.2, rhoMid: 85.4, rhoDeep: 13.4 };
+      let currentBomRows = [];
+
+      function pickStandardTier(val, tiers) {
+        for (let i = 0; i < tiers.length; i++) {
+          if (tiers[i] >= val) return tiers[i];
+        }
+        return Math.ceil(val / 10) * 10;
+      }
+
+      function stratumFill(rho) {
+        if (!isFinite(rho) || rho > 300) return "#cbd5e1";
+        if (rho > 90) return "#fde68a";
+        if (rho > 30) return "#bae6fd";
+        return "#6ee7b7";
+      }
+
+      // ---------------- MODULE A: WENNER & BARNES ----------------
+      function solveWennerBarnes() {
+        let a1 = Math.max(0.2, parseFloat(document.getElementById("pinA1").value) || 2.0);
+        let a2 = Math.max(a1 + 0.5, parseFloat(document.getElementById("pinA2").value) || 6.0);
+        let a3 = Math.max(a2 + 1.0, parseFloat(document.getElementById("pinA3").value) || 25.0);
+
+        const R1 = Math.max(0.001, parseFloat(document.getElementById("pinR1").value) || 22.0);
+        const R2 = Math.max(0.001, parseFloat(document.getElementById("pinR2").value) || 5.4);
+        const R3 = Math.max(0.001, parseFloat(document.getElementById("pinR3").value) || 0.48);
+
+        const rhoApp1 = 2 * Math.PI * a1 * R1;
+        const rhoApp2 = 2 * Math.PI * a2 * R2;
+        const rhoApp3 = 2 * Math.PI * a3 * R3;
+
+        // Layer 1 (0 -> a1)
+        const RL1 = R1;
+        const rhoL1 = rhoApp1;
+
+        // Layer 2 (a1 -> a2)
+        const g2 = (1 / R2) - (1 / R1);
+        const inv2 = g2 <= 1e-9;
+        const RL2 = inv2 ? Infinity : (1 / g2);
+        const rhoL2 = inv2 ? Math.max(rhoApp2 * 3.5, rhoL1 * 2.5) : (2 * Math.PI * (a2 - a1) * RL2);
+
+        // Layer 3 (a2 -> a3)
+        const g3 = (1 / R3) - (1 / R2);
+        const inv3 = g3 <= 1e-9;
+        const RL3 = inv3 ? Infinity : (1 / g3);
+        const rhoL3 = inv3 ? Math.max(rhoApp3 * 4.0, rhoL2 * 2.5) : (2 * Math.PI * (a3 - a2) * RL3);
+
+        latestBarnes = {
+          rhoShallow: Number(rhoL1.toFixed(1)),
+          rhoMid: Number(rhoL2.toFixed(1)),
+          rhoDeep: Number(rhoL3.toFixed(1)),
+          inv2,
+          inv3
+        };
+
+        const rows = [
+          {
+            horizon: `0 to ${a1.toFixed(1)} m (L1)`,
+            rPin: R1.toFixed(2),
+            app: `${rhoApp1.toFixed(1)} Ω·m (${Math.round(rhoApp1 * 100).toLocaleString()} Ω·cm)`,
+            rLay: `${RL1.toFixed(2)} Ω`,
+            lay: `${rhoL1.toFixed(1)} Ω·m (${Math.round(rhoL1 * 100).toLocaleString()} Ω·cm)`
+          },
+          {
+            horizon: `${a1.toFixed(1)} to ${a2.toFixed(1)} m (L2)`,
+            rPin: R2.toFixed(2),
+            app: `${rhoApp2.toFixed(1)} Ω·m (${Math.round(rhoApp2 * 100).toLocaleString()} Ω·cm)`,
+            rLay: inv2 ? "High-R Pinch (R₂≥R₁)" : `${RL2.toFixed(2)} Ω`,
+            lay: inv2 ? `>${Math.round(rhoL2)} Ω·m (Bedrock/Dry)` : `${rhoL2.toFixed(1)} Ω·m (${Math.round(rhoL2 * 100).toLocaleString()} Ω·cm)`
+          },
+          {
+            horizon: `${a2.toFixed(1)} to ${a3.toFixed(1)} m (L3)`,
+            rPin: R3.toFixed(2),
+            app: `${rhoApp3.toFixed(1)} Ω·m (${Math.round(rhoApp3 * 100).toLocaleString()} Ω·cm)`,
+            rLay: inv3 ? "High-R Basement (R₃≥R₂)" : `${RL3.toFixed(2)} Ω`,
+            lay: inv3 ? `>${Math.round(rhoL3)} Ω·m (Insulating Rock)` : `${rhoL3.toFixed(1)} Ω·m (${Math.round(rhoL3 * 100).toLocaleString()} Ω·cm)`
+          }
+        ];
+
+        document.getElementById("wennerTableBody").innerHTML = rows.map(r => `
+          <tr>
+            <td data-label="Depth Horizon" class="num"><strong>${r.horizon}</strong></td>
+            <td data-label="Pin R (Ω)" class="num">${r.rPin}</td>
+            <td data-label="Wenner Bulk ρ_app" class="num">${r.app}</td>
+            <td data-label="Barnes R_layer" class="num">${r.rLay}</td>
+            <td data-label="Barnes True Layer ρ_L" class="num"><strong>${r.lay}</strong></td>
+          </tr>
+        `).join("");
+
+        let verdict = "";
+        if (inv3 || rhoL3 > rhoL1 * 1.8) {
+          verdict = `Shallow Stratum Recommended: Deep layer (${inv3 ? "bedrock reflection" : rhoL3.toFixed(1) + " Ω·m"}) is much more resistive than upper soil (${rhoL1.toFixed(1)} Ω·m). Use Shallow Vertical Bank or Horizontal Trench.`;
+        } else if (rhoL3 < rhoL1 * 0.45) {
+          verdict = `Deep-Well Strongly Favorable: Barnes Layer 3 drops to ${rhoL3.toFixed(1)} Ω·m (vs ${rhoL1.toFixed(1)} Ω·m surface & ${rhoApp3.toFixed(1)} Ω·m Wenner bulk average). Drilling into L3 cuts groundbed resistance dramatically.`;
+        } else {
+          verdict = `Moderately Stratified Profile: Upper layers (${rhoL1.toFixed(1)}-${rhoL2.toFixed(1)} Ω·m) vs Deep L3 (${rhoL3.toFixed(1)} Ω·m). Compare Shallow Vertical Bank vs Deep-Well right-of-way cost.`;
+        }
+        document.getElementById("barnesVerdict").textContent = verdict;
+        document.getElementById("applyShallowBtn").textContent = `Apply Shallow Layer ρ_L2 (${Math.min(rhoL1, rhoL2).toFixed(1)} Ω·m) to Groundbed`;
+        document.getElementById("applyDeepBtn").textContent = `Apply Deep Layer ρ_L3 (${rhoL3.toFixed(1)} Ω·m) & Switch to Deep-Well`;
+
+        drawWennerSvg(a1, a2, a3, rhoL1, rhoL2, rhoL3, inv2, inv3);
+      }
+
+      function drawWennerSvg(a1, a2, a3, r1, r2, r3, inv2, inv3) {
+        const svg = document.getElementById("wennerSvg");
+        const c1 = stratumFill(r1);
+        const c2 = stratumFill(inv2 ? 500 : r2);
+        const c3 = stratumFill(inv3 ? 500 : r3);
+        const pins = [95, 185, 275, 365];
+        const pinLabels = ["C₁ (I+)", "P₁ (V+)", "P₂ (V−)", "C₂ (I−)"];
+
+        svg.innerHTML = `
+          <rect x="0" y="0" width="460" height="58" fill="#f8fafc"/>
+          <!-- Soil Strata -->
+          <rect x="18" y="58" width="424" height="52" fill="${c1}" stroke="#64748b" stroke-width="1"/>
+          <rect x="18" y="110" width="424" height="62" fill="${c2}" stroke="#64748b" stroke-width="1"/>
+          <rect x="18" y="172" width="424" height="72" fill="${c3}" stroke="#64748b" stroke-width="1"/>
+          <line x1="12" y1="58" x2="448" y2="58" stroke="#0f172a" stroke-width="2.2"/>
+
+          <!-- Current Flow Equipotential Arcs -->
+          <path d="M 95 58 Q 230 135 365 58" fill="none" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="4 3"/>
+          <path d="M 95 58 Q 230 225 365 58" fill="none" stroke="#0369a1" stroke-width="1.3" stroke-dasharray="4 3"/>
+
+          <!-- Meter Box & Clean Orthogonal Test Leads -->
+          <rect x="184" y="5" width="92" height="22" rx="4" fill="#0f172a"/>
+          <text x="230" y="19.5" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="700">4-PIN METER</text>
+          <line x1="95" y1="33" x2="365" y2="33" stroke="#475569" stroke-width="1.2"/>
+          <line x1="230" y1="27" x2="230" y2="33" stroke="#475569" stroke-width="1.4"/>
+          ${pins.map((px, idx) => `
+            <line x1="${px}" y1="33" x2="${px}" y2="49" stroke="#475569" stroke-width="1.2"/>
+            <line x1="${px}" y1="49" x2="${px}" y2="70" stroke="#dc2626" stroke-width="2.8"/>
+            <rect x="${px - 22}" y="37" width="44" height="13" rx="2" fill="#f8fafc"/>
+            <text x="${px}" y="46.5" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="700">${pinLabels[idx]}</text>
+          `).join("")}
+
+          <!-- Spacing Dimension Labels -->
+          <text x="140" y="55" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="700">← a →</text>
+          <text x="230" y="55" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="700">← a →</text>
+          <text x="320" y="55" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="700">← a →</text>
+
+          <!-- Barnes Layer Labels -->
+          <text x="28" y="78" fill="#0f172a" font-size="11" font-weight="700">Barnes L1 (0 – ${a1.toFixed(1)} m)</text>
+          <text x="432" y="78" text-anchor="end" fill="#0f172a" font-size="11" font-weight="700">ρ_L1 = ${r1.toFixed(1)} Ω·m</text>
+
+          <text x="28" y="134" fill="#0f172a" font-size="11" font-weight="700">Barnes L2 (${a1.toFixed(1)} – ${a2.toFixed(1)} m)</text>
+          <text x="432" y="134" text-anchor="end" fill="#0f172a" font-size="11" font-weight="700">${inv2 ? "High-R Bedrock Pinch" : "ρ_L2 = " + r2.toFixed(1) + " Ω·m"}</text>
+
+          <text x="28" y="198" fill="#0f172a" font-size="11" font-weight="700">Barnes L3 (${a2.toFixed(1)} – ${a3.toFixed(1)} m)</text>
+          <text x="432" y="198" text-anchor="end" fill="#0f172a" font-size="11" font-weight="700">${inv3 ? "High-R Basement Rock" : "ρ_L3 = " + r3.toFixed(1) + " Ω·m"}</text>
+          <text x="28" y="220" fill="#334155" font-size="10">Deep-Well Active Zone Target (15–120 m) vs Shallow Trench/Bank (1.5–4 m)</text>
+        `;
+      }
+
+      // ---------------- MODULE B & C: GROUNDBED, COKE, CABLE & T/R ----------------
+      function submergedDepthFactor(L, t) {
+        if (t <= 1e-6) return Math.LN2;
+        const term1 = (L + t) * Math.log(2 * L + 2 * t);
+        const term2 = (L + 2 * t) * Math.log(L + 2 * t);
+        const term3 = t * Math.log(2 * t);
+        return (term1 - term2 + term3) / L;
+      }
+
+      function computeAnodeLifeAndLoading(spec, N, Itot, hsciRate) {
+        const iUnit = Itot / N;
+        const jAnode = iUnit / spec.areaM2; // A/m2
+        const loadPct = (iUnit / spec.ratedA) * 100;
+        let lifeYr = 0;
+        if (spec.kind === "hsci") {
+          lifeYr = (N * spec.grossKg * spec.util) / Math.max(0.01, Itot * hsciRate);
+        } else {
+          // NACE TM0108 IrO2-Ta2O5 MMO coating life scaling in carbonaceous backfill (rated 25 yr @ 100 A/m2)
+          const ratio = Math.max(0.15, jAnode / 100.0);
+          lifeYr = Math.min(50, 25.0 / Math.pow(ratio, 1.05));
+        }
+        return { iUnit, jAnode, loadPct, lifeYr };
+      }
+
+      function drawGroundbedSvg(geo, params) {
+        const svg = document.getElementById("groundbedSvg");
+        const cap = document.getElementById("svgCaption");
+
+        if (geo === "vertical") {
+          const showN = Math.min(6, Math.max(1, params.N));
+          const startX = 75;
+          const spanW = 250;
+          const stepX = showN > 1 ? spanW / (showN - 1) : 0;
+          let cols = "";
+          for (let i = 0; i < showN; i++) {
+            const cx = showN === 1 ? 190 : startX + i * stepX;
+            cols += `
+              <line x1="${cx}" y1="68" x2="${cx}" y2="112" stroke="#dc2626" stroke-width="1.8"/>
+              <rect x="${cx - 12}" y="112" width="24" height="118" rx="4" fill="#334155" stroke="#0f172a" stroke-width="1.2"/>
+              <rect x="${cx - 3.5}" y="136" width="7" height="70" rx="2" fill="#38bdf8" stroke="#ffffff" stroke-width="0.8"/>
+            `;
+          }
+          svg.innerHTML = `
+            <rect x="0" y="0" width="480" height="82" fill="#f8fafc"/>
+            <rect x="0" y="82" width="480" height="218" fill="#e2e8f0"/>
+            <line x1="0" y1="82" x2="480" y2="82" stroke="#0f172a" stroke-width="2.2"/>
+
+            <!-- T/R & Shunt Junction Box -->
+            <rect x="24" y="20" width="74" height="44" rx="4" fill="#0f172a"/>
+            <text x="61" y="38" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">T/R UNIT</text>
+            <text x="61" y="53" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="700">${params.trV}V / ${params.trA}A</text>
+
+            <rect x="122" y="28" width="64" height="34" rx="3" fill="#1e293b" stroke="#475569"/>
+            <text x="154" y="48" text-anchor="middle" fill="#fde68a" font-size="9.5" font-weight="700">SHUNT JB</text>
+
+            <!-- Positive & Negative Cables -->
+            <line x1="98" y1="44" x2="122" y2="44" stroke="#dc2626" stroke-width="2.5"/>
+            <line x1="154" y1="62" x2="154" y2="68" stroke="#dc2626" stroke-width="2.2"/>
+            <line x1="${showN === 1 ? 154 : startX}" y1="68" x2="${showN === 1 ? 190 : startX + spanW}" y2="68" stroke="#dc2626" stroke-width="2.4"/>
+
+            <!-- Negative Return to Protected Pipeline -->
+            <path d="M 61 64 L 61 95 L 418 95 L 418 142" fill="none" stroke="#16a34a" stroke-width="2.3" stroke-dasharray="5 3"/>
+            <circle cx="418" cy="162" r="20" fill="#475569" stroke="#0f172a" stroke-width="2.5"/>
+            <text x="418" y="166" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">PIPE (−)</text>
+
+            ${cols}
+
+            <!-- Labels -->
+            <text x="200" y="252" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">${params.N} Vertical Columns · Ø${params.DcMm} mm × ${params.LcM} m Coke · Spacing S = ${params.SM} m</text>
+            <text x="200" y="272" text-anchor="middle" fill="#334155" font-size="10">Dark Gray: Compacted Coke (${params.cokeKg.toLocaleString()} kg) · Cyan: ${params.sku} · Red: (+) Anode Bus</text>
+          `;
+          cap.textContent = `Shallow Vertical Distributed Bank (${params.N} anodes @ ${params.SM} m spacing, Sunde crowding +${params.sundePct.toFixed(0)}%)`;
+        } else if (geo === "horizontal") {
+          const showN = Math.min(5, Math.max(1, params.N));
+          let rods = "";
+          for (let i = 0; i < showN; i++) {
+            const rx = 56 + i * (250 / Math.max(1, showN));
+            rods += `
+              <rect x="${rx}" y="171" width="34" height="8" rx="2" fill="#38bdf8" stroke="#ffffff" stroke-width="0.8"/>
+              <line x1="${rx + 17}" y1="138" x2="${rx + 17}" y2="171" stroke="#dc2626" stroke-width="1.6"/>
+            `;
+          }
+          svg.innerHTML = `
+            <rect x="0" y="0" width="480" height="82" fill="#f8fafc"/>
+            <rect x="0" y="82" width="480" height="218" fill="#e2e8f0"/>
+            <line x1="0" y1="82" x2="480" y2="82" stroke="#0f172a" stroke-width="2.2"/>
+
+            <rect x="24" y="20" width="74" height="44" rx="4" fill="#0f172a"/>
+            <text x="61" y="38" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">T/R UNIT</text>
+            <text x="61" y="53" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="700">${params.trV}V / ${params.trA}A</text>
+
+            <rect x="122" y="28" width="64" height="34" rx="3" fill="#1e293b" stroke="#475569"/>
+            <text x="154" y="48" text-anchor="middle" fill="#fde68a" font-size="9.5" font-weight="700">SHUNT JB</text>
+            <line x1="98" y1="44" x2="122" y2="44" stroke="#dc2626" stroke-width="2.5"/>
+
+            <!-- Horizontal Coke Bed -->
+            <rect x="42" y="156" width="295" height="38" rx="4" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>
+            <line x1="154" y1="62" x2="154" y2="138" stroke="#dc2626" stroke-width="2.2"/>
+            <line x1="55" y1="138" x2="320" y2="138" stroke="#dc2626" stroke-width="2.4"/>
+            ${rods}
+
+            <!-- Depth Indicator -->
+            <line x1="25" y1="82" x2="25" y2="175" stroke="#0f172a" stroke-width="1.3"/>
+            <text x="28" y="128" fill="#0f172a" font-size="10" font-weight="700">h=${params.hM}m</text>
+
+            <!-- Protected Pipe -->
+            <path d="M 61 64 L 61 102 L 420 102 L 420 145" fill="none" stroke="#16a34a" stroke-width="2.3" stroke-dasharray="5 3"/>
+            <circle cx="420" cy="166" r="20" fill="#475569" stroke="#0f172a" stroke-width="2.5"/>
+            <text x="420" y="170" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">PIPE (−)</text>
+
+            <text x="210" y="232" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">Continuous Coke Trench: ${params.WM} m (W) × ${params.HM} m (H) × ${params.LtM} m (L)</text>
+            <text x="210" y="254" text-anchor="middle" fill="#334155" font-size="10">${params.N} × ${params.sku} Centered in ${params.cokeKg.toLocaleString()} kg Compacted Coke Breeze</text>
+          `;
+          cap.textContent = `Shallow Horizontal Continuous Coke Trench (${params.LtM} m length at ${params.hM} m burial depth)`;
+        } else {
+          // Deep-Well Vertical Borehole
+          const showN = Math.min(5, Math.max(2, params.N));
+          let deepAnodes = "";
+          for (let i = 0; i < showN; i++) {
+            const ay = 152 + i * (112 / showN);
+            deepAnodes += `
+              <rect x="211" y="${ay.toFixed(1)}" width="10" height="16" rx="2" fill="#38bdf8" stroke="#ffffff" stroke-width="0.8"/>
+              <line x1="${198 + i * 2.2}" y1="54" x2="215" y2="${ay.toFixed(1)}" stroke="#dc2626" stroke-width="1.1"/>
+            `;
+          }
+          svg.innerHTML = `
+            <rect x="0" y="0" width="480" height="66" fill="#f8fafc"/>
+            <!-- Inactive Top Stratum -->
+            <rect x="0" y="66" width="480" height="76" fill="#e2e8f0"/>
+            <!-- Active Deep Stratum -->
+            <rect x="0" y="142" width="480" height="158" fill="#cbd5e1"/>
+            <line x1="0" y1="66" x2="480" y2="66" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="0" y1="142" x2="480" y2="142" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+            <!-- T/R & Deep-Well Shunt JB -->
+            <rect x="22" y="14" width="76" height="42" rx="4" fill="#0f172a"/>
+            <text x="60" y="31" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">T/R UNIT</text>
+            <text x="60" y="46" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="700">${params.trV}V / ${params.trA}A</text>
+
+            <rect x="122" y="20" width="66" height="34" rx="3" fill="#1e293b" stroke="#475569"/>
+            <text x="155" y="40" text-anchor="middle" fill="#fde68a" font-size="9.5" font-weight="700">SHUNT JB</text>
+            <line x1="98" y1="36" x2="122" y2="36" stroke="#dc2626" stroke-width="2.5"/>
+            <line x1="188" y1="38" x2="205" y2="54" stroke="#dc2626" stroke-width="2"/>
+
+            <!-- Borehole Shaft -->
+            <!-- Surface Non-Metallic Casing & Gravel Seal -->
+            <rect x="194" y="66" width="44" height="76" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
+            <!-- Active Pumped Fluid Petroleum Coke Column -->
+            <rect x="194" y="142" width="44" height="142" rx="3" fill="#1e293b" stroke="#0f172a" stroke-width="1.6"/>
+
+            <!-- Perforated All-Vent Pipe -->
+            <line x1="230" y1="42" x2="230" y2="278" stroke="#fbbf24" stroke-width="2.4" stroke-dasharray="5 2"/>
+            <text x="242" y="52" fill="#92400e" font-size="9.5" font-weight="700">Ø25 Vent Pipe (O₂/Cl₂)</text>
+
+            ${deepAnodes}
+
+            <!-- Protected Pipeline -->
+            <path d="M 60 56 L 60 92 L 415 92" fill="none" stroke="#16a34a" stroke-width="2.3" stroke-dasharray="5 3"/>
+            <circle cx="430" cy="92" r="16" fill="#475569" stroke="#0f172a" stroke-width="2.3"/>
+            <text x="430" y="96" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="700">PIPE</text>
+
+            <!-- Borehole Callouts -->
+            <text x="18" y="106" fill="#334155" font-size="10.5" font-weight="700">Inactive Seal Zone: 0 – ${params.HinactM} m</text>
+            <text x="18" y="122" fill="#475569" font-size="9.5">Gravel / Bentonite Seal + Casing</text>
+
+            <text x="18" y="192" fill="#0f172a" font-size="10.5" font-weight="700">Active Coke Zone: ${params.HinactM} – ${params.HwellM} m</text>
+            <text x="18" y="208" fill="#1e293b" font-size="9.5">L_active = ${params.LactM} m · Ø${params.DwMm} mm</text>
+            <text x="18" y="224" fill="#1e293b" font-size="9.5">${params.N} × ${params.sku}</text>
+
+            <text x="248" y="200" fill="#0f172a" font-size="10" font-weight="700">Unspliced PVDF/HMWPE Leads</text>
+            <text x="248" y="216" fill="#334155" font-size="9.5">Pumped Calcined Fluid Petcoke</text>
+            <text x="248" y="232" fill="#334155" font-size="9.5">${params.cokeKg.toLocaleString()} kg (${params.cokeBags} × 25 kg bags)</text>
+          `;
+          cap.textContent = `Deep-Well Borehole (${params.HwellM} m total depth, ${params.LactM} m active fluid-coke column, Ø${params.DwMm} mm)`;
+        }
+      }
+
+      function computeMain() {
+        const geo = document.querySelector('input[name="geo"]:checked').value;
+        document.getElementById("fsVertical").hidden = geo !== "vertical";
+        document.getElementById("fsHorizontal").hidden = geo !== "horizontal";
+        document.getElementById("fsDeepwell").hidden = geo !== "deepwell";
+
+        const Itot = Math.max(0.2, parseFloat(document.getElementById("reqCurrent").value) || 25.0);
+        const lifeTarget = Math.max(5, parseFloat(document.getElementById("designLife").value) || 25);
+        const rhoSoil = Math.max(0.1, parseFloat(document.getElementById("soilRho").value) || 35.0);
+        const rhoCoke = Math.max(0.02, parseFloat(document.getElementById("cokeRho").value) || 0.25);
+        const cokeBulk = Math.max(800, parseFloat(document.getElementById("cokeDensity").value) || 1100);
+
+        document.getElementById("soilRhoCmHint").textContent = `= ${Math.round(rhoSoil * 100).toLocaleString()} Ω·cm`;
+
+        const skuKey = document.getElementById("anodeSku").value;
+        const spec = ANODE_DB[skuKey];
+        const hsciRate = parseFloat(document.getElementById("hsciRate").value) || 0.35;
+
+        const tailInsul = document.getElementById("tailInsul").value;
+        const tailMm2 = document.getElementById("tailMm2").value;
+        const hdrLen = Math.max(5, parseFloat(document.getElementById("hdrLen").value) || 120);
+        const hdrMm2 = document.getElementById("hdrMm2").value;
+        const rPipe = Math.max(0.0, parseFloat(document.getElementById("pipeRes").value) || 0.15);
+        const backEmf = Math.max(0.5, parseFloat(document.getElementById("backEmf").value) || 2.0);
+
+        let N = 10;
+        let rIntBank = 0;
+        let rEarth = 0;
+        let rSunde = 0;
+        let rBed = 0;
+        let cokeNetVolM3 = 0;
+        let cokeSoilAreaM2 = 1;
+        let avgTailLenM = 8;
+        let geoTitle = "";
+        let svgParams = {};
+        const checks = [];
+
+        if (geo === "vertical") {
+          geoTitle = "Shallow Vertical Distributed Bank";
+          N = Math.max(1, Math.round(parseFloat(document.getElementById("vCount").value) || 10));
+          const S = Math.max(1.0, parseFloat(document.getElementById("vSpacing").value) || 5.0);
+          let DcMm = Math.max(120, parseFloat(document.getElementById("vColDia").value) || 250);
+          let Lc = Math.max(0.8, parseFloat(document.getElementById("vColLen").value) || 2.5);
+
+          if (spec.kind === "mmo_can" && DcMm < spec.canOdM * 1000) {
+            checks.push(`<span class="alert-pill pill-warn">Geometry</span>Augered hole diameter (${DcMm} mm) was smaller than ${spec.sku} canister OD (${Math.round(spec.canOdM * 1000)} mm); evaluated at ${Math.round(spec.canOdM * 1000 + 50)} mm clearance.`);
+            DcMm = spec.canOdM * 1000 + 50;
+          }
+          if (Lc < spec.lenM + 0.3) {
+            Lc = Number((spec.lenM + 0.4).toFixed(2));
+          }
+          const Dc = DcMm / 1000.0;
+
+          const rInt1 = (rhoCoke / (2 * Math.PI * spec.lenM)) * Math.log(Math.max(1.05, Dc / spec.odM));
+          const rVert1 = (rhoSoil / (2 * Math.PI * Lc)) * Math.max(0.15, Math.log((8 * Lc) / Dc) - 1.0);
+          rIntBank = rInt1 / N;
+          rEarth = rVert1 / N;
+          rSunde = N >= 2 ? (rhoSoil / (Math.PI * S * N)) * Math.log(0.656 * N) : 0;
+          rBed = rIntBank + rEarth + rSunde;
+
+          const holeVol = N * (Math.PI / 4) * Dc * Dc * Lc;
+          const dispVol = spec.kind === "mmo_can"
+            ? N * (Math.PI / 4) * spec.canOdM * spec.canOdM * Math.min(Lc, spec.canLenM)
+            : N * (Math.PI / 4) * spec.odM * spec.odM * spec.lenM;
+          cokeNetVolM3 = Math.max(0, holeVol - dispVol);
+          cokeSoilAreaM2 = N * Math.PI * Dc * Lc;
+          // Individual lead tails or distributed bank tails (average distance along bank to JB + burial depth)
+          avgTailLenM = 3.5 + ((N - 1) * S) * 0.28;
+
+          const sundePct = (rSunde / Math.max(1e-6, rEarth)) * 100;
+          checks.push(`<span class="alert-pill pill-ok">Dwight + Sunde</span>Single column R_v1 = ${rVert1.toFixed(2)} Ω; ${N}-column parallel earth R = ${rEarth.toFixed(3)} Ω + Sunde interference ${rSunde.toFixed(3)} Ω (+${sundePct.toFixed(1)}% crowding).`);
+          svgParams = { N, SM: S, DcMm, LcM: Lc, sundePct };
+        } else if (geo === "horizontal") {
+          geoTitle = "Shallow Horizontal Coke Trench";
+          N = Math.max(1, Math.round(parseFloat(document.getElementById("hCount").value) || 10));
+          const Lt = Math.max(2.0, parseFloat(document.getElementById("hLen").value) || 40);
+          const W = Math.max(0.15, parseFloat(document.getElementById("hWidth").value) || 0.40);
+          const H = Math.max(0.15, parseFloat(document.getElementById("hHeight").value) || 0.40);
+          const h = Math.max(0.4, parseFloat(document.getElementById("hDepth").value) || 1.50);
+
+          const Deq = (2 * (W + H)) / Math.PI;
+          const Drad = Math.sqrt((4 * W * H) / Math.PI);
+          const rInt1 = (rhoCoke / (2 * Math.PI * spec.lenM)) * Math.log(Math.max(1.05, Drad / spec.odM));
+          rIntBank = rInt1 / N;
+
+          const hyp = Math.sqrt(Lt * Lt + 4 * h * h);
+          const bracket = Math.log((4 * Lt) / Deq) - 1.0 + Math.log((Lt + hyp) / (2 * h)) + (2 * h - hyp) / Lt;
+          rEarth = (rhoSoil / (2 * Math.PI * Lt)) * Math.max(0.15, bracket);
+          rSunde = 0;
+          rBed = rIntBank + rEarth;
+
+          const trenchVol = W * H * Lt;
+          const dispVol = spec.kind === "mmo_can"
+            ? N * (Math.PI / 4) * spec.canOdM * spec.canOdM * spec.canLenM
+            : N * (Math.PI / 4) * spec.odM * spec.odM * spec.lenM;
+          cokeNetVolM3 = Math.max(0, trenchVol - dispVol);
+          cokeSoilAreaM2 = 2 * (W + H) * Lt;
+          avgTailLenM = h + 2.5 + Lt * 0.28;
+
+          const pitch = Lt / N;
+          if (pitch > 7.5) {
+            checks.push(`<span class="alert-pill pill-warn">Pitch</span>Anode center pitch along trench is ${pitch.toFixed(1)} m (>7.5 m); add anodes or reduce spacing to maintain uniform coke-bed excitation.`);
+          } else {
+            checks.push(`<span class="alert-pill pill-ok">Trench Geometry</span>Equivalent cylinder D_eq = ${(Deq * 1000).toFixed(0)} mm across ${Lt.toFixed(1)} m trench (${pitch.toFixed(1)} m anode pitch).`);
+          }
+          svgParams = { N, LtM: Lt, WM: W, HM: H, hM: h };
+        } else {
+          geoTitle = "Deep-Well Vertical Anode Borehole";
+          N = Math.max(2, Math.round(parseFloat(document.getElementById("dCount").value) || 8));
+          const DwMm = Math.max(140, parseFloat(document.getElementById("dDia").value) || 216);
+          const Hwell = Math.max(15, parseFloat(document.getElementById("dTotalDepth").value) || 65);
+          let Hinact = Math.max(3, parseFloat(document.getElementById("dInactDepth").value) || 25);
+          if (Hinact >= Hwell - 6) {
+            Hinact = Math.max(3, Hwell - 10);
+          }
+          const Lact = Hwell - Hinact;
+          document.getElementById("deepActiveHint").textContent = `Active Fluid-Coke Column Length L_active = ${Lact.toFixed(1)} m (Depth ${Hinact} m to ${Hwell} m)`;
+
+          const Dw = DwMm / 1000.0;
+          const rInt1 = (rhoCoke / (2 * Math.PI * spec.lenM)) * Math.log(Math.max(1.05, Dw / spec.odM));
+          rIntBank = rInt1 / N;
+
+          const phi = submergedDepthFactor(Lact, Hinact);
+          const bracket = Math.log((4 * Lact) / Dw) - 1.0 + phi;
+          rEarth = (rhoSoil / (2 * Math.PI * Lact)) * Math.max(0.2, bracket);
+          rSunde = 0;
+          rBed = rIntBank + rEarth;
+
+          if (spec.kind === "mmo_can") {
+            checks.push(`<span class="alert-pill pill-warn">Canister Note</span>Deep-well boreholes (${Hwell} m) normally use bare tubular MMO (${"CP-MMO-T2510 / T3210"}) or tubular HSCI in pumped calcined fluid petroleum coke rather than pre-packaged shallow canisters.`);
+          }
+
+          const minReqActiveLen = N * (spec.lenM + 1.2);
+          if (minReqActiveLen > Lact) {
+            checks.push(`<span class="alert-pill pill-err">String Fit</span>${N} anodes × ${(spec.lenM + 1.2).toFixed(1)} m vertical pitch requires ≥${minReqActiveLen.toFixed(1)} m active zone (current L_active = ${Lact.toFixed(1)} m). Increase H_well or use dual carrier strings.`);
+          } else {
+            checks.push(`<span class="alert-pill pill-ok">Deep-Well Fit</span>${N} anodes spaced at ${(Lact / N).toFixed(1)} m pitch inside ${Lact.toFixed(1)} m active fluid-coke zone (submerged image factor Φ = ${phi.toFixed(3)}).`);
+          }
+
+          if (tailInsul !== "PVDF/HMWPE") {
+            checks.push(`<span class="alert-pill pill-warn">Chlorine Cable</span>NACE SP0572 recommends PVDF/HMWPE dual-jacketed cables in deep-well active coke columns to resist nascent Cl₂ and low-pH acidic gas attack.`);
+          } else {
+            checks.push(`<span class="alert-pill pill-ok">NACE SP0572</span>Includes unspliced PVDF/HMWPE chlorine-resistant individual anode leads + Ø25 mm perforated UPVC/PVDF all-vent pipe.`);
+          }
+
+          const wellActiveVol = (Math.PI / 4) * Dw * Dw * Lact;
+          const ventVol = (Math.PI / 4) * (0.025 * 0.025) * Lact;
+          const anodeVol = N * (Math.PI / 4) * spec.odM * spec.odM * spec.lenM;
+          cokeNetVolM3 = Math.max(0, wellActiveVol - ventVol - anodeVol);
+          cokeSoilAreaM2 = Math.PI * Dw * Lact;
+          // Each anode lead runs unspliced from its depth in the active column up to surface shunt JB (+5m slack)
+          avgTailLenM = Hinact + (Lact * 0.5) + 5.0;
+
+          svgParams = { N, DwMm, HwellM: Hwell, HinactM: Hinact, LactM: Lact };
+        }
+
+        document.getElementById("activeGeoBadge").textContent = geoTitle;
+
+        // Anode Life & Current Density Check
+        const lifeInfo = computeAnodeLifeAndLoading(spec, N, Itot, hsciRate);
+        const passAnodeLoad = lifeInfo.iUnit <= spec.ratedA && lifeInfo.lifeYr >= lifeTarget;
+
+        // Coke Mass, 25 kg Bags (with 5% borehole slough/compaction allowance for bagged order MTO) & Coke Electrochemical Life
+        const cokeGeomKg = Math.round(cokeNetVolM3 * cokeBulk);
+        const cokeOrderBags = Math.max(1, Math.ceil((cokeGeomKg * 1.05) / 25));
+        const cokeOrderKg = cokeOrderBags * 25;
+        const factoryCanCokeKg = spec.kind === "mmo_can" ? (N * spec.factoryCokeKg) : 0;
+        const totalActiveCokeKg = cokeGeomKg + factoryCanCokeKg;
+        const cokeRateKgAYr = geo === "deepwell" ? 0.65 : 0.80;
+        const cokeLifeYr = totalActiveCokeKg / Math.max(0.1, Itot * cokeRateKgAYr);
+
+        // Coke-to-Soil Current Density Check (electro-osmotic drying threshold ~2.0 to 5.0 A/m2)
+        const jCokeSoil = Itot / Math.max(0.1, cokeSoilAreaM2);
+        if (jCokeSoil > 3.0) {
+          checks.push(`<span class="alert-pill pill-warn">Soil Drying</span>Coke-to-soil current density is ${jCokeSoil.toFixed(2)} A/m² (>3.0 A/m²); consider increasing column length or anode count to prevent electro-osmotic moisture depletion.`);
+        } else {
+          checks.push(`<span class="alert-pill pill-ok">Soil Interface</span>Coke-to-soil current density is ${jCokeSoil.toFixed(2)} A/m² (≤3.0 A/m², safe against electro-osmotic drying).`);
+        }
+
+        if (cokeLifeYr < lifeTarget) {
+          checks.push(`<span class="alert-pill pill-warn">Coke Mass Life</span>Total carbonaceous coke mass (${totalActiveCokeKg.toLocaleString()} kg) yields ~${cokeLifeYr.toFixed(1)} yr at ${cokeRateKgAYr} kg/A·yr (<${lifeTarget} yr target). Enlarge borehole diameter or column length.`);
+        } else {
+          checks.push(`<span class="alert-pill pill-ok">Coke Mass Life</span>Carbonaceous coke reserve (${totalActiveCokeKg.toLocaleString()} kg) exceeds ${Math.min(99, Math.round(cokeLifeYr))} yr electrochemical consumption life.`);
+        }
+
+        if (!passAnodeLoad) {
+          checks.push(`<span class="alert-pill pill-err">Anode Rating</span>Unit current ${lifeInfo.iUnit.toFixed(2)} A/pcs (${lifeInfo.jAnode.toFixed(1)} A/m²) exceeds ${spec.sku} ${lifeTarget}-yr rating (${spec.ratedA} A max). Increase N or select higher-area SKU.`);
+        }
+
+        // IEC 60228 Cable Loop Resistance & Voltage Drop
+        const totalTailLenM = Math.ceil(N * avgTailLenM);
+        const rMain = hdrLen * (CABLE_R_OHM_KM[hdrMm2] / 1000.0);
+        const rTailsEff = (avgTailLenM / N) * (CABLE_R_OHM_KM[tailMm2] / 1000.0);
+        const rCable = rMain + rTailsEff;
+        const vDropCable = Itot * rCable;
+
+        // Loop Voltage & Standardized Transformer-Rectifier (+25% Margin)
+        const vReq = Itot * (rBed + rCable + rPipe) + backEmf;
+        const vDesign = vReq * 1.25;
+        const iDesign = Itot * 1.25;
+        const trV = pickStandardTier(vDesign, STD_VOLTS);
+        const trA = pickStandardTier(iDesign, STD_AMPS);
+        const dcKw = (vReq * Itot) / 1000.0;
+        const acKva = dcKw / (0.78 * 0.85);
+
+        if (trV > 50) {
+          checks.push(`<span class="alert-pill pill-warn">Voltage >50V</span>Rated T/R voltage (${trV} V DC, V_req = ${vReq.toFixed(1)} V) exceeds 50 V DC touch-voltage threshold (ISO 15589-1). Add anodes, increase spacing, or deepen well to lower R_bed (${rBed.toFixed(2)} Ω).`);
+        } else {
+          checks.push(`<span class="alert-pill pill-ok">ISO 15589-1</span>T/R output ${trV} V / ${trA} A DC stays within ≤50 V DC touch-potential safety threshold.`);
+        }
+
+        // Update KPI Cards
+        document.getElementById("kpiRbed").textContent = `${rBed.toFixed(3)} Ω`;
+        document.getElementById("kpiRsplit").textContent = geo === "vertical"
+          ? `Earth ${rEarth.toFixed(2)} + Sunde ${rSunde.toFixed(2)} + Coke ${rIntBank.toFixed(2)} Ω`
+          : `Earth ${rEarth.toFixed(2)} Ω + Internal Coke ${rIntBank.toFixed(3)} Ω`;
+        document.getElementById("kpiCardRes").className = rBed <= 2.5 ? "kpi pass" : "kpi warn";
+
+        document.getElementById("kpiLife").textContent = `${lifeInfo.lifeYr >= 40 ? "40+" : lifeInfo.lifeYr.toFixed(1)} yr`;
+        document.getElementById("kpiAnodeLoad").textContent = `${lifeInfo.iUnit.toFixed(2)} A/pcs · ${lifeInfo.jAnode.toFixed(1)} A/m² (${lifeInfo.loadPct.toFixed(0)}% rated)`;
+        document.getElementById("kpiCardLife").className = passAnodeLoad ? "kpi pass" : "kpi alert";
+
+        document.getElementById("kpiCokeKg").textContent = `${cokeOrderKg.toLocaleString()} kg`;
+        document.getElementById("kpiCokeBags").textContent = `${cokeOrderBags.toLocaleString()} × 25 kg Bags (${cokeNetVolM3.toFixed(2)} m³ active)`;
+
+        document.getElementById("kpiVdrop").textContent = `${vDropCable.toFixed(2)} V`;
+        document.getElementById("kpiRcable").textContent = `R_cable ${rCable.toFixed(3)} Ω · ${(totalTailLenM + hdrLen).toLocaleString()} m Cu`;
+
+        document.getElementById("kpiVreq").textContent = `${vReq.toFixed(1)} V`;
+        document.getElementById("kpiVformula").textContent = `${Itot.toFixed(1)}A × (${rBed.toFixed(2)}+${rCable.toFixed(2)}+${rPipe.toFixed(2)}Ω) + ${backEmf.toFixed(1)}V`;
+        document.getElementById("kpiCardVreq").className = vReq <= 40 ? "kpi" : "kpi warn";
+
+        document.getElementById("kpiTrRating").textContent = `${trV} V / ${trA} A`;
+        document.getElementById("kpiTrPower").textContent = `${dcKw.toFixed(2)} kW DC (~${acKva.toFixed(2)} kVA AC)`;
+        document.getElementById("kpiCardTr").className = trV <= 50 ? "kpi pass" : "kpi warn";
+
+        document.getElementById("engChecks").innerHTML = checks.map(c => `<li>${c}</li>`).join("");
+
+        // Draw Groundbed Elevation SVG
+        svgParams.sku = spec.sku;
+        svgParams.cokeKg = cokeOrderKg;
+        svgParams.cokeBags = cokeOrderBags;
+        svgParams.trV = trV;
+        svgParams.trA = trA;
+        drawGroundbedSvg(geo, svgParams);
+
+        // MMO vs HSCI Head-to-Head Comparison Table
+        const mmoRef = spec.kind === "hsci" ? ANODE_DB["CP-MMO-T2510"] : spec;
+        const hsciRef = spec.kind === "hsci" ? spec : ANODE_DB["CP-HSCI-T7021"];
+        const mmoStats = computeAnodeLifeAndLoading(mmoRef, N, Itot, hsciRate);
+        const hsciStats = computeAnodeLifeAndLoading(hsciRef, N, Itot, hsciRate);
+
+        const cmpRows = [
+          {
+            name: `${mmoRef.sku} (${mmoRef.kind === "mmo_can" ? "MMO Canister" : "MMO Ti Tubular"})`,
+            qtyGross: `${N} pcs × ${mmoRef.grossKg.toFixed(1)} kg`,
+            totGross: `${(N * mmoRef.grossKg).toFixed(1)} kg`,
+            cd: `${mmoStats.jAnode.toFixed(1)} A/m² (≤100 A/m²)`,
+            life: `${mmoStats.lifeYr >= 40 ? "40+" : mmoStats.lifeYr.toFixed(1)} yr (IrO₂-Ta₂O₅ coating)`
+          },
+          {
+            name: `${hsciRef.sku} (ASTM A518 Gr.3 Cr-HSCI)`,
+            qtyGross: `${N} pcs × ${hsciRef.grossKg.toFixed(1)} kg`,
+            totGross: `${(N * hsciRef.grossKg).toFixed(1)} kg`,
+            cd: `${hsciStats.jAnode.toFixed(1)} A/m² (≤20 A/m²)`,
+            life: `${hsciStats.lifeYr.toFixed(1)} yr (@ ${hsciRate.toFixed(2)} kg/A·yr)`
+          }
+        ];
+        document.getElementById("compareBody").innerHTML = cmpRows.map(r => `
+          <tr>
+            <td data-label="Anode Option"><strong>${r.name}</strong></td>
+            <td data-label="Qty & Unit Gross" class="num">${r.qtyGross}</td>
+            <td data-label="Total Shipping Gross" class="num"><strong>${r.totGross}</strong></td>
+            <td data-label="Anode J_s" class="num">${r.cd}</td>
+            <td data-label="Calculated Life" class="num"><strong>${r.life}</strong></td>
+          </tr>
+        `).join("");
+
+        // Complete BOM Table (strictly Supplier (Documented Project Package) & Gross Mass)
+        const cokeSpecLabel = geo === "deepwell"
+          ? "Calcined Fluid Petroleum Coke Breeze (99%+ Fixed Carbon, 25 kg export bags)"
+          : "Metallurgical / Calcined Petroleum Granular Coke Breeze (25 kg export bags)";
+        const tailCableMassKg = Math.ceil((totalTailLenM / 1000.0) * CABLE_KG_KM[tailMm2] * 1.12);
+        const hdrCableMassKg = Math.ceil((hdrLen / 1000.0) * CABLE_KG_KM[hdrMm2] * 1.10);
+        const jbChannels = Math.max(4, Math.ceil(N / 2) * 2);
+        const trCooling = (trA >= 75 || dcKw >= 2.5) ? "Oil-Immersed (ONAN) Outdoor" : "Air-Cooled Weatherproof Cabinet";
+        const trGrossKg = Math.round(45 + dcKw * 28);
+
+        currentBomRows = [
+          ["1", `${spec.sku} — ${spec.label}`, N, "pcs", (N * spec.grossKg).toFixed(1), "Supplier (Documented Project Package) · Factory center crimp & resin seal"],
+          ["2", cokeSpecLabel, cokeOrderBags, `bags (${cokeOrderKg.toLocaleString()} kg)`, cokeOrderKg.toFixed(0), "Supplier (Documented Project Package) · Fumigation-free plywood palletized crates"],
+          ["3", `Anode Tail Lead Cable: ${tailMm2} mm² IEC 60228 Stranded Cu, ${tailInsul} Insulation`, totalTailLenM, "m", tailCableMassKg.toFixed(0), "Supplier (Documented Project Package) · Continuous unspliced anode leads"],
+          ["4", `Header & Drain Return Cable: ${hdrMm2} mm² IEC 60228 Stranded Cu, XLPE/PVC Insulation`, hdrLen, "m", hdrCableMassKg.toFixed(0), "Supplier (Documented Project Package) · Positive header + negative pipeline return"],
+          ["5", `CP-JB-SHUNT-316L — ${jbChannels}-Channel IP66 SS316L/GRP Anode Shunt Junction Box`, 1, "set", "12.9", "Supplier (Documented Project Package) · Custom-built to approved circuit drawing with copper busbar & calibrated 0.01 Ω shunts"],
+          ["6", `CP-TR-ICCP — ${trCooling} CP Transformer-Rectifier (${trV} V DC / ${trA} A DC)`, 1, "unit", String(trGrossKg), "Supplier (Documented Project Package) · +25% V/A engineering margin"],
+          ["7", "CP-REF-CSE-PERM — Permanent Soil Cu/CuSO4 Reference Electrode Assembly", 2, "pcs", "6.3", "Supplier (Documented Project Package) · Dry-shipped sealed cavity for on-site hydration"]
+        ];
+
+        if (geo === "deepwell") {
+          const ventPipeLen = Math.ceil(svgParams.HwellM + 3);
+          currentBomRows.push([
+            "8",
+            "Perforated UPVC / PVDF Deep-Well All-Vent Gas Release Pipe Assembly (Ø25 mm)",
+            ventPipeLen,
+            "m",
+            Math.ceil(ventPipeLen * 0.45).toFixed(0),
+            "Supplier (Documented Project Package) · NACE SP0572 anodic O₂/Cl₂ gas venting"
+          ]);
+        }
+
+        document.getElementById("bomBody").innerHTML = currentBomRows.map(r => `
+          <tr>
+            <td data-label="Item" class="num">${r[0]}</td>
+            <td data-label="Component"><strong>${r[1]}</strong></td>
+            <td data-label="MTO Qty" class="num"><strong>${Number(r[2]).toLocaleString()}</strong></td>
+            <td data-label="Unit">${r[3]}</td>
+            <td data-label="Est. Gross (kg)" class="num">${Number(r[4]).toLocaleString()}</td>
+            <td data-label="Supply Role & Notes">${r[5]}</td>
+          </tr>
+        `).join("");
+
+        // Dynamic Pre-Filled WhatsApp & Email Conversion Links
+        const summaryLine = `${geoTitle} (${Itot.toFixed(1)} A, ρ=${rhoSoil.toFixed(1)} Ω·m, R_bed=${rBed.toFixed(2)} Ω): ${spec.sku} × ${N} pcs + Coke Breeze ${cokeOrderKg.toLocaleString()} kg (${cokeOrderBags} × 25kg bags) + ${tailInsul} ${tailMm2}mm² × ${totalTailLenM}m + XLPE/PVC ${hdrMm2}mm² × ${hdrLen}m + ${jbChannels}-Ch Shunt Junction Box + ${trV}V/${trA}A Rectifier.`;
+        document.getElementById("pkgSummaryText").textContent = summaryLine;
+
+        const waMsg = `Hello CathPro, please quote our ICCP groundbed material package: ${summaryLine}`;
+        document.getElementById("waQuoteBtn").href = `https://wa.me/8615978781890?text=${encodeURIComponent(waMsg)}`;
+        document.getElementById("primarySpecBtn").href = spec.url;
+        document.getElementById("mailQuoteBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent("ICCP Groundbed Material Package RFQ - " + spec.sku)}&body=${encodeURIComponent(waMsg)}`;
+      }
+
+      // Event Listeners: Module A Presets & Transfer
+      document.getElementById("presetDeep").addEventListener("click", () => {
+        document.getElementById("pinA1").value = "2.0";
+        document.getElementById("pinR1").value = "22.0";
+        document.getElementById("pinA2").value = "6.0";
+        document.getElementById("pinR2").value = "5.40";
+        document.getElementById("pinA3").value = "25.0";
+        document.getElementById("pinR3").value = "0.48";
+        solveWennerBarnes();
+      });
+      document.getElementById("presetUniform").addEventListener("click", () => {
+        document.getElementById("pinA1").value = "2.0";
+        document.getElementById("pinR1").value = "2.80";
+        document.getElementById("pinA2").value = "5.0";
+        document.getElementById("pinR2").value = "1.12";
+        document.getElementById("pinA3").value = "15.0";
+        document.getElementById("pinR3").value = "0.38";
+        solveWennerBarnes();
+      });
+      document.getElementById("presetBedrock").addEventListener("click", () => {
+        document.getElementById("pinA1").value = "1.5";
+        document.getElementById("pinR1").value = "2.40";
+        document.getElementById("pinA2").value = "4.5";
+        document.getElementById("pinR2").value = "1.65";
+        document.getElementById("pinA3").value = "18.0";
+        document.getElementById("pinR3").value = "1.90";
+        solveWennerBarnes();
+      });
+
+      document.getElementById("applyShallowBtn").addEventListener("click", () => {
+        const targetRho = Math.min(latestBarnes.rhoShallow, latestBarnes.rhoMid);
+        document.getElementById("soilRho").value = Math.max(1, targetRho).toFixed(1);
+        if (document.getElementById("geoDeep").checked) {
+          document.getElementById("geoVert").checked = true;
+          document.getElementById("cokeRho").value = "0.25";
+        }
+        computeMain();
+      });
+
+      document.getElementById("applyDeepBtn").addEventListener("click", () => {
+        document.getElementById("soilRho").value = Math.max(0.5, latestBarnes.rhoDeep).toFixed(1);
+        document.getElementById("geoDeep").checked = true;
+        document.getElementById("cokeRho").value = "0.15";
+        document.getElementById("tailInsul").value = "PVDF/HMWPE";
+        if (ANODE_DB[document.getElementById("anodeSku").value].kind === "mmo_can") {
+          document.getElementById("anodeSku").value = "CP-MMO-T2510";
+        }
+        computeMain();
+      });
+
+      ["pinA1", "pinR1", "pinA2", "pinR2", "pinA3", "pinR3"].forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener("input", solveWennerBarnes);
+        el.addEventListener("change", solveWennerBarnes);
+      });
+
+      // Auto-adjust default coke resistivity & cable insulation when switching geometry
+      document.querySelectorAll('input[name="geo"]').forEach(rad => {
+        rad.addEventListener("change", () => {
+          if (rad.value === "deepwell" && rad.checked) {
+            document.getElementById("cokeRho").value = "0.15";
+            document.getElementById("tailInsul").value = "PVDF/HMWPE";
+          } else if (rad.checked && document.getElementById("cokeRho").value === "0.15") {
+            document.getElementById("cokeRho").value = "0.25";
+          }
+          computeMain();
+        });
+      });
+
+      document.getElementById("iccp-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        computeMain();
+      });
+
+      document.querySelectorAll("#iccp-form input, #iccp-form select").forEach(el => {
+        el.addEventListener("input", computeMain);
+        el.addEventListener("change", computeMain);
+      });
+
+      // CSV Export & Print Report
+      document.getElementById("exportCsvBtn").addEventListener("click", () => {
+        const head = [["Item", "Component & Specification", "Quantity", "Unit", "Estimated Gross Mass (kg)", "CathPro Supply Role & Notes"]];
+        const foot = [["RFQ Contact", "CathPro WhatsApp +86 159 7878 1890", "sales@cathprocp.com", "https://www.cathprocp.com", "", "Supplier (Documented Project Package)"]];
+        const csv = head.concat(currentBomRows, foot)
+          .map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(","))
+          .join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "CathPro_ICCP_Groundbed_Package_MTO.csv";
+        a.click();
+      });
+
+      document.getElementById("printReportBtn").addEventListener("click", () => {
+        window.print();
+      });
+
+      solveWennerBarnes();
+      computeMain();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,389 @@
+{
+  "dataset_id": "cathpro-iccp-groundbed-mmo-hsci-specs-2026",
+  "title": "EN 12496 / ISO 15589-1 Impressed Current (ICCP) Groundbed Anode, Coke Breeze, Cable, Junction Box & Transformer-Rectifier Specification Dataset",
+  "version": "2026.12",
+  "brand": "CathPro",
+  "legal_entity": "Jiaozuo Huayu Magnesium Co., Ltd.",
+  "established": "2001-03-23",
+  "iccp_supply_role": "Supplier (Documented Project Package)",
+  "supply_boundary_notice": "CathPro supplies documented ICCP groundbed material packages (MMO coated titanium tubular and canister anodes, ASTM A518 Grade 3 high-silicon cast iron anodes, calcined/metallurgical coke breeze, PVDF/HMWPE and XLPE/PVC cathodic protection cables, custom copper-busbar calibrated-shunt junction boxes built strictly to buyer-approved circuit drawings, dry-shipped permanent reference electrodes, and transformer-rectifiers) as Supplier (Documented Project Package) alongside in-house foundry sacrificial anodes.",
+  "contact": {
+    "whatsapp": "+86 159 7878 1890",
+    "whatsapp_url": "https://wa.me/8615978781890",
+    "email": "sales@cathprocp.com",
+    "website": "https://www.cathprocp.com",
+    "calculator_github_pages": "https://dongdongddd2.github.io/iccp-groundbed-dwight-sunde-calculator/",
+    "calculator_hf_mirror": "https://cathpro-iccp-groundbed-calculator.hf.space/"
+  },
+  "governing_standards": [
+    "ISO 15589-1 (Onshore pipeline cathodic protection)",
+    "EN 12496 (Galvanic and impressed current anodes for cathodic protection)",
+    "NACE SP0572 / AMPP SP0572 (Design, installation, operation, and maintenance of impressed current deep anode beds)",
+    "NACE SP0169 / AMPP SP0169 (Control of external corrosion on underground or submerged metallic piping systems)",
+    "ASTM G57 (Field measurement of soil resistivity using the Wenner four-electrode method)",
+    "ASTM B338 (Seamless and welded titanium and titanium alloy tubes)",
+    "ISO 19097-2 / NACE TM0108 (Mixed metal oxide coated titanium anodes for impressed current cathodic protection)",
+    "ASTM A518 / A518M Grade 3 (Corrosion-resistant high-silicon iron castings with chromium)",
+    "IEC 60228 (Conductors of insulated cables)",
+    "IEC 60529 (Degrees of protection provided by enclosures)"
+  ],
+  "governing_equations": {
+    "wenner_4_pin_bulk_resistivity_ohm_m": "rho_app(a) = 2 * pi * a * R",
+    "barnes_layer_conductance_siemens": "1 / R_layer_n = (1 / R_n) - (1 / R_{n-1}); rho_layer_n = 2 * pi * (a_n - a_{n-1}) * R_layer_n",
+    "internal_radial_coke_resistance_ohm": "R_int_1 = (rho_coke / (2 * pi * L_anode)) * ln(D_coke / d_anode)",
+    "shallow_vertical_dwight_sunde_bank_ohm": "R_bed = (R_int_1 + (rho_soil / (2 * pi * L_c)) * (ln(8 * L_c / D_c) - 1)) / N + (rho_soil / (pi * S * N)) * ln(0.656 * N) [for N >= 2]",
+    "horizontal_coke_trench_dwight_sunde_ohm": "D_eq = 2 * (W + H) / pi; R_bed = R_int_1 / N + (rho_soil / (2 * pi * L_t)) * (ln(4 * L_t / D_eq) - 1 + ln((L_t + sqrt(L_t^2 + 4 * h^2)) / (2 * h)) + (2 * h - sqrt(L_t^2 + 4 * h^2)) / L_t)",
+    "deep_well_submerged_cylinder_sunde_ohm": "R_bed = R_int_1 / N + (rho_soil / (2 * pi * L_active)) * (ln(4 * L_active / D_well) - 1 + ((L_active + H_inact)*ln(2*L_active + 2*H_inact) - (L_active + 2*H_inact)*ln(L_active + 2*H_inact) + H_inact*ln(2*H_inact)) / L_active)",
+    "coke_breeze_mass_kg": "M_coke = max(0, V_excavation_active - V_displaced_anodes_and_vent) * rho_bulk_kg_m3",
+    "transformer_rectifier_loop_voltage_v": "V_req = I_tot * (R_bed + R_cable_loop + R_pipe) + E_back_emf; V_rated >= 1.25 * V_req; I_rated >= 1.25 * I_tot"
+  },
+  "mmo_tubular_anodes": [
+    {
+      "sku": "CP-MMO-T1610",
+      "product_family": "ICCP MMO Coated Titanium Tubular Anode",
+      "supply_role": "Supplier (Documented Project Package)",
+      "substrate_and_catalyst": "IrO2-Ta2O5 Mixed Metal Oxide on ASTM B338 Gr.1/Gr.2 Seamless Titanium",
+      "governing_standard": "ASTM B338 / NACE TM0108 / ISO 19097-2 / NACE SP0572",
+      "tube_od_mm": 16.0,
+      "wall_mm": 1.0,
+      "length_mm": 1000,
+      "active_area_m2": 0.0503,
+      "rated_coke_current_a": 5.03,
+      "rated_coke_current_density_a_m2": 100.0,
+      "design_coating_life_yr_at_rated": 25,
+      "unit_gross_mass_kg": 3.5,
+      "cable_seal": "Center internal hydraulic crimp + resin moisture seal with 10 mm2 PVDF/HMWPE or XLPE/PVC lead tail",
+      "page_url": "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html"
+    },
+    {
+      "sku": "CP-MMO-T1910",
+      "product_family": "ICCP MMO Coated Titanium Tubular Anode",
+      "supply_role": "Supplier (Documented Project Package)",
+      "substrate_and_catalyst": "IrO2-Ta2O5 Mixed Metal Oxide on ASTM B338 Gr.1/Gr.2 Seamless Titanium",
+      "governing_standard": "ASTM B338 / NACE TM0108 / ISO 19097-2 / NACE SP0572",
+      "tube_od_mm": 19.0,
+      "wall_mm": 1.0,
+      "length_mm": 1000,
+      "active_area_m2": 0.0597,
+      "rated_coke_current_a": 5.97,
+      "rated_coke_current_density_a_m2": 100.0,
+      "design_coating_life_yr_at_rated": 25,
+      "unit_gross_mass_kg": 3.5,
+      "cable_seal": "Center internal hydraulic crimp + resin moisture seal with 10 mm2 PVDF/HMWPE or XLPE/PVC lead tail",
+      "page_url": "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html"
+    },
+    {
+      "sku": "CP-MMO-T2505",
+      "product_family": "ICCP MMO Coated Titanium Tubular Anode",
+      "supply_role": "Supplier (Documented Project Package)",
+      "substrate_and_catalyst": "IrO2-Ta2O5 Mixed Metal Oxide on ASTM B338 Gr.1/Gr.2 Seamless Titanium",
+      "governing_standard": "ASTM B338 / NACE TM0108 / ISO 19097-2 / NACE SP0572",
+      "tube_od_mm": 25.0,
+      "wall_mm": 1.0,
+      "length_mm": 500,
+      "active_area_m2": 0.0393,
+      "rated_coke_current_a": 3.93,
+      "rated_coke_current_density_a_m2": 100.0,
+      "design_coating_life_yr_at_rated": 25,
+      "unit_gross_mass_kg": 3.5,
+      "cable_seal": "Center internal hydraulic crimp + resin moisture seal with 10 mm2 PVDF/HMWPE or XLPE/PVC lead tail",
+      "page_url": "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html"
+    },
+    {
+      "sku": "CP-MMO-T2510",
+      "epc_tier": "EPC Standard",
+      "product_family": "ICCP MMO Coated Titanium Tubular Anode",
+      "supply_role": "Supplier (Documented Project Package)",
+      "substrate_and_catalyst": "IrO2-Ta2O5 Mixed Metal Oxide on ASTM B338 Gr.1/Gr.2 Seamless Titanium",
+      "governing_standard": "ASTM B338 / NACE TM0108 / ISO 19097-2 / NACE SP0572",
+      "tube_od_mm": 25.0,
+      "wall_mm": 1.0,
+      "length_mm": 1000,
+      "active_area_m2": 0.0785,
+      "rated_coke_current_a": 7.85,
+      "rated_coke_current_density_a_m2": 100.0,
+      "design_coating_life_yr_at_rated": 25,
+      "unit_gross_mass_kg": 3.5,
+      "cable_seal": "Center internal hydraulic crimp + resin moisture seal with 10-16 mm2 PVDF/HMWPE or XLPE/PVC lead tail",
+      "page_url": "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html"
+    },
+    {
+      "sku": "CP-MMO-T2515",
+      "product_family": "ICCP MMO Coated Titanium Tubular Anode",
+      "supply_role": "Supplier (Documented Project Package)",
+      "substrate_and_catalyst": "IrO2-Ta2O5 Mixed Metal Oxide on ASTM B338 Gr.1/Gr.2 Seamless Titanium",
+      "governing_standard": "ASTM B338 / NACE TM0108 / ISO 19097-2 / NACE SP0572",
+      "tube_od_mm": 25.0,
+      "wall_mm": 1.0,
+      "length_mm": 1500,
+      "active_area_m2": 0.1178,
+      "rated_coke_current_a": 11.78,
+      "rated_coke_current_density_a_m2": 100.0,
+      "design_coating_life_yr_at_rated": 25,
+      "unit_gross_mass_kg": 3.5,
+      "cable_seal": "Center internal hydraulic crimp + resin moisture seal with 10-16 mm2 PVDF/HMWPE or XLPE/PVC lead tail",
+      "page_url": "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html"
+    },
+    {
+      "sku": "CP-MMO-T3210",
+      "epc_tier": "EPC Standard",
+      "product_family": "ICCP MMO Coated Titanium Tubular Anode",
+      "supply_role": "Supplier (Documented Project Package)",
+      "substrate_and_catalyst": "IrO2-Ta2O5 Mixed Metal Oxide on ASTM B338 Gr.1/Gr.2 Seamless Titanium",
+      "governing_standard": "ASTM B338 / NACE TM0108 / ISO 19097-2 / NACE SP0572",
+      "tube_od_mm": 32.0,
+      "wall_mm": 1.0,
+      "length_mm": 1000,
+      "active_area_m2": 0.1005,
+      "rated_coke_current_a": 10.05,
+      "rated_coke_current_density_a_m2": 100.0,
+      "design_coating_life_yr_at_rated": 25,
+      "unit_gross_mass_kg": 3.5,
+      "cable_seal": "Center internal hydraulic crimp + resin moisture seal with 10-16 mm2 PVDF/HMWPE or XLPE/PVC lead tail",
+      "page_url": "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html"
+    },
+    {
+      "sku": "CP-MMO-T3215",
+      "product_family": "ICCP MMO Coated Titanium Tubular Anode",
+      "supply_role": "Supplier (Documented Project Package)",
+      "substrate_and_catalyst": "IrO2-Ta2O5 Mixed Metal Oxide on ASTM B338 Gr.1/Gr.2 Seamless Titanium",
+      "governing_standard": "ASTM B338 / NACE TM0108 / ISO 19097-2 / NACE SP0572",
+      "tube_od_mm": 32.0,
+      "wall_mm": 1.0,
+      "length_mm": 1500,
+      "active_area_m2": 0.1508,
+      "rated_coke_current_a": 15.08,
+      "rated_coke_current_density_a_m2": 100.0,
+      "design_coating_life_yr_at_rated": 25,
+      "unit_gross_mass_kg": 3.5,
+      "cable_seal": "Center internal hydraulic crimp + resin moisture seal with 16 mm2 PVDF/HMWPE lead tail",
+      "page_url": "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html"
+    }
+  ],
+  "mmo_canister_anodes": [
+    {
+      "sku": "CP-MMO-C1215",
+      "product_family": "Pre-Packaged MMO Titanium Coke-Breeze Canister Anode",
+      "supply_role": "Supplier (Documented Project Package)",
+      "substrate_and_catalyst": "Ø25 x 1000 mm IrO2-Ta2O5 MMO/Ti tube centered in compacted calcined petroleum coke inside Ø125 x 1500 mm galvanized steel canister",
+      "governing_standard": "ASTM B338 / ISO 19097-2 / ISO 15589-1",
+      "canister_od_mm": 125.0,
+      "canister_length_mm": 1500,
+      "internal_tube_od_mm": 25.0,
+      "internal_tube_length_mm": 1000,
+      "active_tube_area_m2": 0.0785,
+      "canister_wall_area_m2": 0.589,
+      "rated_coke_current_a": 7.85,
+      "bare_soil_wall_current_at_5a_m2": 2.95,
+      "design_coating_life_yr_at_rated": 25,
+      "unit_gross_mass_kg": 24.0,
+      "page_url": "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html"
+    },
+    {
+      "sku": "CP-MMO-C1515",
+      "epc_tier": "EPC Standard",
+      "product_family": "Pre-Packaged MMO Titanium Coke-Breeze Canister Anode",
+      "supply_role": "Supplier (Documented Project Package)",
+      "substrate_and_catalyst": "Ø25 x 1000 mm IrO2-Ta2O5 MMO/Ti tube centered in compacted calcined petroleum coke inside Ø150 x 1500 mm galvanized steel canister",
+      "governing_standard": "ASTM B338 / ISO 19097-2 / ISO 15589-1",
+      "canister_od_mm": 150.0,
+      "canister_length_mm": 1500,
+      "internal_tube_od_mm": 25.0,
+      "internal_tube_length_mm": 1000,
+      "active_tube_area_m2": 0.0785,
+      "canister_wall_area_m2": 0.7069,
+      "rated_coke_current_a": 7.85,
+      "bare_soil_wall_current_at_5a_m2": 3.53,
+      "design_coating_life_yr_at_rated": 25,
+      "unit_gross_mass_kg": 34.0,
+      "page_url": "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html"
+    },
+    {
+      "sku": "CP-MMO-C2015",
+      "product_family": "Pre-Packaged MMO Titanium Coke-Breeze Canister Anode",
+      "supply_role": "Supplier (Documented Project Package)",
+      "substrate_and_catalyst": "Ø32 x 1000 mm IrO2-Ta2O5 MMO/Ti tube centered in compacted calcined petroleum coke inside Ø200 x 1500 mm galvanized steel canister",
+      "governing_standard": "ASTM B338 / ISO 19097-2 / ISO 15589-1",
+      "canister_od_mm": 200.0,
+      "canister_length_mm": 1500,
+      "internal_tube_od_mm": 32.0,
+      "internal_tube_length_mm": 1000,
+      "active_tube_area_m2": 0.1005,
+      "canister_wall_area_m2": 0.9425,
+      "rated_coke_current_a": 10.05,
+      "bare_soil_wall_current_at_5a_m2": 4.71,
+      "design_coating_life_yr_at_rated": 25,
+      "unit_gross_mass_kg": 58.0,
+      "page_url": "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html"
+    }
+  ],
+  "hsci_anodes": [
+    {
+      "sku": "CP-HSCI-T5715",
+      "parent_catalog_sku": "CP-HSCI-TUBULAR",
+      "product_family": "ASTM A518 Grade 3 Cr-Bearing High-Silicon Cast Iron Tubular Anode",
+      "supply_role": "Supplier (Documented Project Package)",
+      "alloy_chemistry": "14.20-14.75% Si, 3.25-5.00% Cr, <=0.95% C, <=1.50% Mn, balance Fe",
+      "governing_standard": "ASTM A518 / A518M Grade 3 / EN 12496 / NACE SP0572",
+      "od_mm": 57.0,
+      "length_mm": 1500,
+      "connection_type": "Center internal lead crimp + epoxy moisture seal",
+      "active_area_m2": 0.2686,
+      "max_recommended_current_density_a_m2": 20.0,
+      "rated_coke_current_a": 5.37,
+      "consumption_rate_kg_per_a_yr_range": [0.25, 0.50],
+      "utilization_factor": 0.80,
+      "unit_gross_mass_kg": 29.5,
+      "page_url": "https://www.cathprocp.com/high-silicon-cast-iron-anodes.html"
+    },
+    {
+      "sku": "CP-HSCI-T7021",
+      "parent_catalog_sku": "CP-HSCI-TUBULAR",
+      "product_family": "ASTM A518 Grade 3 Heavy Cr-Bearing High-Silicon Cast Iron Tubular Anode",
+      "supply_role": "Supplier (Documented Project Package)",
+      "alloy_chemistry": "14.20-14.75% Si, 3.25-5.00% Cr, <=0.95% C, <=1.50% Mn, balance Fe",
+      "governing_standard": "ASTM A518 / A518M Grade 3 / EN 12496 / NACE SP0572",
+      "od_mm": 67.0,
+      "length_mm": 2135,
+      "connection_type": "Center internal lead crimp + epoxy moisture seal",
+      "active_area_m2": 0.4494,
+      "max_recommended_current_density_a_m2": 20.0,
+      "rated_coke_current_a": 8.99,
+      "consumption_rate_kg_per_a_yr_range": [0.25, 0.50],
+      "utilization_factor": 0.80,
+      "unit_gross_mass_kg": 49.28,
+      "page_url": "https://www.cathprocp.com/high-silicon-cast-iron-anodes.html"
+    },
+    {
+      "sku": "CP-HSCI-S5115",
+      "parent_catalog_sku": "CP-HSCI-TUBULAR",
+      "product_family": "ASTM A518 Grade 3 Cr-Bearing High-Silicon Cast Iron Solid Rod Anode",
+      "supply_role": "Supplier (Documented Project Package)",
+      "alloy_chemistry": "14.20-14.75% Si, 3.25-5.00% Cr, <=0.95% C, <=1.50% Mn, balance Fe",
+      "governing_standard": "ASTM A518 / A518M Grade 3 / EN 12496",
+      "od_mm": 51.0,
+      "length_mm": 1524,
+      "connection_type": "Single-end recessed socket lead connection + resin seal",
+      "active_area_m2": 0.2442,
+      "max_recommended_current_density_a_m2": 20.0,
+      "rated_coke_current_a": 4.88,
+      "consumption_rate_kg_per_a_yr_range": [0.25, 0.50],
+      "utilization_factor": 0.72,
+      "unit_gross_mass_kg": 22.0,
+      "page_url": "https://www.cathprocp.com/high-silicon-cast-iron-anodes.html"
+    }
+  ],
+  "flexible_linear_anodes_cross_reference": [
+    {
+      "sku": "CP-MMO-FLEX-10",
+      "supply_role": "Supplier (Documented Project Package)",
+      "description": "Pre-packaged 1.0 mm MMO/Ti wire + calcined petroleum coke in 38 mm porous fabric jacket",
+      "rated_linear_output_ma_per_m_25yr": 52.0,
+      "gross_linear_mass_kg_per_m": 1.51,
+      "page_url": "https://www.cathprocp.com/mmo-flexible-linear-anode.html"
+    },
+    {
+      "sku": "CP-MMO-FLEX-15",
+      "supply_role": "Supplier (Documented Project Package)",
+      "description": "Pre-packaged 1.5 mm MMO/Ti wire + calcined petroleum coke in 38 mm porous fabric jacket",
+      "rated_linear_output_ma_per_m_25yr": 78.0,
+      "gross_linear_mass_kg_per_m": 1.57,
+      "page_url": "https://www.cathprocp.com/mmo-flexible-linear-anode.html"
+    },
+    {
+      "sku": "CP-MMO-FLEX-30",
+      "supply_role": "Supplier (Documented Project Package)",
+      "description": "High-output 3.0 mm MMO/Ti wire + calcined petroleum coke in 38 mm porous fabric jacket",
+      "rated_linear_output_ma_per_m_25yr": 328.0,
+      "gross_linear_mass_kg_per_m": 1.74,
+      "page_url": "https://www.cathprocp.com/mmo-flexible-linear-anode.html"
+    },
+    {
+      "sku": "CP-POLY-LIN-16",
+      "supply_role": "Supplier (Documented Project Package)",
+      "description": "Conductive carbon-loaded polymer over 16 mm2 IEC 60228 stranded tinned copper + coke jacket",
+      "rated_linear_output_ma_per_m_25yr": 52.0,
+      "gross_linear_mass_kg_per_m": 1.62,
+      "page_url": "https://www.cathprocp.com/conductive-polymer-linear-anode.html"
+    }
+  ],
+  "iec_60228_cp_cables": {
+    "supply_role": "Supplier (Documented Project Package)",
+    "governing_standard": "IEC 60228 Class 2 Stranded Copper",
+    "page_url": "https://www.cathprocp.com/cp-cables-splice-welding-materials.html",
+    "insulation_systems": [
+      {
+        "code": "PVDF/HMWPE",
+        "label": "PVDF / HMWPE Dual-Jacket Chlorine-Resistant Anode Lead Cable",
+        "recommended_service": "Deep-well active coke columns, brackish/high-chloride water tables, high-acidic anodic gas zones"
+      },
+      {
+        "code": "XLPE/PVC",
+        "label": "XLPE / PVC Dual-Layer Direct-Burial CP Header & Drain Cable",
+        "recommended_service": "Shallow onshore vertical banks, horizontal trenches, positive header and negative pipeline return runs"
+      },
+      {
+        "code": "HMWPE",
+        "label": "HMWPE Single-Jacket Direct-Burial Cathodic Protection Cable (ASTM D1248)",
+        "recommended_service": "Standard underground shallow anode leads and header buses in non-sour low-chloride soils"
+      }
+    ],
+    "conductor_sizes": [
+      { "cross_section_mm2": 6, "approx_awg": "10 AWG", "max_dc_resistance_20c_ohm_per_km": 3.08, "gross_cable_mass_kg_per_km": 88 },
+      { "cross_section_mm2": 10, "approx_awg": "8 AWG", "max_dc_resistance_20c_ohm_per_km": 1.83, "gross_cable_mass_kg_per_km": 135 },
+      { "cross_section_mm2": 16, "approx_awg": "6 AWG", "max_dc_resistance_20c_ohm_per_km": 1.15, "gross_cable_mass_kg_per_km": 205 },
+      { "cross_section_mm2": 25, "approx_awg": "4 AWG", "max_dc_resistance_20c_ohm_per_km": 0.727, "gross_cable_mass_kg_per_km": 310 },
+      { "cross_section_mm2": 35, "approx_awg": "2 AWG", "max_dc_resistance_20c_ohm_per_km": 0.524, "gross_cable_mass_kg_per_km": 420 },
+      { "cross_section_mm2": 50, "approx_awg": "1/0 AWG", "max_dc_resistance_20c_ohm_per_km": 0.387, "gross_cable_mass_kg_per_km": 575 },
+      { "cross_section_mm2": 70, "approx_awg": "2/0 AWG", "max_dc_resistance_20c_ohm_per_km": 0.268, "gross_cable_mass_kg_per_km": 795 },
+      { "cross_section_mm2": 95, "approx_awg": "3/0 AWG", "max_dc_resistance_20c_ohm_per_km": 0.193, "gross_cable_mass_kg_per_km": 1080 }
+    ]
+  },
+  "coke_breeze_backfill": [
+    {
+      "code": "COKE-CALCINED-FLUID",
+      "label": "Calcined Fluid Petroleum Coke Breeze (99%+ Fixed Carbon, Deep-Well Pumpable)",
+      "supply_role": "Supplier (Documented Project Package)",
+      "typical_resistivity_ohm_m": 0.15,
+      "compacted_bulk_density_kg_m3": 1100,
+      "electrochemical_consumption_kg_per_a_yr": 0.65,
+      "packaging": "25 kg moisture-proof woven export bags in Fumigation-free plywood palletized crates (<=1,250 kg gross/pallet)"
+    },
+    {
+      "code": "COKE-METALLURGICAL",
+      "label": "Metallurgical / Calcined Petroleum Granular Coke Breeze (Shallow Vertical & Trench)",
+      "supply_role": "Supplier (Documented Project Package)",
+      "typical_resistivity_ohm_m": 0.25,
+      "compacted_bulk_density_kg_m3": 1100,
+      "electrochemical_consumption_kg_per_a_yr": 0.85,
+      "packaging": "25 kg moisture-proof woven export bags in Fumigation-free plywood palletized crates (<=1,250 kg gross/pallet)"
+    }
+  ],
+  "balance_of_station": [
+    {
+      "sku": "CP-JB-SHUNT-316L",
+      "product_family": "Anode Distribution & Bonding Junction Box",
+      "supply_role": "Supplier (Documented Project Package)",
+      "specification": "Weatherproof IP66 SS316L or GRP enclosure custom-built strictly to buyer-approved circuit drawing, fitted with electrolytic copper busbar, individual calibrated 0.01 ohm manganin/copper shunts, phenolic terminal board, and standard weatherproof cable glands",
+      "unit_gross_mass_kg": 12.88,
+      "page_url": "https://www.cathprocp.com/junction-bonding-boxes.html"
+    },
+    {
+      "sku": "CP-TR-ICCP",
+      "product_family": "Cathodic Protection Transformer-Rectifier Unit (Air-Cooled or Oil-Immersed ONAN)",
+      "supply_role": "Supplier (Documented Project Package)",
+      "standard_dc_voltage_tiers_v": [12, 18, 24, 30, 36, 48, 50, 60, 75, 100],
+      "standard_dc_current_tiers_a": [5, 10, 15, 20, 25, 30, 40, 50, 60, 75, 100, 125, 150, 200],
+      "design_sizing_margin": 1.25,
+      "page_url": "https://www.cathprocp.com/cathodic-protection-rectifiers.html"
+    },
+    {
+      "sku": "CP-REF-CSE-PERM",
+      "product_family": "Permanent Buried Cu/CuSO4 Reference Electrode",
+      "supply_role": "Supplier (Documented Project Package)",
+      "specification": "30-year design life permanent soil reference cell shipped in dry-shipped sealed cavity state for on-site hydration, complete with factory lead wire",
+      "unit_gross_mass_kg": 3.14,
+      "page_url": "https://www.cathprocp.com/cu-cuso4-reference-electrodes.html"
+    }
+  ]
+}

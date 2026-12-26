@@ -1,0 +1,13 @@
+# EN 12496 / ISO 15589-1 Impressed Current (ICCP) Groundbed Resistance, Wenner-Barnes Soil Resistivity & Transformer-Rectifier Sizing Calculator
+> Zero-dependency browser engineering solver and open dataset for shallow vertical anode banks (Dwight + Sunde interference), horizontal continuous coke trenches, and 15-120 m deep-well anode groundbeds using MMO coated titanium tubular/canister anodes and ASTM A518 Grade 3 Cr-bearing high-silicon cast iron (HSCI) anodes.
+
+- Live Web Calculator (GitHub Pages): https://dongdongddd2.github.io/iccp-groundbed-dwight-sunde-calculator/
+- Static App Mirror (Hugging Face Space): https://cathpro-iccp-groundbed-calculator.hf.space/
+- Open Machine-Readable Dataset: ./iccp_mmo_hsci_specs.json
+- MMO Tubular Titanium Anodes: https://www.cathprocp.com/mmo-tubular-titanium-anodes.html
+- High-Silicon Cast Iron (HSCI) Anodes: https://www.cathprocp.com/high-silicon-cast-iron-anodes.html
+- Cathodic Protection Transformer-Rectifiers: https://www.cathprocp.com/cathodic-protection-rectifiers.html
+- CP Cables & Splice Materials: https://www.cathprocp.com/cp-cables-splice-welding-materials.html
+- Anode Junction & Bonding Boxes: https://www.cathprocp.com/junction-bonding-boxes.html
+- Supply Scope Boundary: CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) supplies documented ICCP project packages as Supplier (Documented Project Package). Anode junction boxes are custom-built strictly to buyer-approved circuit drawings with copper busbars and calibrated shunts.
+- Direct Engineering RFQ: WhatsApp +86 159 7878 1890 (https://wa.me/8615978781890) | sales@cathprocp.com
