@@ -1,0 +1,2048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sacrificial Anode Export Crate &amp; 20GP / 40GP FCL Container Payload Planner | CathPro Foundry</title>
+  <meta name="description" content="Interactive sacrificial anode export packing weight calculator and 20GP / 40GP FCL container payload planner. Computes ISPM-15 exempt fumigation-free plywood crates (<= 1,500 kg gross), heavy-metal mass-governing vs prepackaged magnesium floor-bay-governing stowage, zinc ribbon coil crates, and FOB Qingdao consolidation.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/anode-export-crate-20gp-fcl-planner/">
+  <meta property="og:title" content="Sacrificial Anode Export Crate &amp; 20GP / 40GP FCL Container Payload Planner">
+  <meta property="og:description" content="Multi-SKU sacrificial anode export packing &amp; 20GP container payload calculator: <= 1,500 kg fumigation-free plywood crates, mass vs floor-bay governing check, SVG container bay layout, and FOB Qingdao RFQ.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dongdongddd2.github.io/anode-export-crate-20gp-fcl-planner/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Sacrificial Anode Export Crate & 20GP / 40GP FCL Container Payload Planner",
+        "applicationCategory": "EngineeringApplication",
+        "operatingSystem": "All",
+        "url": "https://dongdongddd2.github.io/anode-export-crate-20gp-fcl-planner/",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Jiaozuo Huayu Magnesium Co., Ltd. (CathPro)",
+          "url": "https://www.cathprocp.com"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the maximum gross weight per fumigation-free plywood crate for sacrificial anode export?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "CathPro caps standard export crates at <= 1,500 kg maximum gross weight per crate (including 38 to 55 kg multi-ply engineered plywood crate and skid tare depending on anode length from <= 1.2 m compact marine/bagged crates up to 2.72 m offshore stand-off crates) so destination port warehouses and EPC site yards can unload safely with standard 1.5T to 2.5T forklifts without solid-wood ISPM-15 quarantine holds."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do heavy zinc and aluminum anodes hit 20GP container payload tonnage while prepackaged magnesium anodes hit floor-bay capacity?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "High-density ASTM B418 marine zinc (7,130 kg/m3) and HYAL Al-Zn-In offshore aluminum (2,750 kg/m3) reach a 20GP container's 21,500 to 25,000 kg highway/ocean cargo gross payload limit at only 35% to 55% of internal 33.2 m3 volume (mass-governed). By contrast, cotton-bagged prepackaged magnesium anodes with 75% gypsum / 20% bentonite / 5% sodium sulfate backfill (such as HP-17D3 at 20.4 kg gross/bag, 35 bags/crate = 756 kg crate gross) fill all 10 floor bays x 2 tiers (20 crates) of a 5.89 m x 2.35 m 20GP floor at ~15.1 MT (floor-bay and stacking-tier governed)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What export trade terms apply to magnesium sacrificial anodes shipped to the United States?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Shipments containing cast or extruded magnesium sacrificial anodes destined for the United States are supplied strictly under FOB Qingdao or EXW Jiaozuo terms only, with US anti-dumping and countervailing (AD/CVD) import duties and customs clearance for the importer of record's account. Aluminum and zinc anodes are unaffected and support EXW, FCA, FOB Qingdao, CFR, and CIF terms globally."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does DNV Type Approval Certificate TAS0000505 cover?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "DNV Type Approval Certificate TAS0000505 (valid 2025-09-19 to 2030-09-18) certifies CathPro's HYAL Al-Zn-In sacrificial-anode alloy material only; finished anode geometry, export crate stowage, and offshore installation are assessed separately."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --navy: #0f172a;
+      --slate: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --accent-soft: #e0f2fe;
+      --wa: #15803d;
+      --wa-hover: #166534;
+      --amber-bg: #fffbeb;
+      --amber-border: #d97706;
+      --amber-text: #92400e;
+      --red-bg: #fef2f2;
+      --red-border: #dc2626;
+      --red-text: #991b1b;
+      --teal: #0f766e;
+      --indigo: #4338ca;
+      --emerald: #047857;
+      --target-size: 44px;
+    }
+    @media (pointer: coarse) {
+      :root { --target-size: 48px; }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      line-height: 1.55;
+      overflow-wrap: break-word;
+    }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; line-height: 1.25; }
+    p, li { text-wrap: pretty; }
+    .num {
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    :where(button, select, input:not([type="checkbox"], [type="radio"]), .btn-link) {
+      min-block-size: var(--target-size);
+    }
+    :where(input, select, button, a):focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    header.topbar {
+      background: var(--navy);
+      color: #f8fafc;
+      padding: 1.25rem 0;
+      border-bottom: 3px solid var(--accent);
+    }
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.62rem;
+      background: #1e293b;
+      color: #7dd3fc;
+      border: 1px solid #334155;
+      border-radius: 4px;
+    }
+    .top-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .top-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.82rem;
+      padding: 0.35rem 0.65rem;
+      border: 1px solid #334155;
+      border-radius: 4px;
+      min-block-size: 38px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .top-links a:hover { background: #1e293b; color: #ffffff; }
+    header h1 {
+      font-size: clamp(1.28rem, 2.4vw, 1.88rem);
+      margin-bottom: 0.45rem;
+      color: #ffffff;
+    }
+    header p.sub {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.93rem;
+      max-width: 980px;
+    }
+
+    main { padding: 1.35rem 0 3rem; }
+
+    .preset-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .preset-lbl {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--slate);
+      margin-right: 0.25rem;
+    }
+    .preset-btn {
+      background: var(--surface-alt);
+      border: 1px solid #94a3b8;
+      color: var(--navy);
+      border-radius: 4px;
+      padding: 0.45rem 0.72rem;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+    .preset-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .preset-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+    @media (min-width: 1020px) {
+      .grid-main {
+        grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+        align-items: start;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.15rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      min-inline-size: 0;
+    }
+    .card + .card { margin-top: 1.15rem; }
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    fieldset {
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 0.9rem;
+      margin: 0 0 0.95rem 0;
+      min-inline-size: 0;
+    }
+    fieldset:last-child { margin-bottom: 0; }
+    legend {
+      font-weight: 700;
+      font-size: 0.87rem;
+      color: var(--slate);
+      padding: 0 0.35rem;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-bottom: 0.78rem;
+      min-inline-size: 0;
+    }
+    .field:last-child { margin-bottom: 0; }
+    .field-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.7rem;
+      margin-bottom: 0.78rem;
+    }
+    @media (min-width: 520px) {
+      .field-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--slate);
+    }
+    .hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    input[type="number"], select {
+      font: inherit;
+      font-size: max(0.95rem, 16px);
+      padding: 0.48rem 0.62rem;
+      border: 1px solid #64748b;
+      border-radius: 4px;
+      background: #ffffff;
+      color: var(--navy);
+      width: 100%;
+      max-inline-size: 100%;
+    }
+    select option:disabled { color: #94a3b8; }
+
+    .mto-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+    }
+    .btn-add {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-add:hover { background: var(--accent-dark); }
+    .btn-add:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .mto-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .mto-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 5px;
+      padding: 0.75rem;
+      min-inline-size: 0;
+    }
+    .mto-item[data-family="Subsea Pipeline Bracelets"] { border-left-color: var(--teal); }
+    .mto-item[data-family="Marine Hull, Ballast & Zinc"] { border-left-color: var(--indigo); }
+    .mto-item[data-family="Prepackaged & Bare Magnesium"] { border-left-color: #d97706; }
+    .mto-item[data-family="Diamond Zinc Ribbon Coils"] { border-left-color: var(--emerald); }
+
+    .mto-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .mto-line-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--slate);
+    }
+    .btn-remove {
+      background: #ffffff;
+      border: 1px solid #94a3b8;
+      color: #b91c1c;
+      border-radius: 4px;
+      padding: 0.25rem 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-block-size: 36px;
+    }
+    @media (pointer: coarse) {
+      .btn-remove { min-block-size: 44px; }
+    }
+    .btn-remove:hover { background: #fef2f2; border-color: #dc2626; }
+
+    .mto-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.55rem;
+    }
+    @media (min-width: 520px) {
+      .mto-controls {
+        grid-template-columns: minmax(0, 1fr) 132px;
+        align-items: end;
+      }
+    }
+    .mto-meta {
+      margin-top: 0.55rem;
+      padding-top: 0.5rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.85rem;
+    }
+    .mto-meta strong { color: var(--navy); }
+
+    .chk-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .chk-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      font-size: 0.83rem;
+      font-weight: 500;
+      color: var(--slate);
+      cursor: pointer;
+      padding: 0.35rem 0.2rem;
+      min-block-size: var(--target-size);
+    }
+    .chk-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 0.15rem;
+      flex-shrink: 0;
+      accent-color: var(--accent);
+    }
+
+    .alerts-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+    .alerts-stack:empty { display: none; }
+    .alert {
+      border-radius: 5px;
+      padding: 0.78rem 0.95rem;
+      font-size: 0.85rem;
+      border-left: 4px solid var(--amber-border);
+      background: var(--amber-bg);
+      color: var(--amber-text);
+    }
+    .alert.danger {
+      border-left-color: var(--red-border);
+      background: var(--red-bg);
+      color: var(--red-text);
+    }
+    .alert.info {
+      border-left-color: var(--accent);
+      background: #f0f9ff;
+      color: #0c4a6e;
+    }
+    .alert strong { font-weight: 700; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.05rem;
+    }
+    @media (min-width: 520px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 760px) {
+      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .kpi {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 5px;
+      padding: 0.78rem;
+      min-inline-size: 0;
+    }
+    .kpi.mass-gov { border-left-color: #0284c7; background: #f0f9ff; }
+    .kpi.floor-gov { border-left-color: #d97706; background: #fffbeb; }
+    .kpi.mode-fcl { border-left-color: var(--wa); background: #f0fdf4; }
+    .kpi-lbl {
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .kpi-val {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 0.18rem;
+    }
+    .kpi-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.18rem;
+    }
+
+    .viz-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.95rem;
+      margin-bottom: 1.1rem;
+    }
+    .viz-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.75rem;
+    }
+    .cntr-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .cntr-tab {
+      background: #ffffff;
+      border: 1px solid #94a3b8;
+      color: var(--slate);
+      border-radius: 4px;
+      padding: 0.3rem 0.68rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-block-size: 38px;
+    }
+    @media (pointer: coarse) {
+      .cntr-tab { min-block-size: 44px; }
+    }
+    .cntr-tab.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+    .svg-frame {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 0.5rem;
+    }
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-inline-size: 100%;
+    }
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 1rem;
+      margin-top: 0.65rem;
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+    .leg-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 2px;
+      margin-right: 0.3rem;
+      vertical-align: middle;
+    }
+
+    .bars-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+    }
+    @media (min-width: 640px) {
+      .bars-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .meter-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 5px;
+      padding: 0.65rem 0.8rem;
+    }
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--slate);
+      margin-bottom: 0.38rem;
+    }
+    .meter-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+    .meter-fill.warn { background: #d97706; }
+    .meter-fill.good { background: var(--wa); }
+    .meter-note {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 0.32rem;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #ffffff;
+    }
+    table.schedule {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.83rem;
+    }
+    table.schedule caption {
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.75rem 0.85rem;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      color: var(--navy);
+    }
+    table.schedule thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+      background: #f1f5f9;
+    }
+    table.schedule th, table.schedule td {
+      padding: 0.62rem 0.7rem;
+      border-bottom: 1px solid var(--border-light);
+      text-align: left;
+      vertical-align: top;
+    }
+    table.schedule thead th {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--slate);
+      font-weight: 700;
+    }
+    table.schedule tbody tr:last-child th,
+    table.schedule tbody tr:last-child td { border-bottom: none; }
+    table.schedule tfoot td {
+      background: var(--surface-alt);
+      font-weight: 700;
+      border-top: 2px solid var(--border);
+      padding: 0.7rem;
+    }
+    .pill {
+      display: inline-block;
+      padding: 0.16rem 0.48rem;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    .pill.vol { background: #fef3c7; color: #92400e; }
+
+    @container (inline-size < 680px) {
+      table.schedule,
+      table.schedule thead,
+      table.schedule tbody,
+      table.schedule tfoot,
+      table.schedule tr,
+      table.schedule th,
+      table.schedule td {
+        display: block;
+      }
+      table.schedule thead { display: none; }
+      table.schedule tbody tr {
+        border-bottom: 2px solid var(--border);
+        padding: 0.45rem 0.65rem;
+      }
+      table.schedule tbody th {
+        padding: 0.35rem 0;
+        border-bottom: 1px solid var(--border-light);
+        font-size: 0.9rem;
+        color: var(--navy);
+      }
+      table.schedule tbody td {
+        padding: 0.28rem 0;
+        border-bottom: none;
+        display: flex;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+      table.schedule tbody td::before {
+        font-weight: 700;
+        color: var(--muted);
+        flex-shrink: 0;
+      }
+      table.schedule tbody td:nth-child(2)::before { content: "Family / Std"; }
+      table.schedule tbody td:nth-child(3)::before { content: "Order Qty"; }
+      table.schedule tbody td:nth-child(4)::before { content: "Unit Assembly Gross"; }
+      table.schedule tbody td:nth-child(5)::before { content: "Crate Ext. & Tare"; }
+      table.schedule tbody td:nth-child(6)::before { content: "Full Crate Capacity"; }
+      table.schedule tbody td:nth-child(7)::before { content: "Crates"; }
+      table.schedule tbody td:nth-child(8)::before { content: "Line Total Gross"; }
+    }
+
+    .cta-panel {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 6px;
+      padding: 1.2rem;
+      margin-top: 1.15rem;
+    }
+    .cta-panel h2 {
+      font-size: 1.12rem;
+      color: #ffffff;
+      margin-bottom: 0.35rem;
+    }
+    .cta-panel p {
+      margin: 0 0 0.95rem 0;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+    .cta-actions {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 0.95rem;
+    }
+    @media (min-width: 680px) {
+      .cta-actions {
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      }
+    }
+    .btn-wa {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: var(--wa);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.94rem;
+      padding: 0.72rem 1rem;
+      border-radius: 5px;
+      border: 1px solid #22c55e;
+    }
+    .btn-wa:hover { background: var(--wa-hover); }
+    .btn-mail {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: #1e293b;
+      color: #f8fafc;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.72rem 1rem;
+      border-radius: 5px;
+      border: 1px solid #475569;
+    }
+    .btn-mail:hover { background: #334155; }
+
+    .util-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 0.95rem;
+    }
+    .btn-sec {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #475569;
+      border-radius: 4px;
+      padding: 0.48rem 0.85rem;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+    .btn-sec:hover { background: #334155; color: #ffffff; }
+
+    .official-links {
+      border-top: 1px solid #334155;
+      padding-top: 0.85rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.48rem;
+    }
+    @media (min-width: 640px) {
+      .official-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .official-links a {
+      color: #7dd3fc;
+      text-decoration: none;
+      font-size: 0.82rem;
+      padding: 0.35rem 0.5rem;
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid #334155;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .official-links a:hover { background: #1e293b; color: #ffffff; }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    @media (min-width: 860px) {
+      .notes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .note-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.05rem;
+    }
+    .note-card h3 {
+      font-size: 0.96rem;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+    .note-card p, .note-card ul {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--slate);
+    }
+    .note-card ul { padding-left: 1.15rem; }
+    .note-card li + li { margin-top: 0.38rem; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1.25rem 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @media print {
+      header.topbar { background: #ffffff; color: #000000; border-bottom: 2px solid #000000; padding: 0.5rem 0; }
+      header h1, header p.sub { color: #000000; }
+      .preset-bar, .top-links, .btn-add, .btn-remove, .util-btns { display: none !important; }
+      body { background: #ffffff; font-size: 11pt; }
+      .grid-main { display: block; }
+      .card, .viz-box, .note-card, .cta-panel {
+        box-shadow: none;
+        border: 1px solid #94a3b8;
+        break-inside: avoid;
+        margin-bottom: 0.8rem;
+      }
+      .cta-panel { background: #ffffff; color: #000000; }
+      .cta-panel h2, .cta-panel p, .official-links a { color: #000000; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand-row">
+        <span class="badge">CathPro Foundry Export Logistics &amp; Container Engineering</span>
+        <nav class="top-links" aria-label="Official CathPro technical portals">
+          <a href="https://www.cathprocp.com/cathodic-protection-materials-packages.html" target="_blank" rel="noopener">CP Material Packages</a>
+          <a href="https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" target="_blank" rel="noopener">Aluminum Foundry</a>
+          <a href="https://www.cathprocp.com/magnesium-anode-manufacturer-china.html" target="_blank" rel="noopener">Magnesium Foundry</a>
+          <a href="https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html" target="_blank" rel="noopener">Zinc Ribbon Foundry</a>
+          <a href="./export_packing_reference_skus.json">JSON Specs</a>
+        </nav>
+      </div>
+      <h1>Sacrificial Anode Export Crate &amp; 20GP / 40GP FCL Container Payload Planner</h1>
+      <p class="sub">Consolidate 1 to 6 multi-SKU anode lines into ISPM-15 exempt fumigation-free engineered plywood crates (&le; 1,500 kg gross/crate), verify whether 20GP heavy-metal payload tonnage or container floor bays govern FCL vs LCL booking out of Qingdao Port, and export a ready-to-quote packing schedule.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="preset-bar" aria-label="Quick EPC shipment presets">
+      <span class="preset-lbl">Load EPC MTO Preset:</span>
+      <button type="button" class="preset-btn active" data-preset="offshore_heavy">1. Offshore Jacket + Bracelet (Mass-Governed 20GP)</button>
+      <button type="button" class="preset-btn" data-preset="prepackaged_mg">2. Prepackaged Bagged Mg (Floor-Bay-Governed 20GP)</button>
+      <button type="button" class="preset-btn" data-preset="us_mg_ribbon">3. US Importer Mg + Zinc Ribbon (FOB Qingdao Rule)</button>
+      <button type="button" class="preset-btn" data-preset="shipyard_lcl">4. Shipyard Hull &amp; Ballast MTO (LCL vs FCL Check)</button>
+    </section>
+
+    <div class="grid-main">
+      <!-- LEFT CONFIGURATION PANEL -->
+      <section aria-label="Shipment parameters and MTO builder">
+        <div class="card">
+          <h2 class="card-title">1. Export Port, Destination &amp; Crate Limits</h2>
+          <fieldset>
+            <legend>Route &amp; Trade Compliance Guardrails</legend>
+            <div class="field">
+              <label for="destRegion">Destination Country / Discharge Port Region</label>
+              <select id="destRegion">
+                <option value="ME">Middle East / Arabian Gulf (Jebel Ali, Dammam, Sohar, Hamad)</option>
+                <option value="SEA">Southeast Asia (Singapore, Port Klang, Laem Chabang, Jakarta)</option>
+                <option value="EU">Europe &amp; North Sea (Rotterdam, Antwerp, Hamburg, Aberdeen)</option>
+                <option value="US">United States (Houston, Long Beach, Savannah, New York)</option>
+                <option value="LATAM">Latin America (Santos, Cartagena, Manzanillo, Callao)</option>
+                <option value="AF">Africa (Durban, Lagos Apapa, Mombasa, Alexandria)</option>
+                <option value="AU">Australia (Fremantle, Melbourne, Brisbane)</option>
+                <option value="GLOBAL">East Asia &amp; Other Global Sea Ports</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="incoterm">Trade Term (Qingdao Origin)</label>
+                <select id="incoterm">
+                  <option value="FOB Qingdao" selected>FOB Qingdao</option>
+                  <option value="CIF Destination Port">CIF Dest. Port</option>
+                  <option value="CFR Destination Port">CFR Dest. Port</option>
+                  <option value="FCA Domestic Warehouse">FCA Warehouse</option>
+                  <option value="EXW Jiaozuo">EXW Jiaozuo</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="crateCapKg">Max Single Crate Gross</label>
+                <select id="crateCapKg">
+                  <option value="1500" selected>1,500 kg (Std Cap)</option>
+                  <option value="1450">1,450 kg (3% Margin)</option>
+                  <option value="1200">1,200 kg (Yard Limit)</option>
+                  <option value="1000">1,000 kg (Tail-Lift)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="payload20gp">20GP Max Gross Payload</label>
+                <select id="payload20gp">
+                  <option value="21500">21,500 kg (Road Limit)</option>
+                  <option value="24000" selected>24,000 kg (Heavy Std)</option>
+                  <option value="25000">25,000 kg (Port Max)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="stackPolicy">20GP Stacking Policy</label>
+                <select id="stackPolicy">
+                  <option value="2" selected>2-Tier Double-Stack</option>
+                  <option value="1">1-Tier Floor Only</option>
+                </select>
+              </div>
+            </div>
+            <div class="hint">Factory loading origin: Jiaozuo, Henan &rarr; heavy-truck drayage to <strong>Qingdao Port, China</strong>. All crates use ISPM-15 exempt fumigation-free engineered plywood + 100 mm forklift skids.</div>
+          </fieldset>
+
+          <fieldset>
+            <legend>2. Multi-Line Anode MTO Schedule (1 to 6 Lines)</legend>
+            <div class="mto-header">
+              <span class="hint"><strong id="lineCountLbl">3 / 6</strong> active MTO lines (finished unit assembly gross basis)</span>
+              <button type="button" id="addLineBtn" class="btn-add">+ Add MTO Line</button>
+            </div>
+            <div id="mtoList" class="mto-list"></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>3. Companion CP Accessories &amp; Dangerous-Goods Check</legend>
+            <div class="chk-list">
+              <label class="chk-label" for="chkHardware">
+                <input type="checkbox" id="chkHardware" checked>
+                <span><strong>Accompanying Fasteners (U-Bolts / Nuts / Washers)</strong>: Packed flat inside product crate top void (counted within &le; 1,500 kg crate gross cap).</span>
+              </label>
+              <label class="chk-label" for="chkRefElec">
+                <input type="checkbox" id="chkRefElec">
+                <span><strong>Reference Electrodes (Supplier - Documented Package)</strong>: Check international dry-shipped sealed cavity compliance rule.</span>
+              </label>
+              <label class="chk-label" for="chkExothermic">
+                <input type="checkbox" id="chkExothermic">
+                <span><strong>Exothermic Welding Powder &amp; Bare Graphite Molds</strong>: Check Class 4.1 flammable solid hazardous split-delivery rule.</span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+      </section>
+
+      <!-- RIGHT RESULTS & VISUALIZER PANEL -->
+      <section aria-label="Calculated packing schedule and container stowage plan">
+        <div class="card">
+          <div id="alertsStack" class="alerts-stack" aria-live="polite"></div>
+
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-lbl">Total Shipment Gross Weight</div>
+              <div class="kpi-val num" id="kpiTotalGross">0 kg</div>
+              <div class="kpi-sub num" id="kpiTotalGrossSub">0.00 MT (incl. 0 kg plywood tare)</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-lbl">Fumigation-Free Crates</div>
+              <div class="kpi-val num" id="kpiTotalCrates">0 Crates</div>
+              <div class="kpi-sub num" id="kpiMaxSingleCrate">Max crate: 0 kg (&le; 1,500 kg)</div>
+            </div>
+            <div class="kpi mode-fcl" id="kpiModeCard">
+              <div class="kpi-lbl">Recommended Ocean Booking</div>
+              <div class="kpi-val num" id="kpiBookingMode">1 &times; 20GP FCL</div>
+              <div class="kpi-sub" id="kpi40gpCompare">40GP comparison loading...</div>
+            </div>
+            <div class="kpi mass-gov" id="kpiGovCard">
+              <div class="kpi-lbl">20GP Governing Constraint</div>
+              <div class="kpi-val" id="kpiGovTitle">MASS-GOVERNED</div>
+              <div class="kpi-sub" id="kpiGovSub">Payload tonnage reached before floor bays</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-lbl">Total Crate Displacement</div>
+              <div class="kpi-val num" id="kpiTotalCbm">0.00 m&sup3;</div>
+              <div class="kpi-sub num" id="kpiFloorArea">Crate footprint: 0.0 m&sup2;</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-lbl">Active Trade Basis</div>
+              <div class="kpi-val" id="kpiTradeTerm">FOB Qingdao</div>
+              <div class="kpi-sub" id="kpiPortNote">Port of Loading: Qingdao, China</div>
+            </div>
+          </div>
+
+          <!-- DYNAMIC SVG 20GP FLOOR BAY VISUALIZER -->
+          <div class="viz-box">
+            <div class="viz-top">
+              <div>
+                <h2 class="card-title" style="margin-bottom:0.15rem;">20GP Container Floor Bay &amp; Forklift Pocket Stowage Plan</h2>
+                <div class="hint" id="vizSubtitle">Internal floor 5,898 &times; 2,352 mm (Door clear width 2,340 mm &middot; Internal cube 33.2 m&sup3;)</div>
+              </div>
+              <div id="cntrTabs" class="cntr-tabs" role="tablist" aria-label="Inspect 20GP container units"></div>
+            </div>
+
+            <div class="svg-frame">
+              <svg id="containerSvg" viewBox="0 0 760 336" role="img" aria-labelledby="svgTitle svgDesc">
+                <title id="svgTitle">20GP Container Top-Down Crate Floor Bay Layout</title>
+                <desc id="svgDesc">True-scale top-down engineering diagram showing fumigation-free plywood crates arranged across the 5,898 by 2,352 millimeter 20GP container floor with forklift tine pockets and stacking tiers.</desc>
+              </svg>
+            </div>
+
+            <div class="legend-row">
+              <span><i class="leg-dot" style="background:#0284c7;"></i>Offshore Stand-Off Al</span>
+              <span><i class="leg-dot" style="background:#0f766e;"></i>Subsea Bracelets</span>
+              <span><i class="leg-dot" style="background:#4338ca;"></i>Marine Hull / Ballast / Zn</span>
+              <span><i class="leg-dot" style="background:#d97706;"></i>Prepackaged / Bare Mg</span>
+              <span><i class="leg-dot" style="background:#047857;"></i>Zinc Ribbon Coils</span>
+              <span><i class="leg-dot" style="background:#cbd5e1;border:1px dashed #64748b;"></i>Timber Sea-Lashing / Unstowed Floor</span>
+            </div>
+
+            <div class="bars-grid">
+              <div class="meter-card">
+                <div class="meter-head">
+                  <span id="lblWeightMeter">Selected 20GP Gross Payload</span>
+                  <span class="num" id="valWeightMeter">0%</span>
+                </div>
+                <div class="meter-track"><div id="barWeightMeter" class="meter-fill" style="width:0%"></div></div>
+                <div class="meter-note num" id="noteWeightMeter">0 / 24,000 kg gross payload</div>
+              </div>
+              <div class="meter-card">
+                <div class="meter-head">
+                  <span id="lblFloorMeter">Selected 20GP Floor Length &amp; Cube</span>
+                  <span class="num" id="valFloorMeter">0%</span>
+                </div>
+                <div class="meter-track"><div id="barFloorMeter" class="meter-fill good" style="width:0%"></div></div>
+                <div class="meter-note num" id="noteFloorMeter">0.0% lane length &middot; 0.0 / 33.2 m&sup3; cube</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RESPONSIVE MTO PACKING SCHEDULE TABLE -->
+          <div tabindex="0" role="region" aria-labelledby="packing-schedule-caption" class="table-wrapper">
+            <table class="schedule">
+              <caption id="packing-schedule-caption">Line-by-Line Fumigation-Free Plywood Crate &amp; Gross Weight Schedule</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Line &amp; SKU</th>
+                  <th scope="col">Family &amp; Standard</th>
+                  <th scope="col">Order Qty</th>
+                  <th scope="col">Unit Assembly Gross</th>
+                  <th scope="col">Crate Ext. (mm) &amp; Tare</th>
+                  <th scope="col">Full Crate Capacity</th>
+                  <th scope="col">Crates</th>
+                  <th scope="col">Line Total Gross</th>
+                </tr>
+              </thead>
+              <tbody id="scheduleTbody"></tbody>
+              <tfoot id="scheduleTfoot"></tfoot>
+            </table>
+          </div>
+
+          <!-- HIGH-CONVERSION ACTION PANEL -->
+          <div class="cta-panel">
+            <h2>Request Firm FOB Qingdao / CIF Container Freight &amp; Foundry MTO Quotation</h2>
+            <p>Send this calculated crate count, total shipment gross tonnage, and multi-SKU consolidation schedule directly to CathPro's Jiaozuo foundry export desk for live ocean freight verification and formal proforma packing confirmation.</p>
+            <div class="cta-actions">
+              <a id="waQuoteBtn" class="btn-wa" href="https://wa.me/8615978781890?text=Hello%20CathPro%2C%20please%20quote%20our%20sacrificial%20anode%20export%20MTO." target="_blank" rel="noopener">
+                WhatsApp FOB Qingdao / CIF Quote (+86 159 7878 1890)
+              </a>
+              <a id="mailQuoteBtn" class="btn-mail" href="mailto:sales@cathprocp.com?subject=Sacrificial%20Anode%20Export%20MTO%20%26%2020GP%20Packing%20Inquiry">
+                Email Engineering RFQ (sales@cathprocp.com)
+              </a>
+            </div>
+            <div class="util-btns">
+              <button type="button" id="downloadCsvBtn" class="btn-sec">Download CSV Packing Estimate</button>
+              <button type="button" id="printSheetBtn" class="btn-sec">Print / Save PDF Packing Sheet</button>
+              <a href="./export_packing_reference_skus.json" download class="btn-sec">Download Reference SKU JSON</a>
+            </div>
+            <div class="official-links">
+              <a href="https://www.cathprocp.com/cathodic-protection-materials-packages.html" target="_blank" rel="noopener">&rarr; Consolidated Cathodic Protection Material Packages</a>
+              <a href="https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" target="_blank" rel="noopener">&rarr; HYAL Offshore Aluminum Anode Foundry Specs</a>
+              <a href="https://www.cathprocp.com/magnesium-anode-manufacturer-china.html" target="_blank" rel="noopener">&rarr; ASTM B843 Prepackaged &amp; Bare Magnesium Anodes</a>
+              <a href="https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html" target="_blank" rel="noopener">&rarr; ASTM B418 Type II Diamond Zinc Ribbon Coils</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ENGINEERING PHYSICS & COMPLIANCE REFERENCE -->
+    <section class="notes-grid" aria-label="Export packing engineering physics and trade compliance rules">
+      <article class="note-card">
+        <h3>1. Fumigation-Free Plywood Crate Physics (&le; 1,500 kg Gross Cap)</h3>
+        <ul>
+          <li><strong>ISPM-15 Customs Exemption</strong>: Export crates and bottom skid runners are fabricated from processed multi-ply engineered plywood sheets rather than raw barked timber, clearing customs in the US, EU, Australia, Middle East, and Latin America without methyl-bromide or heat-treatment quarantine delays.</li>
+          <li><strong>Length-Scaled Tare Allowance</strong>: Crate tare scales from <strong>38 to 44 kg</strong> for compact marine zinc slabs, bagged magnesium anodes, and enclosed zinc ribbon coils (&le; 1.2 m crate length) up to <strong>48 to 55 kg</strong> for 1.6 to 2.4 m offshore stand-off aluminum anode crates (up to 2,720 &times; 1,120 &times; 860 mm external envelope).</li>
+          <li><strong>Direct Load-Bearing Stacking &amp; Hardware Co-Packing</strong>: Crates use self-stacking structural framing with 100 mm bottom forklift tine clearance and zero loose internal wooden dividers. Accompanying U-bolts, nuts, and washers pack flat in the product crate top void within the 1,500 kg gross cap.</li>
+        </ul>
+      </article>
+      <article class="note-card">
+        <h3>2. Heavy-Metal Mass-Governing vs Bagged Floor-Bay-Governing</h3>
+        <ul>
+          <li><strong>High-Density Zinc (7,130 kg/m&sup3;) &amp; Aluminum (2,750 kg/m&sup3;)</strong>: Compact marine zinc (<code>ZHS-42</code>, 74 pcs = 1,497 kg/crate) and offshore stand-off aluminum (<code>CP-AS-311</code>, 4 pcs = 1,401 kg/crate) reach a 20GP container's 21.5 to 25.0 MT payload cap at 35% to 55% of internal cube. Unstowed floor space near the container doors requires timber blocking and sea-lashing, and multiple 20GP containers beat 40GP containers on freight cost per metric ton.</li>
+          <li><strong>Prepackaged Bagged Magnesium (75/20/5 Gypsum-Bentonite Backfill)</strong>: Cylindrical cotton-bagged anodes with moisture film and 3 m coiled lead wires (<code>HP-17D3</code> at 20.4 kg unit gross, 35 bags = 756 kg/crate; <code>HP-32D5</code> at 33.6 kg unit gross, 25 bags = 882 kg/crate) fill all 10 floor bays &times; 2 tiers (20 crates) of a 20GP at 15.1 to 18.8 MT, making stowage <strong>Floor-Bay &amp; Tier Governed</strong>.</li>
+        </ul>
+      </article>
+      <article class="note-card">
+        <h3>3. US Magnesium Trade Rule &amp; Hazardous-Cargo Boundaries</h3>
+        <ul>
+          <li><strong>Qingdao Port Export &amp; US Magnesium Guardrail</strong>: Standard export terms cover EXW Jiaozuo, FCA, FOB Qingdao, CFR, and CIF. Whenever destination is the <strong>United States</strong> and the MTO includes cast or extruded magnesium anodes, terms lock strictly to <strong>FOB Qingdao</strong> or <strong>EXW Jiaozuo</strong> only, with US AD/CVD import duties and customs clearance for the importer of record's account.</li>
+          <li><strong>Class 4.1 Exothermic Powder &amp; Reference Electrodes</strong>: Exothermic welding powder is Class 4.1 flammable solid hazardous cargo (restricted strictly to <strong>EXW / FCA Domestic Designated Warehouse</strong> pickup; never mixed into air freight or CIF/CFR non-hazardous container bookings; field ignition tools and clamping hardware excluded). Reference electrodes (Supplier - Documented Project Package) ship in <strong>drained dry-shipped sealed cavity state</strong> (loose electrolyte powder packets and separate liquid refills excluded). Field hydraulic crimping tools for zinc ribbon are Not Supplied.</li>
+        </ul>
+      </article>
+      <article class="note-card">
+        <h3>4. Gross-Weight Basis &amp; DNV TAS0000505 Alloy Material Scope</h3>
+        <ul>
+          <li><strong>Single Finished Gross Weight Basis</strong>: All public CathPro engineering tables, crate labels, and commercial MTO packing estimates report finished <strong>Unit Assembly Gross Weight (kg)</strong> and <strong>Total Shipment Gross Weight (kg / MT)</strong> only. Final commercial bills of lading and packing lists are issued against calibrated floor-scale weighing of each finished crate prior to container sealing.</li>
+          <li><strong>DNV Certificate Scope Notice</strong>: <code>DNV Type Approval Certificate TAS0000505</code> (valid 2025-09-19 to 2030-09-18) certifies CathPro's <strong>HYAL Al-Zn-In sacrificial-anode alloy material only</strong>; finished anode geometry, export crate stowage, and offshore installation are assessed separately (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">Verify on DNV Approval Finder</a>).</li>
+          <li><strong>Rigid Bracelet Curvature Invariant</strong>: Subsea half-shell bracelets (<code>CP-AB</code> / <code>AL33-011</code>) are cast to each project's exact coated pipe outer radius (<code>R_saddle = OD_coated / 2</code>) and never share rigid saddle arcs across different pipe diameters.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      CathPro (Jiaozuo Huayu Magnesium Co., Ltd., Est. 2001) &middot; Direct Sacrificial Anode Foundry &amp; Consolidated CP Export Desk &middot; Port of Loading: Qingdao, China &middot; WhatsApp: <a href="https://wa.me/8615978781890">+86 159 7878 1890</a> &middot; Email: <a href="mailto:sales@cathprocp.com">sales@cathprocp.com</a> &middot; Official Portal: <a href="https://www.cathprocp.com">https://www.cathprocp.com</a>
+    </div>
+  </footer>
+
+  <script>
+  (() => {
+    "use strict";
+
+    const FAMILY_COLORS = {
+      "Offshore Stand-Off Aluminum": { fill: "#0284c7", light: "#e0f2fe", stroke: "#0369a1", short: "AL-OFF" },
+      "Subsea Pipeline Bracelets": { fill: "#0f766e", light: "#ccfbf1", stroke: "#115e59", short: "AL-BRC" },
+      "Marine Hull, Ballast & Zinc": { fill: "#4338ca", light: "#e0e7ff", stroke: "#3730a3", short: "HULL-ZN" },
+      "Prepackaged & Bare Magnesium": { fill: "#d97706", light: "#fef3c7", stroke: "#b45309", short: "MG-PKG" },
+      "Diamond Zinc Ribbon Coils": { fill: "#047857", light: "#d1fae5", stroke: "#065f46", short: "ZN-RIB" }
+    };
+
+    const SKU_CATALOG = [
+      // 1. Offshore Stand-Off Aluminum (HYAL Al-Zn-In, 2750 kg/m3)
+      { sku: "CP-AS-311", family: "Offshore Stand-Off Aluminum", name: "Heavy Jacket Stand-Off Al (2300 mm body)", unit: "pcs", unitGrossKg: 336.5, crateExt: [2720, 1120, 860], tareKg: 55.0, maxGeom: 6, isMg: false, std: "DNV-RP-B401 / ISO 15589-2 (HYAL alloy material only: DNV TAS0000505)" },
+      { sku: "CP-AS-183", family: "Offshore Stand-Off Aluminum", name: "Platform Stand-Off Al (1600x220 mm body)", unit: "pcs", unitGrossKg: 202.5, crateExt: [2020, 1120, 840], tareKg: 50.0, maxGeom: 8, isMg: false, std: "DNV-RP-B401 / ISO 15589-2 (HYAL alloy material only: DNV TAS0000505)" },
+      { sku: "CP-AS-170", family: "Offshore Stand-Off Aluminum", name: "Platform Stand-Off Al (1600x205 mm body)", unit: "pcs", unitGrossKg: 190.0, crateExt: [2020, 1120, 840], tareKg: 50.0, maxGeom: 8, isMg: false, std: "DNV-RP-B401 / ISO 15589-2 (HYAL alloy material only: DNV TAS0000505)" },
+      { sku: "A1TD-1", family: "Offshore Stand-Off Aluminum", name: "Slender Jacket Trapezoid Stand-Off Al", unit: "pcs", unitGrossKg: 162.0, crateExt: [1980, 1120, 840], tareKg: 48.0, maxGeom: 9, isMg: false, std: "DNV-RP-B401 (HYAL alloy material only: DNV TAS0000505)" },
+      { sku: "CP-AS-127", family: "Offshore Stand-Off Aluminum", name: "Subsea Structure Stand-Off Al (1500 mm)", unit: "pcs", unitGrossKg: 142.2, crateExt: [1920, 1120, 840], tareKg: 48.0, maxGeom: 12, isMg: false, std: "DNV-RP-B401 / ISO 15589-2 (HYAL alloy material only: DNV TAS0000505)" },
+      { sku: "CP-AS-114", family: "Offshore Stand-Off Aluminum", name: "Offshore & Jetty Stand-Off Al (1500 mm)", unit: "pcs", unitGrossKg: 121.0, crateExt: [1920, 1120, 840], tareKg: 48.0, maxGeom: 12, isMg: false, std: "DNV-RP-B401 / ISO 15589-2 (HYAL alloy material only: DNV TAS0000505)" },
+      { sku: "CP-AE-112", family: "Offshore Stand-Off Aluminum", name: "Harbor Pier & Subsea Structural Al (1200 mm)", unit: "pcs", unitGrossKg: 120.0, crateExt: [1520, 1120, 820], tareKg: 45.0, maxGeom: 12, isMg: false, std: "DNV-RP-B401 / ISO 15589-2 (HYAL alloy material only: DNV TAS0000505)" },
+      { sku: "CP-AS-80", family: "Offshore Stand-Off Aluminum", name: "Medium Jetty Stand-Off Al (850 mm)", unit: "pcs", unitGrossKg: 84.5, crateExt: [1160, 1100, 820], tareKg: 40.0, maxGeom: 18, isMg: false, std: "DNV-RP-B401 / ISO 15589-2 (HYAL alloy material only: DNV TAS0000505)" },
+      { sku: "CP-AS-59", family: "Offshore Stand-Off Aluminum", name: "Compact Jacket Stand-Off Al (900 mm)", unit: "pcs", unitGrossKg: 67.2, crateExt: [1180, 1100, 820], tareKg: 40.0, maxGeom: 24, isMg: false, std: "DNV-RP-B401 / ISO 15589-2 (HYAL alloy material only: DNV TAS0000505)" },
+      { sku: "CP-AS-52", family: "Offshore Stand-Off Aluminum", name: "Slender Pile Stand-Off Al (1250 mm)", unit: "pcs", unitGrossKg: 55.0, crateExt: [1540, 1100, 800], tareKg: 44.0, maxGeom: 28, isMg: false, std: "DNV-RP-B401 / ISO 15589-2 (HYAL alloy material only: DNV TAS0000505)" },
+      { sku: "CP-AS-43", family: "Offshore Stand-Off Aluminum", name: "Harbour Jetty Stand-Off Al (1000 mm)", unit: "pcs", unitGrossKg: 45.0, crateExt: [1280, 1100, 800], tareKg: 42.0, maxGeom: 35, isMg: false, std: "DNV-RP-B401 / ISO 15589-2 (HYAL alloy material only: DNV TAS0000505)" },
+      { sku: "CP-AS-33", family: "Offshore Stand-Off Aluminum", name: "35 kg Gross Jetty Stand-Off Al (750 mm)", unit: "pcs", unitGrossKg: 35.0, crateExt: [1120, 1080, 800], tareKg: 38.0, maxGeom: 44, isMg: false, std: "DNV-RP-B401 / ISO 15589-2 (HYAL alloy material only: DNV TAS0000505)" },
+
+      // 2. Subsea Pipeline Bracelets (CP-AB & AL33-011)
+      { sku: "CP-AB-527", family: "Subsea Pipeline Bracelets", name: "Heavy Subsea Bracelet Al (OD 1034x516 mm)", unit: "sets", unitGrossKg: 562.8, crateExt: [1160, 1160, 860], tareKg: 46.0, maxGeom: 2, isMg: false, std: "DNV-RP-B401 / ISO 15589-2 (HYAL alloy material only: DNV TAS0000505)" },
+      { sku: "CP-AB-283", family: "Subsea Pipeline Bracelets", name: "36-40 in Subsea Bracelet Al (OD 1034x520 mm)", unit: "sets", unitGrossKg: 311.9, crateExt: [1160, 1160, 860], tareKg: 46.0, maxGeom: 4, isMg: false, std: "DNV-RP-B401 / ISO 15589-2 (HYAL alloy material only: DNV TAS0000505)" },
+      { sku: "CP-AB-190", family: "Subsea Pipeline Bracelets", name: "16-20 in Trunkline Bracelet Al (OD 569x500 mm)", unit: "sets", unitGrossKg: 200.5, crateExt: [1220, 1140, 820], tareKg: 42.0, maxGeom: 8, isMg: false, std: "DNV-RP-B401 / ISO 15589-2 (HYAL alloy material only: DNV TAS0000505)" },
+      { sku: "CP-AB-138", family: "Subsea Pipeline Bracelets", name: "Medium Subsea Bracelet Al (OD 569x500x57 mm)", unit: "sets", unitGrossKg: 147.5, crateExt: [1220, 1140, 820], tareKg: 42.0, maxGeom: 8, isMg: false, std: "DNV-RP-B401 / ISO 15589-2 (HYAL alloy material only: DNV TAS0000505)" },
+      { sku: "CP-AB-88", family: "Subsea Pipeline Bracelets", name: "Slim Subsea Bracelet Al (OD 569x500x38 mm)", unit: "sets", unitGrossKg: 97.5, crateExt: [1220, 1140, 820], tareKg: 42.0, maxGeom: 12, isMg: false, std: "DNV-RP-B401 / ISO 15589-2 (HYAL alloy material only: DNV TAS0000505)" },
+      { sku: "CP-AB-50", family: "Subsea Pipeline Bracelets", name: "12-14 in Flowline Bracelet Al (OD 416x400 mm)", unit: "sets", unitGrossKg: 57.9, crateExt: [1140, 1080, 800], tareKg: 38.0, maxGeom: 18, isMg: false, std: "DNV-RP-B401 / ISO 15589-2 (HYAL alloy material only: DNV TAS0000505)" },
+      { sku: "AL33-011", family: "Subsea Pipeline Bracelets", name: "8-Inch (219.1 mm OD) Subsea Bracelet Al", unit: "sets", unitGrossKg: 37.5, crateExt: [1140, 1080, 800], tareKg: 38.0, maxGeom: 32, isMg: false, std: "DNV-RP-B401 / ISO 15589-2 (HYAL alloy material only: DNV TAS0000505)" },
+
+      // 3. Marine Hull, Ballast & Zinc (7130 kg/m3 Zn & 2750 kg/m3 Al)
+      { sku: "ZHS-42", family: "Marine Hull, Ballast & Zinc", name: "Heavy Weld-On Marine Hull Zinc (152x305x64 mm)", unit: "pcs", unitGrossKg: 19.72, crateExt: [1100, 980, 680], tareKg: 38.0, maxGeom: 140, isMg: false, std: "ASTM B418 Type I / MIL-DTL-18001L / ISO 9351" },
+      { sku: "ZHC-42", family: "Marine Hull, Ballast & Zinc", name: "Bolt-On Marine Hull Zinc (152x305x64 mm)", unit: "pcs", unitGrossKg: 18.76, crateExt: [1100, 980, 680], tareKg: 38.0, maxGeom: 140, isMg: false, std: "ASTM B418 Type I / MIL-DTL-18001L / ISO 9351" },
+      { sku: "ZHS-23", family: "Marine Hull, Ballast & Zinc", name: "Standard Ship Hull Zinc (152x305x32 mm)", unit: "pcs", unitGrossKg: 10.28, crateExt: [1100, 980, 680], tareKg: 38.0, maxGeom: 260, isMg: false, std: "ASTM B418 Type I / MIL-DTL-18001L / ISO 9351" },
+      { sku: "ZN23-001", family: "Marine Hull, Ballast & Zinc", name: "Ballast Tank & Hull U-Bolt / Strap Zinc", unit: "pcs", unitGrossKg: 11.40, crateExt: [1100, 980, 680], tareKg: 38.0, maxGeom: 220, isMg: false, std: "ASTM B418 Type I / MIL-DTL-18001L" },
+      { sku: "CP-AF-21", family: "Marine Hull, Ballast & Zinc", name: "Flush Structural & Ballast Tank Al (500 mm)", unit: "pcs", unitGrossKg: 23.0, crateExt: [1120, 1060, 780], tareKg: 38.0, maxGeom: 64, isMg: false, std: "DNV-RP-B401 / ISO 9351 (HYAL alloy material only: DNV TAS0000505)" },
+      { sku: "CP-AF-12", family: "Marine Hull, Ballast & Zinc", name: "Slender Ballast Tank Bar Al (1000 mm)", unit: "pcs", unitGrossKg: 13.2, crateExt: [1180, 1060, 780], tareKg: 39.0, maxGeom: 112, isMg: false, std: "DNV-RP-B401 / ISO 9351 (HYAL alloy material only: DNV TAS0000505)" },
+      { sku: "AL16-003", family: "Marine Hull, Ballast & Zinc", name: "Low-Profile Flush Hull Aluminum Anode", unit: "pcs", unitGrossKg: 17.8, crateExt: [1120, 1060, 760], tareKg: 38.0, maxGeom: 85, isMg: false, std: "DNV-RP-B401 / ISO 9351 (HYAL alloy material only: DNV TAS0000505)" },
+      { sku: "CP-AH-15", family: "Marine Hull, Ballast & Zinc", name: "Weld-On Vessel Hull Aluminum (800x140x60 mm)", unit: "pcs", unitGrossKg: 17.0, crateExt: [1120, 1060, 760], tareKg: 38.0, maxGeom: 90, isMg: false, std: "DNV-RP-B401 / ISO 9351 (HYAL alloy material only: DNV TAS0000505)" },
+      { sku: "CP-AH-9", family: "Marine Hull, Ballast & Zinc", name: "Weld-On Vessel Hull Aluminum (600x120x50 mm)", unit: "pcs", unitGrossKg: 10.0, crateExt: [1120, 1060, 760], tareKg: 38.0, maxGeom: 150, isMg: false, std: "DNV-RP-B401 / ISO 9351 (HYAL alloy material only: DNV TAS0000505)" },
+
+      // 4. Prepackaged & Bare Magnesium (ASTM B843; US destination strictly FOB Qingdao or EXW Jiaozuo)
+      { sku: "HP-17D3", family: "Prepackaged & Bare Magnesium", name: "Prepackaged Bagged HP 17D3 Mg (75/20/5 Backfill)", unit: "bags", unitGrossKg: 20.4, crateExt: [1140, 1100, 980], tareKg: 42.0, maxGeom: 35, isMg: true, std: "ASTM B843 M1C / ASTM G97 / AMPP SP0169" },
+      { sku: "HP-32D5", family: "Prepackaged & Bare Magnesium", name: "Prepackaged Bagged HP 32D5 Mg (75/20/5 Backfill)", unit: "bags", unitGrossKg: 33.6, crateExt: [1140, 1100, 980], tareKg: 42.0, maxGeom: 25, isMg: true, std: "ASTM B843 M1C / ASTM G97 / AMPP SP0169" },
+      { sku: "HP-48D5", family: "Prepackaged & Bare Magnesium", name: "Prepackaged Bagged HP 48D5 Mg (75/20/5 Backfill)", unit: "bags", unitGrossKg: 45.0, crateExt: [1140, 1100, 980], tareKg: 42.0, maxGeom: 20, isMg: true, std: "ASTM B843 M1C / ASTM G97 / AMPP SP0169" },
+      { sku: "HP-9D3", family: "Prepackaged & Bare Magnesium", name: "Prepackaged Bagged HP 9D3 Mg (75/20/5 Backfill)", unit: "bags", unitGrossKg: 12.2, crateExt: [1140, 1100, 980], tareKg: 42.0, maxGeom: 60, isMg: true, std: "ASTM B843 M1C / ASTM G97 / AMPP SP0169" },
+      { sku: "HP-60-4X4X60", family: "Prepackaged & Bare Magnesium", name: "Prepackaged Long 4x4x60 in High-Potential Mg", unit: "bags", unitGrossKg: 56.0, crateExt: [1780, 1120, 960], tareKg: 50.0, maxGeom: 18, isMg: true, std: "ASTM B843 M1C / ASTM G97 / AMPP SP0169" },
+      { sku: "MG-17D3", family: "Prepackaged & Bare Magnesium", name: "Bare Cast D-Profile 17D3 Magnesium Anode", unit: "pcs", unitGrossKg: 7.7, crateExt: [1140, 1080, 860], tareKg: 40.0, maxGeom: 140, isMg: true, std: "ASTM B843 M1C / AZ63B / EN 12438" },
+      { sku: "MG-32D5", family: "Prepackaged & Bare Magnesium", name: "Bare Cast D-Profile 32D5 Magnesium Anode", unit: "pcs", unitGrossKg: 14.5, crateExt: [1140, 1080, 860], tareKg: 40.0, maxGeom: 84, isMg: true, std: "ASTM B843 M1C / AZ63B / EN 12438" },
+      { sku: "MG-48D5", family: "Prepackaged & Bare Magnesium", name: "Bare Cast D-Profile 48D5 Magnesium Anode", unit: "pcs", unitGrossKg: 21.8, crateExt: [1140, 1080, 860], tareKg: 40.0, maxGeom: 56, isMg: true, std: "ASTM B843 M1C / AZ63B / EN 12438" },
+      { sku: "HY-MG-S22-01", family: "Prepackaged & Bare Magnesium", name: "22 kg Heavy Trapezoid Pipeline Bare Cast Mg", unit: "pcs", unitGrossKg: 22.0, crateExt: [1140, 1080, 860], tareKg: 40.0, maxGeom: 60, isMg: true, std: "ASTM B843 / EN 12438" },
+
+      // 5. Diamond Zinc Ribbon Coils (ASTM B418 Type II, 99.995% SHG Zn)
+      { sku: "ZR-SUP-II", family: "Diamond Zinc Ribbon Coils", name: "Super Diamond Zinc Ribbon (25.4x31.8 mm, 30.5 m Coil)", unit: "coils", unitGrossKg: 108.9, crateExt: [1120, 1120, 880], tareKg: 44.0, maxGeom: 10, isMg: false, std: "ASTM B418 Type II (UNS Z13000) / AMPP SP0177" },
+      { sku: "ZR-PLS-II", family: "Diamond Zinc Ribbon Coils", name: "Plus Diamond Zinc Ribbon (15.9x22.2 mm, 61.0 m Coil)", unit: "coils", unitGrossKg: 108.9, crateExt: [1120, 1120, 880], tareKg: 44.0, maxGeom: 10, isMg: false, std: "ASTM B418 Type II (UNS Z13000) / AMPP SP0177" },
+      { sku: "ZR-STD-II", family: "Diamond Zinc Ribbon Coils", name: "Standard Diamond Zinc Ribbon (12.7x14.3 mm, 152.4 m Coil)", unit: "coils", unitGrossKg: 136.1, crateExt: [1120, 1120, 880], tareKg: 44.0, maxGeom: 8, isMg: false, std: "ASTM B418 Type II (UNS Z13000) / AMPP SP0177" },
+      { sku: "ZR-JNR-II", family: "Diamond Zinc Ribbon Coils", name: "Junior Diamond Zinc Ribbon (8.7x10.3 mm, 304.8 m Coil)", unit: "coils", unitGrossKg: 113.4, crateExt: [1120, 1120, 880], tareKg: 44.0, maxGeom: 10, isMg: false, std: "ASTM B418 Type II (UNS Z13000) / AMPP SP0177" }
+    ];
+
+    const SKU_MAP = new Map(SKU_CATALOG.map(s => [s.sku, s]));
+    const FAMILIES = Array.from(new Set(SKU_CATALOG.map(s => s.family)));
+
+    const PRESETS = {
+      offshore_heavy: {
+        dest: "ME",
+        incoterm: "FOB Qingdao",
+        crateCap: 1500,
+        payload20gp: 24000,
+        stackPolicy: 2,
+        lines: [
+          { sku: "CP-AS-183", qty: 14 },
+          { sku: "CP-AB-190", qty: 42 },
+          { sku: "ZHS-42", qty: 592 }
+        ]
+      },
+      prepackaged_mg: {
+        dest: "ME",
+        incoterm: "CIF Destination Port",
+        crateCap: 1500,
+        payload20gp: 24000,
+        stackPolicy: 2,
+        lines: [
+          { sku: "HP-17D3", qty: 560 },
+          { sku: "HP-32D5", qty: 150 }
+        ]
+      },
+      us_mg_ribbon: {
+        dest: "US",
+        incoterm: "FOB Qingdao",
+        crateCap: 1500,
+        payload20gp: 21500,
+        stackPolicy: 2,
+        lines: [
+          { sku: "HP-32D5", qty: 250 },
+          { sku: "ZR-PLS-II", qty: 40 }
+        ]
+      },
+      shipyard_lcl: {
+        dest: "SEA",
+        incoterm: "CIF Destination Port",
+        crateCap: 1500,
+        payload20gp: 24000,
+        stackPolicy: 2,
+        lines: [
+          { sku: "CP-AH-15", qty: 160 },
+          { sku: "ZHS-42", qty: 140 },
+          { sku: "CP-AF-21", qty: 60 }
+        ]
+      }
+    };
+
+    let mtoLines = [
+      { id: 1, sku: "CP-AS-183", qty: 14 },
+      { id: 2, sku: "CP-AB-190", qty: 42 },
+      { id: 3, sku: "ZHS-42", qty: 592 }
+    ];
+    let nextLineId = 4;
+    let selectedContainerIdx = 0;
+    let lastComputed = null;
+
+    const elDest = document.getElementById("destRegion");
+    const elIncoterm = document.getElementById("incoterm");
+    const elCrateCap = document.getElementById("crateCapKg");
+    const elPayload20gp = document.getElementById("payload20gp");
+    const elStackPolicy = document.getElementById("stackPolicy");
+    const elMtoList = document.getElementById("mtoList");
+    const elAddLineBtn = document.getElementById("addLineBtn");
+    const elLineCountLbl = document.getElementById("lineCountLbl");
+    const elChkHardware = document.getElementById("chkHardware");
+    const elChkRefElec = document.getElementById("chkRefElec");
+    const elChkExothermic = document.getElementById("chkExothermic");
+    const elAlertsStack = document.getElementById("alertsStack");
+
+    function fmtNum(n, dec = 1) {
+      return Number(n).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+    function fmtInt(n) {
+      return Math.round(Number(n)).toLocaleString("en-US");
+    }
+
+    function buildSkuOptionsHtml(selectedSku) {
+      return FAMILIES.map(fam => {
+        const opts = SKU_CATALOG.filter(s => s.family === fam).map(s => {
+          const sel = s.sku === selectedSku ? " selected" : "";
+          return `<option value="${s.sku}"${sel}>${s.sku} | ${s.unitGrossKg.toFixed(1)} kg/${s.unit.replace(/s$/, "")} gross | ${s.name}</option>`;
+        }).join("");
+        return `<optgroup label="${fam}">${opts}</optgroup>`;
+      }).join("");
+    }
+
+    function renderMtoBuilder() {
+      elLineCountLbl.textContent = `${mtoLines.length} / 6`;
+      elAddLineBtn.disabled = mtoLines.length >= 6;
+      elMtoList.innerHTML = mtoLines.map((line, idx) => {
+        const spec = SKU_MAP.get(line.sku) || SKU_CATALOG[0];
+        const removeBtn = mtoLines.length > 1
+          ? `<button type="button" class="btn-remove" data-remove="${line.id}" aria-label="Remove MTO Line ${idx + 1}">Remove</button>`
+          : "";
+        return `
+          <div class="mto-item" data-line-id="${line.id}" data-family="${spec.family}">
+            <div class="mto-item-top">
+              <span class="mto-line-tag">Line ${idx + 1} &middot; ${spec.family}</span>
+              ${removeBtn}
+            </div>
+            <div class="mto-controls">
+              <div class="field" style="margin-bottom:0;">
+                <label for="sku-${line.id}">CathPro SKU &amp; Unit Assembly Gross</label>
+                <select id="sku-${line.id}" data-sku-line="${line.id}">
+                  ${buildSkuOptionsHtml(spec.sku)}
+                </select>
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="qty-${line.id}">Qty (${spec.unit})</label>
+                <input type="number" id="qty-${line.id}" data-qty-line="${line.id}" min="1" max="50000" step="1" value="${line.qty}">
+              </div>
+            </div>
+            <div class="mto-meta num" id="meta-${line.id}"></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Pack individual crates into 20GP (or 40GP) containers with 2-lane longitudinal bay placement & 1T/2T stacking
+    function packContainers(allCrates, containerLenMm, containerWidMm, usableHeightMm, maxPayloadKg, maxTiers) {
+      const sorted = [...allCrates].sort((a, b) => {
+        const areaDiff = (b.L * b.W) - (a.L * a.W);
+        if (Math.abs(areaDiff) > 5000) return areaDiff;
+        if (b.L !== a.L) return b.L - a.L;
+        return b.grossKg - a.grossKg;
+      });
+
+      const usableLen = containerLenMm - 40; // 20 mm front + 20 mm rear door buffer
+      const gapX = 12;
+      const wallPadY = 14;
+      const containers = [];
+
+      function newContainer() {
+        return {
+          index: containers.length + 1,
+          grossKg: 0,
+          cbm: 0,
+          crateCount: 0,
+          xLaneA: 20,
+          xLaneB: 20,
+          bays: [],
+          stopReason: null
+        };
+      }
+
+      for (const crate of sorted) {
+        let placed = false;
+
+        for (const cntr of containers) {
+          const fitsMass = (cntr.grossKg + crate.grossKg) <= maxPayloadKg + 1e-6;
+
+          // Check if crate can stack as Tier 2 onto an existing 1-tier bay in this container
+          let tierSlotBay = null;
+          if (maxTiers >= 2) {
+            tierSlotBay = cntr.bays.find(b =>
+              b.crates.length < maxTiers &&
+              b.L >= crate.L &&
+              b.W >= crate.W &&
+              (b.totalH + crate.H) <= usableHeightMm
+            );
+          }
+
+          // Check if a new floor bay fits on Lane A or Lane B
+          const canDualRow = (crate.W * 2 + wallPadY * 2 + 12) <= containerWidMm;
+          let targetLane = null;
+          let xStart = 0;
+          let yStart = wallPadY;
+
+          if (canDualRow) {
+            const fitA = (cntr.xLaneA + crate.L) <= (20 + usableLen);
+            const fitB = (cntr.xLaneB + crate.L) <= (20 + usableLen);
+            if (fitA && (!fitB || cntr.xLaneA <= cntr.xLaneB)) {
+              targetLane = "A";
+              xStart = cntr.xLaneA;
+              yStart = wallPadY;
+            } else if (fitB) {
+              targetLane = "B";
+              xStart = cntr.xLaneB;
+              yStart = containerWidMm - wallPadY - crate.W;
+            }
+          } else {
+            const xSingle = Math.max(cntr.xLaneA, cntr.xLaneB);
+            if ((xSingle + crate.L) <= (20 + usableLen)) {
+              targetLane = "SINGLE";
+              xStart = xSingle;
+              yStart = Math.round((containerWidMm - crate.W) / 2);
+            }
+          }
+
+          const fitsGeometry = Boolean(tierSlotBay || targetLane);
+
+          if (fitsGeometry && !fitsMass) {
+            if (!cntr.stopReason) cntr.stopReason = "MASS";
+            continue;
+          }
+          if (!fitsGeometry) {
+            if (!cntr.stopReason) cntr.stopReason = "FLOOR";
+            continue;
+          }
+
+          // Place crate!
+          if (tierSlotBay) {
+            tierSlotBay.crates.push(crate);
+            tierSlotBay.totalH += crate.H;
+            tierSlotBay.grossKg += crate.grossKg;
+          } else {
+            const bay = {
+              x: xStart,
+              y: yStart,
+              L: crate.L,
+              W: crate.W,
+              lane: targetLane,
+              totalH: crate.H,
+              grossKg: crate.grossKg,
+              crates: [crate]
+            };
+            cntr.bays.push(bay);
+            if (targetLane === "A") cntr.xLaneA = xStart + crate.L + gapX;
+            else if (targetLane === "B") cntr.xLaneB = xStart + crate.L + gapX;
+            else {
+              cntr.xLaneA = xStart + crate.L + gapX;
+              cntr.xLaneB = xStart + crate.L + gapX;
+            }
+          }
+          cntr.grossKg += crate.grossKg;
+          cntr.cbm += crate.cbm;
+          cntr.crateCount += 1;
+          placed = true;
+          break;
+        }
+
+        if (!placed) {
+          const cntr = newContainer();
+          const canDualRow = (crate.W * 2 + wallPadY * 2 + 12) <= containerWidMm;
+          const yStart = canDualRow ? wallPadY : Math.round((containerWidMm - crate.W) / 2);
+          cntr.bays.push({
+            x: 20,
+            y: yStart,
+            L: crate.L,
+            W: crate.W,
+            lane: canDualRow ? "A" : "SINGLE",
+            totalH: crate.H,
+            grossKg: crate.grossKg,
+            crates: [crate]
+          });
+          if (canDualRow) cntr.xLaneA = 20 + crate.L + gapX;
+          else {
+            cntr.xLaneA = 20 + crate.L + gapX;
+            cntr.xLaneB = 20 + crate.L + gapX;
+          }
+          cntr.grossKg = crate.grossKg;
+          cntr.cbm = crate.cbm;
+          cntr.crateCount = 1;
+          containers.push(cntr);
+        }
+      }
+
+      for (const cntr of containers) {
+        const usedLaneAvg = ((cntr.xLaneA - 20) + (cntr.xLaneB - 20)) / 2;
+        cntr.laneUtilPct = Math.min(100, Math.max(0, (usedLaneAvg / usableLen) * 100));
+        cntr.maxXUsed = Math.max(cntr.xLaneA, cntr.xLaneB);
+        cntr.weightUtilPct = Math.min(100, (cntr.grossKg / maxPayloadKg) * 100);
+      }
+      return containers;
+    }
+
+    function renderSvg(cntr, maxPayloadKg, maxTiers) {
+      const svg = document.getElementById("containerSvg");
+      if (!cntr) {
+        svg.innerHTML = "";
+        return;
+      }
+      const C_LEN = 5898;
+      const C_WID = 2352;
+      const padL = 46;
+      const padT = 38;
+      const drawW = 668;
+      const drawH = Math.round(drawW * (C_WID / C_LEN)); // ~266 px
+      const scale = drawW / C_LEN;
+
+      let parts = [];
+      parts.push(`<title id="svgTitle">20GP Container #${cntr.index} Top-Down Floor Bay &amp; Forklift Layout</title>`);
+      parts.push(`<desc id="svgDesc">20GP container #${cntr.index} carrying ${cntr.crateCount} fumigation-free plywood crates (${fmtInt(cntr.grossKg)} kg gross).</desc>`);
+      parts.push(`
+        <defs>
+          <pattern id="lashingHatch" width="12" height="12" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="0" x2="0" y2="12" stroke="#cbd5e1" stroke-width="2" />
+          </pattern>
+        </defs>
+      `);
+
+      // Top longitudinal dimension line
+      parts.push(`
+        <line x1="${padL}" y1="18" x2="${padL + drawW}" y2="18" stroke="#475569" stroke-width="1.2" />
+        <line x1="${padL}" y1="12" x2="${padL}" y2="24" stroke="#475569" stroke-width="1.5" />
+        <line x1="${padL + drawW}" y1="12" x2="${padL + drawW}" y2="24" stroke="#475569" stroke-width="1.5" />
+        <text x="${padL + drawW / 2}" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">20GP Internal Length: 5,898 mm (19 ft 4 in) &middot; ${maxTiers}-Tier Policy</text>
+      `);
+
+      // Left transverse dimension label
+      parts.push(`
+        <text x="16" y="${padT + drawH / 2}" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b" transform="rotate(-90 16 ${padT + drawH / 2})">Width: 2,352 mm</text>
+      `);
+
+      // Container outer corrugated shell
+      parts.push(`
+        <rect x="${padL - 4}" y="${padT - 4}" width="${drawW + 8}" height="${drawH + 8}" rx="4" fill="#334155" />
+        <rect x="${padL}" y="${padT}" width="${drawW}" height="${drawH}" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5" />
+      `);
+
+      // Centerline guide
+      parts.push(`
+        <line x1="${padL}" y1="${padT + drawH / 2}" x2="${padL + drawW}" y2="${padT + drawH / 2}" stroke="#e2e8f0" stroke-dasharray="5,4" stroke-width="1" />
+      `);
+
+      // Unstowed floor / timber blocking & sea-lashing zone when Mass-Governed leaves > 550 mm rear space
+      const freeRearMm = C_LEN - cntr.maxXUsed;
+      if (freeRearMm > 550) {
+        const rx = padL + cntr.maxXUsed * scale;
+        const rw = Math.max(20, (C_LEN - cntr.maxXUsed - 16) * scale);
+        parts.push(`
+          <rect x="${rx.toFixed(1)}" y="${padT + 8}" width="${rw.toFixed(1)}" height="${drawH - 16}" fill="url(#lashingHatch)" stroke="#94a3b8" stroke-dasharray="4,3" rx="3" />
+        `);
+        if (rw > 95) {
+          const labelTxt = cntr.weightUtilPct >= 85
+            ? "Timber Blocking & Sea-Lashing Zone"
+            : "Available 20GP Consolidation Floor";
+          const subTxt = cntr.weightUtilPct >= 85
+            ? `Payload at ${cntr.weightUtilPct.toFixed(0)}% (${(freeRearMm / 1000).toFixed(2)} m free)`
+            : `${(freeRearMm / 1000).toFixed(2)} m open floor length`;
+          parts.push(`
+            <rect x="${(rx + rw / 2 - 96).toFixed(1)}" y="${(padT + drawH / 2 - 20).toFixed(1)}" width="192" height="40" rx="4" fill="rgba(255,255,255,0.92)" stroke="#94a3b8" />
+            <text x="${(rx + rw / 2).toFixed(1)}" y="${(padT + drawH / 2 - 4).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">${labelTxt}</text>
+            <text x="${(rx + rw / 2).toFixed(1)}" y="${(padT + drawH / 2 + 12).toFixed(1)}" text-anchor="middle" font-size="10" fill="#475569">${subTxt}</text>
+          `);
+        }
+      }
+
+      // Draw each crate bay
+      cntr.bays.forEach((bay, bIdx) => {
+        const bx = padL + bay.x * scale;
+        const by = padT + bay.y * scale;
+        const bw = bay.L * scale;
+        const bh = bay.W * scale;
+        const topCrate = bay.crates[0];
+        const famStyle = FAMILY_COLORS[topCrate.family] || FAMILY_COLORS["Offshore Stand-Off Aluminum"];
+        const tierCount = bay.crates.length;
+        const skusInBay = Array.from(new Set(bay.crates.map(c => c.sku)));
+        const skuLabel = skusInBay.length === 1 ? skusInBay[0] : `${skusInBay[0]}+`;
+
+        // Forklift pocket channels (two transverse skid channels at 22% and 78% of crate length)
+        const p1x = bx + bw * 0.20;
+        const p2x = bx + bw * 0.72;
+        const pw = Math.max(5, bw * 0.09);
+
+        parts.push(`
+          <g>
+            <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${famStyle.light}" stroke="${famStyle.stroke}" stroke-width="1.8" />
+            <rect x="${p1x.toFixed(1)}" y="${(by + 2).toFixed(1)}" width="${pw.toFixed(1)}" height="${(bh - 4).toFixed(1)}" fill="rgba(15,23,42,0.10)" />
+            <rect x="${p2x.toFixed(1)}" y="${(by + 2).toFixed(1)}" width="${pw.toFixed(1)}" height="${(bh - 4).toFixed(1)}" fill="rgba(15,23,42,0.10)" />
+            <rect x="${(bx + 4).toFixed(1)}" y="${(by + 4).toFixed(1)}" width="24" height="15" rx="2" fill="${famStyle.fill}" />
+            <text x="${(bx + 16).toFixed(1)}" y="${(by + 15).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">${tierCount}T</text>
+            <text x="${(bx + bw / 2).toFixed(1)}" y="${(by + bh / 2 - 2).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">${skuLabel}</text>
+            <text x="${(bx + bw / 2).toFixed(1)}" y="${(by + bh / 2 + 12).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">${fmtInt(bay.grossKg)} kg</text>
+            <text x="${(bx + bw / 2).toFixed(1)}" y="${(by + bh - 6).toFixed(1)}" text-anchor="middle" font-size="8.5" fill="#475569">Bay #${bIdx + 1} (${bay.L}&times;${bay.W})</text>
+          </g>
+        `);
+      });
+
+      // Front bulkhead & Rear Door labels
+      parts.push(`
+        <text x="${padL + 6}" y="${padT + drawH + 18}" font-size="10.5" font-weight="700" fill="#334155">&larr; Front Bulkhead Wall</text>
+        <line x1="${padL + drawW + 3}" y1="${padT + 4}" x2="${padL + drawW + 3}" y2="${padT + drawH - 4}" stroke="#0284c7" stroke-width="4" />
+        <text x="${padL + drawW}" y="${padT + drawH + 18}" text-anchor="end" font-size="10.5" font-weight="700" fill="#0369a1">Rear Double Doors (2,340 mm Clear Opening) &middot; Forklift Loading &rarr;</text>
+      `);
+
+      svg.innerHTML = parts.join("");
+    }
+
+    function recalculate() {
+      const dest = elDest.value;
+      const crateCapKg = Number(elCrateCap.value) || 1500;
+      const payload20gp = Number(elPayload20gp.value) || 24000;
+      const maxTiers = Number(elStackPolicy.value) || 2;
+
+      const hasMagnesium = mtoLines.some(l => {
+        const s = SKU_MAP.get(l.sku);
+        return s && s.isMg && Number(l.qty) > 0;
+      });
+
+      // Enforce US + Magnesium FOB Qingdao / EXW Jiaozuo guardrail
+      const usMgRestricted = (dest === "US" && hasMagnesium);
+      let usTermAutoSwitched = false;
+      Array.from(elIncoterm.options).forEach(opt => {
+        if (usMgRestricted && (opt.value === "CIF Destination Port" || opt.value === "CFR Destination Port" || opt.value === "FCA Domestic Warehouse")) {
+          opt.disabled = true;
+        } else {
+          opt.disabled = false;
+        }
+      });
+      if (usMgRestricted && elIncoterm.value !== "FOB Qingdao" && elIncoterm.value !== "EXW Jiaozuo") {
+        elIncoterm.value = "FOB Qingdao";
+        usTermAutoSwitched = true;
+      }
+      const activeIncoterm = elIncoterm.value;
+
+      // Compute line-by-line crates
+      const lineResults = [];
+      const allCrates = [];
+      let totalCargoGrossKg = 0;
+      let totalTareKg = 0;
+      let totalShipmentGrossKg = 0;
+      let totalCbm = 0;
+      let totalFootprintM2 = 0;
+      let maxSingleCrateGrossKg = 0;
+      let nearCapScaleWarning = false;
+
+      mtoLines.forEach((line, idx) => {
+        const spec = SKU_MAP.get(line.sku) || SKU_CATALOG[0];
+        const qty = Math.max(1, Math.min(50000, Math.round(Number(line.qty) || 1)));
+        line.qty = qty;
+
+        const maxPayloadInCrate = Math.max(spec.unitGrossKg, crateCapKg - spec.tareKg);
+        const maxByMass = Math.max(1, Math.floor(maxPayloadInCrate / spec.unitGrossKg));
+        const unitsPerFullCrate = Math.max(1, Math.min(maxByMass, spec.maxGeom));
+        const crateLimitMode = maxByMass <= spec.maxGeom ? "Mass-Capped" : "Volume-Capped";
+
+        const fullCrates = Math.floor(qty / unitsPerFullCrate);
+        const remUnits = qty % unitsPerFullCrate;
+        const lineCrateCount = fullCrates + (remUnits > 0 ? 1 : 0);
+
+        const crateCbm = (spec.crateExt[0] * spec.crateExt[1] * spec.crateExt[2]) / 1e9;
+        const crateAreaM2 = (spec.crateExt[0] * spec.crateExt[1]) / 1e6;
+
+        let lineGrossKg = 0;
+        for (let c = 0; c < fullCrates; c++) {
+          const cg = unitsPerFullCrate * spec.unitGrossKg + spec.tareKg;
+          lineGrossKg += cg;
+          if (cg > maxSingleCrateGrossKg) maxSingleCrateGrossKg = cg;
+          if (cg >= crateCapKg * 0.98) nearCapScaleWarning = true;
+          allCrates.push({
+            lineNo: idx + 1,
+            sku: spec.sku,
+            family: spec.family,
+            units: unitsPerFullCrate,
+            grossKg: cg,
+            L: spec.crateExt[0],
+            W: spec.crateExt[1],
+            H: spec.crateExt[2],
+            cbm: crateCbm
+          });
+        }
+        if (remUnits > 0) {
+          const cg = remUnits * spec.unitGrossKg + spec.tareKg;
+          lineGrossKg += cg;
+          if (cg > maxSingleCrateGrossKg) maxSingleCrateGrossKg = cg;
+          if (cg >= crateCapKg * 0.98) nearCapScaleWarning = true;
+          allCrates.push({
+            lineNo: idx + 1,
+            sku: spec.sku,
+            family: spec.family,
+            units: remUnits,
+            grossKg: cg,
+            L: spec.crateExt[0],
+            W: spec.crateExt[1],
+            H: spec.crateExt[2],
+            cbm: crateCbm
+          });
+        }
+
+        const lineCargoGross = qty * spec.unitGrossKg;
+        const lineTare = lineCrateCount * spec.tareKg;
+        const fullCrateGross = Math.min(qty, unitsPerFullCrate) * spec.unitGrossKg + spec.tareKg;
+
+        totalCargoGrossKg += lineCargoGross;
+        totalTareKg += lineTare;
+        totalShipmentGrossKg += lineGrossKg;
+        totalCbm += lineCrateCount * crateCbm;
+        totalFootprintM2 += lineCrateCount * crateAreaM2;
+
+        lineResults.push({
+          lineNo: idx + 1,
+          lineId: line.id,
+          spec,
+          qty,
+          unitsPerFullCrate,
+          crateLimitMode,
+          fullCrateGross,
+          lineCrateCount,
+          lineCargoGross,
+          lineTare,
+          lineGrossKg,
+          lineCbm: lineCrateCount * crateCbm
+        });
+
+        const metaEl = document.getElementById(`meta-${line.id}`);
+        if (metaEl) {
+          metaEl.innerHTML = `
+            <span>Unit Gross: <strong>${fmtNum(spec.unitGrossKg, 2)} kg</strong></span>
+            <span>Crate: <strong>${spec.crateExt[0]}&times;${spec.crateExt[1]}&times;${spec.crateExt[2]} mm</strong> (${spec.tareKg} kg tare)</span>
+            <span>Max/Crate: <strong>${unitsPerFullCrate} ${spec.unit}</strong> (${crateLimitMode})</span>
+            <span>Line Crates: <strong>${lineCrateCount}</strong> (<strong>${fmtNum(lineGrossKg, 1)} kg</strong> gross)</span>
+          `;
+        }
+      });
+
+      // Pack 20GP & 40GP containers
+      const containers20 = packContainers(allCrates, 5898, 2352, 2240, payload20gp, maxTiers);
+      const containers40 = packContainers(allCrates, 12032, 2352, 2240, 26000, maxTiers);
+
+      if (selectedContainerIdx >= containers20.length) {
+        selectedContainerIdx = 0;
+      }
+
+      // Determine overall governing constraint for 20GP
+      const c0 = containers20[0];
+      let isFloorGoverned = false;
+      if (containers20.length > 1) {
+        isFloorGoverned = c0.stopReason === "FLOOR";
+      } else if (c0) {
+        isFloorGoverned = c0.laneUtilPct > c0.weightUtilPct + 6;
+      }
+
+      // LCL vs 20GP FCL recommendation
+      const isLclCandidate = containers20.length === 1 && totalShipmentGrossKg <= 9500 && totalCbm <= 13.5 && allCrates.length <= 8;
+      const n20 = containers20.length;
+      const n40 = containers40.length;
+
+      // Update KPI Cards
+      document.getElementById("kpiTotalGross").textContent = `${fmtInt(totalShipmentGrossKg)} kg`;
+      document.getElementById("kpiTotalGrossSub").textContent = `${(totalShipmentGrossKg / 1000).toFixed(2)} MT (incl. ${fmtInt(totalTareKg)} kg plywood tare)`;
+      document.getElementById("kpiTotalCrates").textContent = `${allCrates.length} ${allCrates.length === 1 ? "Crate" : "Crates"}`;
+      document.getElementById("kpiMaxSingleCrate").textContent = `Max single crate: ${fmtNum(maxSingleCrateGrossKg, 1)} kg (cap ${fmtInt(crateCapKg)} kg)`;
+
+      const elBookingMode = document.getElementById("kpiBookingMode");
+      const el40gpCompare = document.getElementById("kpi40gpCompare");
+      if (isLclCandidate) {
+        elBookingMode.textContent = "LCL Consolidation or 1×20GP";
+        el40gpCompare.textContent = `${(totalShipmentGrossKg / 1000).toFixed(2)} MT / ${totalCbm.toFixed(1)} CBM: compare LCL W/M rate vs dedicated 20GP`;
+      } else {
+        elBookingMode.textContent = `${n20} × 20GP FCL`;
+        if (isFloorGoverned && n40 < n20) {
+          el40gpCompare.textContent = `Bulky cargo note: ${n40} × 40GP (${fmtInt(26000)} kg cap) consolidates floor bays!`;
+        } else {
+          el40gpCompare.textContent = `40GP check: requires ${n40} × 40GP (20GP preferred for heavy metal tonnage)`;
+        }
+      }
+
+      const elGovCard = document.getElementById("kpiGovCard");
+      const elGovTitle = document.getElementById("kpiGovTitle");
+      const elGovSub = document.getElementById("kpiGovSub");
+      if (isFloorGoverned) {
+        elGovCard.className = "kpi floor-gov";
+        elGovTitle.textContent = "FLOOR-BAY GOVERNED";
+        elGovSub.textContent = `20GP #1 hits ${c0.laneUtilPct.toFixed(0)}% bay length at ${(c0.grossKg / 1000).toFixed(2)} MT (${c0.weightUtilPct.toFixed(0)}% mass)`;
+      } else {
+        elGovCard.className = "kpi mass-gov";
+        elGovTitle.textContent = "MASS-GOVERNED";
+        elGovSub.textContent = `20GP #1 hits ${c0.weightUtilPct.toFixed(0)}% mass cap at ${c0.laneUtilPct.toFixed(0)}% floor length`;
+      }
+
+      document.getElementById("kpiTotalCbm").textContent = `${totalCbm.toFixed(2)} m³`;
+      document.getElementById("kpiFloorArea").textContent = `Total crate base: ${totalFootprintM2.toFixed(1)} m² (${maxTiers}T stack)`;
+      document.getElementById("kpiTradeTerm").textContent = activeIncoterm;
+      document.getElementById("kpiPortNote").textContent = usMgRestricted
+        ? "US Mg Guardrail: FOB Qingdao / EXW only"
+        : `Origin: Qingdao Port (${elDest.options[elDest.selectedIndex].text.split("(")[0].trim()})`;
+
+      // Render Compliance & Engineering Alerts
+      const alerts = [];
+      if (usMgRestricted) {
+        alerts.push(`<div class="alert"><strong>US Magnesium Trade Boundary Active:</strong> Shipments containing cast or extruded magnesium anodes destined for the <strong>United States</strong> are quoted strictly on <strong>FOB Qingdao</strong> or <strong>EXW Jiaozuo</strong> terms only. All US anti-dumping and countervailing (AD/CVD) import duties and customs entry are for the importer of record's account.${usTermAutoSwitched ? " (Trade term automatically switched to FOB Qingdao.)" : ""}</div>`);
+      }
+      if (elChkExothermic.checked) {
+        alerts.push(`<div class="alert danger"><strong>Class 4.1 Flammable Solid Split-Booking Required (Exothermic Welding Powder):</strong> Exothermic welding powder is regulated hazardous cargo and cannot be co-loaded into non-hazardous CIF/CFR ocean containers or air freight. Supplied strictly under <strong>EXW / FCA Domestic Designated Warehouse</strong> pickup only (field ignition tools and clamping hardware excluded; bare graphite molds machined to exact pipe OD per <code>R_saddle = OD_pipe / 2</code>).</div>`);
+      }
+      if (elChkRefElec.checked) {
+        alerts.push(`<div class="alert info"><strong>Dry-Shipped Reference Electrode Protocol:</strong> Permanent and portable reference electrodes (<code>CP-REF-CSE-PERM</code> / <code>CP-REF-AGAGCL-SW</code>, Supplier - Documented Project Package) are dispatched in <strong>drained dry-shipped sealed cavity state</strong> for international maritime and courier compliance (loose electrolyte powder packets and separate liquid refills excluded).</div>`);
+      }
+      if (nearCapScaleWarning) {
+        alerts.push(`<div class="alert info"><strong>First-Crate Floor-Scale Check (&ge; 98% of ${fmtInt(crateCapKg)} kg Cap):</strong> One or more full crates approach within 2% of the ${fmtInt(crateCapKg)} kg gross cap. Per CathPro factory packing QA, the first loaded crate is verified on a calibrated floor scale before locking final batch crate count.</div>`);
+      }
+      elAlertsStack.innerHTML = alerts.join("");
+
+      // Container Tabs & SVG
+      const elTabs = document.getElementById("cntrTabs");
+      if (containers20.length > 1) {
+        elTabs.innerHTML = containers20.map((c, i) => `
+          <button type="button" role="tab" aria-selected="${i === selectedContainerIdx}" class="cntr-tab${i === selectedContainerIdx ? " active" : ""}" data-cntr-idx="${i}">
+            20GP #${c.index} (${c.crateCount} crates &middot; ${(c.grossKg / 1000).toFixed(1)} MT)
+          </button>
+        `).join("");
+      } else {
+        elTabs.innerHTML = `<span class="badge" style="background:#0f172a;color:#e2e8f0;">20GP #1 (${c0.crateCount} crates &middot; ${(c0.grossKg / 1000).toFixed(2)} MT)</span>`;
+      }
+
+      const activeCntr = containers20[selectedContainerIdx] || c0;
+      renderSvg(activeCntr, payload20gp, maxTiers);
+
+      const cubePct = Math.min(100, (activeCntr.cbm / 33.2) * 100);
+      document.getElementById("lblWeightMeter").textContent = `20GP #${activeCntr.index} Gross Payload Utilization`;
+      document.getElementById("valWeightMeter").textContent = `${activeCntr.weightUtilPct.toFixed(1)}%`;
+      const barW = document.getElementById("barWeightMeter");
+      barW.style.width = `${activeCntr.weightUtilPct.toFixed(1)}%`;
+      barW.className = `meter-fill${activeCntr.weightUtilPct > 92 ? " warn" : ""}`;
+      document.getElementById("noteWeightMeter").textContent = `${fmtInt(activeCntr.grossKg)} / ${fmtInt(payload20gp)} kg gross payload (${activeCntr.crateCount} crates in container)`;
+
+      document.getElementById("lblFloorMeter").textContent = `20GP #${activeCntr.index} Floor Bay Length & Cube`;
+      document.getElementById("valFloorMeter").textContent = `${activeCntr.laneUtilPct.toFixed(1)}% Bays`;
+      const barF = document.getElementById("barFloorMeter");
+      barF.style.width = `${activeCntr.laneUtilPct.toFixed(1)}%`;
+      barF.className = `meter-fill ${activeCntr.laneUtilPct > 88 ? "warn" : "good"}`;
+      document.getElementById("noteFloorMeter").textContent = `${activeCntr.laneUtilPct.toFixed(1)}% longitudinal floor bays · ${activeCntr.cbm.toFixed(2)} / 33.2 m³ (${cubePct.toFixed(1)}% internal cube)`;
+
+      // Render Packing Schedule Table
+      const tbody = document.getElementById("scheduleTbody");
+      tbody.innerHTML = lineResults.map(r => `
+        <tr>
+          <th scope="row">
+            <div><strong>L${r.lineNo}: ${r.spec.sku}</strong></div>
+            <div class="hint">${r.spec.name}</div>
+          </th>
+          <td>
+            <div>${r.spec.family}</div>
+            <div class="hint">${r.spec.std}</div>
+          </td>
+          <td class="num"><strong>${fmtInt(r.qty)}</strong> ${r.spec.unit}</td>
+          <td class="num">${fmtNum(r.spec.unitGrossKg, 2)} kg</td>
+          <td class="num">
+            <div>${r.spec.crateExt[0]}&times;${r.spec.crateExt[1]}&times;${r.spec.crateExt[2]}</div>
+            <div class="hint">Tare: ${fmtNum(r.spec.tareKg, 1)} kg</div>
+          </td>
+          <td class="num">
+            <div><strong>${r.unitsPerFullCrate} ${r.spec.unit}</strong> (${fmtNum(r.fullCrateGross, 1)} kg)</div>
+            <span class="pill${r.crateLimitMode === "Volume-Capped" ? " vol" : ""}">${r.crateLimitMode}</span>
+          </td>
+          <td class="num"><strong>${r.lineCrateCount}</strong></td>
+          <td class="num">
+            <div><strong>${fmtNum(r.lineGrossKg, 1)} kg</strong></div>
+            <div class="hint">${r.lineCbm.toFixed(2)} m&sup3;</div>
+          </td>
+        </tr>
+      `).join("");
+
+      document.getElementById("scheduleTfoot").innerHTML = `
+        <tr>
+          <td colspan="6">Consolidated Export Shipment Total (${elChkHardware.checked ? "Fasteners co-packed inside product crates" : "Standard bare/bagged anode crates"} &middot; ISPM-15 Exempt Plywood)</td>
+          <td class="num">${allCrates.length} Crates</td>
+          <td class="num">${fmtNum(totalShipmentGrossKg, 1)} kg (${(totalShipmentGrossKg / 1000).toFixed(2)} MT)</td>
+        </tr>
+      `;
+
+      // Update Dynamic 1-Click WhatsApp & Email RFQ Links
+      const destLabel = elDest.options[elDest.selectedIndex].text;
+      const linesSummary = lineResults.map(r => `- ${r.spec.sku}: ${r.qty} ${r.spec.unit} (${r.lineCrateCount} crates, ${r.lineGrossKg.toFixed(1)} kg gross)`).join("\n");
+      const bookingLabel = isLclCandidate ? `LCL Consolidation vs 1x20GP FCL` : `${n20} x 20GP FCL (${isFloorGoverned ? "Floor-Bay Governed" : "Mass-Governed"})`;
+      const waMsg = [
+        `Hello CathPro Foundry Desk, please quote our Sacrificial Anode MTO & ${activeIncoterm} shipment:`,
+        linesSummary,
+        `Total Packing: ${allCrates.length} fumigation-free plywood crates (<= ${crateCapKg} kg cap)`,
+        `Total Shipment Gross Weight: ${(totalShipmentGrossKg / 1000).toFixed(2)} MT (${Math.round(totalShipmentGrossKg)} kg) | ${totalCbm.toFixed(2)} CBM`,
+        `Container Plan: ${bookingLabel}`,
+        `Destination: ${destLabel} | Terms: ${activeIncoterm}`
+      ].join("\n");
+
+      document.getElementById("waQuoteBtn").href = `https://wa.me/8615978781890?text=${encodeURIComponent(waMsg)}`;
+      const mailSubj = `Anode Export MTO & ${activeIncoterm} Freight Inquiry (${(totalShipmentGrossKg / 1000).toFixed(2)} MT / ${allCrates.length} Crates)`;
+      document.getElementById("mailQuoteBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent(mailSubj)}&body=${encodeURIComponent(waMsg)}`;
+
+      lastComputed = {
+        destLabel,
+        activeIncoterm,
+        crateCapKg,
+        payload20gp,
+        maxTiers,
+        totalShipmentGrossKg,
+        totalTareKg,
+        totalCbm,
+        totalCrates: allCrates.length,
+        bookingLabel,
+        lineResults
+      };
+    }
+
+    // Event Delegation
+    elMtoList.addEventListener("change", (e) => {
+      const skuLineId = e.target.getAttribute("data-sku-line");
+      if (skuLineId) {
+        const item = mtoLines.find(l => String(l.id) === skuLineId);
+        if (item) {
+          item.sku = e.target.value;
+          renderMtoBuilder();
+          recalculate();
+        }
+      }
+      const qtyLineId = e.target.getAttribute("data-qty-line");
+      if (qtyLineId) {
+        const item = mtoLines.find(l => String(l.id) === qtyLineId);
+        if (item) {
+          item.qty = Math.max(1, Math.round(Number(e.target.value) || 1));
+          e.target.value = item.qty;
+          recalculate();
+        }
+      }
+    });
+
+    elMtoList.addEventListener("input", (e) => {
+      const qtyLineId = e.target.getAttribute("data-qty-line");
+      if (qtyLineId) {
+        const val = Number(e.target.value);
+        if (val >= 1) {
+          const item = mtoLines.find(l => String(l.id) === qtyLineId);
+          if (item) {
+            item.qty = Math.min(50000, Math.round(val));
+            recalculate();
+          }
+        }
+      }
+    });
+
+    elMtoList.addEventListener("click", (e) => {
+      const remId = e.target.getAttribute("data-remove");
+      if (remId && mtoLines.length > 1) {
+        mtoLines = mtoLines.filter(l => String(l.id) !== remId);
+        renderMtoBuilder();
+        recalculate();
+      }
+    });
+
+    elAddLineBtn.addEventListener("click", () => {
+      if (mtoLines.length >= 6) return;
+      const usedSkus = new Set(mtoLines.map(l => l.sku));
+      const fallback = SKU_CATALOG.find(s => !usedSkus.has(s.sku)) || SKU_CATALOG[0];
+      mtoLines.push({ id: nextLineId++, sku: fallback.sku, qty: 20 });
+      renderMtoBuilder();
+      recalculate();
+    });
+
+    document.getElementById("cntrTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cntr-idx]");
+      if (btn) {
+        selectedContainerIdx = Number(btn.getAttribute("data-cntr-idx")) || 0;
+        recalculate();
+      }
+    });
+
+    document.querySelectorAll("[data-preset]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-preset");
+        const p = PRESETS[key];
+        if (!p) return;
+        document.querySelectorAll("[data-preset]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        elDest.value = p.dest;
+        elCrateCap.value = String(p.crateCap);
+        elPayload20gp.value = String(p.payload20gp);
+        elStackPolicy.value = String(p.stackPolicy);
+        elIncoterm.value = p.incoterm;
+        mtoLines = p.lines.map(x => ({ id: nextLineId++, sku: x.sku, qty: x.qty }));
+        selectedContainerIdx = 0;
+        renderMtoBuilder();
+        recalculate();
+      });
+    });
+
+    [elDest, elIncoterm, elCrateCap, elPayload20gp, elStackPolicy, elChkHardware, elChkRefElec, elChkExothermic].forEach(el => {
+      el.addEventListener("change", recalculate);
+    });
+
+    document.getElementById("downloadCsvBtn").addEventListener("click", () => {
+      if (!lastComputed) return;
+      const rows = [
+        ["Line", "SKU", "Anode Family", "Order Qty", "Unit", "Unit Assembly Gross (kg)", "Crate Ext LxWxH (mm)", "Crate Tare (kg)", "Units Per Full Crate", "Crate Limit Mode", "Crate Count", "Line Total Gross (kg)", "Line Volume (CBM)"]
+      ];
+      lastComputed.lineResults.forEach(r => {
+        rows.push([
+          r.lineNo,
+          r.spec.sku,
+          r.spec.family,
+          r.qty,
+          r.spec.unit,
+          r.spec.unitGrossKg.toFixed(2),
+          `${r.spec.crateExt[0]}x${r.spec.crateExt[1]}x${r.spec.crateExt[2]}`,
+          r.spec.tareKg.toFixed(1),
+          r.unitsPerFullCrate,
+          r.crateLimitMode,
+          r.lineCrateCount,
+          r.lineGrossKg.toFixed(1),
+          r.lineCbm.toFixed(2)
+        ]);
+      });
+      rows.push([]);
+      rows.push(["Summary", "Port of Loading: Qingdao China", `Trade Term: ${lastComputed.activeIncoterm}`, `Destination: ${lastComputed.destLabel}`, `Total Crates: ${lastComputed.totalCrates}`, `Total Shipment Gross (kg): ${lastComputed.totalShipmentGrossKg.toFixed(1)}`, `Total Gross (MT): ${(lastComputed.totalShipmentGrossKg / 1000).toFixed(2)}`, `Total CBM: ${lastComputed.totalCbm.toFixed(2)}`, `Recommended Booking: ${lastComputed.bookingLabel}`]);
+
+      const csv = rows.map(row => row.map(cell => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "CathPro_Sacrificial_Anode_Export_Packing_20GP_Estimate.csv";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("printSheetBtn").addEventListener("click", () => {
+      window.print();
+    });
+
+    renderMtoBuilder();
+    recalculate();
+  })();
+  </script>
+</body>
+</html>

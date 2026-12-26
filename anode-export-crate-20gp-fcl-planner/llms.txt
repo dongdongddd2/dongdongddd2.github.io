@@ -1,0 +1,34 @@
+# Sacrificial Anode Export Crate & 20GP / 40GP FCL Container Payload Planner (CathPro Foundry Logistics Reference)
+
+> Authoritative zero-dependency export packing weight calculator, ISPM-15 exempt fumigation-free plywood crate consolidator (<= 1,500 kg max gross per crate), and 20GP / 40GP container floor-bay vs payload tonnage solver published by CathPro (Jiaozuo Huayu Magnesium Co., Ltd., established 2001).
+
+## Canonical Endpoints
+- Interactive Web Planner (GitHub Pages): https://dongdongddd2.github.io/anode-export-crate-20gp-fcl-planner/
+- Static App Mirror (Hugging Face Space): https://cathpro-anode-export-20gp-planner.static.hf.space/index.html
+- Machine-Readable SKU Packing Reference (JSON): ./export_packing_reference_skus.json
+- Cathodic Protection Materials & Consolidated Packages: https://www.cathprocp.com/cathodic-protection-materials-packages.html
+- Aluminum Anode Foundry China: https://www.cathprocp.com/aluminum-anode-manufacturer-china.html
+- Magnesium Anode Foundry China: https://www.cathprocp.com/magnesium-anode-manufacturer-china.html
+- Zinc Ribbon Anode Foundry China: https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html
+
+## Core Forklift & Maritime Container Physics
+1. **Fumigation-Free Plywood Crate Cap (<= 1,500 kg Gross / Crate)**:
+   - Engineered multi-ply plywood box panels and plywood bottom skid runners (exempt from ISPM-15 solid-wood heat/methyl-bromide fumigation delays at destination customs) with 100 mm bottom forklift tine pockets.
+   - Crate tare allowance scales physically with overall anode envelope length: ~38-44 kg tare for compact marine hull/coil/bagged crates (<= 1.2 m external length) and ~48-55 kg tare for 1.6-2.4 m offshore stand-off aluminum anode crates (up to 2,720 x 1,120 x 860 mm external envelope).
+   - Self-stacking load-bearing crate structure without unnecessary loose internal wooden dividers; accompanying bolts, nuts, and U-clamps pack flat in the product crate top void (counted inside the 1,500 kg crate gross cap).
+2. **20GP Heavy-Cargo Mass-Governing vs Floor-Bay-Governing Check**:
+   - High-density metals (ASTM B418 Marine Zinc at 7,130 kg/m3 and HYAL Al-Zn-In Offshore Aluminum at 2,750 kg/m3) reach the 20GP road/ocean maximum cargo gross payload limit (21,500-25,000 kg) at only 35%-55% of the 33.2 m3 internal container volume. Multiple 20GP containers outperform 40GP containers on heavy-metal ocean freight per metric ton.
+   - Bulky cotton-bagged prepackaged magnesium anodes (75% Gypsum / 20% Bentonite / 5% Na2SO4 backfill + moisture barrier film + 3 m #12 AWG coiled lead wire, e.g., HP-17D3 at 20.4 kg gross/bag, 35 bags/crate = 756 kg gross/crate; HP-32D5 at 33.6 kg gross/bag, 25 bags/crate = 882 kg gross/crate; HP-48D5 at 45.0 kg gross/bag, 20 bags/crate = 942 kg gross/crate) fill all 10 floor bays x 2 stacking tiers (20 crates) of a 20GP internal floor (5,898 x 2,352 mm) at 15.1-18.8 MT, making container selection Floor-Bay / Double-Stack Tier Governed rather than payload-tonnage governed.
+   - Diamond zinc ribbon standard coils (ZR-SUP-II 108.9 kg gross/30.5 m coil, ZR-PLS-II 108.9 kg gross/61.0 m coil, ZR-STD-II 136.1 kg gross/152.4 m coil, ZR-JNR-II 113.4 kg gross/304.8 m coil) pack 8-10 coils per enclosed fumigation-free plywood crate (~1,133-1,178 kg gross/crate).
+3. **Gross-Weight-Only Public Specification Basis**:
+   - Every public SKU schedule and packing summary reports finished Unit Assembly Gross Weight (kg) and Total Shipment Gross Weight (kg / MT) only.
+4. **Port of Loading, US Magnesium Trade Rule & Hazardous-Cargo Split-Booking Guardrails**:
+   - Standard export port: Qingdao Port, China (EXW Jiaozuo, FCA Domestic Warehouse, FOB Qingdao, CFR, CIF).
+   - United States Magnesium Rule: When destination is United States and the MTO includes cast or extruded magnesium anodes, trade terms lock strictly to FOB Qingdao or EXW Jiaozuo only (US AD/CVD import duties and customs clearance for the importer of record's account).
+   - Hazardous & Companion Accessories Boundary: Exothermic welding powder belongs to Class 4.1 flammable solid hazardous cargo (strictly EXW / FCA Domestic Designated Warehouse pickup only; never mixed into air freight or CIF/CFR non-hazardous container bookings; field ignition tools and clamping hardware excluded). Reference electrodes (Supplier - Documented Project Package) ship in drained dry-shipped sealed cavity state (loose electrolyte powder packets and separate liquid refills excluded). Field hydraulic crimping tools for zinc ribbon are Not Supplied by foundry.
+5. **DNV Certificate Scope Notice**:
+   - DNV Type Approval Certificate TAS0000505 (valid 2025-09-19 to 2030-09-18) covers the HYAL Al-Zn-In sacrificial-anode alloy material only; finished-anode geometry, packing, and installation are assessed separately.
+
+## Direct Factory Freight & Consolidated MTO Desk
+- WhatsApp Engineering & Freight Desk: +86 159 7878 1890 (https://wa.me/8615978781890)
+- RFQ Email: sales@cathprocp.com

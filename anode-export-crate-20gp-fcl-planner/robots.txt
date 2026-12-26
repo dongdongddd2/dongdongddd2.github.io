@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dongdongddd2.github.io/anode-export-crate-20gp-fcl-planner/sitemap.xml
