@@ -25,7 +25,7 @@
   "dnv_verify_url": "https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505",
   "packing_and_container_engineering_rules": {
     "weight_reporting_basis": "All public technical schedules and packing calculations report finished Unit Assembly Gross Weight (kg) and Total Shipment Gross Weight (kg / MT) only.",
-    "crate_construction_standard": "ISPM-15 exempt fumigation-free multi-ply engineered plywood enclosure and plywood skid runners with 100 mm bottom forklift tine clearance; self-stacking load-bearing top/bottom structure; mounting hardware (bolts, nuts, U-clamps) packed flat inside product crate top void.",
+    "crate_construction_standard": "Fumigation-free plywood exempt fumigation-free multi-ply engineered plywood enclosure and plywood skid runners with 100 mm bottom forklift tine clearance; self-stacking load-bearing top/bottom structure; mounting hardware (bolts, nuts, U-clamps) packed flat inside product crate top void.",
     "max_single_crate_gross_kg": 1500.0,
     "first_crate_scale_check_threshold_pct": 98.0,
     "crate_tare_allowance_kg_by_class": {

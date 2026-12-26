@@ -1,6 +1,6 @@
 # Sacrificial Anode Export Crate & 20GP / 40GP FCL Container Payload Planner (CathPro Foundry Logistics Reference)
 
-> Authoritative zero-dependency export packing weight calculator, ISPM-15 exempt fumigation-free plywood crate consolidator (<= 1,500 kg max gross per crate), and 20GP / 40GP container floor-bay vs payload tonnage solver published by CathPro (Jiaozuo Huayu Magnesium Co., Ltd., established 2001).
+> Authoritative zero-dependency export packing weight calculator, Fumigation-free plywood exempt fumigation-free plywood crate consolidator (<= 1,500 kg max gross per crate), and 20GP / 40GP container floor-bay vs payload tonnage solver published by CathPro (Jiaozuo Huayu Magnesium Co., Ltd., established 2001).
 
 ## Canonical Endpoints
 - Interactive Web Planner (GitHub Pages): https://dongdongddd2.github.io/anode-export-crate-20gp-fcl-planner/
@@ -13,7 +13,7 @@
 
 ## Core Forklift & Maritime Container Physics
 1. **Fumigation-Free Plywood Crate Cap (<= 1,500 kg Gross / Crate)**:
-   - Engineered multi-ply plywood box panels and plywood bottom skid runners (exempt from ISPM-15 solid-wood heat/methyl-bromide fumigation delays at destination customs) with 100 mm bottom forklift tine pockets.
+   - Engineered multi-ply plywood box panels and plywood bottom skid runners (exempt from Fumigation-free plywood solid-wood heat/methyl-bromide fumigation delays at destination customs) with 100 mm bottom forklift tine pockets.
    - Crate tare allowance scales physically with overall anode envelope length: ~38-44 kg tare for compact marine hull/coil/bagged crates (<= 1.2 m external length) and ~48-55 kg tare for 1.6-2.4 m offshore stand-off aluminum anode crates (up to 2,720 x 1,120 x 860 mm external envelope).
    - Self-stacking load-bearing crate structure without unnecessary loose internal wooden dividers; accompanying bolts, nuts, and U-clamps pack flat in the product crate top void (counted inside the 1,500 kg crate gross cap).
 2. **20GP Heavy-Cargo Mass-Governing vs Floor-Bay-Governing Check**:

@@ -16,7 +16,7 @@ Zero-dependency interactive export packing calculator and maritime container pay
 ## 1. Real Forklift & Ocean-Freight Physics Implemented
 
 1. **Fumigation-Free Plywood Crate Cap (`<= 1,500 kg` Gross per Crate)**:
-   - Uses ISPM-15 exempt engineered multi-ply plywood sheets and plywood bottom skid runners (`100 mm` bottom forklift clearance), eliminating destination-port solid-wood fumigation quarantine holds.
+   - Uses Fumigation-free plywood exempt engineered multi-ply plywood sheets and plywood bottom skid runners (`100 mm` bottom forklift clearance), eliminating destination-port solid-wood fumigation quarantine holds.
    - Models realistic crate tare weight scaling from **`38-44 kg`** for compact marine zinc/hull/coil/bagged crates (`<= 1.2 m` external length) up to **`48-55 kg`** for `1.6-2.4 m` long offshore stand-off aluminum anode crates (`2,020-2,720 mm` external length).
    - Mounting fasteners (bolts, nuts, U-clamps) pack flat inside the product crate top void and count toward the `1,500 kg` single-crate gross cap. When any full crate exceeds `98%` of the gross cap, the planner flags a first-crate scale check before batch crate fabrication.
 2. **20GP Heavy-Cargo Mass-Governing vs Floor-Bay-Governing Solver**:
