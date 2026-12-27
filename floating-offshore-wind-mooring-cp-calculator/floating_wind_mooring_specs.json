@@ -1,0 +1,52 @@
+{
+  "tool": "Floating Offshore Wind (FOWT) Semi-Submersible/Spar Floater, Mooring Chain Drain & Suction Anchor CP Calculator",
+  "standards": [
+    "DNV-ST-0119",
+    "DNV-RP-B401",
+    "BS EN ISO 24656"
+  ],
+  "dnv_scope_notice": "DNV Type Approval Certificate TAS0000505 covers HYAL Al-Zn-In sacrificial-anode alloy material only; final anode geometry, offshore welding details, and array installation are evaluated separately.",
+  "dnv_verify_url": "https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505",
+  "packing_basis": "Fumigation-free plywood export crates (<= 1,500 kg gross per crate)",
+  "models": [
+    {
+      "sku": "CP-AS-291",
+      "zone": "EXTERNAL_FLOATER",
+      "name": "Heavy Semi-Submersible Column, Pontoon & Heave-Plate Stand-Off HYAL Aluminum Anode (DNV-ST-0119 / DNV-RP-B401)",
+      "role": "Manufacturer (Direct Foundry)",
+      "dims": "2500 × (225+265) × 235 mm",
+      "gross_kg": 318.0,
+      "kah": 599.0,
+      "L_m": 2.5,
+      "r_m": 0.14,
+      "dv": 0.25,
+      "url": "https://www.cathprocp.com/models/a1td-1-standoff-offshore-aluminum-anode.html"
+    },
+    {
+      "sku": "CP-AS-114",
+      "zone": "ANCHOR_PILE",
+      "name": "Suction Caisson Anchor, Fairlead Support & Internal Ballast Column Stand-Off HYAL Anode (DNV-RP-B401)",
+      "role": "Manufacturer (Direct Foundry)",
+      "dims": "1500 × (148+178) × 170 mm",
+      "gross_kg": 121.0,
+      "kah": 228.0,
+      "L_m": 1.5,
+      "r_m": 0.104,
+      "dv": 0.25,
+      "url": "https://www.cathprocp.com/aluminum-sacrificial-anodes.html"
+    },
+    {
+      "sku": "AL6-016",
+      "zone": "FAIRLEAD_FLUSH",
+      "name": "Low-Drag Flush-Mount HYAL Aluminum Anode for High-Wave Column Splash-Toe & Fairlead Boxes",
+      "role": "Manufacturer (Direct Foundry)",
+      "dims": "650 × 135 × 65 mm (weld tabs)",
+      "gross_kg": 15.6,
+      "kah": 28.1,
+      "L_m": 0.65,
+      "r_m": 0.064,
+      "dv": 0.25,
+      "url": "https://www.cathprocp.com/models/al6-016-fpso-flush-hull-aluminum-anode.html"
+    }
+  ]
+}

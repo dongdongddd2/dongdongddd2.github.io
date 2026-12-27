@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Floating Offshore Wind (FOWT) Semi-Submersible, Mooring Chain Drain &amp; Suction Anchor CP Calculator (DNV-ST-0119 / DNV-RP-B401) | CathPro</title>
+  <meta name="description" content="Multi-unit array cathodic protection MTO calculator for 15 MW+ Floating Offshore Wind Turbines (FOWT): external semi-submersible/spar hull &amp; heave plates, electrically coupled top-30m R4/R5 mooring chain current drain, suction caisson anchors, and internal water ballast compartments (DNV-ST-0119 / DNV-RP-B401).">
+  <link rel="canonical" href="https://dongdongddd2.github.io/floating-offshore-wind-mooring-cp-calculator/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Floating Offshore Wind (FOWT) Floater, Mooring Chain & Suction Anchor CP Calculator",
+    "inLanguage": "en",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --navy: #0a1b30;
+      --navy-2: #153154;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --target-size: 28px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; overflow-wrap: break-word; }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input, .btn) { min-block-size: var(--target-size); font-size: 1rem; }
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #f8fafc; padding: 1.5rem 1rem 1.7rem; border-bottom: 3px solid #38bdf8; }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; margin-block-end: 1rem; }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .chip { font-size: 0.78rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.35); color: #bae6fd; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 0.85rem; padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22); display: inline-flex; align-items: center; }
+    .nav-links a.wa-top { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.36rem, 2.45vw, 2rem); line-height: 1.25; margin-block-end: 0.55rem; }
+    .hero p { color: #cbd5e1; max-inline-size: 980px; margin-block: 0 0.85rem; font-size: 0.95rem; }
+    .scope-banner { background: rgba(15, 23, 42, 0.68); border: 1px solid rgba(125, 211, 252, 0.35); border-inline-start: 4px solid #38bdf8; padding: 0.75rem 0.95rem; border-radius: 8px; font-size: 0.83rem; color: #e2e8f0; }
+    .scope-banner a { color: #7dd3fc; font-weight: 600; }
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .preset-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; margin-block-end: 1.2rem; }
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.6rem; }
+    .preset-btn { text-align: left; background: #f8fafc; border: 1.5px solid var(--line); border-radius: 8px; padding: 0.65rem 0.8rem; cursor: pointer; }
+    .preset-btn strong { display: block; font-size: 0.88rem; color: var(--ink); margin-block-end: 0.2rem; }
+    .preset-btn span { display: block; font-size: 0.77rem; color: var(--muted); }
+    .preset-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    @media (min-width: 980px) { .grid-main { grid-template-columns: minmax(340px, 430px) minmax(0, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; }
+    .card h2 { font-size: 1.08rem; margin-block-end: 0.85rem; padding-block-end: 0.5rem; border-block-end: 1px solid #e2e8f0; }
+    fieldset { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem; margin: 0 0 0.9rem; min-inline-size: 0; }
+    legend { font-size: 0.82rem; font-weight: 700; color: var(--navy-2); padding-inline: 0.35rem; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.7rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select { inline-size: 100%; padding: 0.48rem 0.6rem; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: var(--ink); }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; background: #f8fafc; }
+    .kpi.gov { background: var(--green-soft); border-color: #86efac; border-inline-start: 4px solid var(--green); }
+    .kpi-lbl { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 1.38rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; }
+    .kpi-sub { font-size: 0.78rem; color: #334155; }
+    .audit-note { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem 0.95rem; font-size: 0.84rem; margin-block-end: 1rem; }
+    .cta-panel { background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: var(--radius); padding: 1rem; margin-block-end: 1.1rem; }
+    .cta-panel h3 { font-size: 1.02rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.86rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.6rem 1rem; border-radius: 7px; font-weight: 700; font-size: 0.88rem; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 250px; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 190px; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #94a3b8; flex: 1 1 150px; }
+    .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--line); border-radius: 8px; }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.84rem;
+      --label-2: "Subsystem & Role";
+      --label-3: "Dimensions";
+      --label-4: "Unit Gross (kg)";
+      --label-5: "Capacity (kAh)";
+    }
+    caption { text-align: left; padding: 0.65rem 0.8rem; font-weight: 700; background: #f8fafc; border-block-end: 1px solid var(--line); }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #fff; }
+    th, td { padding: 0.6rem 0.75rem; text-align: left; border-block-end: 1px solid #e2e8f0; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #fff; font-weight: 700; }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+    }
+    .footer-links { margin-block-start: 1.5rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); font-size: 0.83rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: space-between; }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">DNV-ST-0119 · DNV-RP-B401 · BS EN ISO 24656</span>
+          <span class="chip">15 MW+ Semi-Submersible / Spar · R4/R5 Mooring Chain · Suction Anchors</span>
+        </div>
+        <nav class="nav-links" aria-label="CathPro offshore wind links">
+          <a href="https://dongdongddd2.github.io/">All CP Calculators</a>
+          <a href="https://dongdongddd2.github.io/offshore-wind-monopile-cp-calculator/">Fixed Monopile CP</a>
+          <a href="https://www.cathprocp.com/models/a1td-1-standoff-offshore-aluminum-anode.html">Stand-Off Offshore Anodes</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Hello%20CathPro%2C%20please%20quote%20floating%20offshore%20wind%20and%20suction%20anchor%20anodes">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>Floating Offshore Wind (FOWT) Semi-Submersible, Mooring Chain Drain &amp; Suction Anchor CP Calculator (DNV-ST-0119)</h1>
+      <p>Calculates per-floater and full commercial array sacrificial anode MTOs across all three electrically distinct floating wind subsystems: (1) external semi-submersible/spar columns, pontoons &amp; top-30m bare R4/R5 mooring chain drain at fairleads, (2) internal trim/passive ballast compartments, and (3) seabed suction caisson anchors.</p>
+      <div class="scope-banner">
+        <strong>DNV TAS0000505 Scope &amp; Complete Gross Weight Basis:</strong> DNV Type Approval Certificate <code>TAS0000505</code> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">Verify on DNV Approval Finder</a>) <strong>covers HYAL Al-Zn-In sacrificial-anode alloy material only</strong>; final anode casting geometry, tubular/flat-bar core inserts, and offshore installation are evaluated separately. All MTO outputs report <strong>Complete Unit Assembly Gross Weight (kg)</strong> in fumigation-free plywood crates (&le; 1,500 kg gross/crate).
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="preset-box" aria-label="Floating wind farm presets">
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="scotland" aria-pressed="true">
+          <strong>1. Scottish / North Sea 15 MW Semi-Submersible Array (20 Floaters)</strong>
+          <span>3-column semi-sub + 3×150mm R4 chains + 3 suction anchors · 27 yr</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="ulsan" aria-pressed="false">
+          <strong>2. Ulsan (Korea) East Sea 15 MW Floating Wind Farm (32 Floaters)</strong>
+          <span>6,800 m² submerged hull · 3 mooring lines · ρ = 24.5 Ω·cm · 27 yr</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="med" aria-pressed="false">
+          <strong>3. French / Italian Mediterranean Floating Wind Pilot (6 Floaters)</strong>
+          <span>Warm high-salinity ρ = 21.5 Ω·cm · 6 mooring lines · 25 yr</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="spar" aria-pressed="false">
+          <strong>4. Norwegian Deep-Draft Steel Spar Floater Array (12 Floaters)</strong>
+          <span>Cold Norwegian Sea 8 °C (j = 110 mA/m², ρ = 28 Ω·cm) · 30 yr</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="fwForm" class="card" onsubmit="return false;">
+        <h2>1. Floater Hull, Mooring Lines &amp; Suction Anchor Array</h2>
+
+        <fieldset>
+          <legend>Array Size, External Hull &amp; Mooring Chain Drain</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="fwUnits">Floating Turbines in Array N_fowt</label>
+              <input id="fwUnits" type="number" min="1" max="120" step="1" value="20">
+            </div>
+            <div class="field">
+              <label for="fwLife">Design Service Life (Years)</label>
+              <input id="fwLife" type="number" min="5" max="35" step="1" value="27">
+            </div>
+            <div class="field">
+              <label for="fwHullA">Submerged Floater Hull Area (m²/unit)</label>
+              <input id="fwHullA" type="number" min="500" max="40000" step="100" value="7200">
+              <small>Columns + pontoons + heave plates</small>
+            </div>
+            <div class="field">
+              <label for="fwFc">Mean Cat III Hull Breakdown (%)</label>
+              <input id="fwFc" type="number" min="3" max="50" step="0.5" value="14">
+            </div>
+            <div class="field">
+              <label for="fwLines">Mooring Lines per Floater</label>
+              <input id="fwLines" type="number" min="3" max="12" step="1" value="3">
+            </div>
+            <div class="field">
+              <label for="fwChainMm">Studless Chain Bar Dia d_chain (mm)</label>
+              <input id="fwChainMm" type="number" min="76" max="220" step="2" value="152">
+              <small>Top ~30 m bare chain drains current via fairlead</small>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Internal Ballast, Suction Anchors &amp; Seawater</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="fwIntA">Internal Wetted Ballast Area (m²/unit)</label>
+              <input id="fwIntA" type="number" min="100" max="25000" step="100" value="2400">
+            </div>
+            <div class="field">
+              <label for="fwAncA">Suction Anchor Steel Area (m²/anchor)</label>
+              <input id="fwAncA" type="number" min="50" max="3000" step="25" value="420">
+              <small>External skirt + mud-embedded cylinder</small>
+            </div>
+            <div class="field">
+              <label for="fwJ">Bare Seawater Mean j (mA/m²)</label>
+              <input id="fwJ" type="number" min="50" max="160" step="5" value="95">
+            </div>
+            <div class="field">
+              <label for="fwRho">Seawater Resistivity ρ (Ω·cm)</label>
+              <input id="fwRho" type="number" min="18" max="90" step="0.5" value="27">
+            </div>
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="fwPort">Assembly Port / Staging Yard Delivery</label>
+              <select id="fwPort">
+                <option value="CIF Invergordon / Aberdeen / Nigg / Rotterdam (North Sea)" selected>CIF Scotland / North Sea Marshalling Ports</option>
+                <option value="CIF Ulsan / Mokpo / Busan (South Korea)">CIF Ulsan / Mokpo / Busan (South Korea)</option>
+                <option value="CIF Fos-sur-Mer / Port-La Nouvelle / Stavanger / Bergen">CIF France / Mediterranean / Norway</option>
+                <option value="FOB Qingdao Port, China">FOB Qingdao Port, China</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="fwResH">
+        <h2 id="fwResH">2. Multi-Subsystem Per-Floater &amp; Full-Array Tonnage Roll-Up</h2>
+
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl">Full-Array Gross Mass</div>
+            <div class="kpi-val" id="fk1V">—</div>
+            <div class="kpi-sub" id="fk1S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Ext. Floater CP-AS-291</div>
+            <div class="kpi-val" id="fk2V">—</div>
+            <div class="kpi-sub" id="fk2S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Ballast + Anchor CP-AS-114</div>
+            <div class="kpi-val" id="fk3V">—</div>
+            <div class="kpi-sub" id="fk3S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Export Crates &amp; 20GP</div>
+            <div class="kpi-val" id="fk4V">—</div>
+            <div class="kpi-sub" id="fk4S">—</div>
+          </div>
+        </div>
+
+        <div class="audit-note" id="fwAudit"></div>
+
+        <div class="cta-panel">
+          <h3>3. Request Floating Wind Farm Consolidated Anode MTO Quote (1-Click WhatsApp)</h3>
+          <p id="fwCtaTxt"></p>
+          <div class="btn-row">
+            <a id="fwWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello" target="_blank" rel="noopener">WhatsApp Offshore Wind Desk (+86 159 7878 1890)</a>
+            <a id="fwSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/models/a1td-1-standoff-offshore-aluminum-anode.html" target="_blank" rel="noopener">Stand-Off HYAL Spec</a>
+            <button type="button" id="fwCsvBtn" class="btn btn-outline">Export Array MTO (.CSV)</button>
+            <a id="fwMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Email Wind Desk</a>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="fwCap" class="table-wrapper">
+          <table>
+            <caption id="fwCap">4. Floating Wind &amp; Suction Anchor Anode Schedule (Complete Unit Assembly Gross Weight Basis)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Model SKU</th>
+                <th scope="col">Subsystem &amp; Supply Role</th>
+                <th scope="col">Nominal Dimensions</th>
+                <th scope="col">Unit Gross</th>
+                <th scope="col">Capacity</th>
+              </tr>
+            </thead>
+            <tbody id="fwBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · Direct Heavy Stand-Off &amp; Flush Offshore HYAL Aluminum Anode Foundry</div>
+      <div>
+        <a href="https://www.cathprocp.com/models/a1td-1-standoff-offshore-aluminum-anode.html">Stand-Off Offshore Anodes</a> ·
+        <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">Aluminum Anodes</a> ·
+        <a href="https://www.cathprocp.com/models/permanent-ag-agcl-seawater-reference-electrode.html">Dry-Shipped Ag/AgCl Cells</a> ·
+        <a href="https://huggingface.co/datasets/cathpro/offshore-wind-monopile-dnv-b401-benchmark-dataset">Offshore Wind Benchmark Dataset</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const MODELS = [{"sku": "CP-AS-291", "zone": "EXTERNAL_FLOATER", "name": "Heavy Semi-Submersible Column, Pontoon & Heave-Plate Stand-Off HYAL Aluminum Anode (DNV-ST-0119 / DNV-RP-B401)", "role": "Manufacturer (Direct Foundry)", "dims": "2500 × (225+265) × 235 mm", "gross_kg": 318.0, "kah": 599.0, "L_m": 2.5, "r_m": 0.14, "dv": 0.25, "url": "https://www.cathprocp.com/models/a1td-1-standoff-offshore-aluminum-anode.html"}, {"sku": "CP-AS-114", "zone": "ANCHOR_PILE", "name": "Suction Caisson Anchor, Fairlead Support & Internal Ballast Column Stand-Off HYAL Anode (DNV-RP-B401)", "role": "Manufacturer (Direct Foundry)", "dims": "1500 × (148+178) × 170 mm", "gross_kg": 121.0, "kah": 228.0, "L_m": 1.5, "r_m": 0.104, "dv": 0.25, "url": "https://www.cathprocp.com/aluminum-sacrificial-anodes.html"}, {"sku": "AL6-016", "zone": "FAIRLEAD_FLUSH", "name": "Low-Drag Flush-Mount HYAL Aluminum Anode for High-Wave Column Splash-Toe & Fairlead Boxes", "role": "Manufacturer (Direct Foundry)", "dims": "650 × 135 × 65 mm (weld tabs)", "gross_kg": 15.6, "kah": 28.1, "L_m": 0.65, "r_m": 0.064, "dv": 0.25, "url": "https://www.cathprocp.com/models/al6-016-fpso-flush-hull-aluminum-anode.html"}];
+    const PRESETS = {
+      scotland: { units: 20, life: 27, hullA: 7200, fc: 14, lines: 3, chainMm: 152, intA: 2400, ancA: 420, j: 95,  rho: 27.0 },
+      ulsan:    { units: 32, life: 27, hullA: 6800, fc: 14, lines: 3, chainMm: 147, intA: 2200, ancA: 390, j: 88,  rho: 24.5 },
+      med:      { units: 6,  life: 25, hullA: 6400, fc: 13, lines: 6, chainMm: 132, intA: 2000, ancA: 360, j: 80,  rho: 21.5 },
+      spar:     { units: 12, life: 30, hullA: 8200, fc: 15, lines: 3, chainMm: 162, intA: 2600, ancA: 460, j: 110, rho: 28.0 }
+    };
+
+    let lastFw = null;
+
+    function recalcFw() {
+      const nU = Math.max(1, Math.round(Number(document.getElementById("fwUnits").value) || 1));
+      const yr = Math.max(5, Number(document.getElementById("fwLife").value) || 27);
+      const hullA = Math.max(200, Number(document.getElementById("fwHullA").value) || 7200);
+      const fc = Math.min(1, Math.max(0.02, (Number(document.getElementById("fwFc").value) || 14) / 100));
+      const lines = Math.max(3, Math.round(Number(document.getElementById("fwLines").value) || 3));
+      const dChM = Math.max(0.05, (Number(document.getElementById("fwChainMm").value) || 152) / 1000);
+      const intA = Math.max(50, Number(document.getElementById("fwIntA").value) || 2400);
+      const ancA = Math.max(30, Number(document.getElementById("fwAncA").value) || 420);
+      const j = Math.max(30, Number(document.getElementById("fwJ").value) || 95);
+      const rho = Math.max(18, Number(document.getElementById("fwRho").value) || 27);
+      const port = document.getElementById("fwPort").value;
+
+      // DNV-RP-B401 / DNV-ST-0119: top ~30 m of bare studless mooring chain below fairlead drains CP current (~11.5 * pi * d^2 per link, ~3.4 links/d -> ~11.2 * d m2 per m of chain!)
+      const chainDrainLenM = 30;
+      const chainAreaPerUnit = lines * chainDrainLenM * (11.2 * dChM);
+      const iExtUnit = ((hullA * fc * j) + (chainAreaPerUnit * 1.0 * (j * 1.25))) / 1000;
+      const qExtKah = iExtUnit * yr * 8.766;
+
+      const m291 = MODELS[0];
+      const m114 = MODELS[1];
+      const rhoM = rho / 100;
+      const r291 = (rhoM / (2 * Math.PI * m291.L_m)) * (Math.log((4 * m291.L_m) / m291.r_m) - 1);
+      const r114 = (rhoM / (2 * Math.PI * m114.L_m)) * (Math.log((4 * m114.L_m) / m114.r_m) - 1);
+
+      const nExtUnit = Math.max(6, Math.ceil(qExtKah / (m291.kah * 0.90)), Math.ceil((iExtUnit * 1.35) / (0.25 / r291)));
+
+      // Internal coated ballast tanks (fc_int ~ 0.16, j_int ~ 60 mA/m2)
+      const iIntUnit = (intA * 0.16 * 60) / 1000;
+      const nIntUnit = Math.max(3, Math.ceil((iIntUnit * yr * 8.766) / (m114.kah * 0.85)), Math.ceil((iIntUnit * 1.30) / (0.25 / r114)));
+
+      // Suction anchors (30% seawater top + 70% seabed mud at 25 mA/m2 + bottom 15m chain drain)
+      const iPerAnc = ((ancA * 0.30 * 0.25 * j) + (ancA * 0.70 * 0.60 * 25) + (15 * 11.2 * dChM * 35)) / 1000;
+      const nPerAnc = Math.max(2, Math.ceil((iPerAnc * yr * 8.766) / (m114.kah * 0.90)));
+      const nAncPerUnit = nPerAnc * lines;
+
+      const tot291 = nExtUnit * nU;
+      const tot114 = (nIntUnit + nAncPerUnit) * nU;
+      const totGrossKg = tot291 * m291.gross_kg + tot114 * m114.gross_kg;
+      const totGrossMt = totGrossKg / 1000;
+      const crates = Math.max(1, Math.ceil(totGrossKg / 1500));
+      const fcl20 = Math.max(1, Math.ceil(totGrossMt / 22));
+
+      document.getElementById("fk1V").textContent = `${totGrossMt.toLocaleString("en-US", {maximumFractionDigits: 1})} MT`;
+      document.getElementById("fk1S").textContent = `${(totGrossKg/nU/1000).toFixed(2)} MT gross per floater × ${nU}`;
+      document.getElementById("fk2V").textContent = `${tot291.toLocaleString("en-US")} pcs`;
+      document.getElementById("fk2S").textContent = `${nExtUnit} pcs/floater (incl. ${Math.round(chainAreaPerUnit)} m² chain drain)`;
+      document.getElementById("fk3V").textContent = `${tot114.toLocaleString("en-US")} pcs`;
+      document.getElementById("fk3S").textContent = `${nIntUnit} internal + ${nAncPerUnit} anchor pcs/floater`;
+      document.getElementById("fk4V").textContent = `${crates} crates`;
+      document.getElementById("fk4S").textContent = `~${fcl20} × 20GP FCL (<=1,500 kg/crate)`;
+
+      document.getElementById("fwAudit").innerHTML =
+        `<strong>Floating Wind Subsystem Breakdown (DNV-ST-0119 / DNV-RP-B401):</strong> Per floater, top-30m bare ${Math.round(dChM*1000)} mm chain across ${lines} fairleads adds <strong>${Math.round(chainAreaPerUnit)} m²</strong> uninsulated steel drain (` +
+        `external demand <strong>${iExtUnit.toFixed(1)} A/floater</strong> &rarr; ${nExtUnit} × CP-AS-291). Internal ballast requires ${nIntUnit} × CP-AS-114 and ${lines} suction anchors require ${nAncPerUnit} × CP-AS-114 (${nPerAnc}/anchor).`;
+
+      document.getElementById("fwBody").innerHTML = MODELS.map(x => `
+        <tr>
+          <th scope="row"><a href="${x.url}" target="_blank" rel="noopener">${x.sku}</a></th>
+          <td><strong>${x.role}</strong><br><span style="color:#475569;font-size:0.79rem">${x.name}</span></td>
+          <td>${x.dims}</td>
+          <td><strong>${x.gross_kg.toFixed(1)} kg</strong></td>
+          <td>${x.kah.toFixed(1)} kAh</td>
+        </tr>
+      `).join("");
+
+      const msg = `Hello CathPro Offshore Wind Desk, please quote Floating Offshore Wind Farm sacrificial anode MTO (${nU} floaters, ${yr} yr, ρ=${rho} Ohm-cm): CP-AS-291 x ${tot291} pcs (external hull + fairlead chain drain) + CP-AS-114 x ${tot114} pcs (internal ballast + ${nU*lines} suction anchors) + ${nU*2} pcs dry-shipped Ag/AgCl monitoring cells. Consolidated gross weight: ${totGrossMt.toFixed(1)} MT (${crates} fumigation-free plywood crates, ~${fcl20} x 20GP FCL). Delivery: ${port}.`;
+      document.getElementById("fwCtaTxt").textContent = msg;
+      const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+      document.getElementById("fwWaBtn").href = wa;
+      document.getElementById("waTopBtn").href = wa;
+      document.getElementById("fwMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent('Floating Offshore Wind Array Anode MTO RFQ - ' + nU + ' Floaters')}&body=${encodeURIComponent(msg)}`;
+
+      lastFw = { nU, tot291, tot114, totGrossKg, crates, fcl20, port };
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("fwUnits").value = p.units;
+        document.getElementById("fwLife").value = p.life;
+        document.getElementById("fwHullA").value = p.hullA;
+        document.getElementById("fwFc").value = p.fc;
+        document.getElementById("fwLines").value = p.lines;
+        document.getElementById("fwChainMm").value = p.chainMm;
+        document.getElementById("fwIntA").value = p.intA;
+        document.getElementById("fwAncA").value = p.ancA;
+        document.getElementById("fwJ").value = p.j;
+        document.getElementById("fwRho").value = p.rho;
+        recalcFw();
+      });
+    });
+
+    document.getElementById("fwForm").addEventListener("input", recalcFw);
+    document.getElementById("fwForm").addEventListener("change", recalcFw);
+    document.getElementById("fwCsvBtn").addEventListener("click", () => {
+      if (!lastFw) return;
+      const csv = [
+        "SKU,Subsystem,Total_Quantity_pcs,Unit_Gross_kg,Subtotal_Gross_kg,Delivery",
+        `CP-AS-291,"External Semi-Sub/Spar Hull + Top-30m Mooring Chain Drain",${lastFw.tot291},318.0,${(lastFw.tot291*318).toFixed(1)},"${lastFw.port}"`,
+        `CP-AS-114,"Internal Ballast Columns + Seabed Suction Anchors",${lastFw.tot114},121.0,${(lastFw.tot114*121).toFixed(1)},"${lastFw.port}"`
+      ].join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_Floating_Offshore_Wind_MTO_${lastFw.nU}_Floaters.csv`;
+      a.click();
+    });
+
+    recalcFw();
+  </script>
+</body>
+</html>
