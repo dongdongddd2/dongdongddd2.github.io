@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aluminum vs Zinc vs Magnesium Sacrificial Anode Equivalence &amp; kAh/kg Mass Optimizer (DNV-RP-B401 / ASTM B418 / ASTM B843) | CathPro</title>
+  <meta name="description" content="Side-by-side electrochemical equivalence calculator comparing HYAL Al-Zn-In Aluminum (2,000 Ah/kg alloy), ASTM B418 Type I/II Zinc (780 Ah/kg), and ASTM B843 M1C/AZ63B Magnesium (1,100 Ah/kg): computes exact unit counts, total shipment gross weight (kg), H.B. Dwight current limits, and metallurgical pass/fail boundaries across seawater, brackish water, closed ballast tanks, hot subsea mud (>50 °C), and high-resistivity soils.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/sacrificial-anode-alloy-kah-efficiency-comparator/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Aluminum vs Zinc vs Magnesium Sacrificial Anode Electrochemical Equivalence & Gross-Mass Comparator",
+    "inLanguage": "en",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --navy: #0a1b30;
+      --navy-2: #153359;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --amber-soft: #fef3c7;
+      --red-soft: #fee2e2;
+      --target-size: 28px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.56; overflow-wrap: break-word; }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input, .btn) { min-block-size: var(--target-size); font-size: 1rem; }
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #f8fafc; padding: 1.5rem 1rem 1.7rem; border-bottom: 3px solid #38bdf8; }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; margin-block-end: 1rem; }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .chip { font-size: 0.78rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.35); color: #bae6fd; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 0.85rem; padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22); display: inline-flex; align-items: center; }
+    .nav-links a.wa-top { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.36rem, 2.45vw, 2.02rem); line-height: 1.25; margin-block-end: 0.55rem; }
+    .hero p { color: #cbd5e1; max-inline-size: 980px; margin-block: 0 0.85rem; font-size: 0.95rem; }
+    .scope-banner { background: rgba(15, 23, 42, 0.68); border: 1px solid rgba(125, 211, 252, 0.35); border-inline-start: 4px solid #38bdf8; padding: 0.75rem 0.95rem; border-radius: 8px; font-size: 0.83rem; color: #e2e8f0; }
+    .scope-banner a { color: #7dd3fc; font-weight: 600; }
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .preset-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; margin-block-end: 1.2rem; }
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.6rem; }
+    .preset-btn { text-align: left; background: #f8fafc; border: 1.5px solid var(--line); border-radius: 8px; padding: 0.65rem 0.8rem; cursor: pointer; }
+    .preset-btn strong { display: block; font-size: 0.88rem; color: var(--ink); margin-block-end: 0.2rem; }
+    .preset-btn span { display: block; font-size: 0.77rem; color: var(--muted); }
+    .preset-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    @media (min-width: 980px) { .grid-main { grid-template-columns: minmax(330px, 410px) minmax(0, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; }
+    .card h2 { font-size: 1.08rem; margin-block-end: 0.85rem; padding-block-end: 0.5rem; border-block-end: 1px solid #e2e8f0; }
+    fieldset { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem; margin: 0 0 0.9rem; min-inline-size: 0; }
+    legend { font-size: 0.82rem; font-weight: 700; color: var(--navy-2); padding-inline: 0.35rem; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.7rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select { inline-size: 100%; padding: 0.48rem 0.6rem; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: var(--ink); }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; background: #f8fafc; }
+    .kpi.gov { background: var(--green-soft); border-color: #86efac; border-inline-start: 4px solid var(--green); }
+    .kpi-lbl { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 1.36rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; }
+    .kpi-sub { font-size: 0.78rem; color: #334155; }
+    .audit-note { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem 0.95rem; font-size: 0.84rem; margin-block-end: 1rem; }
+    .cta-panel { background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: var(--radius); padding: 1rem; margin-block-end: 1.1rem; }
+    .cta-panel h3 { font-size: 1.02rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.86rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.6rem 1rem; border-radius: 7px; font-weight: 700; font-size: 0.88rem; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 250px; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 190px; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #94a3b8; flex: 1 1 150px; }
+    .pill { display: inline-block; padding: 0.16rem 0.5rem; border-radius: 999px; font-size: 0.73rem; font-weight: 700; }
+    .pill-pass { background: var(--green-soft); color: #14532d; }
+    .pill-warn { background: var(--amber-soft); color: #78350f; }
+    .pill-fail { background: var(--red-soft); color: #7f1d1d; }
+    .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--line); border-radius: 8px; }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.83rem;
+      --label-2: "Alloy Family & SKU";
+      --label-3: "kAh / Gross kg";
+      --label-4: "Units & Total Gross (kg)";
+      --label-5: "Metallurgical Gate";
+    }
+    caption { text-align: left; padding: 0.65rem 0.8rem; font-weight: 700; background: #f8fafc; border-block-end: 1px solid var(--line); }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #fff; }
+    th, td { padding: 0.6rem 0.72rem; text-align: left; border-block-end: 1px solid #e2e8f0; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #fff; font-weight: 700; }
+    tbody tr.best-tr th, tbody tr.best-tr td { background: #dcfce7; }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+    }
+    .footer-links { margin-block-start: 1.5rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); font-size: 0.83rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: space-between; }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">DNV-RP-B401 HYAL Al-Zn-In · ASTM B418 Type I/II Zinc · ASTM B843 M1C/AZ63B Mg</span>
+          <span class="chip">kAh-per-Gross-kg Equivalence · Metallurgical Pass/Fail Safety Gate</span>
+        </div>
+        <nav class="nav-links" aria-label="CathPro alloy product pages">
+          <a href="https://dongdongddd2.github.io/">All CP Calculators</a>
+          <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">Aluminum Anodes</a>
+          <a href="https://www.cathprocp.com/zinc-sacrificial-anodes.html">Zinc Anodes</a>
+          <a href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html">Magnesium Anodes</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Hello%20CathPro%2C%20please%20quote%20sacrificial%20anode%20equivalence%20MTO">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>Aluminum vs Zinc vs Magnesium Sacrificial Anode Equivalence &amp; Gross-Mass Optimizer</h1>
+      <p>Convert any cathodic protection current demand or existing Zinc/Magnesium BoQ into equivalent HYAL Aluminum, ASTM B418 Zinc, or ASTM B843 Magnesium quantities — while enforcing hard metallurgical safety boundaries (no Magnesium in closed ship ballast tanks, no Aluminum in low-chloride dry soils, no pure Zinc above 50 &deg;C due to intergranular potential reversal).</p>
+      <div class="scope-banner">
+        <strong>DNV TAS0000505 Scope, Complete Unit Gross-Weight &amp; US Magnesium Trade Notice:</strong> DNV Type Approval Certificate <code>TAS0000505</code> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">verify on DNV Approval Finder</a>) <strong>covers HYAL Al-Zn-In sacrificial-anode alloy material only</strong>; final casting geometry, steel insert, and installation are evaluated separately. All MTO figures state <strong>Complete Unit Assembly Gross Weight (kg)</strong> in fumigation-free plywood crates (&le; 1,500 kg gross/crate). Magnesium anodes shipped to the USA are quoted strictly on <strong>FOB Qingdao</strong> or <strong>EXW Jiaozuo</strong> terms (buyer/importer handles US AD/CVD import duties).
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="preset-box" aria-label="Common alloy conversion scenarios">
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="hull_swap" aria-pressed="true">
+          <strong>1. Ship Hull Drydock Swap: Zinc ZHS-42 &rarr; HYAL AL16-003</strong>
+          <span>Open Seawater (20 &deg;C, &rho; = 25 &Omega;&middot;cm) · 18 A &times; 5 yr = 788.9 kAh · ~59% Gross Mass Reduction</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="ballast_closed" aria-pressed="false">
+          <strong>2. Closed Ship Water Ballast Tank (IMO PSPC / IACS Z8)</strong>
+          <span>Confined WBT (25 &deg;C, &rho; = 25 &Omega;&middot;cm) · Blocks Magnesium H2/Overprotection Hazard!</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="hot_subsea" aria-pressed="false">
+          <strong>3. Heated Subsea Pipeline / Hot Mud (68 &deg;C &gt; 50 &deg;C Limit)</strong>
+          <span>Hot Seawater/Mud (68 &deg;C, &rho; = 65 &Omega;&middot;cm) · Flags Zinc Grain-Boundary Reversal!</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="high_rho_soil" aria-pressed="false">
+          <strong>4. Buried Onshore Pipeline in 3,800 &Omega;&middot;cm Soil</strong>
+          <span>Onshore Soil (&rho; = 3,800 &Omega;&middot;cm) · Blocks Passivating Aluminum &amp; Low-Drive Zinc; Selects M1C Mg</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="cmpForm" class="card" onsubmit="return false;">
+        <h2>1. Duty Demand &amp; Electrolyte Boundary</h2>
+        <fieldset>
+          <legend>Electrolyte Regime &amp; Temperature</legend>
+          <div class="field-grid">
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="cmpEnv">Service Environment</label>
+              <select id="cmpEnv">
+                <option value="SEAWATER" selected>Open Seawater / Port Quay / Offshore Structure</option>
+                <option value="BALLAST">Closed Ship Water Ballast Tank (Confined WBT — No Magnesium)</option>
+                <option value="BRACKISH">Brackish Estuary / River Mouth (&rho; = 80–400 &Omega;&middot;cm)</option>
+                <option value="SOIL">Buried Onshore Soil / Pipeline Trench (Low Chloride)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cmpI">Mean CP Current Demand I_mean (A)</label>
+              <input id="cmpI" type="number" min="0.05" max="5000" step="0.1" value="18.0">
+            </div>
+            <div class="field">
+              <label for="cmpYr">Design Life T (Years)</label>
+              <input id="cmpYr" type="number" min="0.5" max="40" step="0.5" value="5.0">
+            </div>
+            <div class="field">
+              <label for="cmpRho">Electrolyte Resistivity &rho; (&Omega;&middot;cm)</label>
+              <input id="cmpRho" type="number" min="18" max="25000" step="1" value="25">
+            </div>
+            <div class="field">
+              <label for="cmpTemp">Operating Temperature (&deg;C)</label>
+              <input id="cmpTemp" type="number" min="0" max="130" step="1" value="20">
+              <small>Zinc reverses &gt;50 &deg;C; HYAL derates linearly &gt;25 &deg;C</small>
+            </div>
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="cmpDest">Destination Market / Port</label>
+              <select id="cmpDest">
+                <option value="CIF Rotterdam / Singapore / Jebel Ali / Houston" selected>Global Export (CIF Major Port / FOB Qingdao)</option>
+                <option value="USA Destination (Magnesium strictly FOB Qingdao / EXW Jiaozuo)">United States (Magnesium strictly FOB Qingdao / EXW Jiaozuo)</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="cmpResH">
+        <h2 id="cmpResH">2. Optimal Alloy Recommendation &amp; Equivalence Matrix</h2>
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl">Recommended Optimal SKU</div>
+            <div class="kpi-val" id="cmpk1V">—</div>
+            <div class="kpi-sub" id="cmpk1S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Lowest Valid Shipment Gross</div>
+            <div class="kpi-val" id="cmpk2V">—</div>
+            <div class="kpi-sub" id="cmpk2S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Gross Mass Saved vs Zinc</div>
+            <div class="kpi-val" id="cmpk3V">—</div>
+            <div class="kpi-sub" id="cmpk3S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Total Required Charge Q</div>
+            <div class="kpi-val" id="cmpk4V">—</div>
+            <div class="kpi-sub" id="cmpk4S">—</div>
+          </div>
+        </div>
+
+        <div class="audit-note" id="cmpAudit"></div>
+
+        <div class="cta-panel">
+          <h3>3. Request Direct Foundry Quote for Recommended MTO (1-Click WhatsApp)</h3>
+          <p id="cmpCtaTxt"></p>
+          <div class="btn-row">
+            <a id="cmpWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello" target="_blank" rel="noopener">WhatsApp Foundry Quote (+86 159 7878 1890)</a>
+            <a id="cmpSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html" target="_blank" rel="noopener">View Official Datasheet</a>
+            <button type="button" id="cmpCsvBtn" class="btn btn-outline">Export 6-Alloy Matrix (.CSV)</button>
+            <a id="cmpMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Email Engineering</a>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="cmpCap" class="table-wrapper">
+          <table>
+            <caption id="cmpCap">4. Six-Family Electrochemical &amp; Gross-Mass Equivalence Matrix (Faraday + H.B. Dwight + Metallurgical Safety Gate)</caption>
+            <thead>
+              <tr>
+                <th scope="col">SKU</th>
+                <th scope="col">Alloy Family &amp; Description</th>
+                <th scope="col">kAh / Gross kg</th>
+                <th scope="col">Required Qty &amp; Total Gross</th>
+                <th scope="col">Metallurgical Gate</th>
+              </tr>
+            </thead>
+            <tbody id="cmpBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · Direct Foundry for HYAL Aluminum, ASTM B843 Magnesium &amp; ASTM B418 Zinc Anodes</div>
+      <div>
+        <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">Aluminum Anodes</a> ·
+        <a href="https://www.cathprocp.com/zinc-sacrificial-anodes.html">Zinc Anodes</a> ·
+        <a href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html">Magnesium Anodes</a> ·
+        <a href="https://dongdongddd2.github.io/open-cp-excel-workbooks-library/">12 Open CP Excel Workbooks</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const FAMILIES = [{"id": "HYAL_OFFSHORE", "alloy": "HYAL Al-Zn-In Aluminum (DNV-RP-B401 Seawater)", "sku": "CP-AS-114", "sku_desc": "Stand-Off HYAL Aluminum Anode (1500 × (148+178) × 170 mm)", "role": "Manufacturer", "gross_kg": 121.0, "kah": 228.0, "uf": 0.85, "pot_ag": -1.05, "dv": 0.25, "L_m": 1.5, "r_m": 0.104, "url": "https://www.cathprocp.com/aluminum-sacrificial-anodes.html"}, {"id": "HYAL_SHIP", "alloy": "HYAL Al-Zn-In Hull / Ballast Flush Aluminum (IMPA 67)", "sku": "AL16-003", "sku_desc": "Cadmium-Free Flush Weld-On Hull & Ballast Aluminum Anode (800 × 140 × 65 mm)", "role": "Manufacturer", "gross_kg": 17.8, "kah": 32.0, "uf": 0.85, "pot_ag": -1.05, "dv": 0.25, "L_m": 0.8, "r_m": 0.068, "url": "https://www.cathprocp.com/models/al16-003-hull-flush-aluminum-anode.html"}, {"id": "ZN_MARINE", "alloy": "ASTM B418 Type I Marine Zinc (MIL-DTL-18001L)", "sku": "ZHS-42", "sku_desc": "Bolt/Weld Hull & Ballast Zinc Anode (305 × 152 × 64 mm)", "role": "Manufacturer", "gross_kg": 19.72, "kah": 14.51, "uf": 0.85, "pot_ag": -1.0, "dv": 0.2, "L_m": 0.305, "r_m": 0.062, "url": "https://www.cathprocp.com/zinc-sacrificial-anodes.html"}, {"id": "ZN_RIBBON", "alloy": "ASTM B418 Type II High-Purity Soil/AC Zinc Ribbon", "sku": "ZR-STD-12.7x14.2", "sku_desc": "Diamond Zinc Ribbon 12.7×14.2 mm (305 m Coil)", "role": "Manufacturer", "gross_kg": 215.0, "kah": 141.0, "uf": 0.85, "pot_ag": -1.05, "dv": 0.25, "L_m": 305.0, "r_m": 0.007, "url": "https://www.cathprocp.com/models/zinc-ribbon-12x14-standard-astm-b418.html"}, {"id": "MG_AZ63B", "alloy": "ASTM B843 AZ63B (H1) Standard-Potential Magnesium", "sku": "PKG-AZ63B-17D3", "sku_desc": "17 lb Pre-Packaged AZ63B Magnesium Anode (-1.55 V CSE)", "role": "Manufacturer", "gross_kg": 20.4, "kah": 8.5, "uf": 0.85, "pot_ag": -1.5, "dv": 0.7, "L_m": 0.65, "r_m": 0.095, "url": "https://www.cathprocp.com/models/az63b-17d3-standard-magnesium-anode.html"}, {"id": "MG_M1C", "alloy": "ASTM B843 M1C High-Potential Magnesium (-1.75 V CSE)", "sku": "PKG-HP-32D5", "sku_desc": "32 lb Pre-Packaged High-Potential M1C Magnesium Anode", "role": "Manufacturer", "gross_kg": 33.6, "kah": 15.95, "uf": 0.85, "pot_ag": -1.7, "dv": 0.9, "L_m": 0.75, "r_m": 0.105, "url": "https://www.cathprocp.com/models/hp-32d5-magnesium-anode.html"}];
+    const PRESETS = {
+      hull_swap:      { env: "SEAWATER", I: 18.0, yr: 5.0,  rho: 25,   temp: 20 },
+      ballast_closed: { env: "BALLAST",  I: 22.0, yr: 5.0,  rho: 25,   temp: 25 },
+      hot_subsea:     { env: "SEAWATER", I: 34.0, yr: 20.0, rho: 65,   temp: 68 },
+      high_rho_soil:  { env: "SOIL",     I: 0.85, yr: 20.0, rho: 3800, temp: 18 }
+    };
+    let lastMatrix = [];
+    let bestRow = null;
+
+    function evalGate(f, env, rho, temp) {
+      if (f.id.startsWith("HYAL")) {
+        if (env === "SOIL" || rho > 500) return { ok: false, cls: "pill-fail", txt: "BLOCKED: Al2O3 passivates in soil / low-Cl water (rho > 500)" };
+        if (env === "BALLAST" && f.id === "HYAL_OFFSHORE") return { ok: false, cls: "pill-warn", txt: "OVERSIZED: Use flush/U-bolt ballast geometry AL16-003" };
+        if (temp > 80) return { ok: true, cls: "pill-warn", txt: "VALID (DNV thermal derating applied >25 °C)" };
+        return { ok: true, cls: "pill-pass", txt: "PASS: Optimal high kAh/kg marine alloy" };
+      }
+      if (f.id.startsWith("ZN")) {
+        if (temp > 50) return { ok: false, cls: "pill-fail", txt: "BLOCKED: Zinc grain-boundary reversal risk >50 °C" };
+        if (env === "SOIL" && f.id === "ZN_MARINE") return { ok: false, cls: "pill-warn", txt: "NOT FOR SOIL: Type I marine alloy; use ASTM B418 Type II ribbon" };
+        if (rho > 1500) return { ok: false, cls: "pill-fail", txt: "BLOCKED: Driving ΔE (0.25 V) too low for rho > 1,500 Ω·cm" };
+        if (env === "BALLAST" && f.id === "ZN_RIBBON") return { ok: false, cls: "pill-warn", txt: "GEOMETRY: Soil ribbon; use marine ZHS-42 or U-bolt" };
+        return { ok: true, cls: "pill-pass", txt: "PASS: Stable intrinsically safe zinc" };
+      }
+      if (f.id.startsWith("MG")) {
+        if (env === "BALLAST") return { ok: false, cls: "pill-fail", txt: "BLOCKED: H2 evolution & coating disbondment prohibited in closed WBT" };
+        if (env === "SEAWATER" && rho < 60) return { ok: false, cls: "pill-warn", txt: "INEFFICIENT: Rapid self-corrosion & -1.6 V overprotection in seawater" };
+        if (f.id === "MG_AZ63B" && rho > 1500) return { ok: false, cls: "pill-warn", txt: "LOW OUTPUT: Switch to M1C High-Potential (-1.75 V) above 1,500 Ω·cm" };
+        return { ok: true, cls: "pill-pass", txt: "PASS: High driving voltage for soil / brackish water" };
+      }
+      return { ok: true, cls: "pill-pass", txt: "PASS" };
+    }
+
+    function recalcCmp() {
+      const env = document.getElementById("cmpEnv").value;
+      const I = Math.max(0.02, Number(document.getElementById("cmpI").value) || 10);
+      const yr = Math.max(0.5, Number(document.getElementById("cmpYr").value) || 5);
+      const rho = Math.max(18, Number(document.getElementById("cmpRho").value) || 25);
+      const temp = Math.max(0, Number(document.getElementById("cmpTemp").value) || 20);
+      const dest = document.getElementById("cmpDest").value;
+
+      const qReq = I * yr * 8.766;
+      const rhoM = rho / 100;
+
+      const rows = FAMILIES.map(f => {
+        let effKah = f.kah;
+        if (f.id.startsWith("HYAL") && temp > 25) {
+          // DNV-RP-B401 / DNV-RP-F103 linear seawater/mud thermal derating (2000 -> 680 Ah/kg at 80 C)
+          const factor = Math.max(0.34, 1 - ((temp - 25) * 0.012));
+          effKah = f.kah * factor;
+        }
+        const nMass = Math.ceil(qReq / (effKah * f.uf));
+        let rDw = (rhoM / (2 * Math.PI * f.L_m)) * (Math.log((4 * f.L_m) / f.r_m) - 1);
+        if (f.id === "ZN_RIBBON") {
+          rDw = (rhoM / (2 * Math.PI * f.L_m)) * (Math.log((2 * f.L_m * f.L_m) / (f.r_m * 2.0)) - 2);
+        }
+        const iUnit = f.dv / Math.max(0.01, rDw);
+        const nDw = Math.ceil((I * 1.25) / Math.max(0.002, iUnit));
+        const nGov = Math.max(1, nMass, nDw);
+        const totGross = nGov * f.gross_kg;
+        const crates = Math.max(1, Math.ceil(totGross / 1500));
+        const gate = evalGate(f, env, rho, temp);
+        const kahPerGrossKg = (effKah * f.uf) / f.gross_kg;
+        return { f, effKah, kahPerGrossKg, nMass, nDw, nGov, totGross, crates, iUnit, gate };
+      });
+
+      const validRows = rows.filter(r => r.gate.ok);
+      validRows.sort((a, b) => a.totGross - b.totGross);
+      bestRow = validRows[0] || rows[0];
+      lastMatrix = rows;
+
+      const znRef = rows.find(r => r.f.id === "ZN_MARINE") || rows[2];
+      const massSavedPct = znRef.totGross > bestRow.totGross
+        ? (((znRef.totGross - bestRow.totGross) / znRef.totGross) * 100).toFixed(1) + "% lighter"
+        : "Zinc / Mg required";
+
+      document.getElementById("cmpk1V").textContent = `${bestRow.f.sku} × ${bestRow.nGov}`;
+      document.getElementById("cmpk1S").textContent = bestRow.nDw > bestRow.nMass ? `Dwight-governed (${bestRow.nDw} > ${bestRow.nMass})` : `Faraday-governed (${bestRow.nMass} >= ${bestRow.nDw})`;
+      document.getElementById("cmpk2V").textContent = `${bestRow.totGross.toLocaleString("en-US", {maximumFractionDigits: 1})} kg`;
+      document.getElementById("cmpk2S").textContent = `${bestRow.crates} crates (<=1,500 kg gross/crate)`;
+      document.getElementById("cmpk3V").textContent = massSavedPct;
+      document.getElementById("cmpk3S").textContent = `vs ZHS-42 Zinc (${znRef.totGross.toFixed(0)} kg gross)`;
+      document.getElementById("cmpk4V").textContent = `${qReq.toFixed(1)} kAh`;
+      document.getElementById("cmpk4S").textContent = `${I.toFixed(2)} A × ${yr} yrs (${temp} °C, ρ=${rho} Ω·cm)`;
+
+      const usNote = bestRow.f.id.startsWith("MG") ? " US Magnesium shipments are quoted strictly FOB Qingdao / EXW Jiaozuo (buyer handles US AD/CVD duties)." : "";
+      document.getElementById("cmpAudit").innerHTML =
+        `<strong>Optimal Verified Selection:</strong> <strong>${bestRow.f.sku}</strong> (${bestRow.f.alloy}) delivers <strong>${bestRow.kahPerGrossKg.toFixed(2)} usable kAh per gross kg</strong>, requiring <strong>${bestRow.nGov} units (${bestRow.totGross.toFixed(1)} kg complete assembly gross weight)</strong>.${usNote}`;
+
+      document.getElementById("cmpBody").innerHTML = rows.map(r => `
+        <tr class="${r.f.sku === bestRow.f.sku ? 'best-tr' : ''}">
+          <th scope="row"><a href="${r.f.url}" target="_blank" rel="noopener">${r.f.sku}</a></th>
+          <td><strong>${r.f.alloy}</strong><br><span style="color:#475569;font-size:0.78rem">${r.f.sku_desc} (${r.f.gross_kg} kg unit gross)</span></td>
+          <td><strong>${r.kahPerGrossKg.toFixed(2)} kAh/kg</strong><br><span style="font-size:0.76rem;color:#475569">Unit: ${(r.effKah * r.f.uf).toFixed(1)} net kAh</span></td>
+          <td><strong>${r.nGov.toLocaleString("en-US")} units · ${r.totGross.toLocaleString("en-US", {maximumFractionDigits: 1})} kg gross</strong><br><span style="font-size:0.76rem;color:#475569">${r.crates} crates · ${r.iUnit.toFixed(2)} A/unit</span></td>
+          <td><span class="pill ${r.gate.cls}">${r.gate.txt}</span></td>
+        </tr>
+      `).join("");
+
+      const tradeTerm = (dest.includes("USA") && bestRow.f.id.startsWith("MG")) ? "FOB Qingdao / EXW Jiaozuo (buyer handles US AD/CVD duties)" : dest;
+      const msg = `Hello CathPro, please quote direct foundry MTO from Alloy Equivalence Optimizer (${env}, I=${I} A, ${yr} yrs, Q=${qReq.toFixed(1)} kAh, rho=${rho} Ohm-cm, T=${temp} C): ${bestRow.f.sku} (${bestRow.f.alloy}) x ${bestRow.nGov} units (Total shipment gross weight: ${bestRow.totGross.toFixed(1)} kg in ${bestRow.crates} fumigation-free plywood crates <=1,500 kg). Terms: ${tradeTerm}.`;
+      document.getElementById("cmpCtaTxt").textContent = msg;
+      const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+      document.getElementById("cmpWaBtn").href = wa;
+      document.getElementById("waTopBtn").href = wa;
+      document.getElementById("cmpSpecBtn").href = bestRow.f.url;
+      document.getElementById("cmpMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent('Sacrificial Anode Alloy Equivalence RFQ - ' + bestRow.f.sku)}&body=${encodeURIComponent(msg)}`;
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("cmpEnv").value = p.env;
+        document.getElementById("cmpI").value = p.I;
+        document.getElementById("cmpYr").value = p.yr;
+        document.getElementById("cmpRho").value = p.rho;
+        document.getElementById("cmpTemp").value = p.temp;
+        recalcCmp();
+      });
+    });
+
+    document.getElementById("cmpForm").addEventListener("input", recalcCmp);
+    document.getElementById("cmpForm").addEventListener("change", recalcCmp);
+    document.getElementById("cmpCsvBtn").addEventListener("click", () => {
+      if (!lastMatrix.length) return;
+      const hdr = "SKU,Alloy_Family,Unit_Gross_kg,Usable_kAh_per_Gross_kg,Required_Units,Total_Shipment_Gross_kg,Crates,Metallurgical_Gate";
+      const lines = lastMatrix.map(r => `${r.f.sku},"${r.f.alloy}",${r.f.gross_kg},${r.kahPerGrossKg.toFixed(2)},${r.nGov},${r.totGross.toFixed(1)},${r.crates},"${r.gate.txt}"` );
+      const blob = new Blob(["\uFEFF" + [hdr, ...lines].join("\n")], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "CathPro_Sacrificial_Anode_Alloy_Equivalence_Matrix.csv";
+      a.click();
+    });
+
+    recalcCmp();
+  </script>
+</body>
+</html>
