@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SWRO Desalination Plant, High-Salinity Brine Outfall &amp; Condenser Waterbox Cathodic Protection Calculator | CathPro</title>
+  <meta name="description" content="Free cathodic protection MTO calculator for SWRO seawater desalination plants, concentrated brine reject outfalls (65,000–75,000 mg/L TDS, 11–14 Ohm-cm), DAF/media filters, and MED/power condenser waterboxes coupled to Super-Duplex 2507, 90/10 Cu-Ni, or Titanium tube sheets (BS EN 12496 / DNV-RP-B401).">
+  <link rel="canonical" href="https://dongdongddd2.github.io/swro-desalination-brine-outfall-cp-calculator/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SWRO Seawater Desalination, Brine Reject Outfall & Condenser Waterbox Cathodic Protection Calculator",
+    "inLanguage": "en",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --navy: #0a1b30;
+      --navy-2: #153359;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --target-size: 28px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.56; overflow-wrap: break-word; }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input, .btn) { min-block-size: var(--target-size); font-size: 1rem; }
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #f8fafc; padding: 1.5rem 1rem 1.7rem; border-bottom: 3px solid #06b6d4; }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; margin-block-end: 1rem; }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .chip { font-size: 0.78rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgba(6, 182, 212, 0.18); border: 1px solid rgba(103, 232, 249, 0.38); color: #a5f3fc; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 0.85rem; padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22); display: inline-flex; align-items: center; }
+    .nav-links a.wa-top { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.36rem, 2.45vw, 2.02rem); line-height: 1.25; margin-block-end: 0.55rem; }
+    .hero p { color: #cbd5e1; max-inline-size: 980px; margin-block: 0 0.85rem; font-size: 0.95rem; }
+    .scope-banner { background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(103, 232, 249, 0.35); border-inline-start: 4px solid #06b6d4; padding: 0.75rem 0.95rem; border-radius: 8px; font-size: 0.83rem; color: #e2e8f0; }
+    .scope-banner a { color: #67e8f9; font-weight: 600; }
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .preset-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; margin-block-end: 1.2rem; }
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.6rem; }
+    .preset-btn { text-align: left; background: #f8fafc; border: 1.5px solid var(--line); border-radius: 8px; padding: 0.65rem 0.8rem; cursor: pointer; }
+    .preset-btn strong { display: block; font-size: 0.88rem; color: var(--ink); margin-block-end: 0.2rem; }
+    .preset-btn span { display: block; font-size: 0.77rem; color: var(--muted); }
+    .preset-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    @media (min-width: 980px) { .grid-main { grid-template-columns: minmax(340px, 435px) minmax(0, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; }
+    .card h2 { font-size: 1.08rem; margin-block-end: 0.85rem; padding-block-end: 0.5rem; border-block-end: 1px solid #e2e8f0; }
+    fieldset { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem; margin: 0 0 0.9rem; min-inline-size: 0; }
+    legend { font-size: 0.82rem; font-weight: 700; color: var(--navy-2); padding-inline: 0.35rem; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.7rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select { inline-size: 100%; padding: 0.48rem 0.6rem; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: var(--ink); }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; background: #f8fafc; }
+    .kpi.gov { background: var(--green-soft); border-color: #86efac; border-inline-start: 4px solid var(--green); }
+    .kpi-lbl { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; }
+    .kpi-sub { font-size: 0.78rem; color: #334155; }
+    .audit-note { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem 0.95rem; font-size: 0.84rem; margin-block-end: 1rem; }
+    .cta-panel { background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: var(--radius); padding: 1rem; margin-block-end: 1.1rem; }
+    .cta-panel h3 { font-size: 1.02rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.86rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.6rem 1rem; border-radius: 7px; font-weight: 700; font-size: 0.88rem; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 250px; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 190px; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #94a3b8; flex: 1 1 150px; }
+    .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--line); border-radius: 8px; }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.83rem;
+      --label-2: "Supply Role & Service";
+      --label-3: "Nominal Dimensions";
+      --label-4: "Unit Gross (kg)";
+      --label-5: "Capacity (kAh)";
+    }
+    caption { text-align: left; padding: 0.65rem 0.8rem; font-weight: 700; background: #f8fafc; border-block-end: 1px solid var(--line); }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #fff; }
+    th, td { padding: 0.6rem 0.72rem; text-align: left; border-block-end: 1px solid #e2e8f0; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #fff; font-weight: 700; }
+    tbody tr.active-tr th, tbody tr.active-tr td { background: #e0f2fe; }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+    }
+    .footer-links { margin-block-start: 1.5rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); font-size: 0.83rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: space-between; }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">SWRO Desalination · 70,000 mg/L Brine Outfall (12 &Omega;&middot;cm) · MED/Power Waterboxes</span>
+          <span class="chip">BS EN 12496 · DNV-RP-B401 · Super-Duplex / 90-10 Cu-Ni / Titanium Galvanic Drain</span>
+        </div>
+        <nav class="nav-links" aria-label="CathPro Desalination CP links">
+          <a href="https://dongdongddd2.github.io/">All CP Calculators</a>
+          <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">Flush HYAL Anodes</a>
+          <a href="https://www.cathprocp.com/zinc-sacrificial-anodes.html">Waterbox Zinc Anodes</a>
+          <a href="https://www.cathprocp.com/mmo-tubular-titanium-anodes.html">MMO Basin Anodes</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Hello%20CathPro%2C%20please%20quote%20SWRO%20desalination%20and%20condenser%20waterbox%20CP%20anodes">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>SWRO Seawater Desalination, High-Salinity Brine Reject Outfall &amp; Condenser Waterbox Cathodic Protection Calculator</h1>
+      <p>Sizes flush and stand-off sacrificial or MMO anodes across all four desalination plant corrosion regimes: chlorinated open/subsea seawater intakes, DAF &amp; dual-media pretreatment vessels, hypersaline SWRO brine reject chambers &amp; outfall diffusers (<code>TDS = 65,000–75,000 mg/L</code>, <code>&rho; = 11–14 &Omega;&middot;cm</code>), and MED/power condenser waterboxes galvanically coupled to Super-Duplex <code>UNS S32750</code>, <code>90/10 Cu-Ni</code>, or Titanium tube sheets.</p>
+      <div class="scope-banner">
+        <strong>DNV TAS0000505 Scope &amp; Unit Gross-Weight Basis:</strong> DNV Type Approval Certificate <code>TAS0000505</code> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">verify on DNV Approval Finder</a>) <strong>covers HYAL Al-Zn-In sacrificial-anode alloy material only</strong>; final casting geometry, steel insert details, and vessel bolting/welding are project-engineered separately. All MTO weights report <strong>Complete Unit Assembly Gross Weight (kg)</strong> in fumigation-free plywood crates (&le; 1,500 kg gross/crate).
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="preset-box" aria-label="Desalination and waterbox presets">
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="brine_outfall" aria-pressed="true">
+          <strong>1. SWRO Brine Reject Chamber &amp; Marine Diffuser (70,000 mg/L TDS)</strong>
+          <span>8 vessels/chambers · &rho; = 12.5 &Omega;&middot;cm (35 &deg;C) · Super-Duplex valves · CP-AF-21</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="med_waterbox" aria-pressed="false">
+          <strong>2. MED / Power Surface Condenser Waterboxes (Titanium Tube Sheet)</strong>
+          <span>12 waterboxes · 45 m² lined CS + 18 m² bare Ti tube sheet each · 4-yr overhaul · CP-AF-11</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="daf_filters" aria-pressed="false">
+          <strong>3. SWRO Dual-Media Pressure Filter &amp; DAF Clarifier Vessels</strong>
+          <span>16 filter vessels · 85 m² epoxy CS + 8 m² 2507 nozzles · 5-yr cycle · CP-AF-21</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="intake_riser" aria-pressed="false">
+          <strong>4. Offshore Subsea Seawater Intake Tower &amp; Bar Screens (25 Yrs)</strong>
+          <span>2 intake towers · 1,400 m² coated steel + 120 m² Cu-Ni/Duplex bars · CP-AS-114</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="swroForm" class="card" onsubmit="return false;">
+        <h2>1. Process Stream Salinity, Temperature &amp; Coupled Noble Alloy Area</h2>
+        <fieldset>
+          <legend>Vessel / Chamber Count, Areas &amp; Brine Resistivity</legend>
+          <div class="field-grid">
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="swSku">CathPro Anode Model</label>
+              <select id="swSku">
+                <option value="CP-AF-21" selected>CP-AF-21 — 600×200×80 mm Flush HYAL Anode (23.07 kg gross · 42.35 kAh)</option>
+                <option value="CP-AF-11">CP-AF-11 — 400×140×70 mm Compact Waterbox Flush HYAL (11.4 kg gross · 20.80 kAh)</option>
+                <option value="ZHS-21">ZHS-21 — ASTM B418 Type I Waterbox Zinc Anode &lt;=40 °C (21.8 kg gross · 15.90 kAh)</option>
+                <option value="CP-AS-114">CP-AS-114 — Offshore Intake Riser Stand-Off HYAL (121.0 kg gross · 228.0 kAh)</option>
+                <option value="MMO-TUB-25x1000">MMO-TUB-25x1000 — Tubular MMO ICCP Basin Anode (2.2 kg gross · Supplier)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="swUnits">Parallel Vessels / Boxes</label>
+              <input id="swUnits" type="number" min="1" max="100" step="1" value="8">
+            </div>
+            <div class="field">
+              <label for="swCsA">Coated CS Area / Unit (m²)</label>
+              <input id="swCsA" type="number" min="2" max="20000" step="5" value="120">
+            </div>
+            <div class="field">
+              <label for="swFc">Lining Breakdown f_c (%)</label>
+              <input id="swFc" type="number" min="1" max="100" step="1" value="15">
+              <small>Rubber/epoxy waterbox 10–25%</small>
+            </div>
+            <div class="field">
+              <label for="swNobleA">Noble Alloy Area / Unit (m²)</label>
+              <input id="swNobleA" type="number" min="0" max="2000" step="1" value="14">
+              <small>2507 / SMO254 / Cu-Ni / Ti</small>
+            </div>
+            <div class="field">
+              <label for="swRho">Stream &rho; (&Omega;&middot;cm)</label>
+              <input id="swRho" type="number" min="9" max="200" step="0.5" value="12.5">
+              <small>70g/L Brine ~12.5 · Gulf SW ~19</small>
+            </div>
+            <div class="field">
+              <label for="swTemp">Fluid Temp (&deg;C)</label>
+              <input id="swTemp" type="number" min="5" max="75" step="1" value="35">
+            </div>
+            <div class="field">
+              <label for="swCl">Residual Chlorine / Flow</label>
+              <select id="swCl">
+                <option value="1.00">1.00× — Dechlorinated RO Feed / Static</option>
+                <option value="1.20" selected>1.20× — Flowing Brine / Mild NaOCl</option>
+                <option value="1.35">1.35× — Turbulent Intake + Shock NaOCl</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="swLife">Overhaul / Design Life (Yrs)</label>
+              <input id="swLife" type="number" min="1" max="30" step="0.5" value="5">
+            </div>
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="swPort">Desalination Hub / Delivery Terms</label>
+              <select id="swPort">
+                <option value="CIF Jebel Ali / Dammam / Jeddah / Sohar (MENA SWRO Hub)" selected>CIF Jebel Ali / Dammam / Jeddah / Sohar (MENA SWRO Hub)</option>
+                <option value="CIF Antofagasta / Callao / Manzanillo (Mining SWRO)">CIF Antofagasta / Callao / Manzanillo (Mining SWRO)</option>
+                <option value="CIF Fremantle / Algeciras / Ashdod / Singapore">CIF Fremantle / Algeciras / Ashdod / Singapore</option>
+                <option value="FOB Qingdao Port, China">FOB Qingdao Port, China</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="swResH">
+        <h2 id="swResH">2. Multi-Vessel Desalination &amp; Waterbox Anode MTO Summary</h2>
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl">Plant Total Anodes</div>
+            <div class="kpi-val" id="swk1V">—</div>
+            <div class="kpi-sub" id="swk1S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Total Shipment Gross</div>
+            <div class="kpi-val" id="swk2V">—</div>
+            <div class="kpi-sub" id="swk2S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Plant Current &amp; Noble Share</div>
+            <div class="kpi-val" id="swk3V">—</div>
+            <div class="kpi-sub" id="swk3S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">McCoy R_a &amp; Unit Output</div>
+            <div class="kpi-val" id="swk4V">—</div>
+            <div class="kpi-sub" id="swk4S">—</div>
+          </div>
+        </div>
+
+        <div class="audit-note" id="swAudit"></div>
+
+        <div class="cta-panel">
+          <h3>3. Request SWRO Desalination / Waterbox Direct Foundry Quote (1-Click WhatsApp)</h3>
+          <p id="swCtaTxt"></p>
+          <div class="btn-row">
+            <a id="swWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello" target="_blank" rel="noopener">WhatsApp Desalination MTO (+86 159 7878 1890)</a>
+            <a id="swSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html" target="_blank" rel="noopener">View Official Datasheet</a>
+            <button type="button" id="swCsvBtn" class="btn btn-outline">Export Plant MTO (.CSV)</button>
+            <a id="swMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Email Engineering</a>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="swCap" class="table-wrapper">
+          <table>
+            <caption id="swCap">4. CathPro Desalination Intake, Filter, Brine Outfall &amp; Waterbox Anode Schedule (Unit Assembly Gross Weight)</caption>
+            <thead>
+              <tr>
+                <th scope="col">SKU</th>
+                <th scope="col">Supply Role &amp; Service</th>
+                <th scope="col">Nominal Dimensions</th>
+                <th scope="col">Unit Gross</th>
+                <th scope="col">20&deg;C Capacity</th>
+              </tr>
+            </thead>
+            <tbody id="swBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · Direct Foundry for HYAL Al-Zn-In &amp; ASTM B418 Zinc · Supplier of MMO ICCP Anodes</div>
+      <div>
+        <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">HYAL Flush &amp; Stand-Off Anodes</a> ·
+        <a href="https://www.cathprocp.com/zinc-sacrificial-anodes.html">ASTM B418 Waterbox Zinc</a> ·
+        <a href="https://www.cathprocp.com/mmo-tubular-titanium-anodes.html">MMO Basin Anodes</a> ·
+        <a href="https://dongdongddd2.github.io/lng-power-seawater-intake-culvert-cp-calculator/">Seawater Intake Calculator</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const MODELS = [{"sku": "CP-AF-21", "role": "Manufacturer (Direct Foundry)", "name": "Flush-Mount Low-Drag HYAL Al-Zn-In Anode for Seawater Intake Strainers, DAF Clarifiers & Brine Reject Chambers", "dims": "600 × 200 × 80 mm (bolted / weld-tab flush profile)", "gross_kg": 23.07, "kah": 42.35, "area_m2": 0.248, "dv": 0.25, "cat": "SAC", "url": "https://www.cathprocp.com/aluminum-sacrificial-anodes.html"}, {"sku": "CP-AF-11", "role": "Manufacturer (Direct Foundry)", "name": "Compact Waterbox & Filter Vessel Flush HYAL Aluminum Anode for Condenser End-Covers & Transition Spools", "dims": "400 × 140 × 70 mm", "gross_kg": 11.4, "kah": 20.8, "area_m2": 0.132, "dv": 0.25, "cat": "SAC", "url": "https://www.cathprocp.com/aluminum-sacrificial-anodes.html"}, {"sku": "ZHS-21", "role": "Manufacturer (Direct Foundry)", "name": "ASTM B418 Type I High-Purity Hull/Waterbox Zinc Anode (<=40 °C Cold/Temperate Seawater Filter & Heat Exchanger Boxes)", "dims": "450 × 150 × 50 mm (low-iron <=0.0014% Fe)", "gross_kg": 21.8, "kah": 15.9, "area_m2": 0.128, "dv": 0.2, "cat": "SAC", "url": "https://www.cathprocp.com/zinc-sacrificial-anodes.html"}, {"sku": "CP-AS-114", "role": "Manufacturer (Direct Foundry)", "name": "Stand-Off HYAL Aluminum Anode for Offshore Seawater Intake Risers, Outfall Diffusers & Wet-Well Sumps", "dims": "1500 × (148+178) × 170 mm", "gross_kg": 121.0, "kah": 228.0, "area_m2": 1.18, "dv": 0.25, "cat": "SAC", "url": "https://www.cathprocp.com/aluminum-sacrificial-anodes.html"}, {"sku": "MMO-TUB-25x1000", "role": "Supplier (Documented Project Package)", "name": "Chlorine-Tolerant IrO2/Ta2O5 MMO Titanium Probe / Tubular ICCP Anode for High-Capacity Intake Basins & Brine Sumps", "dims": "Ø25 × 1000 mm + PVDF cable lead", "gross_kg": 2.2, "kah": 2190.0, "area_m2": 0.0785, "dv": 4.0, "cat": "ICCP", "url": "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html"}];
+    const PRESETS = {
+      brine_outfall: { sku: "CP-AF-21",        units: 8,  csA: 120,  fc: 15, nobleA: 14,  rho: 12.5, temp: 35, cl: "1.20", yr: 5 },
+      med_waterbox:  { sku: "CP-AF-11",        units: 12, csA: 45,   fc: 18, nobleA: 18,  rho: 18.0, temp: 44, cl: "1.20", yr: 4 },
+      daf_filters:   { sku: "CP-AF-21",        units: 16, csA: 85,   fc: 12, nobleA: 8,   rho: 19.5, temp: 30, cl: "1.00", yr: 5 },
+      intake_riser:  { sku: "CP-AS-114",       units: 2,  csA: 1400, fc: 20, nobleA: 120, rho: 20.0, temp: 31, cl: "1.35", yr: 25 }
+    };
+    let lastSw = null;
+
+    function recalcSw() {
+      const sku = document.getElementById("swSku").value;
+      const units = Math.max(1, Math.round(Number(document.getElementById("swUnits").value) || 1));
+      const csA = Math.max(1, Number(document.getElementById("swCsA").value) || 100);
+      const fc = Math.min(1, Math.max(0.01, (Number(document.getElementById("swFc").value) || 15) / 100));
+      const nobleA = Math.max(0, Number(document.getElementById("swNobleA").value) || 0);
+      const rho = Math.max(8, Number(document.getElementById("swRho").value) || 12.5);
+      const temp = Math.max(2, Number(document.getElementById("swTemp").value) || 35);
+      const clMult = Number(document.getElementById("swCl").value) || 1.2;
+      const yr = Math.max(0.5, Number(document.getElementById("swLife").value) || 5);
+      const port = document.getElementById("swPort").value;
+
+      const m = MODELS.find(x => x.sku === sku) || MODELS[0];
+      const tempJMult = temp > 25 ? (1 + (temp - 25) * 0.012) : 1.0;
+      const iCsUnit = (csA * fc * 120 * clMult * tempJMult) / 1000;
+      const iNobleUnit = (nobleA * 185 * clMult * tempJMult) / 1000; // Galvanic drain to bare Ti / Cu-Ni / 2507 tube sheet
+      const iUnitVessel = iCsUnit + iNobleUnit;
+      const iPlant = iUnitVessel * units;
+      const noblePct = iUnitVessel > 0 ? Math.round((iNobleUnit / iUnitVessel) * 100) : 0;
+
+      let capDerate = 1.0;
+      if (m.sku.startsWith("CP-") && temp > 30) capDerate = Math.max(0.68, 1 - 0.007 * (temp - 30));
+      if (m.sku.startsWith("ZHS-") && temp > 45) capDerate = 0.60; // Warn against warm zinc reversal >45C
+      const effKah = m.kah * capDerate;
+
+      const rhoM = rho / 100;
+      const rMcCoyEol = (0.315 * rhoM) / Math.sqrt(m.area_m2 * 0.60);
+      const iOutAnode = m.cat === "ICCP" ? 6.5 : (m.dv / Math.max(0.015, rMcCoyEol));
+
+      const qUnitKah = iUnitVessel * yr * 8.766;
+      const uf = m.cat === "ICCP" ? 1.0 : (m.sku === "CP-AS-114" ? 0.90 : 0.85);
+      const nMassPerUnit = Math.ceil(qUnitKah / (effKah * uf));
+      const nOutPerUnit = Math.ceil((iUnitVessel * 1.25) / Math.max(0.05, iOutAnode));
+      const nPerVessel = Math.max(2, nMassPerUnit, nOutPerUnit);
+      const nTot = nPerVessel * units;
+      const totGross = nTot * m.gross_kg;
+      const crates = Math.max(1, Math.ceil(totGross / 1500));
+
+      document.getElementById("swk1V").textContent = `${nTot.toLocaleString("en-US")} pcs`;
+      document.getElementById("swk1S").textContent = `${nPerVessel} pcs/unit × ${units} units`;
+      document.getElementById("swk2V").textContent = `${totGross.toLocaleString("en-US", {maximumFractionDigits: 1})} kg`;
+      document.getElementById("swk2S").textContent = `Unit: ${m.gross_kg} kg gross · ${crates} crate(s)`;
+      document.getElementById("swk3V").textContent = `${iPlant.toFixed(1)} A`;
+      document.getElementById("swk3S").textContent = `Noble alloy drain = ${noblePct}% of load`;
+      document.getElementById("swk4V").textContent = `${rMcCoyEol.toFixed(3)} Ω`;
+      document.getElementById("swk4S").textContent = `${iOutAnode.toFixed(2)} A/pc @ ${rho} Ω·cm`;
+
+      const znWarn = (m.sku.startsWith("ZHS-") && temp > 45)
+        ? ` <strong>Thermal Advisory:</strong> Above 45 &deg;C, switch from Zinc (<code>ZHS-21</code>) to <code>CP-AF-21 / CP-AF-11</code> HYAL Al-Zn-In to avoid warm-water potential reversal.`
+        : "";
+      document.getElementById("swAudit").innerHTML =
+        `<strong>Brine &amp; Noble-Couple Verification:</strong> Coupled noble alloy surfaces (${nobleA} m²/unit) draw <strong>${noblePct}%</strong> of total vessel current (${iUnitVessel.toFixed(2)} A/unit at &rho; = ${rho} &Omega;&middot;cm, ${temp} &deg;C) &mdash; requiring <strong>${nPerVessel} pcs/unit (${nTot} pcs total)</strong> of <strong>${m.sku}</strong> (${m.role}).` + znWarn;
+
+      document.getElementById("swBody").innerHTML = MODELS.map(x => `
+        <tr class="${x.sku === m.sku ? 'active-tr' : ''}">
+          <th scope="row"><a href="${x.url}" target="_blank" rel="noopener">${x.sku}</a></th>
+          <td><strong>${x.role}</strong><br><span style="color:#475569;font-size:0.79rem">${x.name}</span></td>
+          <td>${x.dims}</td>
+          <td><strong>${x.gross_kg.toFixed(2)} kg</strong></td>
+          <td>${x.kah.toFixed(2)} kAh</td>
+        </tr>
+      `).join("");
+
+      const msg = `Hello CathPro, please quote SWRO Desalination / Waterbox CP Anode MTO (${units} vessels/boxes, CS=${csA} m2 + Noble=${nobleA} m2/unit, rho=${rho} Ohm-cm, ${temp} C, ${yr} yrs): ${m.sku} (${m.name}) x ${nTot} pcs (${nPerVessel} pcs/unit; Total shipment gross weight: ${totGross.toFixed(1)} kg in ${crates} fumigation-free plywood crates <=1,500 kg). Delivery: ${port}.`;
+      document.getElementById("swCtaTxt").textContent = msg;
+      const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+      document.getElementById("swWaBtn").href = wa;
+      document.getElementById("waTopBtn").href = wa;
+      document.getElementById("swSpecBtn").href = m.url;
+      document.getElementById("swMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent('SWRO Desalination & Waterbox CP Anode MTO RFQ - ' + m.sku)}&body=${encodeURIComponent(msg)}`;
+
+      lastSw = { m, units, nPerVessel, nTot, totGross, crates, port };
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("swSku").value = p.sku;
+        document.getElementById("swUnits").value = p.units;
+        document.getElementById("swCsA").value = p.csA;
+        document.getElementById("swFc").value = p.fc;
+        document.getElementById("swNobleA").value = p.nobleA;
+        document.getElementById("swRho").value = p.rho;
+        document.getElementById("swTemp").value = p.temp;
+        document.getElementById("swCl").value = p.cl;
+        document.getElementById("swLife").value = p.yr;
+        recalcSw();
+      });
+    });
+
+    document.getElementById("swForm" in window ? "swroForm" : "swroForm").addEventListener("input", recalcSw);
+    document.getElementById("swroForm").addEventListener("change", recalcSw);
+    document.getElementById("swCsvBtn").addEventListener("click", () => {
+      if (!lastSw) return;
+      const csv = [
+        "SKU,Role_Service,Parallel_Units,Anodes_Per_Unit,Total_Plant_Anodes,Unit_Gross_kg,Total_Gross_kg,Crates,Delivery",
+        `${lastSw.m.sku},"${lastSw.m.name}",${lastSw.units},${lastSw.nPerVessel},${lastSw.nTot},${lastSw.m.gross_kg},${lastSw.totGross.toFixed(1)},${lastSw.crates},"${lastSw.port}"`
+      ].join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_SWRO_Desalination_CP_MTO_${lastSw.m.sku}.csv`;
+      a.click();
+    });
+
+    recalcSw();
+  </script>
+</body>
+</html>
