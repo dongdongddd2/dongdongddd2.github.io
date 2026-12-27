@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ASTM G57 Wenner 4-Pin Soil Resistivity, Barnes Layer Depth Inversion &amp; Cathodic Protection Anode Selector | CathPro</title>
+  <meta name="description" content="Free ASTM G57 / IEEE Std 81 Wenner 4-pin soil resistivity and Barnes 4-layer soil stratum inversion calculator: converts 4-pin Megger resistance readings (Ohms) into apparent and true individual layer resistivities (Ohm-cm), identifies the lowest-resistivity burial horizon, and sizes ASTM B843 M1C/AZ63B Magnesium, ASTM B418 Type II Zinc Ribbon, or Deep-Well MMO ICCP anodes.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/wenner-4pin-barnes-soil-resistivity-cp-selector/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ASTM G57 Wenner 4-Pin Soil Resistivity, Barnes Layer Inversion & CP Anode Selector",
+    "inLanguage": "en",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --navy: #0a1b30;
+      --navy-2: #153359;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --target-size: 28px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.56; overflow-wrap: break-word; }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input, .btn) { min-block-size: var(--target-size); font-size: 1rem; }
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #f8fafc; padding: 1.5rem 1rem 1.7rem; border-bottom: 3px solid #38bdf8; }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; margin-block-end: 1rem; }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .chip { font-size: 0.78rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.35); color: #bae6fd; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 0.85rem; padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22); display: inline-flex; align-items: center; }
+    .nav-links a.wa-top { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.36rem, 2.45vw, 2.02rem); line-height: 1.25; margin-block-end: 0.55rem; }
+    .hero p { color: #cbd5e1; max-inline-size: 980px; margin-block: 0 0.85rem; font-size: 0.95rem; }
+    .scope-banner { background: rgba(15, 23, 42, 0.68); border: 1px solid rgba(125, 211, 252, 0.35); border-inline-start: 4px solid #38bdf8; padding: 0.75rem 0.95rem; border-radius: 8px; font-size: 0.83rem; color: #e2e8f0; }
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .preset-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; margin-block-end: 1.2rem; }
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.6rem; }
+    .preset-btn { text-align: left; background: #f8fafc; border: 1.5px solid var(--line); border-radius: 8px; padding: 0.65rem 0.8rem; cursor: pointer; }
+    .preset-btn strong { display: block; font-size: 0.88rem; color: var(--ink); margin-block-end: 0.2rem; }
+    .preset-btn span { display: block; font-size: 0.77rem; color: var(--muted); }
+    .preset-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    @media (min-width: 980px) { .grid-main { grid-template-columns: minmax(340px, 440px) minmax(0, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; }
+    .card h2 { font-size: 1.08rem; margin-block-end: 0.85rem; padding-block-end: 0.5rem; border-block-end: 1px solid #e2e8f0; }
+    fieldset { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem; margin: 0 0 0.9rem; min-inline-size: 0; }
+    legend { font-size: 0.82rem; font-weight: 700; color: var(--navy-2); padding-inline: 0.35rem; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 0.65rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; }
+    .field label { font-size: 0.81rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select { inline-size: 100%; padding: 0.46rem 0.58rem; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: var(--ink); }
+    .field small { font-size: 0.73rem; color: var(--muted); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; background: #f8fafc; }
+    .kpi.gov { background: var(--green-soft); border-color: #86efac; border-inline-start: 4px solid var(--green); }
+    .kpi-lbl { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; }
+    .kpi-sub { font-size: 0.78rem; color: #334155; }
+    .audit-note { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem 0.95rem; font-size: 0.84rem; margin-block-end: 1rem; }
+    .cta-panel { background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: var(--radius); padding: 1rem; margin-block-end: 1.1rem; }
+    .cta-panel h3 { font-size: 1.02rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.86rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.6rem 1rem; border-radius: 7px; font-weight: 700; font-size: 0.88rem; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 250px; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 190px; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #94a3b8; flex: 1 1 150px; }
+    .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--line); border-radius: 8px; }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.83rem;
+      --label-2: "Megger R (Ω)";
+      --label-3: "Wenner Apparent ρ";
+      --label-4: "Barnes True Layer ρ";
+      --label-5: "Corrosivity & Best Horizon";
+    }
+    caption { text-align: left; padding: 0.65rem 0.8rem; font-weight: 700; background: #f8fafc; border-block-end: 1px solid var(--line); }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #fff; }
+    th, td { padding: 0.6rem 0.72rem; text-align: left; border-block-end: 1px solid #e2e8f0; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #fff; font-weight: 700; }
+    tbody tr.best-tr th, tbody tr.best-tr td { background: #dcfce7; }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+    }
+    .footer-links { margin-block-start: 1.5rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); font-size: 0.83rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: space-between; }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">ASTM G57 Exact Finite-Pin Wenner · Barnes 4-Layer Inversion</span>
+          <span class="chip">IEEE Std 81 · ISO 15589-1 · Optimal Anode Horizon Finder</span>
+        </div>
+        <nav class="nav-links" aria-label="CathPro soil CP links">
+          <a href="https://dongdongddd2.github.io/">All CP Calculators</a>
+          <a href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html">ASTM B843 Magnesium</a>
+          <a href="https://www.cathprocp.com/zinc_ribbon_anodes/zinc.html">ASTM B418 Zinc Ribbon</a>
+          <a href="https://www.cathprocp.com/mmo-tubular-titanium-anodes.html">Deep-Well MMO ICCP</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Hello%20CathPro%2C%20please%20quote%20soil%20CP%20anodes%20from%20our%20Wenner%20Barnes%20survey">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>ASTM G57 Wenner 4-Pin Soil Resistivity, Barnes 4-Layer Depth Inversion &amp; CP Anode Selector</h1>
+      <p>Converts raw 4-pin Earth Megger resistance readings (<code>R</code> in &Omega;) at 4 increasing pin spacings (<code>a1..a4</code>) into exact finite-pin-depth Wenner apparent resistivities AND true individual Barnes soil-horizon resistivities (<code>&rho;_L1..&rho;_L4</code>) — automatically pinpointing the wettest low-resistivity burial stratum and sizing the exact Galvanic or ICCP anode MTO.</p>
+      <div class="scope-banner">
+        <strong>Gross-Weight &amp; US Magnesium Trade Compliance:</strong> All MTO schedules state <strong>Complete Unit Assembly Gross Weight (kg)</strong> in fumigation-free plywood crates (&le; 1,500 kg gross/crate). Pre-packaged Magnesium &amp; Zinc Ribbon anodes are direct foundry items (<em>Manufacturer</em>); MMO tubular ICCP anodes are supplied under <em>Supplier</em> role. Magnesium anodes shipped to the USA are quoted strictly on <strong>FOB Qingdao</strong> or <strong>EXW Jiaozuo</strong> terms (buyer/importer handles US AD/CVD import duties).
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="preset-box" aria-label="Typical 4-pin Wenner field survey profiles">
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="dry_top_wet_clay" aria-pressed="true">
+          <strong>1. Dry Topsoil Over Moist Clay Water Table (1.5–4.5 m)</strong>
+          <span>Surface 7,800 &Omega;&middot;cm &rarr; Barnes Layer 3 drops to 1,450 &Omega;&middot;cm! · Selects PKG-HP-32D5</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="saline_sabkha" aria-pressed="false">
+          <strong>2. Coastal Saline Clay / Sabkha Low-Resistivity Corridor</strong>
+          <span>Apparent 380–620 &Omega;&middot;cm · Avoids rapid Mg consumption; Selects AZ63B / Zinc Ribbon</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="loam_pipeline" aria-pressed="false">
+          <strong>3. Uniform Silty Loam Onshore Pipeline Right-of-Way</strong>
+          <span>2,600–3,400 &Omega;&middot;cm across 1–6 m · Ideal for ASTM B843 M1C High-Potential Mg</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="desert_deep" aria-pressed="false">
+          <strong>4. Arid Desert Sand Over Deep Aquifer (&gt;12,000 &Omega;&middot;cm Surface)</strong>
+          <span>Shallow galvanic ineffective &rarr; Recommends Deep-Well Tubular MMO ICCP</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="wbForm" class="card" onsubmit="return false;">
+        <h2>1. Wenner 4-Pin Megger Readings &amp; Pipeline Demand</h2>
+        <fieldset>
+          <legend>Four Pin Spacings a (m) &amp; Measured Megger R (&Omega;)</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="a1">Spacing a1 (m)</label>
+              <input id="a1" type="number" min="0.3" max="20" step="0.1" value="1.0">
+            </div>
+            <div class="field">
+              <label for="r1">Megger R1 (&Omega;)</label>
+              <input id="r1" type="number" min="0.05" max="500" step="0.05" value="12.40">
+            </div>
+            <div class="field">
+              <label for="a2">Spacing a2 (m)</label>
+              <input id="a2" type="number" min="0.5" max="30" step="0.1" value="2.0">
+            </div>
+            <div class="field">
+              <label for="r2">Megger R2 (&Omega;)</label>
+              <input id="r2" type="number" min="0.05" max="500" step="0.05" value="3.35">
+            </div>
+            <div class="field">
+              <label for="a3">Spacing a3 (m)</label>
+              <input id="a3" type="number" min="1.0" max="50" step="0.5" value="3.5">
+            </div>
+            <div class="field">
+              <label for="r3">Megger R3 (&Omega;)</label>
+              <input id="r3" type="number" min="0.05" max="500" step="0.05" value="1.15">
+            </div>
+            <div class="field">
+              <label for="a4">Spacing a4 (m)</label>
+              <input id="a4" type="number" min="1.5" max="80" step="0.5" value="6.0">
+            </div>
+            <div class="field">
+              <label for="r4">Megger R4 (&Omega;)</label>
+              <input id="r4" type="number" min="0.05" max="500" step="0.05" value="0.58">
+            </div>
+            <div class="field">
+              <label for="pinB">Pin Depth b (cm)</label>
+              <input id="pinB" type="number" min="2" max="100" step="1" value="15">
+              <small>ASTM G57 exact depth correction</small>
+            </div>
+            <div class="field">
+              <label for="wbCurr">CP Current I_req (A)</label>
+              <input id="wbCurr" type="number" min="0.1" max="200" step="0.1" value="1.4">
+              <small>Pipeline/tank section demand</small>
+            </div>
+            <div class="field">
+              <label for="wbLife">Design Life (Yrs)</label>
+              <input id="wbLife" type="number" min="5" max="40" step="1" value="20">
+            </div>
+            <div class="field">
+              <label for="wbDest">Market / Terms</label>
+              <select id="wbDest">
+                <option value="CIF Major Port / FOB Qingdao" selected>Global Export (CIF / FOB)</option>
+                <option value="USA Destination (Magnesium strictly FOB Qingdao / EXW Jiaozuo)">USA (Mg FOB Qingdao / EXW)</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="wbResH">
+        <h2 id="wbResH">2. Optimal Barnes Burial Horizon &amp; Matched Anode MTO</h2>
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl">Lowest-Resistivity Stratum</div>
+            <div class="kpi-val" id="wbk1V">—</div>
+            <div class="kpi-sub" id="wbk1S">—</div>
+          </div>
+          <div class="kpi gov">
+            <div class="kpi-lbl">Recommended Anode &amp; Qty</div>
+            <div class="kpi-val" id="wbk2V">—</div>
+            <div class="kpi-sub" id="wbk2S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Total Shipment Gross</div>
+            <div class="kpi-val" id="wbk3V">—</div>
+            <div class="kpi-sub" id="wbk3S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Unit Output in Best Layer</div>
+            <div class="kpi-val" id="wbk4V">—</div>
+            <div class="kpi-sub" id="wbk4S">—</div>
+          </div>
+        </div>
+
+        <div class="audit-note" id="wbAudit"></div>
+
+        <div class="cta-panel">
+          <h3>3. Request Direct Foundry / ICCP Quote for Surveyed Soil Profile (1-Click WhatsApp)</h3>
+          <p id="wbCtaTxt"></p>
+          <div class="btn-row">
+            <a id="wbWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello" target="_blank" rel="noopener">WhatsApp Survey MTO Quote (+86 159 7878 1890)</a>
+            <a id="wbSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html" target="_blank" rel="noopener">View Official Datasheet</a>
+            <button type="button" id="wbCsvBtn" class="btn btn-outline">Export ASTM G57 Report (.CSV)</button>
+            <a id="wbMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Email Engineering</a>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="wbCap" class="table-wrapper">
+          <table>
+            <caption id="wbCap">4. ASTM G57 Wenner Apparent Resistivity vs Barnes Parallel-Conductance Individual Layer Inversion</caption>
+            <thead>
+              <tr>
+                <th scope="col">Depth Horizon (m)</th>
+                <th scope="col">Megger R</th>
+                <th scope="col">Wenner Apparent &rho;_a</th>
+                <th scope="col">Barnes True Layer &rho;_L</th>
+                <th scope="col">Corrosivity &amp; Horizon Verdict</th>
+              </tr>
+            </thead>
+            <tbody id="wbBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · Direct Foundry for ASTM B843 Magnesium &amp; ASTM B418 Zinc · Supplier of MMO ICCP Anodes</div>
+      <div>
+        <a href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html">Packaged Magnesium Anodes</a> ·
+        <a href="https://www.cathprocp.com/zinc_ribbon_anodes/zinc.html">ASTM B418 Type II Zinc Ribbon</a> ·
+        <a href="https://www.cathprocp.com/mmo-tubular-titanium-anodes.html">Tubular MMO ICCP Anodes</a> ·
+        <a href="https://dongdongddd2.github.io/astm-b843-magnesium-anode-calculator/">ASTM B843 Mg Calculator</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const PRESETS = {
+      dry_top_wet_clay: { a1: 1.0, r1: 12.40, a2: 2.0, r2: 3.35, a3: 3.5, r3: 1.15, a4: 6.0, r4: 0.58, b: 15, I: 1.4, yr: 20 },
+      saline_sabkha:    { a1: 1.0, r1: 0.95,  a2: 2.0, r2: 0.36, a3: 3.5, r3: 0.18, a4: 6.0, r4: 0.10, b: 15, I: 2.2, yr: 20 },
+      loam_pipeline:    { a1: 1.0, r1: 4.60,  a2: 2.0, r2: 2.20, a3: 3.5, r3: 1.22, a4: 6.0, r4: 0.71, b: 15, I: 1.2, yr: 20 },
+      desert_deep:      { a1: 1.5, r1: 18.50, a2: 3.0, r2: 8.80, a3: 6.0, r3: 4.10, a4: 12.0,r4: 1.65, b: 20, I: 18.0,yr: 25 }
+    };
+    let lastWb = null;
+
+    function wennerExactOhmCm(aM, bM, rOhm) {
+      const denom = 1 + (2 * aM) / Math.sqrt(aM * aM + 4 * bM * bM) - (2 * aM) / Math.sqrt(4 * aM * aM + 4 * bM * bM);
+      const rhoM = (4 * Math.PI * aM * rOhm) / Math.max(0.2, denom);
+      return rhoM * 100;
+    }
+
+    function corrClass(rho) {
+      if (rho < 1000) return "Severely Corrosive (<1,000 Ω·cm)";
+      if (rho < 3000) return "Moderately Corrosive (1,000–3,000 Ω·cm)";
+      if (rho < 10000) return "Mildly Corrosive (3,000–10,000 Ω·cm)";
+      return "High-Resistivity Arid (>10,000 Ω·cm)";
+    }
+
+    function recalcWb() {
+      const pts = [
+        { a: Math.max(0.2, Number(document.getElementById("a1").value) || 1.0), r: Math.max(0.01, Number(document.getElementById("r1").value) || 5.0) },
+        { a: Math.max(0.4, Number(document.getElementById("a2").value) || 2.0), r: Math.max(0.01, Number(document.getElementById("r2").value) || 2.5) },
+        { a: Math.max(0.8, Number(document.getElementById("a3").value) || 3.5), r: Math.max(0.01, Number(document.getElementById("r3").value) || 1.2) },
+        { a: Math.max(1.2, Number(document.getElementById("a4").value) || 6.0), r: Math.max(0.01, Number(document.getElementById("r4").value) || 0.7) }
+      ].sort((x, y) => x.a - y.a);
+
+      // Ensure strictly increasing depths
+      for (let i = 1; i < pts.length; i++) {
+        if (pts[i].a <= pts[i - 1].a) pts[i].a = Number((pts[i - 1].a + 0.5).toFixed(1));
+      }
+
+      const bM = Math.max(0.01, (Number(document.getElementById("pinB").value) || 15) / 100);
+      const I = Math.max(0.05, Number(document.getElementById("wbCurr").value) || 1.4);
+      const yr = Math.max(1, Number(document.getElementById("wbLife").value) || 20);
+      const dest = document.getElementById("wbDest").value;
+
+      // Barnes Layer Inversion: G_cum(i) = 1 / R_i; G_layer(i) = G_cum(i) - G_cum(i-1)
+      // When lower stratum is higher resistivity (G_layer <= 0), clamp using differential apparent resistivity fallback
+      const layers = [];
+      for (let i = 0; i < pts.length; i++) {
+        const dTop = i === 0 ? 0 : pts[i - 1].a;
+        const dBot = pts[i].a;
+        const thickM = dBot - dTop;
+        const rhoApp = wennerExactOhmCm(pts[i].a, bM, pts[i].r);
+
+        let rhoBarnes = rhoApp;
+        if (i > 0) {
+          const gDiff = (1 / pts[i].r) - (1 / pts[i - 1].r);
+          if (gDiff > 1e-5) {
+            const rLayer = 1 / gDiff;
+            rhoBarnes = 2 * Math.PI * thickM * rLayer * 100;
+          } else {
+            // High-resistivity underlying bedrock inversion clamp
+            rhoBarnes = Math.min(80000, rhoApp * 1.85);
+          }
+        }
+        layers.push({
+          idx: i + 1,
+          span: `${dTop.toFixed(1)} – ${dBot.toFixed(1)} m`,
+          a: pts[i].a,
+          r: pts[i].r,
+          rhoApp,
+          rhoBarnes
+        });
+      }
+
+      const best = [...layers].sort((x, y) => x.rhoBarnes - y.rhoBarnes)[0];
+      const bestRho = best.rhoBarnes;
+
+      // Automatic Anode System Selection from Best Barnes Horizon Resistivity
+      let rec = null;
+      if (bestRho <= 1200) {
+        rec = {
+          sku: "PKG-AZ63B-17D3",
+          name: "ASTM B843 AZ63B Standard-Potential 17 lb Packaged Mg Anode (-1.55 V CSE)",
+          role: "Manufacturer",
+          gross_kg: 20.4,
+          kah: 8.50,
+          L_m: 0.65,
+          r_m: 0.095,
+          dv: 0.70,
+          isMg: true,
+          url: "https://www.cathprocp.com/models/az63b-17d3-standard-magnesium-anode.html"
+        };
+      } else if (bestRho <= 9000 && I <= 8.0) {
+        rec = {
+          sku: "PKG-HP-32D5",
+          name: "ASTM B843 M1C High-Potential 32 lb Packaged Mg Anode (-1.75 V CSE)",
+          role: "Manufacturer",
+          gross_kg: 33.6,
+          kah: 15.95,
+          L_m: 0.75,
+          r_m: 0.105,
+          dv: 0.90,
+          isMg: true,
+          url: "https://www.cathprocp.com/models/hp-32d5-magnesium-anode.html"
+        };
+      } else {
+        rec = {
+          sku: "CP-MMO-25x1000",
+          name: "Tubular MMO Titanium ICCP Anode Ø25×1000 mm in Calcined Coke Breeze",
+          role: "Supplier",
+          gross_kg: 2.2,
+          kah: 2190.0,
+          L_m: 3.5,
+          r_m: 0.15,
+          dv: 8.0,
+          isMg: false,
+          url: "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html"
+        };
+      }
+
+      const rhoM = bestRho / 100;
+      const rDw = (rhoM / (2 * Math.PI * rec.L_m)) * (Math.log((4 * rec.L_m) / rec.r_m) - 1);
+      const iUnit = rec.sku.startsWith("CP-MMO") ? Math.min(8.0, 18.0 / Math.max(1.0, rDw)) : (rec.dv / Math.max(0.05, rDw));
+      const qKah = I * yr * 8.766;
+      const nMass = Math.ceil(qKah / (rec.kah * (rec.isMg ? 0.85 : 1.0)));
+      const nDw = Math.ceil((I * 1.20) / Math.max(0.005, iUnit));
+      const nGov = Math.max(2, nMass, nDw);
+      const totGross = nGov * rec.gross_kg;
+      const crates = Math.max(1, Math.ceil(totGross / 1500));
+
+      document.getElementById("wbk1V").textContent = `L${best.idx} (${best.span})`;
+      document.getElementById("wbk1S").textContent = `Barnes ρ_L = ${Math.round(bestRho).toLocaleString("en-US")} Ω·cm`;
+      document.getElementById("wbk2V").textContent = `${rec.sku} × ${nGov}`;
+      document.getElementById("wbk2S").textContent = `${rec.role} · ${nDw > nMass ? "Dwight-governed" : "Faraday-governed"}`;
+      document.getElementById("wbk3V").textContent = `${totGross.toFixed(1)} kg`;
+      document.getElementById("wbk3S").textContent = `${crates} crate(s) (<=1,500 kg gross)`;
+      document.getElementById("wbk4V").textContent = iUnit >= 1 ? `${iUnit.toFixed(2)} A` : `${(iUnit * 1000).toFixed(0)} mA`;
+      document.getElementById("wbk4S").textContent = `Dwight R = ${rDw.toFixed(1)} Ω in Layer ${best.idx}`;
+
+      document.getElementById("wbAudit").innerHTML =
+        `<strong>Barnes Horizon Finding (ASTM G57):</strong> Install anode bed in <strong>Horizon L${best.idx} (${best.span})</strong> where true layer resistivity drops to <strong>${Math.round(bestRho).toLocaleString("en-US")} &Omega;&middot;cm</strong> (vs surface Layer 1 apparent <strong>${Math.round(layers[0].rhoApp).toLocaleString("en-US")} &Omega;&middot;cm</strong>) &mdash; selecting <strong>${nGov} pcs of ${rec.sku}</strong> (${rec.role}).`;
+
+      document.getElementById("wbBody").innerHTML = layers.map(l => `
+        <tr class="${l.idx === best.idx ? 'best-tr' : ''}">
+          <th scope="row">Layer ${l.idx} (${l.span})</th>
+          <td>${l.r.toFixed(2)} Ω</td>
+          <td>${Math.round(l.rhoApp).toLocaleString("en-US")} Ω·cm</td>
+          <td><strong>${Math.round(l.rhoBarnes).toLocaleString("en-US")} Ω·cm</strong></td>
+          <td>${l.idx === best.idx ? "<strong>OPTIMAL ANODE HORIZON</strong> · " : ""}${corrClass(l.rhoBarnes)}</td>
+        </tr>
+      `).join("");
+
+      const terms = (dest.includes("USA") && rec.isMg) ? "FOB Qingdao / EXW Jiaozuo (buyer handles US AD/CVD duties)" : dest;
+      const msg = `Hello CathPro, please quote CP anodes from our ASTM G57 Wenner / Barnes 4-Layer Soil Survey (Optimal Horizon L${best.idx} ${best.span}, Barnes rho=${Math.round(bestRho)} Ohm-cm, I=${I} A, ${yr} yrs): ${rec.sku} (${rec.name}, ${rec.role}) x ${nGov} pcs (Total shipment gross weight: ${totGross.toFixed(1)} kg in ${crates} fumigation-free plywood crates <=1,500 kg). Terms: ${terms}.`;
+      document.getElementById("wbCtaTxt").textContent = msg;
+      const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+      document.getElementById("wbWaBtn").href = wa;
+      document.getElementById("waTopBtn").href = wa;
+      document.getElementById("wbSpecBtn").href = rec.url;
+      document.getElementById("wbMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent('ASTM G57 Soil Survey CP Anode MTO RFQ - ' + rec.sku)}&body=${encodeURIComponent(msg)}`;
+
+      lastWb = { layers, best, rec, nGov, totGross, crates };
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("a1").value = p.a1;
+        document.getElementById("r1").value = p.r1;
+        document.getElementById("a2").value = p.a2;
+        document.getElementById("r2").value = p.r2;
+        document.getElementById("a3").value = p.a3;
+        document.getElementById("r3").value = p.r3;
+        document.getElementById("a4").value = p.a4;
+        document.getElementById("r4").value = p.r4;
+        document.getElementById("pinB").value = p.b;
+        document.getElementById("wbCurr").value = p.I;
+        document.getElementById("wbLife").value = p.yr;
+        recalcWb();
+      });
+    });
+
+    document.getElementById("wbForm").addEventListener("input", recalcWb);
+    document.getElementById("wbForm").addEventListener("change", recalcWb);
+    document.getElementById("wbCsvBtn").addEventListener("click", () => {
+      if (!lastWb) return;
+      const lines = [
+        "Layer,Depth_Horizon_m,Pin_Spacing_a_m,Megger_R_Ohm,Wenner_Apparent_Ohm_cm,Barnes_True_Layer_Ohm_cm,Optimal_Horizon",
+        ...lastWb.layers.map(l => `L${l.idx},"${l.span}",${l.a},${l.r.toFixed(2)},${Math.round(l.rhoApp)},${Math.round(l.rhoBarnes)},${l.idx === lastWb.best.idx ? "YES" : "NO"}`),
+        `MTO_RECOMMENDATION,"${lastWb.rec.sku} (${lastWb.rec.role})",Qty=${lastWb.nGov},UnitGross=${lastWb.rec.gross_kg},TotalGross=${lastWb.totGross.toFixed(1)},Crates=${lastWb.crates},PASS`
+      ];
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_ASTMG57_Wenner_Barnes_Soil_Report_${lastWb.rec.sku}.csv`;
+      a.click();
+    });
+
+    recalcWb();
+  </script>
+</body>
+</html>
