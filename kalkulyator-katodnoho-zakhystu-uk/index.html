@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Калькулятор Катодного Захисту та Протекторних Анодів MTO — Підземні Трубопроводи (ДСТУ EN 12954), Днища Резервуарів РВС, УКЗ та Портові Причали | CathPro</title>
+  <meta name="description" content="Інженерний MTO калкулятор катодного захисту для магістральних і розподільних газопроводів, водогонів та тепломереж (ДСТУ EN 12954 / ASTM B843), захисту від змінного струму ЛЕП цинковою стрічкою (ASTM B418 Тип II), днищ резервуарів (API RP 651), глибинних анодних заземлювачів MMO та портових шпунтів.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/kalkulyator-katodnoho-zakhystu-uk/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Калькулятор Катодного Захисту та Протекторних Анодів MTO (ДСТУ EN 12954 / ДСТУ EN ISO 15589-1 / API RP 651)",
+    "inLanguage": "uk",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --navy: #0a1b30;
+      --navy-2: #153359;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --target-size: 28px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.56; overflow-wrap: break-word; }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input, .btn) { min-block-size: var(--target-size); font-size: 1rem; }
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #f8fafc; padding: 1.5rem 1rem 1.7rem; border-bottom: 3px solid #facc15; }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; margin-block-end: 1rem; }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .chip { font-size: 0.78rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(253, 224, 71, 0.4); color: #fef08a; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 0.85rem; padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22); display: inline-flex; align-items: center; }
+    .nav-links a.wa-top { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.34rem, 2.4vw, 1.98rem); line-height: 1.26; margin-block-end: 0.55rem; }
+    .hero p { color: #cbd5e1; max-inline-size: 980px; margin-block: 0 0.85rem; font-size: 0.95rem; }
+    .scope-banner { background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(253, 224, 71, 0.38); border-inline-start: 4px solid #facc15; padding: 0.75rem 0.95rem; border-radius: 8px; font-size: 0.83rem; color: #e2e8f0; }
+    .scope-banner a { color: #fde047; font-weight: 600; }
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .preset-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; margin-block-end: 1.2rem; }
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.6rem; }
+    .preset-btn { text-align: left; background: #f8fafc; border: 1.5px solid var(--line); border-radius: 8px; padding: 0.65rem 0.8rem; cursor: pointer; }
+    .preset-btn strong { display: block; font-size: 0.88rem; color: var(--ink); margin-block-end: 0.2rem; }
+    .preset-btn span { display: block; font-size: 0.77rem; color: var(--muted); }
+    .preset-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    @media (min-width: 980px) { .grid-main { grid-template-columns: minmax(340px, 430px) minmax(0, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; }
+    .card h2 { font-size: 1.08rem; margin-block-end: 0.85rem; padding-block-end: 0.5rem; border-block-end: 1px solid #e2e8f0; }
+    fieldset { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem; margin: 0 0 0.9rem; min-inline-size: 0; }
+    legend { font-size: 0.82rem; font-weight: 700; color: var(--navy-2); padding-inline: 0.35rem; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.7rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select { inline-size: 100%; padding: 0.48rem 0.6rem; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: var(--ink); }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; background: #f8fafc; }
+    .kpi.gov { background: var(--green-soft); border-color: #86efac; border-inline-start: 4px solid var(--green); }
+    .kpi-lbl { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 1.38rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; }
+    .kpi-sub { font-size: 0.78rem; color: #334155; }
+    .audit-note { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem 0.95rem; font-size: 0.84rem; margin-block-end: 1rem; }
+    .cta-panel { background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: var(--radius); padding: 1rem; margin-block-end: 1.1rem; }
+    .cta-panel h3 { font-size: 1.02rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.86rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.6rem 1rem; border-radius: 7px; font-weight: 700; font-size: 0.88rem; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 250px; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 190px; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #94a3b8; flex: 1 1 150px; }
+    .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--line); border-radius: 8px; }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.84rem;
+      --label-2: "Роль & Опис";
+      --label-3: "Габарити";
+      --label-4: "Одиниця Брутто (kg)";
+      --label-5: "Ємність (kAh)";
+    }
+    caption { text-align: left; padding: 0.65rem 0.8rem; font-weight: 700; background: #f8fafc; border-block-end: 1px solid var(--line); }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #fff; }
+    th, td { padding: 0.6rem 0.75rem; text-align: left; border-block-end: 1px solid #e2e8f0; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #fff; font-weight: 700; }
+    tbody tr.active-tr th, tbody tr.active-tr td { background: #e0f2fe; }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+    }
+    .footer-links { margin-block-start: 1.5rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); font-size: 0.83rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: space-between; }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">ДСТУ EN 12954 · ДСТУ EN ISO 15589-1 · ASTM B843 · API RP 651 · ДСТУ EN 12496</span>
+          <span class="chip">Магістральні Газопроводи &amp; Водогони · Резервуари РВС · Портові Причали</span>
+        </div>
+        <nav class="nav-links" aria-label="Технічні посилання CathPro">
+          <a href="https://dongdongddd2.github.io/">Усі CP Калькулятори</a>
+          <a href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html">Магнієві Протектори</a>
+          <a href="https://www.cathprocp.com/zinc_ribbon_anodes/zinc.html">Цинкова Стрічка AC</a>
+          <a href="https://www.cathprocp.com/mmo-tubular-titanium-anodes.html">MMO Аноди УКЗ</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Hello%20CathPro%2C%20please%20quote%20cathodic%20protection%20anodes%20MTO">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>Калькулятор Катодного Захисту та Протекторних Анодів MTO: Підземні Трубопроводи, AC Захист ЛЕП, Резервуари РВС &amp; Портові Шпунти</h1>
+      <p>Двокритеріальний інженерний розрахунок відомості матеріалів MTO (закон Фарадея + опір розтікання H.B. Dwight): пакетовані магнієві протектори M1C для газопроводів, водогонів і тепломереж (ASTM B843 / ДСТУ EN 12954), цинкові стрічки вздовж ЛЕП 110–750 кВ (ASTM B418 Тип II), сітки MMO для днищ резервуарів (API RP 651) та алюмінієві аноди HYAL для портових причалів Чорного моря.</p>
+      <div class="scope-banner">
+        <strong>Обсяг Сертифіката DNV TAS0000505 та База Ваги Брутто:</strong> Сертифікат типового схвалення DNV <code>TAS0000505</code> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">перевірка на DNV Approval Finder</a>) <strong>поширюється виключно на матеріал протекторного сплаву HYAL Al-Zn-In</strong> (<em>covers HYAL alloy material only</em>); кінцева геометрія виливка, сталевий сердечник і монтаж оцінюються окремо. Усі маси в таблиці MTO вказані як <strong>Повна Одинична Вага Брутто Зібраного Виробу (kg)</strong> у фанерних ящиках без фумігації (&le; 1 500 kg брутто/ящик).
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="preset-box" aria-label="Типові інфраструктурні проєкти">
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="truboprovid" aria-pressed="true">
+          <strong>1. Підземний Газопровід / Водогін / Тепломережа (ДСТУ EN 12954)</strong>
+          <span>2 100 m² труби 3LPE · Ґрунт &rho; = 2 500 &Omega;&middot;cm · 20 років · PKG-HP-32D5 M1C</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="ac_lep" aria-pressed="false">
+          <strong>2. Захист від Наведеного Змінного Струму ЛЕП / Залізниці</strong>
+          <span>Цинкова стрічка ASTM B418 Тип II · &rho; = 1 300 &Omega;&middot;cm · ZR-STD-12.7x14.2</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="rvs_tank" aria-pressed="false">
+          <strong>3. Сітковий Захист Днища Резервуара РВС (API RP 651)</strong>
+          <span>1 500 m² сталевого днища · 30 років · MMO титанова стрічка MMO-RIB-12.7</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="port_shpynt" aria-pressed="false">
+          <strong>4. Портова Шпунтова Стінка Причалу Чорного Моря (ДСТУ EN 12496)</strong>
+          <span>6 400 m² сталі · Чорне море &rho; = 42 &Omega;&middot;cm · 30 років · CP-AS-114</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="ukForm" class="card" onsubmit="return false;">
+        <h2>1. Параметри Споруди та Середовища</h2>
+        <fieldset>
+          <legend>Площа Сталі, Стан Ізоляції та Питомий Опір</legend>
+          <div class="field-grid">
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="ukSku">Модель Анода CathPro</label>
+              <select id="ukSku">
+                <option value="PKG-HP-32D5" selected>PKG-HP-32D5 — Магнієвий Протектор 32 lb M1C з Backfill (33,6 kg брутто · 15,95 kAh)</option>
+                <option value="ZR-STD-12.7x14.2">ZR-STD-12.7x14.2 — Цинкова Стрічка AC Захисту Бухта 305 m (215,0 kg брутто)</option>
+                <option value="MMO-TUB-25x1000">MMO-TUB-25x1000 — Трубчастий MMO Анод УКЗ Ø25×1000 mm (2,2 kg брутто)</option>
+                <option value="MMO-RIB-12.7">MMO-RIB-12.7 — MMO Титанова Стрічка для РВС Бухта 152 m (7,8 kg брутто)</option>
+                <option value="CP-AS-114">CP-AS-114 — Портовий Причал Stand-Off HYAL (121,0 kg брутто · 228,0 kAh)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ukArea">Площа Сталі для Захисту A (m²)</label>
+              <input id="ukArea" type="number" min="10" max="200000" step="50" value="2100">
+            </div>
+            <div class="field">
+              <label for="ukFc">Середній Коефіцієнт Дефектів f_c (%)</label>
+              <input id="ukFc" type="number" min="0.5" max="100" step="0.5" value="3.5">
+            </div>
+            <div class="field">
+              <label for="ukJ">Густина Струму Голої Сталі (mA/m²)</label>
+              <input id="ukJ" type="number" min="5" max="260" step="1" value="18">
+              <small>Ґрунт 15-25 · Днище РВС 20 · Чорне море 85 mA/m²</small>
+            </div>
+            <div class="field">
+              <label for="ukRho">Питомий Опір &rho; (&Omega;&middot;cm)</label>
+              <input id="ukRho" type="number" min="18" max="25000" step="10" value="2500">
+              <small>Чорне море ~42 · Чорнозем/суглинок 1500-3500 · Пісок &gt;6000</small>
+            </div>
+            <div class="field">
+              <label for="ukLife">Проєктний Строк Служби (Років)</label>
+              <input id="ukLife" type="number" min="1" max="40" step="1" value="20">
+            </div>
+            <div class="field">
+              <label for="ukPort">Умови Поставки (CIF / FOB)</label>
+              <select id="ukPort">
+                <option value="CIF Констанца / Гданськ (для транзитної доставки в Україну)" selected>CIF Констанца / Гданськ (Транзит в Україну)</option>
+                <option value="CIF Чорноморськ / Одеса / Ізмаїл">CIF Чорноморськ / Одеса / Ізмаїл</option>
+                <option value="FOB Порт Циндао (Qingdao), Китай">FOB Порт Циндао (Qingdao), Китай</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="ukResH">
+        <h2 id="ukResH">2. Результати Розрахунку та Специфікація MTO</h2>
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl">Необхідна Кількість</div>
+            <div class="kpi-val" id="ukk1V">—</div>
+            <div class="kpi-sub" id="ukk1S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Загальна Вага Брутто</div>
+            <div class="kpi-val" id="ukk2V">—</div>
+            <div class="kpi-sub" id="ukk2S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Середній Струм &amp; Заряд</div>
+            <div class="kpi-val" id="ukk3V">—</div>
+            <div class="kpi-sub" id="ukk3S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Опір Dwight &amp; Струм</div>
+            <div class="kpi-val" id="ukk4V">—</div>
+            <div class="kpi-sub" id="ukk4S">—</div>
+          </div>
+        </div>
+
+        <div class="audit-note" id="ukAudit"></div>
+
+        <div class="cta-panel">
+          <h3>3. Запитати Пряму Заводську Комерційну Пропозицію (1-Клік WhatsApp з Відомістю MTO)</h3>
+          <p id="ukCtaTxt"></p>
+          <div class="btn-row">
+            <a id="ukWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello" target="_blank" rel="noopener">Запит у WhatsApp (+86 159 7878 1890)</a>
+            <a id="ukSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/models/hp-32d5-magnesium-anode.html" target="_blank" rel="noopener">Технічний Паспорт</a>
+            <button type="button" id="ukCsvBtn" class="btn btn-outline">Завантажити MTO (.CSV)</button>
+            <a id="ukMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Надіслати Email</a>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="ukCap" class="table-wrapper">
+          <table>
+            <caption id="ukCap">4. Номенклатура Анодів CathPro для Трубопроводів, Резервуарів та Портів (Одинична Вага Брутто)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Код SKU</th>
+                <th scope="col">Роль &amp; Опис</th>
+                <th scope="col">Номінальні Габарити</th>
+                <th scope="col">Одиниця Брутто</th>
+                <th scope="col">Ємність</th>
+              </tr>
+            </thead>
+            <tbody id="ukBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · Прямий Завод Магнієвих, Цинкових та Алюмінієвих HYAL Протекторів · Supplier MMO Титанових Анодів</div>
+      <div>
+        <a href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html">Магнієві Протектори</a> ·
+        <a href="https://www.cathprocp.com/zinc_ribbon_anodes/zinc.html">Цинкова Стрічка</a> ·
+        <a href="https://www.cathprocp.com/mmo-tubular-titanium-anodes.html">Трубчасті MMO Аноди</a> ·
+        <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">Алюмінієві Аноди</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const MODELS = [{"sku": "PKG-HP-32D5", "cat": "SOIL", "name": "Пакетований Високопотенційний Магнієвий Протектор M1C 32 lb (-1,75 V CSE) для Підземних Газопроводів, Водогонів та Тепломереж (ASTM B843 / ДСТУ EN 12954)", "role": "Manufacturer (Прямий Ливарний Завод)", "dims": "130 × 135 × 535 mm (у мішку з активатором backfill)", "gross_kg": 33.6, "kah": 15.95, "L_m": 0.75, "r_m": 0.105, "dv": 0.9, "url": "https://www.cathprocp.com/models/hp-32d5-magnesium-anode.html"}, {"sku": "ZR-STD-12.7x14.2", "cat": "SOIL", "name": "Цинкова Стрічка ASTM B418 Тип II (12,7×14,2 mm × Бухта 305 m) для Захисту Трубопроводів від Змінного Струму ЛЕП та Залізниць (ДСТУ EN 15280)", "role": "Manufacturer (Прямий Ливарний Завод)", "dims": "12,7 × 14,2 mm × 305 m / бухта", "gross_kg": 215.0, "kah": 141.0, "L_m": 305.0, "r_m": 0.007, "dv": 0.25, "url": "https://www.cathprocp.com/models/zinc-ribbon-12x14-standard-astm-b418.html"}, {"sku": "MMO-TUB-25x1000", "cat": "ICCP", "name": "Трубчастий Титановий Анод з MMO Покриттям Ø25 × 1000 mm для Глибинних Анодних Заземлювачів УКЗ (ДСТУ EN ISO 15589-1)", "role": "Supplier (Документований Проєктний Комплект)", "dims": "Ø25 × 1000 mm + кабельний вивід", "gross_kg": 2.2, "kah": 2190.0, "L_m": 1.0, "r_m": 0.0125, "dv": 4.0, "url": "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html"}, {"sku": "MMO-RIB-12.7", "cat": "ICCP", "name": "Титанова Стрічка з MMO Покриттям (12,7×0,6 mm × Бухта 152 m) для Сіткового Катодного Захисту Днищ Резервуарів РВС (API RP 651)", "role": "Supplier (Документований Проєктний Комплект)", "dims": "12,7 × 0,6 mm × 152 m / бухта", "gross_kg": 7.8, "kah": 1330.0, "L_m": 152.0, "r_m": 0.004, "dv": 3.5, "url": "https://www.cathprocp.com/mmo-titanium-ribbon-anode.html"}, {"sku": "CP-AS-114", "cat": "PORT", "name": "Алюмінієвий Протекторний Анод HYAL Stand-Off для Портових Шпунтових Стінок та Причалів Чорного Моря і Дунаю (ДСТУ EN 12496 / DNV-RP-B401)", "role": "Manufacturer (Прямий Ливарний Завод)", "dims": "1500 × (148+178) × 170 mm", "gross_kg": 121.0, "kah": 228.0, "L_m": 1.5, "r_m": 0.104, "dv": 0.25, "url": "https://www.cathprocp.com/aluminum-sacrificial-anodes.html"}];
+    const PRESETS = {
+      truboprovid: { sku: "PKG-HP-32D5",      area: 2100, fc: 3.5, j: 18, rho: 2500, life: 20 },
+      ac_lep:      { sku: "ZR-STD-12.7x14.2", area: 3400, fc: 4.0, j: 20, rho: 1300, life: 25 },
+      rvs_tank:    { sku: "MMO-RIB-12.7",     area: 1500, fc: 85,  j: 20, rho: 2400, life: 30 },
+      port_shpynt: { sku: "CP-AS-114",        area: 6400, fc: 18,  j: 85, rho: 42,   life: 30 }
+    };
+    let lastUk = null;
+
+    function recalcUk() {
+      const sku = document.getElementById("ukSku").value;
+      const A = Math.max(10, Number(document.getElementById("ukArea").value) || 1000);
+      const fc = Math.min(1, Math.max(0.005, (Number(document.getElementById("ukFc").value) || 3.5) / 100));
+      const j = Math.max(5, Number(document.getElementById("ukJ").value) || 18);
+      const rho = Math.max(18, Number(document.getElementById("ukRho").value) || 2500);
+      const yr = Math.max(1, Number(document.getElementById("ukLife").value) || 20);
+      const port = document.getElementById("ukPort").value;
+
+      const m = MODELS.find(x => x.sku === sku) || MODELS[0];
+      const uf = m.cat === "ICCP" ? 1.0 : 0.85;
+      const iMean = (A * fc * j) / 1000;
+      const qKah = iMean * yr * 8.766;
+      const nMass = Math.ceil(qKah / (m.kah * uf));
+
+      const rhoM = rho / 100;
+      let rDw = (rhoM / (2 * Math.PI * m.L_m)) * (Math.log((4 * m.L_m) / m.r_m) - 1);
+      if (m.sku.startsWith("ZR-")) {
+        rDw = (rhoM / (2 * Math.PI * m.L_m)) * (Math.log((2 * m.L_m * m.L_m) / (m.r_m * 2.0)) - 2);
+      }
+      const iUnit = m.cat === "ICCP" ? (m.sku.startsWith("MMO-RIB") ? 6.08 : 8.0) : (m.dv / Math.max(0.015, rDw));
+      const nDw = Math.ceil((iMean * 1.25) / Math.max(0.002, iUnit));
+      const nGov = Math.max(1, nMass, nDw);
+
+      const unitWord = (m.sku.startsWith("ZR-") || m.sku.startsWith("MMO-RIB")) ? "бухт" : "шт.";
+      const totGross = nGov * m.gross_kg;
+      const crates = Math.max(1, Math.ceil(totGross / 1500));
+
+      document.getElementById("ukk1V").textContent = `${nGov.toLocaleString("uk-UA")} ${unitWord}`;
+      document.getElementById("ukk1S").textContent = nDw > nMass ? `За струмом Dwight (${nDw} > ${nMass})` : `За зарядом Фарадея (${nMass} >= ${nDw})`;
+      document.getElementById("ukk2V").textContent = `${totGross.toLocaleString("uk-UA", {maximumFractionDigits: 1})} kg`;
+      document.getElementById("ukk2S").textContent = `Одиниця: ${m.gross_kg} kg брутто · ${crates} ящ. (<=1 500 kg)`;
+      document.getElementById("ukk3V").textContent = `${iMean.toFixed(2)} A`;
+      document.getElementById("ukk3S").textContent = `${qKah.toFixed(1)} kAh за ${yr} р.`;
+      document.getElementById("ukk4V").textContent = `${rDw.toFixed(2)} Ω`;
+      document.getElementById("ukk4S").textContent = `${iUnit.toFixed(3)} A / од.`;
+
+      document.getElementById("ukAudit").innerHTML =
+        `<strong>Інженерна Перевірка:</strong> Обрана модель <strong>${m.sku}</strong> (${m.name}) &mdash; ` +
+        `Одинична вага брутто: <strong>${m.gross_kg} kg</strong>, загальна вага брутто партії: <strong>${totGross.toFixed(1)} kg</strong> у ${crates} фанерних ящиках без фумігації.`;
+
+      document.getElementById("ukBody").innerHTML = MODELS.map(x => `
+        <tr class="${x.sku === m.sku ? 'active-tr' : ''}">
+          <th scope="row"><a href="${x.url}" target="_blank" rel="noopener">${x.sku}</a></th>
+          <td><strong>${x.role}</strong><br><span style="color:#475569;font-size:0.79rem">${x.name}</span></td>
+          <td>${x.dims}</td>
+          <td><strong>${x.gross_kg.toFixed(2)} kg</strong></td>
+          <td>${x.kah.toFixed(2)} kAh</td>
+        </tr>
+      `).join("");
+
+      const msg = `Hello CathPro / Запит на заводську пропозицію катодного захисту MTO (${A} m2 сталі, ρ=${rho} Ohm-cm, ${yr} р.): ${m.sku} (${m.name}) x ${nGov} ${unitWord} (Загальна вага брутто: ${totGross.toFixed(1)} kg у ${crates} фанерних ящиках без фумігації <= 1 500 kg). Поставка: ${port}.`;
+      document.getElementById("ukCtaTxt").textContent = msg;
+      const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+      document.getElementById("ukWaBtn").href = wa;
+      document.getElementById("waTopBtn").href = wa;
+      document.getElementById("ukSpecBtn").href = m.url;
+      document.getElementById("ukMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent('Ukraine Cathodic Protection Anode MTO RFQ - ' + m.sku)}&body=${encodeURIComponent(msg)}`;
+
+      lastUk = { m, nGov, unitWord, totGross, crates, port };
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("ukSku").value = p.sku;
+        document.getElementById("ukArea").value = p.area;
+        document.getElementById("ukFc").value = p.fc;
+        document.getElementById("ukJ").value = p.j;
+        document.getElementById("ukRho").value = p.rho;
+        document.getElementById("ukLife").value = p.life;
+        recalcUk();
+      });
+    });
+
+    document.getElementById("ukForm").addEventListener("input", recalcUk);
+    document.getElementById("ukForm").addEventListener("change", recalcUk);
+    document.getElementById("ukCsvBtn").addEventListener("click", () => {
+      if (!lastUk) return;
+      const csv = [
+        "SKU,Opys,Kilkist,Odynytsya,Odynychna_Brutto_kg,Zahalna_Brutto_kg,Yashchykiv,Postavka",
+        `${lastUk.m.sku},"${lastUk.m.name}",${lastUk.nGov},"${lastUk.unitWord}",${lastUk.m.gross_kg},${lastUk.totGross.toFixed(1)},${lastUk.crates},"${lastUk.port}"`
+      ].join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_Ukraine_CP_MTO_${lastUk.m.sku}.csv`;
+      a.click();
+    });
+
+    recalcUk();
+  </script>
+</body>
+</html>
