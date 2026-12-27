@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LNG Jetty Breasting/Mooring Dolphin, Tubular Pile, ALWC Low-Water &amp; Mud-Embedment CP Calculator (BS EN 12496 / DNV-RP-B401) | CathPro</title>
+  <meta name="description" content="Four-elevation cathodic protection MTO calculator for LNG regasification/export jetties, breasting &amp; mooring dolphins, loading-arm platforms, and steel caissons: simultaneously models intertidal tidal-fraction current, Accelerated Low Water Corrosion (ALWC) zone below LAT, continuously submerged coated pile shaft, and driven uncoated seabed mud embedment.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/lng-jetty-dolphin-caisson-pile-cp-calculator/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LNG Jetty Breasting & Mooring Dolphin Multi-Elevation Tubular Pile CP Calculator (BS EN 12496 / DNV-RP-B401)",
+    "inLanguage": "en",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --navy: #0a1b30;
+      --navy-2: #153359;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --target-size: 28px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.56; overflow-wrap: break-word; }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input, .btn) { min-block-size: var(--target-size); font-size: 1rem; }
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #f8fafc; padding: 1.5rem 1rem 1.7rem; border-bottom: 3px solid #38bdf8; }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; margin-block-end: 1rem; }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .chip { font-size: 0.78rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.35); color: #bae6fd; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 0.85rem; padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22); display: inline-flex; align-items: center; }
+    .nav-links a.wa-top { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.36rem, 2.45vw, 2.02rem); line-height: 1.25; margin-block-end: 0.55rem; }
+    .hero p { color: #cbd5e1; max-inline-size: 980px; margin-block: 0 0.85rem; font-size: 0.95rem; }
+    .scope-banner { background: rgba(15, 23, 42, 0.68); border: 1px solid rgba(125, 211, 252, 0.35); border-inline-start: 4px solid #38bdf8; padding: 0.75rem 0.95rem; border-radius: 8px; font-size: 0.83rem; color: #e2e8f0; }
+    .scope-banner a { color: #7dd3fc; font-weight: 600; }
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .preset-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; margin-block-end: 1.2rem; }
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.6rem; }
+    .preset-btn { text-align: left; background: #f8fafc; border: 1.5px solid var(--line); border-radius: 8px; padding: 0.65rem 0.8rem; cursor: pointer; }
+    .preset-btn strong { display: block; font-size: 0.88rem; color: var(--ink); margin-block-end: 0.2rem; }
+    .preset-btn span { display: block; font-size: 0.77rem; color: var(--muted); }
+    .preset-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    @media (min-width: 980px) { .grid-main { grid-template-columns: minmax(340px, 435px) minmax(0, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; }
+    .card h2 { font-size: 1.08rem; margin-block-end: 0.85rem; padding-block-end: 0.5rem; border-block-end: 1px solid #e2e8f0; }
+    fieldset { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem; margin: 0 0 0.9rem; min-inline-size: 0; }
+    legend { font-size: 0.82rem; font-weight: 700; color: var(--navy-2); padding-inline: 0.35rem; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.7rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select { inline-size: 100%; padding: 0.48rem 0.6rem; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: var(--ink); }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; background: #f8fafc; }
+    .kpi.gov { background: var(--green-soft); border-color: #86efac; border-inline-start: 4px solid var(--green); }
+    .kpi-lbl { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 1.38rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; }
+    .kpi-sub { font-size: 0.78rem; color: #334155; }
+    .audit-note { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem 0.95rem; font-size: 0.84rem; margin-block-end: 1rem; }
+    .cta-panel { background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: var(--radius); padding: 1rem; margin-block-end: 1.1rem; }
+    .cta-panel h3 { font-size: 1.02rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.86rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.6rem 1rem; border-radius: 7px; font-weight: 700; font-size: 0.88rem; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 250px; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 190px; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #94a3b8; flex: 1 1 150px; }
+    .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--line); border-radius: 8px; }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.84rem;
+      --label-2: "Elevation Zone & Coating Basis";
+      --label-3: "Steel Area (m²)";
+      --label-4: "Mean Current (A)";
+      --label-5: "High-Tide Peak (A)";
+    }
+    caption { text-align: left; padding: 0.65rem 0.8rem; font-weight: 700; background: #f8fafc; border-block-end: 1px solid var(--line); }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #fff; }
+    th, td { padding: 0.6rem 0.75rem; text-align: left; border-block-end: 1px solid #e2e8f0; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #fff; font-weight: 700; }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+    }
+    .footer-links { margin-block-start: 1.5rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); font-size: 0.83rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: space-between; }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">BS EN 12496 · DNV-RP-B401 · LNG &amp; Petrochemical Jetty Dolphins</span>
+          <span class="chip">Intertidal + ALWC Low-Water + Submerged + Driven Seabed Mud Drain</span>
+        </div>
+        <nav class="nav-links" aria-label="CathPro marine jetty links">
+          <a href="https://dongdongddd2.github.io/">All CP Calculators</a>
+          <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">Stand-Off Aluminum Anodes</a>
+          <a href="https://www.cathprocp.com/models/a1td-1-standoff-offshore-aluminum-anode.html">Heavy Offshore Anodes</a>
+          <a href="https://www.cathprocp.com/models/permanent-ag-agcl-seawater-reference-electrode.html">Ag/AgCl Reference Cells</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Hello%20CathPro%2C%20please%20quote%20LNG%20jetty%20dolphin%20tubular%20pile%20anodes">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>LNG Jetty Breasting/Mooring Dolphin, Trestle Tubular Pile &amp; ALWC Multi-Elevation CP Calculator</h1>
+      <p>Prevents Accelerated Low Water Corrosion (ALWC) and mud-line current starvation on driven tubular jetty piles by explicitly solving 4 vertical elevation bands: Intertidal Zone (LAT to MHW fractional immersion), ALWC Critical Zone (LAT to &minus;2.0 m), Continuously Submerged Shaft, and Uncoated Driven Seabed Mud Embedment — ensuring all stand-off HYAL anodes are mounted strictly below &minus;0.5 m LAT.</p>
+      <div class="scope-banner">
+        <strong>DNV TAS0000505 Scope, Reference Cell Supply Notice &amp; Gross-Weight Basis:</strong> DNV Type Approval Certificate <code>TAS0000505</code> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">verify on DNV Approval Finder</a>) <strong>covers HYAL Al-Zn-In sacrificial-anode alloy material only</strong>; final casting geometry, steel core, and pile weld installation are evaluated separately. Optional permanent seawater <code>Ag/AgCl</code> monitoring electrodes are supplied (<em>Supplier</em> role, dry-shipped, standard non-hazardous marine construction). All MTO masses state <strong>Complete Unit Assembly Gross Weight (kg)</strong> in fumigation-free plywood crates (&le; 1,500 kg gross/crate).
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="preset-box" aria-label="Typical LNG and petrochemical marine jetty templates">
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="lng_dolphin" aria-pressed="true">
+          <strong>1. Q-Max / 174k m³ LNG Jetty Breasting &amp; Mooring Dolphins</strong>
+          <span>48 Piles &times; &Oslash;1,500 mm · 18 m Water + 4 m Tide + 22 m Mud · 30 yrs · CP-AS-114</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="deep_trestle" aria-pressed="false">
+          <strong>2. Deepwater LNG Trestle &amp; Loading Platform (Macro-Tidal)</strong>
+          <span>84 Piles &times; &Oslash;1,800 mm · 24 m Water + 6.5 m Tide + 26 m Mud · 35 yrs · CP-AS-291</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="fender_caisson" aria-pressed="false">
+          <strong>3. Shallow-Clearance RoRo / Petrochemical Berth &amp; Fender Piles</strong>
+          <span>36 Piles &times; &Oslash;1,067 mm · 11 m Water + 2.5 m Tide + 16 m Mud · 25 yrs · CP-AF-21</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="brackish_estuary" aria-pressed="false">
+          <strong>4. Estuarine LNG/Import Terminal (Brackish &rho; = 85 &Omega;&middot;cm)</strong>
+          <span>56 Piles &times; &Oslash;1,420 mm · 15 m Water + 3.5 m Tide + 20 m Mud · Dwight-Governed!</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="dolForm" class="card" onsubmit="return false;">
+        <h2>1. Tubular Pile Geometry &amp; 4-Elevation Profile</h2>
+        <fieldset>
+          <legend>Pile Count, Diameter &amp; Elevation Spans</legend>
+          <div class="field-grid">
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="dolSku">Submerged Anode Model (&lt; &minus;0.5 m LAT Mounting)</label>
+              <select id="dolSku">
+                <option value="CP-AS-114" selected>CP-AS-114 — Jetty Dolphin Stand-Off HYAL (121.0 kg gross · 228.0 kAh)</option>
+                <option value="CP-AS-291">CP-AS-291 — Heavy Deepwater Trestle Stand-Off HYAL (318.0 kg gross · 599.0 kAh)</option>
+                <option value="CP-AF-21">CP-AF-21 — Flush-Mount Fender/Berth HYAL (23.07 kg gross · 41.2 kAh)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="dolCount">Total Driven Tubular Piles</label>
+              <input id="dolCount" type="number" min="2" max="2000" step="1" value="48">
+            </div>
+            <div class="field">
+              <label for="dolOd">Pile Outer Diameter OD (mm)</label>
+              <input id="dolOd" type="number" min="300" max="4500" step="10" value="1500">
+            </div>
+            <div class="field">
+              <label for="dolTide">Intertidal Range LAT&rarr;MHW (m)</label>
+              <input id="dolTide" type="number" min="0.2" max="14" step="0.1" value="4.0">
+              <small>Coated; ~50% tidal immersion duty</small>
+            </div>
+            <div class="field">
+              <label for="dolWater">Submerged Depth Seabed&rarr;LAT (m)</label>
+              <input id="dolWater" type="number" min="2" max="60" step="0.5" value="18.0">
+              <small>Includes 2.0 m ALWC band below LAT</small>
+            </div>
+            <div class="field">
+              <label for="dolMud">Driven Seabed Mud Depth (m)</label>
+              <input id="dolMud" type="number" min="2" max="80" step="0.5" value="22.0">
+              <small>Driven bare / scraped steel (100% bare)</small>
+            </div>
+            <div class="field">
+              <label for="dolFc">Mean Submerged Coating f_cm (%)</label>
+              <input id="dolFc" type="number" min="1" max="100" step="0.5" value="18.0">
+            </div>
+            <div class="field">
+              <label for="dolRho">Seawater Resistivity &rho; (&Omega;&middot;cm)</label>
+              <input id="dolRho" type="number" min="18" max="500" step="0.5" value="24.0">
+            </div>
+            <div class="field">
+              <label for="dolLife">Design Life (Years)</label>
+              <input id="dolLife" type="number" min="5" max="50" step="1" value="30">
+            </div>
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="dolPort">Delivery Destination (CIF / FOB)</label>
+              <select id="dolPort">
+                <option value="CIF Ras Laffan / Ruwais / Jebel Ali / Duqm" selected>CIF Arabian Gulf (Ras Laffan / Ruwais / Jebel Ali)</option>
+                <option value="CIF Wilhelmshaven / Rotterdam / Zeebrugge / Milford Haven">CIF NW Europe LNG Terminals (Rotterdam / Wilhelmshaven)</option>
+                <option value="CIF Bintulu / Jurong / Map Ta Phut / Batangas">CIF SE Asia LNG Terminals (Bintulu / Jurong / Map Ta Phut)</option>
+                <option value="FOB Qingdao Port, China">FOB Qingdao Port, China</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="dolResH">
+        <h2 id="dolResH">2. Four-Elevation Current Balance &amp; Per-Pile Anode Schedule</h2>
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl">Total Terminal Anodes</div>
+            <div class="kpi-val" id="dolk1V">—</div>
+            <div class="kpi-sub" id="dolk1S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Total Shipment Gross</div>
+            <div class="kpi-val" id="dolk2V">—</div>
+            <div class="kpi-sub" id="dolk2S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Terminal Mean &amp; Mud Drain</div>
+            <div class="kpi-val" id="dolk3V">—</div>
+            <div class="kpi-sub" id="dolk3S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">High-Tide Peak &amp; Dwight</div>
+            <div class="kpi-val" id="dolk4V">—</div>
+            <div class="kpi-sub" id="dolk4S">—</div>
+          </div>
+        </div>
+
+        <div class="audit-note" id="dolAudit"></div>
+
+        <div class="cta-panel">
+          <h3>3. Request Direct Foundry LNG Jetty MTO Quote (1-Click WhatsApp)</h3>
+          <p id="dolCtaTxt"></p>
+          <div class="btn-row">
+            <a id="dolWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello" target="_blank" rel="noopener">WhatsApp Jetty Quote (+86 159 7878 1890)</a>
+            <a id="dolSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html" target="_blank" rel="noopener">View Official Datasheet</a>
+            <button type="button" id="dolCsvBtn" class="btn btn-outline">Export 4-Zone MTO (.CSV)</button>
+            <a id="dolMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Email Engineering</a>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="dolCap" class="table-wrapper">
+          <table>
+            <caption id="dolCap">4. Vertical Elevation Zone Current Demand Breakdown (All Anodes Mounted Strictly &lt; &minus;0.5 m LAT)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Zone ID</th>
+                <th scope="col">Elevation Zone &amp; Coating Basis</th>
+                <th scope="col">Total Area (m²)</th>
+                <th scope="col">Mean Current (A)</th>
+                <th scope="col">High-Tide Peak (A)</th>
+              </tr>
+            </thead>
+            <tbody id="dolBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · Direct Foundry for Marine Jetty &amp; Offshore HYAL Aluminum Anodes</div>
+      <div>
+        <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">Aluminum Anodes</a> ·
+        <a href="https://www.cathprocp.com/models/a1td-1-standoff-offshore-aluminum-anode.html">Heavy Offshore Anodes</a> ·
+        <a href="https://www.cathprocp.com/models/permanent-ag-agcl-seawater-reference-electrode.html">Permanent Ag/AgCl Cells</a> ·
+        <a href="https://dongdongddd2.github.io/marine-port-sheet-pile-cp-calculator/">Sheet-Pile Quay Wall Calculator</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const MODELS = [{"sku": "CP-AS-114", "name": "Marine Jetty & Breasting Dolphin Stand-Off HYAL Aluminum Anode (BS EN 12496 / DNV-RP-B401)", "role": "Manufacturer (Direct Foundry)", "dims": "1500 × (148+178) × 170 mm", "gross_kg": 121.0, "kah": 228.0, "L_m": 1.5, "r_m": 0.104, "uf": 0.85, "url": "https://www.cathprocp.com/aluminum-sacrificial-anodes.html"}, {"sku": "CP-AS-291", "name": "Heavy Deepwater LNG Terminal Trestle & Mooring Dolphin Stand-Off HYAL Aluminum Anode (DNV-RP-B401)", "role": "Manufacturer (Direct Foundry)", "dims": "2500 × (225+265) × 235 mm", "gross_kg": 318.0, "kah": 599.0, "L_m": 2.5, "r_m": 0.14, "uf": 0.9, "url": "https://www.cathprocp.com/models/a1td-1-standoff-offshore-aluminum-anode.html"}, {"sku": "CP-AF-21", "name": "Flush-Mounted HYAL Aluminum Anode for Fender Panels, Shallow Clearance Berths & Caisson Gates (BS EN 12496)", "role": "Manufacturer (Direct Foundry)", "dims": "1000 × 120 × 65 mm", "gross_kg": 23.07, "kah": 41.2, "L_m": 1.0, "r_m": 0.056, "uf": 0.85, "url": "https://www.cathprocp.com/aluminum-sacrificial-anodes.html"}, {"sku": "CP-REF-AGCL-SW", "name": "Dry-Shipped Permanent Seawater Ag/AgCl Monitoring Reference Electrode for Jetty ALWC Zone Verification", "role": "Supplier (Documented Project Package — standard non-hazardous construction)", "dims": "Submerged pile-clamp permanent cell (dry-shipped)", "gross_kg": 2.4, "kah": 0.0, "L_m": 0.25, "r_m": 0.03, "uf": 1.0, "url": "https://www.cathprocp.com/models/permanent-ag-agcl-seawater-reference-electrode.html"}];
+    const PRESETS = {
+      lng_dolphin:      { sku: "CP-AS-114", count: 48, od: 1500, tide: 4.0, water: 18.0, mud: 22.0, fc: 18.0, rho: 24.0, life: 30 },
+      deep_trestle:     { sku: "CP-AS-291", count: 84, od: 1800, tide: 6.5, water: 24.0, mud: 26.0, fc: 15.0, rho: 25.0, life: 35 },
+      fender_caisson:   { sku: "CP-AF-21",  count: 36, od: 1067, tide: 2.5, water: 11.0, mud: 16.0, fc: 20.0, rho: 26.0, life: 25 },
+      brackish_estuary: { sku: "CP-AS-114", count: 56, od: 1420, tide: 3.5, water: 15.0, mud: 20.0, fc: 18.0, rho: 85.0, life: 30 }
+    };
+    let lastDol = null;
+
+    function recalcDol() {
+      const sku = document.getElementById("dolSku").value;
+      const nPiles = Math.max(1, Math.round(Number(document.getElementById("dolCount").value) || 48));
+      const odM = Math.max(0.3, (Number(document.getElementById("dolOd").value) || 1500) / 1000);
+      const hTide = Math.max(0.2, Number(document.getElementById("dolTide").value) || 4.0);
+      const hWater = Math.max(2.0, Number(document.getElementById("dolWater").value) || 18.0);
+      const hMud = Math.max(1.0, Number(document.getElementById("dolMud").value) || 22.0);
+      const fc = Math.min(1, Math.max(0.01, (Number(document.getElementById("dolFc").value) || 18) / 100));
+      const rho = Math.max(18, Number(document.getElementById("dolRho").value) || 24);
+      const yr = Math.max(1, Number(document.getElementById("dolLife").value) || 30);
+      const port = document.getElementById("dolPort").value;
+
+      const m = MODELS.find(x => x.sku === sku) || MODELS[0];
+      const circ = Math.PI * odM;
+      const hAlwc = Math.min(2.0, hWater * 0.35);
+      const hSubBulk = Math.max(0.5, hWater - hAlwc);
+
+      const aTide = nPiles * circ * hTide;
+      const aAlwc = nPiles * circ * hAlwc;
+      const aSub = nPiles * circ * hSubBulk;
+      const aMud = nPiles * circ * hMud;
+
+      // Zone currents: Intertidal (52% time immersion, higher O2 115 mA/m2, higher coating damage 1.35*fc)
+      const fcTide = Math.min(1, fc * 1.35);
+      const iTideMean = (aTide * fcTide * 115 * 0.52) / 1000;
+      const iTidePeak = (aTide * Math.min(1, fcTide * 1.35) * 130) / 1000;
+
+      // ALWC Zone (LAT to -2.0 m: 100% immersion, MIC/oxygen 115 mA/m2, 1.25*fc)
+      const fcAlwc = Math.min(1, fc * 1.25);
+      const iAlwcMean = (aAlwc * fcAlwc * 115) / 1000;
+      const iAlwcPeak = (aAlwc * Math.min(1, fcAlwc * 1.4) * 135) / 1000;
+
+      // Bulk Submerged Zone (85 mA/m2 mean, 115 mA/m2 final)
+      const iSubMean = (aSub * fc * 85) / 1000;
+      const iSubPeak = (aSub * Math.min(1, fc * 1.4) * 115) / 1000;
+
+      // Driven Seabed Mud Zone (Uncoated bare steel 100%, anaerobic 22 mA/m2)
+      const iMudMean = (aMud * 1.0 * 22) / 1000;
+      const iMudPeak = (aMud * 1.0 * 25) / 1000;
+
+      const iMeanTot = iTideMean + iAlwcMean + iSubMean + iMudMean;
+      const iPeakTot = iTidePeak + iAlwcPeak + iSubPeak + iMudPeak;
+      const qKah = iMeanTot * yr * 8.766;
+
+      const rhoM = rho / 100;
+      const rDwEol = (rhoM / (2 * Math.PI * (m.L_m * 0.91))) * (Math.log((4 * m.L_m * 0.91) / (m.r_m * 0.58)) - 1);
+      const iUnitEol = 0.25 / Math.max(0.015, rDwEol);
+
+      const nMassTot = Math.ceil(qKah / (m.kah * m.uf));
+      const nDwTot = Math.ceil(iPeakTot / iUnitEol);
+      const nPerPile = Math.max(2, Math.ceil(Math.max(nMassTot, nDwTot) / nPiles));
+      const nGovTot = nPerPile * nPiles;
+      const nRefCells = Math.max(4, Math.ceil(nPiles / 12));
+
+      const totGross = nGovTot * m.gross_kg + nRefCells * 2.4;
+      const crates = Math.max(1, Math.ceil(totGross / 1500));
+      const mudSharePct = ((iMudMean / iMeanTot) * 100).toFixed(1);
+
+      document.getElementById("dolk1V").textContent = `${nGovTot.toLocaleString("en-US")} pcs`;
+      document.getElementById("dolk1S").textContent = `${nPerPile} pcs / pile (< -0.5 m LAT) + ${nRefCells} Ag/AgCl cells`;
+      document.getElementById("dolk2V").textContent = `${totGross.toLocaleString("en-US", {maximumFractionDigits: 1})} kg`;
+      document.getElementById("dolk2S").textContent = `Anode: ${m.gross_kg} kg gross · ${crates} crates (<=1,500 kg)`;
+      document.getElementById("dolk3V").textContent = `${iMeanTot.toFixed(1)} A`;
+      document.getElementById("dolk3S").textContent = `Driven mud drain: ${iMudMean.toFixed(1)} A (${mudSharePct}%)`;
+      document.getElementById("dolk4V").textContent = `${iPeakTot.toFixed(1)} A`;
+      document.getElementById("dolk4S").textContent = `EoL Dwight: ${iUnitEol.toFixed(2)} A/anode (${nDwTot > nMassTot ? "Dwight governs" : "Faraday governs"})`;
+
+      document.getElementById("dolAudit").innerHTML =
+        `<strong>ALWC &amp; Mud-Drain Verification (BS EN 12496):</strong> Uncoated driven mud shaft consumes <strong>${iMudMean.toFixed(1)} A (${mudSharePct}% of mean charge)</strong>. Mount at least <strong>${Math.max(1, Math.ceil(nPerPile * 0.4))} of the ${nPerPile} anodes per pile</strong> in the upper submerged band (<strong>&minus;0.5 m to &minus;3.0 m LAT</strong>) to shield the ALWC low-water zone during high-tide peak load.`;
+
+      const zones = [
+        ["Z1-INTERTIDAL", `LAT to +${hTide.toFixed(1)} m MHW (Coated, 52% tidal duty, 115 mA/m²)`, aTide, iTideMean, iTidePeak],
+        ["Z2-ALWC", `LAT to -${hAlwc.toFixed(1)} m ALWC Band (100% immersed, 115 mA/m² MIC zone)`, aAlwc, iAlwcMean, iAlwcPeak],
+        ["Z3-SUBMERGED", `-${hAlwc.toFixed(1)} m to -${hWater.toFixed(1)} m Seabed (Coated shaft, 85 mA/m²)`, aSub, iSubMean, iSubPeak],
+        ["Z4-SEABED-MUD", `Driven Mud Embedment ${hMud.toFixed(1)} m (100% Bare Steel, 22 mA/m²)`, aMud, iMudMean, iMudPeak]
+      ];
+      document.getElementById("dolBody").innerHTML = zones.map(z => `
+        <tr>
+          <th scope="row">${z[0]}</th>
+          <td>${z[1]}</td>
+          <td>${z[2].toFixed(1)} m²</td>
+          <td><strong>${z[3].toFixed(2)} A</strong></td>
+          <td>${z[4].toFixed(2)} A</td>
+        </tr>
+      `).join("");
+
+      const msg = `Hello CathPro, please quote LNG Jetty / Dolphin Tubular Pile CP MTO (${nPiles} piles x OD ${Math.round(odM*1000)} mm, ${hWater} m water + ${hTide} m tide + ${hMud} m driven mud, rho=${rho} Ohm-cm, ${yr} yrs): ${m.sku} (${m.name}, Manufacturer) x ${nGovTot} pcs (${nPerPile} pcs/pile) + CP-REF-AGCL-SW dry-shipped Ag/AgCl monitoring cells (Supplier) x ${nRefCells} pcs (Total gross weight: ${totGross.toFixed(1)} kg in ${crates} fumigation-free plywood crates <=1,500 kg). Delivery: ${port}.`;
+      document.getElementById("dolCtaTxt").textContent = msg;
+      const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+      document.getElementById("dolWaBtn").href = wa;
+      document.getElementById("waTopBtn").href = wa;
+      document.getElementById("dolSpecBtn").href = m.url;
+      document.getElementById("dolMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent('LNG Jetty Dolphin Tubular Pile CP MTO Inquiry - ' + m.sku)}&body=${encodeURIComponent(msg)}`;
+
+      lastDol = { m, nPiles, nPerPile, nGovTot, nRefCells, totGross, crates, zones, port };
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("dolSku").value = p.sku;
+        document.getElementById("dolCount").value = p.count;
+        document.getElementById("dolOd").value = p.od;
+        document.getElementById("dolTide").value = p.tide;
+        document.getElementById("dolWater").value = p.water;
+        document.getElementById("dolMud").value = p.mud;
+        document.getElementById("dolFc").value = p.fc;
+        document.getElementById("dolRho").value = p.rho;
+        document.getElementById("dolLife").value = p.life;
+        recalcDol();
+      });
+    });
+
+    document.getElementById("dolForm").addEventListener("input", recalcDol);
+    document.getElementById("dolForm").addEventListener("change", recalcDol);
+    document.getElementById("dolCsvBtn").addEventListener("click", () => {
+      if (!lastDol) return;
+      const lines = [
+        "Item_or_Zone,Description,Quantity_or_Area,Mean_Current_A_or_Unit_Gross_kg,Peak_Current_A_or_Total_Gross_kg",
+        ...lastDol.zones.map(z => `${z[0]},"${z[1]}","${z[2].toFixed(1)} m2",${z[3].toFixed(2)},${z[4].toFixed(2)}`),
+        `${lastDol.m.sku},"${lastDol.m.name} (${lastDol.nPerPile} pcs/pile)","${lastDol.nGovTot} pcs",${lastDol.m.gross_kg},${(lastDol.nGovTot * lastDol.m.gross_kg).toFixed(1)}`,
+        `CP-REF-AGCL-SW,"Dry-shipped Seawater Ag/AgCl Reference Cell (Supplier)","${lastDol.nRefCells} pcs",2.4,${(lastDol.nRefCells * 2.4).toFixed(1)}`
+      ];
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_LNG_Jetty_Dolphin_4Zone_MTO_${lastDol.m.sku}.csv`;
+      a.click();
+    });
+
+    recalcDol();
+  </script>
+</body>
+</html>
