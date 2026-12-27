@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Calculadora de Protección Catódica de Fondos de Tanques (API RP 651 Malla MMO) y Mitigación AC con Cinta de Zinc (ASTM B418) | CathPro</title>
+  <meta name="description" content="Herramienta de ingeniería en español para dimensionar mallas de cinta de titanio MMO en fondos externos de tanques de almacenamiento (API RP 651, integración exacta de cuerdas circulares) y sistemas de mitigación de corriente alterna inducida con cinta de zinc ASTM B418 Tipo II (AMPP SP0177 / ISO 18086).">
+  <link rel="canonical" href="https://dongdongddd2.github.io/calculadora-tanques-api651-mitigacion-ac-es/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Calculadora API RP 651 Fondos de Tanques MMO y Mitigación AC Cinta de Zinc",
+    "inLanguage": "es",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --navy: #0a1c32;
+      --navy-2: #163357;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --target-size: 28px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-wrap: break-word;
+    }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input, .btn) { min-block-size: var(--target-size); font-size: 1rem; }
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #f8fafc;
+      padding: 1.5rem 1rem 1.7rem;
+      border-bottom: 3px solid #38bdf8;
+    }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; margin-block-end: 1rem; }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .chip { font-size: 0.78rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.35); color: #bae6fd; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 0.85rem; padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22); display: inline-flex; align-items: center; }
+    .nav-links a.wa-top { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.38rem, 2.5vw, 2.02rem); line-height: 1.25; margin-block-end: 0.55rem; }
+    .hero p { color: #cbd5e1; max-inline-size: 980px; margin-block: 0 0.85rem; font-size: 0.95rem; }
+    .scope-banner {
+      background: rgba(15, 23, 42, 0.68);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      border-inline-start: 4px solid #38bdf8;
+      padding: 0.75rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      color: #e2e8f0;
+    }
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.65rem;
+      margin-block-end: 1.15rem;
+    }
+    .mode-btn {
+      text-align: left;
+      background: var(--surface);
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0.8rem 1rem;
+      cursor: pointer;
+    }
+    .mode-btn strong { display: block; font-size: 0.95rem; color: var(--ink); margin-block-end: 0.2rem; }
+    .mode-btn span { display: block; font-size: 0.8rem; color: var(--muted); }
+    .mode-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    @media (min-width: 980px) { .grid-main { grid-template-columns: minmax(340px, 430px) minmax(0, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; }
+    .card h2 { font-size: 1.08rem; margin-block-end: 0.85rem; padding-block-end: 0.5rem; border-block-end: 1px solid #e2e8f0; }
+    fieldset { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem; margin: 0 0 0.9rem; min-inline-size: 0; }
+    legend { font-size: 0.82rem; font-weight: 700; color: var(--navy-2); padding-inline: 0.35rem; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.7rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select { inline-size: 100%; padding: 0.48rem 0.6rem; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: var(--ink); }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; background: #f8fafc; }
+    .kpi.gov { background: var(--green-soft); border-color: #86efac; border-inline-start: 4px solid var(--green); }
+    .kpi-lbl { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 1.4rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; }
+    .kpi-sub { font-size: 0.78rem; color: #334155; }
+    .audit-note { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem 0.95rem; font-size: 0.84rem; margin-block-end: 1rem; }
+    .cta-panel { background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: var(--radius); padding: 1rem; margin-block-end: 1.1rem; }
+    .cta-panel h3 { font-size: 1.02rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.86rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.6rem 1rem; border-radius: 7px; font-weight: 700; font-size: 0.89rem; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 250px; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 190px; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #94a3b8; flex: 1 1 150px; }
+    .svg-box { background: #0b192c; border-radius: 8px; padding: 0.75rem; margin-block-end: 1.1rem; }
+    .svg-box svg { display: block; inline-size: 100%; block-size: auto; }
+    .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--line); border-radius: 8px; }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.84rem;
+      --label-2: "Descripción y Rol";
+      --label-3: "Cantidad MTO";
+      --label-4: "Peso Bruto Unit.";
+      --label-5: "Peso Bruto Total";
+    }
+    caption { text-align: left; padding: 0.65rem 0.8rem; font-weight: 700; background: #f8fafc; border-block-end: 1px solid var(--line); }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #fff; }
+    th, td { padding: 0.6rem 0.75rem; text-align: left; border-block-end: 1px solid #e2e8f0; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #fff; font-weight: 700; }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+    }
+    .footer-links { margin-block-start: 1.5rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); font-size: 0.83rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: space-between; }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">API RP 651 · AMPP SP0177 · ISO 18086 · ASTM B418 Tipo II</span>
+          <span class="chip">Ingeniería EPC Refinerías, Terminales y Gasoductos</span>
+        </div>
+        <nav class="nav-links" aria-label="Recursos CathPro en español">
+          <a href="https://www.cathprocp.com/es/">CathPro Español</a>
+          <a href="https://dongdongddd2.github.io/calculadora-proteccion-catodica/">Calculadora General ES</a>
+          <a href="https://www.cathprocp.com/es/mmo-titanium-ribbon-anode.html">Cinta MMO Titanio</a>
+          <a href="https://www.cathprocp.com/es/zinc_ribbon_anodes/zinc.html">Cinta de Zinc</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Hola%20CathPro%2C%20solicito%20cotizaci%C3%B3n%20de%20materiales%20de%20protecci%C3%B3n%20cat%C3%B3dica">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>Calculadora de Fondos de Tanques (API RP 651 Malla MMO) y Mitigación AC en Ductos con Cinta de Zinc (ASTM B418 Tipo II)</h1>
+      <p>Mesa de cálculo especializada para terminales petroleras y corredores de alta tensión en Latinoamérica y España: integración exacta de cuerdas circulares para mallas de cinta MMO bajo fondo de tanque (<code>API RP 651</code>) y drenaje de voltaje AC inducido con cinta de zinc extruida de alta pureza <code>99,99%</code> (<code>AMPP SP0177 / ISO 18086</code>).</p>
+      <div class="scope-banner">
+        <strong>Base de Peso Bruto Montado y Alcance de Suministro:</strong> Todos los cómputos MTO se expresan en <strong>Peso Bruto Unitario y Total de Embarque (kg)</strong> en cajas de madera contrachapada libres de fumigación (&le; 1.500 kg bruto/caja). CathPro fabrica por fundición y extrusión directa la cinta de zinc <code>ASTM B418 Tipo II</code> (<strong>Manufacturer</strong>), y suministra como paquete técnico documentado (<strong>Supplier</strong>) la cinta de titanio <code>MMO</code>, barras conductoras de titanio, electrodos permanentes <code>Cu/CuSO4</code> enviados en estado seco (<em>dry-shipped</em>) y cajas de prueba industriales no antideflagrantes (ATEX excluded, IECEx excluded).
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="mode-tabs" role="group" aria-label="Seleccionar módulo de cálculo">
+      <button type="button" class="mode-btn" id="btnModeTank" aria-pressed="true">
+        <strong>Modo A · Fondo Externo de Tanque API RP 651 (Malla Cinta MMO + Barra Ti)</strong>
+        <span>Integración circular exacta L(x) = 2·&radic;(R² - x²), caída &Delta;V &lt; 200 mV y celdas Cu/CuSO4</span>
+      </button>
+      <button type="button" class="mode-btn" id="btnModeAc" aria-pressed="false">
+        <strong>Modo B · Mitigación de Voltaje AC Inducido en Ductos (Cinta de Zinc ASTM B418 II)</strong>
+        <span>Corredor paralelo 115–400 kV · Resistencia horizontal Dwight/Sunde · &le; 15 V AC</span>
+      </button>
+    </div>
+
+    <div class="grid-main">
+      <form id="esForm" class="card" onsubmit="return false;">
+        <h2 id="formTitle">1. Parámetros del Fondo de Tanque (API RP 651)</h2>
+
+        <div id="tankFields">
+          <fieldset>
+            <legend>Geometría del Tanque y Demanda Térmica</legend>
+            <div class="field-grid">
+              <div class="field">
+                <label for="tankDiam">Diámetro del Tanque D (m)</label>
+                <input id="tankDiam" type="number" min="4" max="120" step="0.5" value="46">
+                <small>Fondo circular sobre cama de arena</small>
+              </div>
+              <div class="field">
+                <label for="tankQty">Número de Tanques Iguales</label>
+                <input id="tankQty" type="number" min="1" max="30" step="1" value="2">
+              </div>
+              <div class="field">
+                <label for="tankJ">Densidad de Corriente Base (mA/m²)</label>
+                <input id="tankJ" type="number" min="5" max="45" step="0.5" value="15">
+                <small>Acero desnudo en arena: 10–20 mA/m²</small>
+              </div>
+              <div class="field">
+                <label for="tankTemp">Temperatura de Operación (°C)</label>
+                <input id="tankTemp" type="number" min="15" max="95" step="1" value="38">
+                <small>+25% corriente cada 10 °C &gt; 30 °C</small>
+              </div>
+              <div class="field">
+                <label for="ribPitch">Separación Cinta MMO S_r (m)</label>
+                <input id="ribPitch" type="number" min="0.6" max="2.5" step="0.1" value="1.2">
+              </div>
+              <div class="field">
+                <label for="barPitch">Separación Barra Conductora Ti S_c (m)</label>
+                <input id="barPitch" type="number" min="2.0" max="6.0" step="0.25" value="4.0">
+              </div>
+              <div class="field" style="grid-column: 1 / -1">
+                <label for="mmoProfile">Perfil de Cinta de Titanio MMO (Rol: Supplier)</label>
+                <select id="mmoProfile">
+                  <option value="MMO-RIB-0635" selected>MMO-RIB-0635 — 6,35 × 0,635 mm (rollo 152 m · 3,2 kg bruto)</option>
+                  <option value="MMO-RIB-1270">MMO-RIB-1270 — 12,7 × 0,635 mm (rollo 152 m · 6,4 kg bruto)</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div id="acFields" hidden>
+          <fieldset>
+            <legend>Corredor Eléctrico AT y Cinta de Zinc ASTM B418 Tipo II</legend>
+            <div class="field-grid">
+              <div class="field">
+                <label for="corrLen">Longitud de Paralelismo AT (m)</label>
+                <input id="corrLen" type="number" min="50" max="50000" step="50" value="2800">
+              </div>
+              <div class="field">
+                <label for="trenchSides">Configuración de Zanja</label>
+                <select id="trenchSides">
+                  <option value="1">1 Cinta Simple Paralela</option>
+                  <option value="2" selected>2 Cintas Simétricas (Doble Zanja)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="vacInit">Voltaje AC Inducido sin Mitigar (V)</label>
+                <input id="vacInit" type="number" min="5" max="150" step="1" value="38">
+                <small>Límite seguridad AMPP SP0177: &le; 15 V</small>
+              </div>
+              <div class="field">
+                <label for="soilRho">Resistividad en Zanja ρ (Ω·cm)</label>
+                <input id="soilRho" type="number" min="100" max="15000" step="50" value="1800">
+              </div>
+              <div class="field">
+                <label for="pipeOdMm">Diámetro Exterior Ducto (mm)</label>
+                <input id="pipeOdMm" type="number" min="60" max="1420" step="10" value="610">
+              </div>
+              <div class="field">
+                <label for="znProfile">Perfil Cinta de Zinc (Fundición Directa)</label>
+                <select id="znProfile">
+                  <option value="ZR-STD-12.7x15.9">ZR-STD-12.7x15.9 — 1/2 × 5/8" (bobina 305 m · 274,5 kg bruto)</option>
+                  <option value="ZR-PLS-15.9x22.2" selected>ZR-PLS-15.9x22.2 — 5/8 × 7/8" (bobina 152 m · 231,0 kg bruto)</option>
+                  <option value="ZR-SUP-25.4x31.8">ZR-SUP-25.4x31.8 — 1 × 1-1/4" (bobina 76 m · 278,0 kg bruto)</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <fieldset>
+          <legend>Puerto de Destino / Condición de Entrega</legend>
+          <div class="field">
+            <label for="esPort">Puerto CIF / FOB</label>
+            <select id="esPort">
+              <option value="CIF Veracruz / Altamira / Manzanillo (México)" selected>CIF Veracruz / Altamira / Manzanillo (México)</option>
+              <option value="CIF Cartagena / Buenaventura (Colombia)">CIF Cartagena / Buenaventura (Colombia)</option>
+              <option value="CIF Callao (Perú) / San Antonio (Chile) / Guayaquil">CIF Callao / San Antonio / Guayaquil</option>
+              <option value="CIF Algeciras / Barcelona / Bilbao (España)">CIF Algeciras / Barcelona / Bilbao (España)</option>
+              <option value="FOB Puerto de Qingdao, China">FOB Puerto de Qingdao, China</option>
+            </select>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="resEsHeading">
+        <h2 id="resEsHeading">2. Resultados de Ingeniería y Lista de Materiales (MTO)</h2>
+
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl" id="k1Lbl">Rollos Cinta MMO</div>
+            <div class="kpi-val" id="k1Val">—</div>
+            <div class="kpi-sub" id="k1Sub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Peso Bruto Embarque</div>
+            <div class="kpi-val" id="k2Val">—</div>
+            <div class="kpi-sub" id="k2Sub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl" id="k3Lbl">Corriente Total DC</div>
+            <div class="kpi-val" id="k3Val">—</div>
+            <div class="kpi-sub" id="k3Sub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl" id="k4Lbl">Caída Longitudinal</div>
+            <div class="kpi-val" id="k4Val">—</div>
+            <div class="kpi-sub" id="k4Sub">—</div>
+          </div>
+        </div>
+
+        <div class="audit-note" id="esAuditNote"></div>
+
+        <div class="cta-panel">
+          <h3>3. Solicitar Cotización Directa de Fábrica con Lista MTO Prellenada</h3>
+          <p id="esCtaText"></p>
+          <div class="btn-row">
+            <a id="esWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hola" target="_blank" rel="noopener">Cotizar por WhatsApp (+86 159 7878 1890)</a>
+            <a id="esSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/es/mmo-titanium-ribbon-anode.html" target="_blank" rel="noopener">Ficha Técnica Oficial</a>
+            <button type="button" id="esCsvBtn" class="btn btn-outline">Descargar MTO (.CSV)</button>
+            <a id="esMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Enviar por Correo</a>
+          </div>
+        </div>
+
+        <div class="svg-box" role="region" aria-label="Esquema técnico de malla MMO o zanja de mitigación AC">
+          <svg id="esSvg" viewBox="0 0 800 220" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="esTblCap" class="table-wrapper">
+          <table>
+            <caption id="esTblCap">4. Desglose de Materiales MTO (Base Peso Bruto Unitario y Total)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Código SKU</th>
+                <th scope="col">Descripción Técnica y Rol</th>
+                <th scope="col">Cantidad MTO</th>
+                <th scope="col">Peso Bruto Unit.</th>
+                <th scope="col">Peso Bruto Total</th>
+              </tr>
+            </thead>
+            <tbody id="esTblBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · Fundición Directa y Suministro Integral de Protección Catódica</div>
+      <div>
+        <a href="https://www.cathprocp.com/es/">Portal Español</a> ·
+        <a href="https://www.cathprocp.com/es/mmo-titanium-ribbon-anode.html">Cinta MMO</a> ·
+        <a href="https://www.cathprocp.com/es/zinc_ribbon_anodes/zinc.html">Cinta de Zinc</a> ·
+        <a href="https://www.cathprocp.com/es/prepackaged-magnesium-anodes.html">Ánodos de Magnesio</a> ·
+        <a href="https://www.cathprocp.com/es/cu-cuso4-reference-electrodes.html">Electrodos Cu/CuSO4</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    let mode = "TANK";
+    let currentRows = [];
+
+    function setMode(m) {
+      mode = m;
+      const isTank = m === "TANK";
+      document.getElementById("btnModeTank").setAttribute("aria-pressed", String(isTank));
+      document.getElementById("btnModeAc").setAttribute("aria-pressed", String(!isTank));
+      document.getElementById("tankFields").hidden = !isTank;
+      document.getElementById("acFields").hidden = isTank;
+      document.getElementById("formTitle").textContent = isTank
+        ? "1. Parámetros del Fondo de Tanque (API RP 651)"
+        : "1. Parámetros del Corredor AC y Cinta de Zinc (AMPP SP0177)";
+      recalc();
+    }
+
+    function recalc() {
+      const port = document.getElementById("esPort").value;
+      if (mode === "TANK") {
+        const D = Math.max(4, Number(document.getElementById("tankDiam").value) || 40);
+        const nTanks = Math.max(1, Number(document.getElementById("tankQty").value) || 1);
+        const jBase = Math.max(2, Number(document.getElementById("tankJ").value) || 15);
+        const tempC = Number(document.getElementById("tankTemp").value) || 25;
+        const sr = Math.max(0.4, Number(document.getElementById("ribPitch").value) || 1.2);
+        const sc = Math.max(1.5, Number(document.getElementById("barPitch").value) || 4.0);
+        const sku = document.getElementById("mmoProfile").value;
+        const isWide = sku === "MMO-RIB-1270";
+
+        const R = D / 2;
+        const Reff = Math.max(0.5, R - 0.30);
+        const areaOne = Math.PI * R * R;
+        const tFactor = 1 + Math.max(0, (tempC - 30) / 10) * 0.25;
+        const jEff = jBase * tFactor;
+        const iOne = (areaOne * jEff) / 1000;
+
+        // Exact parallel circular chord sum
+        const nHalf = Math.floor(Reff / sr);
+        let sumMmo = 0;
+        let nChords = 0;
+        for (let k = -nHalf; k <= nHalf; k++) {
+          const x = k * sr;
+          sumMmo += 2 * Math.sqrt(Math.max(0, Reff * Reff - x * x));
+          nChords++;
+        }
+        const mmoOneM = sumMmo * 1.05;
+
+        const nBarHalf = Math.floor(Reff / sc);
+        let sumBar = 0;
+        let nBars = 0;
+        for (let k = -nBarHalf; k <= nBarHalf; k++) {
+          const y = k * sc;
+          sumBar += 2 * Math.sqrt(Math.max(0, Reff * Reff - y * y));
+          nBars++;
+        }
+        const barOneM = sumBar * 1.05;
+        const weldsOne = nChords * nBars;
+
+        const rPerM = isWide ? 0.068 : 0.135;
+        const iPerM = iOne / Math.max(1, mmoOneM);
+        const halfSpan = sc / 2;
+        const dVmV = (iPerM * rPerM * halfSpan * halfSpan / 2) * 1000;
+
+        const totMmoM = mmoOneM * nTanks;
+        const totBarM = barOneM * nTanks;
+        const mmoCoils = Math.ceil(totMmoM / 152);
+        const barCoils = Math.ceil(totBarM / 152);
+        const refCells = Math.max(3, Math.ceil(D / 15)) * nTanks;
+        const jBoxes = nTanks * 2;
+        const trAmp = Math.ceil((iOne * 1.25) / 5) * 5;
+
+        const uMmoKg = isWide ? 6.4 : 3.2;
+        currentRows = [
+          { sku, desc: `Cinta de Titanio MMO (${Math.round(totMmoM)} m totales, rollos 152 m) · Rol: Supplier`, qty: `${mmoCoils} rollos`, uKg: uMmoKg, tKg: mmoCoils * uMmoKg },
+          { sku: "TI-BAR-1270", desc: `Barra Conductora Titanio Gr.1 12,7×0,9 mm (${Math.round(totBarM)} m, ${weldsOne * nTanks} cruces) · Supplier`, qty: `${barCoils} rollos`, uKg: 8.4, tKg: barCoils * 8.4 },
+          { sku: "CP-REF-CSE-DRY", desc: "Electrodo Permanente Cu/CuSO4 Bajo Tanque (enviado en seco dry-shipped) · Supplier", qty: `${refCells} uds`, uKg: 3.1, tKg: refCells * 3.1 },
+          { sku: "CP-JB-IND", desc: "Caja de Conexión Anódica Industrial No Antideflagrante (ATEX excluded) · Supplier", qty: `${jBoxes} uds`, uKg: 7.5, tKg: jBoxes * 7.5 }
+        ];
+        const totGross = currentRows.reduce((a, b) => a + b.tKg, 0);
+        const crates = Math.max(1, Math.ceil(totGross / 1500));
+
+        document.getElementById("k1Lbl").textContent = "Rollos Cinta MMO";
+        document.getElementById("k1Val").textContent = `${mmoCoils} rollos`;
+        document.getElementById("k1Sub").textContent = `${Math.round(totMmoM).toLocaleString()} m + ${barCoils} rollos Barra Ti`;
+        document.getElementById("k2Val").textContent = `${totGross.toFixed(1)} kg`;
+        document.getElementById("k2Sub").textContent = `${crates} caja(s) contrachapado (<=1.500 kg)`;
+        document.getElementById("k3Lbl").textContent = "Corriente Total DC";
+        document.getElementById("k3Val").textContent = `${(iOne * nTanks).toFixed(1)} A`;
+        document.getElementById("k3Sub").textContent = `${nTanks} × Rectificador TR 24V / ${trAmp}A`;
+        document.getElementById("k4Lbl").textContent = "Atenuación en Cinta";
+        document.getElementById("k4Val").textContent = `${dVmV.toFixed(1)} mV`;
+        document.getElementById("k4Sub").textContent = dVmV <= 200 ? "CUMPLE (< 200 mV API 651)" : "Reducir S_c entre barras Ti";
+
+        document.getElementById("esAuditNote").innerHTML =
+          `<strong>Verificación API RP 651 (${nTanks} tanque(s) Ø${D} m = ${(areaOne * nTanks).toFixed(0)} m²):</strong> ` +
+          `Densidad corregida por temperatura (${tempC} °C) = <strong>${jEff.toFixed(1)} mA/m²</strong>. ` +
+          `Carga lineal en cinta MMO = <strong>${(iPerM * 1000).toFixed(1)} mA/m</strong> (límite 50 años: ${isWide ? 56 : 28} mA/m).`;
+
+        document.getElementById("esSvg").innerHTML = `
+          <rect width="800" height="220" rx="6" fill="#0b192c"/>
+          <text x="26" y="28" fill="#bae6fd" font-size="12" font-weight="700">MALLA CIRCULAR BAJO FONDO DE TANQUE API RP 651 (Ø${D} m · S_r=${sr} m · S_c=${sc} m)</text>
+          <circle cx="170" cy="122" r="82" fill="#132c4c" stroke="#38bdf8" stroke-width="2.2"/>
+          <g stroke="#22c55e" stroke-width="1.5">
+            <line x1="102" y1="76" x2="238" y2="76"/><line x1="92" y1="99" x2="248" y2="99"/>
+            <line x1="88" y1="122" x2="252" y2="122"/><line x1="92" y1="145" x2="248" y2="145"/>
+            <line x1="102" y1="168" x2="238" y2="168"/>
+          </g>
+          <g stroke="#facc15" stroke-width="2.2">
+            <line x1="135" y1="48" x2="135" y2="196"/><line x1="170" y1="40" x2="170" y2="204"/><line x1="205" y1="48" x2="205" y2="196"/>
+          </g>
+          <circle cx="170" cy="122" r="5" fill="#f97316" stroke="#fff"/>
+          <text x="315" y="75" fill="#86efac" font-size="12" font-weight="700">■ Cintas MMO Paralelas: ${Math.round(totMmoM)} m (${mmoCoils} rollos ${sku})</text>
+          <text x="315" y="105" fill="#fef08a" font-size="12" font-weight="700">■ Barras Conductoras Ti Gr.1: ${Math.round(totBarM)} m (${barCoils} rollos)</text>
+          <text x="315" y="135" fill="#fdba74" font-size="12" font-weight="700">● Celdas Permanentes Cu/CuSO4 (dry-shipped): ${refCells} uds</text>
+          <text x="315" y="165" fill="#bae6fd" font-size="12">ΔV entre barras = ${dVmV.toFixed(1)} mV · Peso Bruto Paquete = ${totGross.toFixed(1)} kg</text>
+        `;
+
+        const msg = `Hola CathPro, solicito cotización para Paquete API RP 651 Fondo de Tanque (${nTanks} x Ø${D}m): ${sku} x ${mmoCoils} rollos (${Math.round(totMmoM)} m) + Barra Conductora Ti x ${barCoils} rollos (${Math.round(totBarM)} m) + ${refCells} celdas Cu/CuSO4 dry-shipped. Peso bruto estimado: ${totGross.toFixed(1)} kg (${crates} caja(s) libres de fumigación). Destino: ${port}.`;
+        document.getElementById("esCtaText").textContent = msg;
+        const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+        document.getElementById("esWaBtn").href = wa;
+        document.getElementById("waTopBtn").href = wa;
+        document.getElementById("esSpecBtn").href = "https://www.cathprocp.com/es/mmo-titanium-ribbon-anode.html";
+        document.getElementById("esMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent('Cotizacion Malla MMO Tanque API 651')}&body=${encodeURIComponent(msg)}`;
+      } else {
+        const L = Math.max(50, Number(document.getElementById("corrLen").value) || 2000);
+        const sides = Number(document.getElementById("trenchSides").value) || 2;
+        const vac0 = Math.max(5, Number(document.getElementById("vacInit").value) || 35);
+        const rho = Math.max(50, Number(document.getElementById("soilRho").value) || 1800);
+        const odM = (Math.max(50, Number(document.getElementById("pipeOdMm").value) || 610)) / 1000;
+        const sku = document.getElementById("znProfile").value;
+
+        const mapZn = {
+          "ZR-STD-12.7x15.9": { coilM: 305, uKg: 274.5, dEq: 0.0145 },
+          "ZR-PLS-15.9x22.2": { coilM: 152, uKg: 231.0, dEq: 0.0190 },
+          "ZR-SUP-25.4x31.8": { coilM: 76,  uKg: 278.0, dEq: 0.0285 }
+        };
+        const p = mapZn[sku] || mapZn["ZR-PLS-15.9x22.2"];
+        const totRibM = L * sides * 1.05;
+        const coils = Math.ceil(totRibM / p.coilM);
+        const rhoM = rho / 100;
+        const rSingle = (rhoM / (Math.PI * L)) * (Math.log((2 * L) / Math.sqrt(p.dEq * 1.2)) - 1);
+        const rEarth = sides === 2 ? rSingle * 0.58 : rSingle;
+        const rPipe = 12000 / (Math.PI * odM * L);
+        const vacMit = vac0 * (rEarth / (rEarth + rPipe));
+        const tsQty = Math.max(2, Math.ceil(L / 500) + 1);
+
+        currentRows = [
+          { sku, desc: `Cinta de Zinc Extruida ASTM B418 Tipo II 99,99% (${Math.round(totRibM)} m, bobinas ${p.coilM} m) · Fundición Directa`, qty: `${coils} bobinas`, uKg: p.uKg, tKg: coils * p.uKg },
+          { sku: "CP-TS-IND", desc: "Poste de Medición CP Industrial No Antideflagrante (ATEX excluded) · Supplier", qty: `${tsQty} uds`, uKg: 7.2, tKg: tsQty * 7.2 }
+        ];
+        const totGross = currentRows.reduce((a, b) => a + b.tKg, 0);
+        const crates = Math.max(1, Math.ceil(totGross / 1500));
+
+        document.getElementById("k1Lbl").textContent = "Bobinas Cinta Zinc";
+        document.getElementById("k1Val").textContent = `${coils} bobinas`;
+        document.getElementById("k1Sub").textContent = `${Math.round(totRibM).toLocaleString()} m totales (${sku})`;
+        document.getElementById("k2Val").textContent = `${totGross.toFixed(1)} kg`;
+        document.getElementById("k2Sub").textContent = `${crates} caja(s) contrachapado (<=1.500 kg)`;
+        document.getElementById("k3Lbl").textContent = "Voltaje AC Mitigado";
+        document.getElementById("k3Val").textContent = `${vacMit.toFixed(1)} V AC`;
+        document.getElementById("k3Sub").textContent = vacMit <= 15 ? "CUMPLE <= 15 V (AMPP SP0177)" : "Usar doble zanja o perfil Super";
+        document.getElementById("k4Lbl").textContent = "Resistencia a Tierra";
+        document.getElementById("k4Val").textContent = `${rEarth.toFixed(3)} Ω`;
+        document.getElementById("k4Sub").textContent = `Corredor ${L} m · ${sides === 2 ? 'Doble zanja' : 'Zanja simple'}`;
+
+        document.getElementById("esAuditNote").innerHTML =
+          `<strong>Verificación AMPP SP0177 / ISO 18086:</strong> Tensión AC inducida reducida de <strong>${vac0} V</strong> a <strong>${vacMit.toFixed(1)} V AC</strong> ` +
+          `mediante ${Math.round(totRibM)} m de cinta de zinc de alta pureza <code>ASTM B418 Tipo II</code> (conectada vía desacopladores DC en ${tsQty} estaciones de prueba).`;
+
+        document.getElementById("esSvg").innerHTML = `
+          <rect width="800" height="220" rx="6" fill="#0b192c"/>
+          <text x="26" y="28" fill="#bae6fd" font-size="12" font-weight="700">SECCIÓN DE ZANJA DE MITIGACIÓN AC EN DUCTO (${L} m · ${sides === 2 ? 'DOBLE CINTA SIMÉTRICA' : 'CINTA SIMPLE'})</text>
+          <rect x="30" y="65" width="740" height="135" rx="4" fill="#1e293b"/>
+          <circle cx="400" cy="135" r="34" fill="#334155" stroke="#cbd5e1" stroke-width="3"/>
+          <text x="400" y="139" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">Ducto Ø${Math.round(odM*1000)}</text>
+          <polygon points="270,128 282,135 270,142 258,135" fill="#22c55e" stroke="#fff"/>
+          ${sides === 2 ? '<polygon points="530,128 542,135 530,142 518,135" fill="#22c55e" stroke="#fff"/>' : ''}
+          <text x="270" y="165" fill="#86efac" font-size="11" text-anchor="middle">${sku}</text>
+          ${sides === 2 ? `<text x="530" y="165" fill="#86efac" font-size="11" text-anchor="middle">${sku}</text>` : ''}
+          <text x="400" y="52" fill="#7dd3fc" font-size="11" text-anchor="middle">Reducción AC: ${vac0} V → ${vacMit.toFixed(1)} V AC (R = ${rEarth.toFixed(3)} Ω · ${coils} bobinas · ${totGross.toFixed(0)} kg bruto)</text>
+        `;
+
+        const msg = `Hola CathPro, solicito cotización directa de fábrica para Cinta de Zinc ASTM B418 Tipo II Mitigación AC: ${sku} x ${coils} bobinas (${Math.round(totRibM)} m totales) + ${tsQty} postes de medición CP. Peso bruto total: ${totGross.toFixed(1)} kg (${crates} cajas contrachapado libres de fumigación <=1.500 kg). Destino: ${port}.`;
+        document.getElementById("esCtaText").textContent = msg;
+        const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+        document.getElementById("esWaBtn").href = wa;
+        document.getElementById("waTopBtn").href = wa;
+        document.getElementById("esSpecBtn").href = "https://www.cathprocp.com/es/zinc_ribbon_anodes/zinc.html";
+        document.getElementById("esMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent('Cotizacion Cinta de Zinc Mitigacion AC')}&body=${encodeURIComponent(msg)}`;
+      }
+
+      document.getElementById("esTblBody").innerHTML = currentRows.map(r => `
+        <tr>
+          <th scope="row">${r.sku}</th>
+          <td>${r.desc}</td>
+          <td><strong>${r.qty}</strong></td>
+          <td>${r.uKg.toFixed(1)} kg</td>
+          <td><strong>${r.tKg.toFixed(1)} kg</strong></td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("btnModeTank").addEventListener("click", () => setMode("TANK"));
+    document.getElementById("btnModeAc").addEventListener("click", () => setMode("AC"));
+    document.getElementById("esForm").addEventListener("input", recalc);
+    document.getElementById("esForm").addEventListener("change", recalc);
+    document.getElementById("esCsvBtn").addEventListener("click", () => {
+      const lines = ["SKU,Descripcion_y_Rol,Cantidad,Peso_Bruto_Unit_kg,Peso_Bruto_Total_kg"];
+      currentRows.forEach(r => lines.push(`${r.sku},"${r.desc}","${r.qty}",${r.uKg.toFixed(1)},${r.tKg.toFixed(1)}`));
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_MTO_${mode}_ES.csv`;
+      a.click();
+    });
+
+    recalc();
+  </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+{
+  "tool": "Calculadora de Fondos de Tanques API RP 651 (Cinta MMO) y Mitigación AC con Cinta de Zinc ASTM B418",
+  "language": "es",
+  "standards": [
+    "API RP 651",
+    "AMPP SP0193",
+    "AMPP SP0177",
+    "ISO 18086",
+    "ASTM B418 Type II"
+  ],
+  "packing_basis": "Cajas de madera contrachapada libres de fumigación (<= 1.500 kg peso bruto/caja)",
+  "models": [
+    {
+      "sku": "MMO-RIB-0635",
+      "mode": "TANK_MMO",
+      "name": "Cinta de Titanio MMO IrO2/Ta2O5 (6,35 × 0,635 mm, rollo 152 m)",
+      "supply_role": "Supplier (Paquete Técnico Documentado)",
+      "unit_gross_kg": 3.2,
+      "coil_m": 152.0,
+      "r_ohm_per_m": 0.135,
+      "max_ma_per_m": 28.0,
+      "page_url": "https://www.cathprocp.com/es/mmo-titanium-ribbon-anode.html"
+    },
+    {
+      "sku": "MMO-RIB-1270",
+      "mode": "TANK_MMO",
+      "name": "Cinta de Titanio MMO Alta Capacidad (12,7 × 0,635 mm, rollo 152 m)",
+      "supply_role": "Supplier (Paquete Técnico Documentado)",
+      "unit_gross_kg": 6.4,
+      "coil_m": 152.0,
+      "r_ohm_per_m": 0.068,
+      "max_ma_per_m": 56.0,
+      "page_url": "https://www.cathprocp.com/es/mmo-titanium-ribbon-anode.html"
+    },
+    {
+      "sku": "ZR-STD-12.7x15.9",
+      "mode": "AC_ZINC",
+      "name": "Cinta de Zinc Diamantada ASTM B418 Tipo II Estándar (12,7 × 15,9 mm, bobina 305 m)",
+      "supply_role": "Manufacturer (Fundición y Extrusión Directa)",
+      "unit_gross_kg": 274.5,
+      "coil_m": 305.0,
+      "d_eq_m": 0.0145,
+      "page_url": "https://www.cathprocp.com/es/zinc_ribbon_anodes/zinc.html"
+    },
+    {
+      "sku": "ZR-PLS-15.9x22.2",
+      "mode": "AC_ZINC",
+      "name": "Cinta de Zinc Diamantada ASTM B418 Tipo II Plus (15,9 × 22,2 mm, bobina 152 m)",
+      "supply_role": "Manufacturer (Fundición y Extrusión Directa)",
+      "unit_gross_kg": 231.0,
+      "coil_m": 152.0,
+      "d_eq_m": 0.019,
+      "page_url": "https://www.cathprocp.com/es/zinc_ribbon_anodes/zinc.html"
+    },
+    {
+      "sku": "ZR-SUP-25.4x31.8",
+      "mode": "AC_ZINC",
+      "name": "Cinta de Zinc Diamantada ASTM B418 Tipo II Super (25,4 × 31,8 mm, bobina 76 m)",
+      "supply_role": "Manufacturer (Fundición y Extrusión Directa)",
+      "unit_gross_kg": 278.0,
+      "coil_m": 76.0,
+      "d_eq_m": 0.0285,
+      "page_url": "https://www.cathprocp.com/es/zinc_ribbon_anodes/zinc.html"
+    }
+  ]
+}
