@@ -1,0 +1,7 @@
+# Tính Toán Anode Hy Sinh Tàu Biển Lên Đà (IMPA 67), Bến Cảng Cọc Thép & Ngoài Khơi (CathPro)
+
+- Công Cụ Live: https://dongdongddd2.github.io/tinh-toan-anode-tau-bien-cang-offshore-vi/
+- Tiêu Chuẩn: IMPA 67, DNV-RP-B401, ISO 12496, ASTM B418
+- Phạm Vi DNV TAS0000505: Chỉ áp dụng cho vật liệu hợp kim HYAL Al-Zn-In (chỉ vật liệu hợp kim / covers HYAL alloy material only — https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505).
+- Bảng Quy Chiếu Tiếng Việt: https://www.cathprocp.com/vi/bang-quy-chieu-anode-hy-sinh-tau-bien-cang-va-duong-ong-dnv.html
+- WhatsApp Nhà Máy Đúc: https://wa.me/8615978781890

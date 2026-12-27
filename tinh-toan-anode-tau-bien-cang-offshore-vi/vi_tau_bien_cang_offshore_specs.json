@@ -1,0 +1,81 @@
+{
+  "tool": "Công Cụ Tính Toán Anode Hy Sinh Tàu Biển Lên Đà (IMPA 67), Bến Cảng Cọc Thép & Giàn Khoan / Điện Gió Ngoài Khơi",
+  "language": "vi",
+  "standards": [
+    "IMPA 67",
+    "DNV-RP-B401",
+    "ISO 12496",
+    "ASTM B418",
+    "MIL-DTL-18001L"
+  ],
+  "dnv_scope_notice": "Chứng chỉ Phê duyệt Kiểu DNV TAS0000505 chỉ áp dụng cho vật liệu hợp kim anode nhôm hy sinh HYAL Al-Zn-In (chỉ áp dụng cho vật liệu hợp kim / covers HYAL alloy material only); hình học đúc hoàn thiện và lắp đặt thực tế được đánh giá riêng.",
+  "dnv_verify_url": "https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505",
+  "packing_basis": "Kiện gỗ dán miễn hun trùng xuất khẩu (<= 1.500 kg tổng trọng lượng cả bì/kiện)",
+  "models": [
+    {
+      "sku": "AL16-003",
+      "cat": "SHIP",
+      "name": "Anode Nhôm Hy Sinh HYAL Vỏ Tàu & Két Dằn Không Chứa Cadimi (Lên Đà 5 Năm IMPA 67 / IMO IHM)",
+      "role": "Manufacturer (Nhà Máy Đúc Trực Tiếp)",
+      "dims": "800 × 140 × 65 mm (chân hàn thép)",
+      "gross_kg": 17.8,
+      "kah": 32.0,
+      "L_m": 0.8,
+      "r_m": 0.068,
+      "dv": 0.25,
+      "url": "https://www.cathprocp.com/vi/bang-quy-chieu-anode-hy-sinh-tau-bien-cang-va-duong-ong-dnv.html"
+    },
+    {
+      "sku": "AL6-015",
+      "cat": "SHIP",
+      "name": "Anode Nhôm Hàn Vỏ Tàu Kéo, Sà Lan & Hộp Nước Biển (Sea Chest) HYAL Gọn Nhẹ",
+      "role": "Manufacturer (Nhà Máy Đúc Trực Tiếp)",
+      "dims": "500 × 125 × 50 mm (thanh hàn 600×40×6)",
+      "gross_kg": 7.0,
+      "kah": 12.4,
+      "L_m": 0.5,
+      "r_m": 0.052,
+      "dv": 0.25,
+      "url": "https://www.cathprocp.com/vi/aluminum-sacrificial-anodes.html"
+    },
+    {
+      "sku": "ZHS-42",
+      "cat": "SHIP",
+      "name": "Anode Kẽm Tàu Biển ASTM B418 Type I / MIL-DTL-18001L (Bánh Lái, Vỏ Tàu & Két Nước)",
+      "role": "Manufacturer (Nhà Máy Đúc Trực Tiếp)",
+      "dims": "305 × 152 × 64 mm",
+      "gross_kg": 19.72,
+      "kah": 14.51,
+      "L_m": 0.305,
+      "r_m": 0.062,
+      "dv": 0.2,
+      "url": "https://www.cathprocp.com/vi/zinc-sacrificial-anodes.html"
+    },
+    {
+      "sku": "CP-AS-114",
+      "cat": "PORT",
+      "name": "Anode Nhôm HYAL Chân Đế Stand-Off Bảo Vệ Cọc Ống Thép & Cừ Larsen Bến Cảng (DNV-RP-B401)",
+      "role": "Manufacturer (Nhà Máy Đúc Trực Tiếp)",
+      "dims": "1500 × (148+178) × 170 mm",
+      "gross_kg": 121.0,
+      "kah": 228.0,
+      "L_m": 1.5,
+      "r_m": 0.104,
+      "dv": 0.25,
+      "url": "https://www.cathprocp.com/vi/aluminum-sacrificial-anodes.html"
+    },
+    {
+      "sku": "CP-AS-291",
+      "cat": "OFFSHORE",
+      "name": "Anode Nhôm HYAL Stand-Off Cỡ Lớn Cho Chân Đế Giàn Khoan & Trụ Điện Gió Ngoài Khơi (DNV-RP-B401)",
+      "role": "Manufacturer (Nhà Máy Đúc Trực Tiếp)",
+      "dims": "2500 × (225+265) × 235 mm",
+      "gross_kg": 318.0,
+      "kah": 599.0,
+      "L_m": 2.5,
+      "r_m": 0.14,
+      "dv": 0.25,
+      "url": "https://www.cathprocp.com/vi/applications/marine-offshore-cathodic-protection.html"
+    }
+  ]
+}
