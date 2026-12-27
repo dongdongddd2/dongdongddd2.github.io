@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>해상풍력(신안·울산 부유식/모노파일), 발전소·LNG 해수취수구 및 저장탱크(API 651) 음극방식 MTO 계산기 | CathPro</title>
+  <meta name="description" content="서남해·신안 고정식 모노파일/자켓 및 울산 동해 부유식 해상풍력 하부구조물(DNV-RP-B401 / DNV-ST-0119), 발전소·LNG 인수기지 해수취수구 및 복수기 워터박스, 울산·여수·대산 석유화학 저장탱크 하부 MMO 티타늄 리본 그리드(API RP 651) 음극방식 물량(MTO) 산출기.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/offshore-wind-lng-tank-cp-calculator-ko/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "해상풍력·발전소 해수취수구·저장탱크 음극방식(CP) MTO 설계 계산기",
+    "inLanguage": "ko",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --navy: #0a1b30;
+      --navy-2: #153154;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --target-size: 28px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.58; overflow-wrap: break-word; }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input, .btn) { min-block-size: var(--target-size); font-size: 1rem; }
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #f8fafc; padding: 1.5rem 1rem 1.7rem; border-bottom: 3px solid #38bdf8; }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; margin-block-end: 1rem; }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .chip { font-size: 0.78rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.35); color: #bae6fd; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 0.85rem; padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22); display: inline-flex; align-items: center; }
+    .nav-links a.wa-top { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.34rem, 2.4vw, 1.96rem); line-height: 1.3; margin-block-end: 0.55rem; }
+    .hero p { color: #cbd5e1; max-inline-size: 980px; margin-block: 0 0.85rem; font-size: 0.94rem; }
+    .scope-banner { background: rgba(15, 23, 42, 0.68); border: 1px solid rgba(125, 211, 252, 0.35); border-inline-start: 4px solid #38bdf8; padding: 0.75rem 0.95rem; border-radius: 8px; font-size: 0.83rem; color: #e2e8f0; }
+    .scope-banner a { color: #7dd3fc; font-weight: 600; }
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .preset-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; margin-block-end: 1.2rem; }
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.6rem; }
+    .preset-btn { text-align: left; background: #f8fafc; border: 1.5px solid var(--line); border-radius: 8px; padding: 0.65rem 0.8rem; cursor: pointer; }
+    .preset-btn strong { display: block; font-size: 0.88rem; color: var(--ink); margin-block-end: 0.2rem; }
+    .preset-btn span { display: block; font-size: 0.77rem; color: var(--muted); }
+    .preset-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    @media (min-width: 980px) { .grid-main { grid-template-columns: minmax(340px, 430px) minmax(0, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; }
+    .card h2 { font-size: 1.07rem; margin-block-end: 0.85rem; padding-block-end: 0.5rem; border-block-end: 1px solid #e2e8f0; }
+    fieldset { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem; margin: 0 0 0.9rem; min-inline-size: 0; }
+    legend { font-size: 0.82rem; font-weight: 700; color: var(--navy-2); padding-inline: 0.35rem; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.7rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select { inline-size: 100%; padding: 0.48rem 0.6rem; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: var(--ink); }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; background: #f8fafc; }
+    .kpi.gov { background: var(--green-soft); border-color: #86efac; border-inline-start: 4px solid var(--green); }
+    .kpi-lbl { font-size: 0.73rem; font-weight: 700; color: var(--muted); }
+    .kpi-val { font-size: 1.38rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; }
+    .kpi-sub { font-size: 0.78rem; color: #334155; }
+    .audit-note { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem 0.95rem; font-size: 0.84rem; margin-block-end: 1rem; }
+    .cta-panel { background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: var(--radius); padding: 1rem; margin-block-end: 1.1rem; }
+    .cta-panel h3 { font-size: 1.01rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.85rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.6rem 1rem; border-radius: 7px; font-weight: 700; font-size: 0.88rem; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 250px; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 190px; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #94a3b8; flex: 1 1 150px; }
+    .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--line); border-radius: 8px; }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.84rem;
+      --label-2: "공급 역할 및 제품 사양";
+      --label-3: "공칭 치수";
+      --label-4: "단위 조립 총중량 (kg)";
+      --label-5: "전기용량 (kAh)";
+    }
+    caption { text-align: left; padding: 0.65rem 0.8rem; font-weight: 700; background: #f8fafc; border-block-end: 1px solid var(--line); }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #fff; }
+    th, td { padding: 0.6rem 0.75rem; text-align: left; border-block-end: 1px solid #e2e8f0; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #fff; font-weight: 700; }
+    tbody tr.active-tr th, tbody tr.active-tr td { background: #e0f2fe; }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+    }
+    .footer-links { margin-block-start: 1.5rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); font-size: 0.83rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: space-between; }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">DNV-RP-B401 · DNV-ST-0119 · BS EN 12496 · API RP 651</span>
+          <span class="chip">신안·울산 해상풍력 · LNG·발전소 해수취수구 · 석유화학 플랜트</span>
+        </div>
+        <nav class="nav-links" aria-label="CathPro 한국어 기술 링크">
+          <a href="https://www.cathprocp.com/ko/">CathPro 한국어 포털</a>
+          <a href="https://dongdongddd2.github.io/cathodic-protection-calculator-ko/">조선·배관 계산기 (KO)</a>
+          <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">알루미늄 양극</a>
+          <a href="https://www.cathprocp.com/mmo-titanium-ribbon-anode.html">MMO 티타늄 리본</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Hello%20CathPro%2C%20please%20quote%20offshore%20wind%20and%20LNG%20terminal%20sacrificial%20anodes">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>해상풍력 하부구조물(모노파일·부유식), LNG·발전소 해수취수구 및 플랜트 음극방식 MTO 계산기</h1>
+      <p>전남 신안·진도·태안 고정식 해상풍력 및 울산 동해 부유식 해상풍력 단지(DNV-RP-B401 / DNV-ST-0119), 인천·평택·통영·삼척·광양 LNG 인수기지 및 복합화력 해수취수구/복수기 워터박스 프로젝트를 위한 패러데이(Faraday) 전하량 + H.B. Dwight 접지저항 이중 검증 MTO 계산기입니다.</p>
+      <div class="scope-banner">
+        <strong>DNV TAS0000505 인증 적용 범위 및 총중량 기준:</strong> DNV 형식승인서 <code>TAS0000505</code>(<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">DNV Approval Finder 공식 조회</a>)는 <strong>HYAL Al-Zn-In 희생양극 합금 소재만 적용 대상이며</strong>(<em>합금 소재만 / covers HYAL alloy material only</em>), 최종 양극 주조 형상 및 현장 시공은 별도로 평가됩니다. 모든 MTO 수량표는 비훈증 합판 수출용 상자(&le; 1,500 kg 총중량/상자) 기준 <strong>완성 조립품 단위 총중량(kg gross)</strong>으로 산출됩니다.
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="preset-box" aria-label="한국 주요 EPC 프로젝트 프리셋">
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="wind" aria-pressed="true">
+          <strong>1. 서남해·신안 15 MW 해상풍력 단지 (20기 모노파일/자켓 어레이)</strong>
+          <span>기당 4,900 m² 해수 접촉 · 27년 수명 · 대형 스탠드오프 CP-AS-291</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="ulsanfowt" aria-pressed="false">
+          <strong>2. 울산 동해 부유식 해상풍력 반잠수식 플로터 (12기 어레이)</strong>
+          <span>기당 7,400 m² (계류체인 전류손실 포함) · 27년 · CP-AS-291</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="intake" aria-pressed="false">
+          <strong>3. LNG 인수기지·발전소 해수취수구 및 펌프 챔버 (6개 수로)</strong>
+          <span>수로당 420 m² (듀플렉스 스크린 결합 + 염소주입) · 4년 · CP-AF-21</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="jetty" aria-pressed="false">
+          <strong>4. 여수·대산·울산 석유화학/LNG 부두 강관파일 잔교 (25년)</strong>
+          <span>침수 강관 6,600 m² · ρ = 24.5 Ω·cm · 스탠드오프 CP-AS-114</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="koWForm" class="card" onsubmit="return false;">
+        <h2>1. 해상풍력 어레이 / 해수취수구 / 부두 설계 입력</h2>
+
+        <fieldset>
+          <legend>구조물 기수, 침수 강재 면적 및 해수 비저항</legend>
+          <div class="field-grid">
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="kowSku">CathPro 희생양극 모델 (직영 주조 공장)</label>
+              <select id="kowSku">
+                <option value="CP-AS-291" selected>CP-AS-291 — 해상풍력 대형 스탠드오프 HYAL (단위 총중량 318.0 kg · 599.0 kAh)</option>
+                <option value="CP-AS-114">CP-AS-114 — 항만·LNG 잔교 스탠드오프 HYAL (단위 총중량 121.0 kg · 228.0 kAh)</option>
+                <option value="CP-AF-21">CP-AF-21 — 해수취수구·펌프실 플러시 HYAL (단위 총중량 23.07 kg · 42.35 kAh)</option>
+                <option value="AL4-012">AL4-012 — 열교환기·복수기 디스크형 HYAL (단위 총중량 7.6 kg · 13.8 kAh)</option>
+                <option value="PKG-HP-32D5">PKG-HP-32D5 — 매설배관 백필 고전위 마그네슘 32 lb (단위 총중량 33.6 kg)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="kowUnits">동일 하부구조물 / 수로 수량</label>
+              <input id="kowUnits" type="number" min="1" max="120" step="1" value="20">
+            </div>
+            <div class="field">
+              <label for="kowArea">기당 강재 면적 A (m²/기)</label>
+              <input id="kowArea" type="number" min="10" max="150000" step="50" value="4900">
+            </div>
+            <div class="field">
+              <label for="kowFc">평균 도장 손상률 f_c (%)</label>
+              <input id="kowFc" type="number" min="0.5" max="100" step="0.5" value="14">
+            </div>
+            <div class="field">
+              <label for="kowJ">나강 방식전류밀도 (mA/m²)</label>
+              <input id="kowJ" type="number" min="5" max="280" step="1" value="88">
+            </div>
+            <div class="field">
+              <label for="kowRho">해수 / 토양 비저항 ρ (Ω·cm)</label>
+              <input id="kowRho" type="number" min="17" max="20000" step="0.5" value="25">
+              <small>서해/남해/동해 해수 ~24-26 · 토양 1500+</small>
+            </div>
+            <div class="field">
+              <label for="kowLife">설계 수명 (년)</label>
+              <input id="kowLife" type="number" min="1" max="40" step="0.5" value="27">
+            </div>
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="kowPort">인도 조건 및 도착항 (CIF / FOB)</label>
+              <select id="kowPort">
+                <option value="CIF Busan / Ulsan / Mokpo / Gwangyang (South Korea)" selected>CIF 부산 / 울산 / 목포 / 광양항</option>
+                <option value="CIF Incheon / Pyeongtaek / Dangjin / Gunsan (South Korea)">CIF 인천 / 평택 / 당진 / 군산항</option>
+                <option value="FOB Qingdao Port, China">FOB 중국 칭다오항 (Qingdao)</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="kowResH">
+        <h2 id="kowResH">2. 프로젝트 전체 MTO 물량 및 출하 총중량 요약</h2>
+
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl">총 소요 양극 수량</div>
+            <div class="kpi-val" id="kok1V">—</div>
+            <div class="kpi-sub" id="kok1S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">전체 출하 총중량</div>
+            <div class="kpi-val" id="kok2V">—</div>
+            <div class="kpi-sub" id="kok2S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">기당 소요 수량</div>
+            <div class="kpi-val" id="kok3V">—</div>
+            <div class="kpi-sub" id="kok3S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">수출 목재 상자 &amp; 20GP</div>
+            <div class="kpi-val" id="kok4V">—</div>
+            <div class="kpi-sub" id="kok4S">—</div>
+          </div>
+        </div>
+
+        <div class="audit-note" id="kowAudit"></div>
+
+        <div class="cta-panel">
+          <h3>3. 직영 주조 공장 MTO 견적 요청 (산출 물량 자동 입력 1-클릭 WhatsApp)</h3>
+          <p id="kowCtaTxt"></p>
+          <div class="btn-row">
+            <a id="kowWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello" target="_blank" rel="noopener">WhatsApp 공장 직영 견적 (+86 159 7878 1890)</a>
+            <a id="kowSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/models/a1td-1-standoff-offshore-aluminum-anode.html" target="_blank" rel="noopener">공식 제품 데이터시트</a>
+            <button type="button" id="kowCsvBtn" class="btn btn-outline">MTO 다운로드 (.CSV)</button>
+            <a id="kowMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">이메일 견적 문의</a>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="kowCap" class="table-wrapper">
+          <table>
+            <caption id="kowCap">4. CathPro 해상풍력·해수취수구·플랜트 표준 양극 사양표 (단위 조립 총중량 기준)</caption>
+            <thead>
+              <tr>
+                <th scope="col">모델 SKU</th>
+                <th scope="col">공급 역할 및 제품 사양</th>
+                <th scope="col">공칭 치수</th>
+                <th scope="col">단위 총중량</th>
+                <th scope="col">전기용량</th>
+              </tr>
+            </thead>
+            <tbody id="kowBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · 알루미늄(HYAL)·마그네슘·아연 희생양극 직영 주조 공장</div>
+      <div>
+        <a href="https://www.cathprocp.com/ko/">한국어 포털</a> ·
+        <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">알루미늄 양극</a> ·
+        <a href="https://www.cathprocp.com/mmo-titanium-ribbon-anode.html">MMO 티타늄 양극</a> ·
+        <a href="https://www.cathprocp.com/models/permanent-ag-agcl-seawater-reference-electrode.html">건식 출하 Ag/AgCl 기준전극</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const MODELS = [{"sku": "CP-AS-291", "cat": "WIND", "name": "해상풍력 모노파일·자켓·부유식 하부구조물 대형 스탠드오프 HYAL 알루미늄 희생양극 (DNV-RP-B401)", "role": "Manufacturer (직영 주조 공장)", "dims": "2500 × (225+265) × 235 mm", "gross_kg": 318.0, "kah": 599.0, "L_m": 2.5, "r_m": 0.14, "dv": 0.25, "url": "https://www.cathprocp.com/models/a1td-1-standoff-offshore-aluminum-anode.html"}, {"sku": "CP-AS-114", "cat": "PORT", "name": "LNG 인수기지·항만 강관파일 및 잔교용 스탠드오프 HYAL 알루미늄 양극 (DNV-RP-B401)", "role": "Manufacturer (직영 주조 공장)", "dims": "1500 × (148+178) × 170 mm", "gross_kg": 121.0, "kah": 228.0, "L_m": 1.5, "r_m": 0.104, "dv": 0.25, "url": "https://www.cathprocp.com/aluminum-sacrificial-anodes.html"}, {"sku": "CP-AF-21", "cat": "INTAKE", "name": "발전소·LNG 기지 해수 취수구 및 순환수 펌프실 플러시(Flush) HYAL 알루미늄 양극", "role": "Manufacturer (직영 주조 공장)", "dims": "600 × 200 × 80 mm", "gross_kg": 23.07, "kah": 42.35, "L_m": 0.6, "r_m": 0.088, "dv": 0.25, "url": "https://www.cathprocp.com/aluminum-sacrificial-anodes.html"}, {"sku": "AL4-012", "cat": "CONDENSER", "name": "복수기·열교환기 워터박스용 디스크형 HYAL 알루미늄 희생양극", "role": "Manufacturer (직영 주조 공장)", "dims": "Ø250 × 55 mm", "gross_kg": 7.6, "kah": 13.8, "L_m": 0.25, "r_m": 0.095, "dv": 0.25, "url": "https://www.cathprocp.com/models/al4-012-disc-heat-exchanger-aluminum-anode.html"}, {"sku": "PKG-HP-32D5", "cat": "PIPE", "name": "백필 충진형 고전위 마그네슘 양극 32 lb (75/20/5 백필 ASTM B843 M1C)", "role": "Manufacturer (직영 주조 공장)", "dims": "750 × Ø210 mm 면포 백필백", "gross_kg": 33.6, "kah": 15.95, "L_m": 0.75, "r_m": 0.105, "dv": 0.9, "url": "https://www.cathprocp.com/prepackaged-magnesium-anodes.html"}];
+    const PRESETS = {
+      wind:      { sku: "CP-AS-291", units: 20, area: 4900, fc: 14, j: 88,  rho: 25.0, life: 27 },
+      ulsanfowt: { sku: "CP-AS-291", units: 12, area: 7400, fc: 14, j: 90,  rho: 24.5, life: 27 },
+      intake:    { sku: "CP-AF-21",  units: 6,  area: 420,  fc: 28, j: 210, rho: 24.0, life: 4 },
+      jetty:     { sku: "CP-AS-114", units: 1,  area: 6600, fc: 18, j: 85,  rho: 24.5, life: 25 }
+    };
+
+    let lastKow = null;
+
+    function recalcKow() {
+      const sku = document.getElementById("kowSku").value;
+      const nU = Math.max(1, Math.round(Number(document.getElementById("kowUnits").value) || 1));
+      const A = Math.max(10, Number(document.getElementById("kowArea").value) || 1000);
+      const fc = Math.min(1, Math.max(0.005, (Number(document.getElementById("kowFc").value) || 14) / 100));
+      const j = Math.max(5, Number(document.getElementById("kowJ").value) || 88);
+      const rho = Math.max(17, Number(document.getElementById("kowRho").value) || 25);
+      const yr = Math.max(0.5, Number(document.getElementById("kowLife").value) || 25);
+      const port = document.getElementById("kowPort").value;
+
+      const m = MODELS.find(x => x.sku === sku) || MODELS[0];
+      const uf = (m.cat === "WIND" || m.cat === "PORT") ? 0.90 : 0.85;
+      const iMeanUnit = (A * fc * j) / 1000;
+      const qKahUnit = iMeanUnit * yr * 8.766;
+      const nMass = Math.ceil(qKahUnit / (m.kah * uf));
+
+      const rhoM = rho / 100;
+      const rDw = (rhoM / (2 * Math.PI * m.L_m)) * (Math.log((4 * Math.max(0.4, m.L_m)) / m.r_m) - 1);
+      const iUnit = m.dv / Math.max(0.015, rDw);
+      const nDw = Math.ceil((iMeanUnit * 1.33) / iUnit);
+      const nPerUnit = Math.max(2, nMass, nDw);
+      const nTot = nPerUnit * nU;
+      const totGrossKg = nTot * m.gross_kg;
+      const crates = Math.max(1, Math.ceil(totGrossKg / 1500));
+      const fcl20 = Math.max(1, Math.ceil(totGrossKg / 22000));
+
+      document.getElementById("kok1V").textContent = `${nTot.toLocaleString("ko-KR")} 개`;
+      document.getElementById("kok1S").textContent = nDw > nMass ? `Dwight 전류출력 조건 결정` : `Faraday 전하량 조건 결정`;
+      document.getElementById("kok2V").textContent = totGrossKg >= 10000 ? `${(totGrossKg/1000).toFixed(1)} MT` : `${totGrossKg.toLocaleString("ko-KR", {maximumFractionDigits: 1})} kg`;
+      document.getElementById("kok2S").textContent = `단위 총중량 ${m.gross_kg} kg (${totGrossKg.toFixed(0)} kg gross)`;
+      document.getElementById("kok3V").textContent = `${nPerUnit} 개/기`;
+      document.getElementById("kok3S").textContent = `기당 평균전류 ${iMeanUnit.toFixed(1)} A (${qKahUnit.toFixed(0)} kAh)`;
+      document.getElementById("kok4V").textContent = `${crates} 상자`;
+      document.getElementById("kok4S").textContent = totGrossKg >= 4500 ? `약 ${fcl20} × 20GP FCL` : `LCL 수출 목재 상자`;
+
+      document.getElementById("kowAudit").innerHTML =
+        `<strong>설계 검증 결과 (DNV-RP-B401 / EN 12496):</strong> 기당 방식전류 <strong>${iMeanUnit.toFixed(1)} A</strong> (단위 Dwight 저항 ${rDw.toFixed(2)} Ω, 출력 ${iUnit.toFixed(2)} A/개) &rarr; ` +
+        `기당 <strong>${nPerUnit} 개</strong> (&times; ${nU}기 = 총 <strong>${nTot} 개 ${m.sku}</strong>, 출하 총중량 <strong>${totGrossKg.toFixed(1)} kg</strong>, 비훈증 합판 상자 ${crates}개).`;
+
+      document.getElementById("kowBody").innerHTML = MODELS.map(x => `
+        <tr class="${x.sku === m.sku ? 'active-tr' : ''}">
+          <th scope="row"><a href="${x.url}" target="_blank" rel="noopener">${x.sku}</a></th>
+          <td><strong>${x.role}</strong><br><span style="color:#475569;font-size:0.79rem">${x.name}</span></td>
+          <td>${x.dims}</td>
+          <td><strong>${x.gross_kg.toFixed(2)} kg</strong></td>
+          <td>${x.kah.toFixed(2)} kAh</td>
+        </tr>
+      `).join("");
+
+      const msg = `Hello CathPro / 해상풍력·플랜트 음극방식 양극 MTO 직영 견적 요청 (${nU}기 x ${A} m2, ρ=${rho} Ohm-cm, ${yr}년): ${m.sku} (${m.name}) x ${nTot} pcs (기당 ${nPerUnit} pcs, 출하 총중량: ${totGrossKg.toFixed(1)} kg gross, 비훈증 합판 상자 ${crates}개 <=1,500 kg). 인도조건: ${port}.`;
+      document.getElementById("kowCtaTxt").textContent = msg;
+      const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+      document.getElementById("kowWaBtn").href = wa;
+      document.getElementById("waTopBtn").href = wa;
+      document.getElementById("kowSpecBtn").href = m.url;
+      document.getElementById("kowMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent('Offshore Wind / LNG Terminal Anode MTO RFQ - ' + m.sku)}&body=${encodeURIComponent(msg)}`;
+
+      lastKow = { m, nU, nPerUnit, nTot, totGrossKg, crates, port };
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("kowSku").value = p.sku;
+        document.getElementById("kowUnits").value = p.units;
+        document.getElementById("kowArea").value = p.area;
+        document.getElementById("kowFc").value = p.fc;
+        document.getElementById("kowJ").value = p.j;
+        document.getElementById("kowRho").value = p.rho;
+        document.getElementById("kowLife").value = p.life;
+        recalcKow();
+      });
+    });
+
+    document.getElementById("koWForm").addEventListener("input", recalcKow);
+    document.getElementById("koWForm").addEventListener("change", recalcKow);
+    document.getElementById("kowCsvBtn").addEventListener("click", () => {
+      if (!lastKow) return;
+      const csv = [
+        "SKU,Description,Units,Anodes_Per_Unit,Total_Qty_pcs,Unit_Gross_kg,Total_Gross_kg,Crates,Delivery",
+        `${lastKow.m.sku},"${lastKow.m.name}",${lastKow.nU},${lastKow.nPerUnit},${lastKow.nTot},${lastKow.m.gross_kg},${lastKow.totGrossKg.toFixed(1)},${lastKow.crates},"${lastKow.port}"`
+      ].join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_Offshore_Wind_LNG_MTO_${lastKow.m.sku}.csv`;
+      a.click();
+    });
+
+    recalcKow();
+  </script>
+</body>
+</html>

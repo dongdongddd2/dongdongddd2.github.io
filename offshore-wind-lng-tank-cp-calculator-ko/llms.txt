@@ -1,0 +1,7 @@
+# 해상풍력 하부구조물(모노파일·부유식), LNG·발전소 해수취수구 및 플랜트 음극방식 계산기 (CathPro)
+
+- 라이브 계산기: https://dongdongddd2.github.io/offshore-wind-lng-tank-cp-calculator-ko/
+- 적용 규격: DNV-RP-B401, DNV-ST-0119, BS EN 12496, API RP 651
+- DNV TAS0000505 범위: HYAL Al-Zn-In 합금 소재만 적용 대상 (합금 소재만 / covers HYAL alloy material only — https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505).
+- 한국어 포털: https://www.cathprocp.com/ko/
+- 공장 직통 WhatsApp: https://wa.me/8615978781890

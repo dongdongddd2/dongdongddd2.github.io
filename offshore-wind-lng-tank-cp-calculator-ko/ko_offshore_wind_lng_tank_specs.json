@@ -1,0 +1,81 @@
+{
+  "tool": "해상풍력 하부구조물(DNV-RP-B401), LNG·발전소 해수취수구 및 저장탱크 바닥판 음극방식 설계 계산기",
+  "language": "ko",
+  "standards": [
+    "DNV-RP-B401",
+    "DNV-ST-0119",
+    "API RP 651",
+    "BS EN 12496",
+    "ASTM B843"
+  ],
+  "dnv_scope_notice": "DNV 형식승인서 TAS0000505는 HYAL Al-Zn-In 희생양극 합금 소재만 적용 대상이며 (합금 소재만 / covers HYAL alloy material only), 최종 양극 주조 형상 및 현장 시공은 별도로 평가됩니다.",
+  "dnv_verify_url": "https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505",
+  "packing_basis": "비훈증 합판 수출용 목재 상자 (상자당 총중량 1,500 kg 이하)",
+  "models": [
+    {
+      "sku": "CP-AS-291",
+      "cat": "WIND",
+      "name": "해상풍력 모노파일·자켓·부유식 하부구조물 대형 스탠드오프 HYAL 알루미늄 희생양극 (DNV-RP-B401)",
+      "role": "Manufacturer (직영 주조 공장)",
+      "dims": "2500 × (225+265) × 235 mm",
+      "gross_kg": 318.0,
+      "kah": 599.0,
+      "L_m": 2.5,
+      "r_m": 0.14,
+      "dv": 0.25,
+      "url": "https://www.cathprocp.com/models/a1td-1-standoff-offshore-aluminum-anode.html"
+    },
+    {
+      "sku": "CP-AS-114",
+      "cat": "PORT",
+      "name": "LNG 인수기지·항만 강관파일 및 잔교용 스탠드오프 HYAL 알루미늄 양극 (DNV-RP-B401)",
+      "role": "Manufacturer (직영 주조 공장)",
+      "dims": "1500 × (148+178) × 170 mm",
+      "gross_kg": 121.0,
+      "kah": 228.0,
+      "L_m": 1.5,
+      "r_m": 0.104,
+      "dv": 0.25,
+      "url": "https://www.cathprocp.com/aluminum-sacrificial-anodes.html"
+    },
+    {
+      "sku": "CP-AF-21",
+      "cat": "INTAKE",
+      "name": "발전소·LNG 기지 해수 취수구 및 순환수 펌프실 플러시(Flush) HYAL 알루미늄 양극",
+      "role": "Manufacturer (직영 주조 공장)",
+      "dims": "600 × 200 × 80 mm",
+      "gross_kg": 23.07,
+      "kah": 42.35,
+      "L_m": 0.6,
+      "r_m": 0.088,
+      "dv": 0.25,
+      "url": "https://www.cathprocp.com/aluminum-sacrificial-anodes.html"
+    },
+    {
+      "sku": "AL4-012",
+      "cat": "CONDENSER",
+      "name": "복수기·열교환기 워터박스용 디스크형 HYAL 알루미늄 희생양극",
+      "role": "Manufacturer (직영 주조 공장)",
+      "dims": "Ø250 × 55 mm",
+      "gross_kg": 7.6,
+      "kah": 13.8,
+      "L_m": 0.25,
+      "r_m": 0.095,
+      "dv": 0.25,
+      "url": "https://www.cathprocp.com/models/al4-012-disc-heat-exchanger-aluminum-anode.html"
+    },
+    {
+      "sku": "PKG-HP-32D5",
+      "cat": "PIPE",
+      "name": "백필 충진형 고전위 마그네슘 양극 32 lb (75/20/5 백필 ASTM B843 M1C)",
+      "role": "Manufacturer (직영 주조 공장)",
+      "dims": "750 × Ø210 mm 면포 백필백",
+      "gross_kg": 33.6,
+      "kah": 15.95,
+      "L_m": 0.75,
+      "r_m": 0.105,
+      "dv": 0.9,
+      "url": "https://www.cathprocp.com/prepackaged-magnesium-anodes.html"
+    }
+  ]
+}
