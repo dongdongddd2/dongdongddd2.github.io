@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Calculadora de Protección Catódica para Minería (Espesadores &amp; Clarificadores), Plantas Desalinizadoras SWRO y Puertos | CathPro</title>
+  <meta name="description" content="Herramienta de ingeniería MTO (carga de Faraday + resistencia de dispersión de H.B. Dwight) para rastras de espesadores de concentrado/relaves en minería de cobre y litio (Chile, Perú, México), cántaras de captación de agua de mar SWRO, acueductos SIAD y pilotes de muelles portuarios en el Pacífico.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/calculadora-mineria-desalinizacion-puertos-es/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Calculadora de Protección Catódica para Minería, Desalinización SWRO y Muelles Portuarios (ES)",
+    "inLanguage": "es",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --navy: #0a1b30;
+      --navy-2: #153154;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --target-size: 28px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; overflow-wrap: break-word; }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input, .btn) { min-block-size: var(--target-size); font-size: 1rem; }
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #f8fafc; padding: 1.5rem 1rem 1.7rem; border-bottom: 3px solid #38bdf8; }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; margin-block-end: 1rem; }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .chip { font-size: 0.78rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.35); color: #bae6fd; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 0.85rem; padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22); display: inline-flex; align-items: center; }
+    .nav-links a.wa-top { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.36rem, 2.45vw, 2rem); line-height: 1.25; margin-block-end: 0.55rem; }
+    .hero p { color: #cbd5e1; max-inline-size: 980px; margin-block: 0 0.85rem; font-size: 0.95rem; }
+    .scope-banner { background: rgba(15, 23, 42, 0.68); border: 1px solid rgba(125, 211, 252, 0.35); border-inline-start: 4px solid #38bdf8; padding: 0.75rem 0.95rem; border-radius: 8px; font-size: 0.83rem; color: #e2e8f0; }
+    .scope-banner a { color: #7dd3fc; font-weight: 600; }
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .preset-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; margin-block-end: 1.2rem; }
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.6rem; }
+    .preset-btn { text-align: left; background: #f8fafc; border: 1.5px solid var(--line); border-radius: 8px; padding: 0.65rem 0.8rem; cursor: pointer; }
+    .preset-btn strong { display: block; font-size: 0.88rem; color: var(--ink); margin-block-end: 0.2rem; }
+    .preset-btn span { display: block; font-size: 0.77rem; color: var(--muted); }
+    .preset-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    @media (min-width: 980px) { .grid-main { grid-template-columns: minmax(340px, 430px) minmax(0, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; }
+    .card h2 { font-size: 1.08rem; margin-block-end: 0.85rem; padding-block-end: 0.5rem; border-block-end: 1px solid #e2e8f0; }
+    fieldset { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem; margin: 0 0 0.9rem; min-inline-size: 0; }
+    legend { font-size: 0.82rem; font-weight: 700; color: var(--navy-2); padding-inline: 0.35rem; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.7rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select { inline-size: 100%; padding: 0.48rem 0.6rem; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: var(--ink); }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; background: #f8fafc; }
+    .kpi.gov { background: var(--green-soft); border-color: #86efac; border-inline-start: 4px solid var(--green); }
+    .kpi-lbl { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 1.38rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; }
+    .kpi-sub { font-size: 0.78rem; color: #334155; }
+    .audit-note { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem 0.95rem; font-size: 0.84rem; margin-block-end: 1rem; }
+    .cta-panel { background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: var(--radius); padding: 1rem; margin-block-end: 1.1rem; }
+    .cta-panel h3 { font-size: 1.02rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.86rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.6rem 1rem; border-radius: 7px; font-weight: 700; font-size: 0.88rem; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 250px; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 190px; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #94a3b8; flex: 1 1 150px; }
+    .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--line); border-radius: 8px; }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.84rem;
+      --label-2: "Rol y Aplicación";
+      --label-3: "Dimensiones";
+      --label-4: "Bruto Unitario (kg)";
+      --label-5: "Capacidad (kAh)";
+    }
+    caption { text-align: left; padding: 0.65rem 0.8rem; font-weight: 700; background: #f8fafc; border-block-end: 1px solid var(--line); }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #fff; }
+    th, td { padding: 0.6rem 0.75rem; text-align: left; border-block-end: 1px solid #e2e8f0; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #fff; font-weight: 700; }
+    tbody tr.active-tr th, tbody tr.active-tr td { background: #e0f2fe; }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+    }
+    .footer-links { margin-block-start: 1.5rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); font-size: 0.83rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: space-between; }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">Minería de Cobre &amp; Litio · Desalinización SWRO · Muelles del Pacífico</span>
+          <span class="chip">Chile · Perú · México · Colombia (DNV-RP-B401 / ASTM B843)</span>
+        </div>
+        <nav class="nav-links" aria-label="Enlaces técnicos CathPro en español">
+          <a href="https://www.cathprocp.com/es/">Portal CathPro ES</a>
+          <a href="https://www.cathprocp.com/solutions/mining-slurry-thickener-tailings-pipeline-cathodic-protection.html">Espesadores Minería</a>
+          <a href="https://www.cathprocp.com/es/anodos-de-aluminio.html">Ánodos de Aluminio</a>
+          <a href="https://www.cathprocp.com/es/anodos-de-magnesio.html">Ánodos de Magnesio</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Hola%20CathPro%2C%20solicitamos%20cotizaci%C3%B3n%20directa%20de%20f%C3%A1brica%20para%20%C3%A1nodos%20de%20miner%C3%ADa%20y%20desalinizaci%C3%B3n">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>Calculadora de Protección Catódica para Minería (Espesadores &amp; Acueductos), Desalinización SWRO y Muelles del Pacífico</h1>
+      <p>Dimensionamiento MTO para rastras y columnas centrales de espesadores de concentrado/relaves (selección entre magnesio MG14-009 para agua industrial y aluminio HYAL para agua de mar directa en faena), cántaras de captación SWRO (Antofagasta, Atacama, Callao, Guaymas), acueductos SIAD enterrados y pilotes portuarios.</p>
+      <div class="scope-banner">
+        <strong>Alcance del Certificado DNV TAS0000505 y Base Peso Bruto:</strong> El Certificado de Aprobación de Tipo <code>DNV TAS0000505</code> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">verificar en DNV Approval Finder</a>) <strong>cubre solamente el material de la aleación galvánica HYAL Al-Zn-In</strong> (<em>solamente el material / covers HYAL alloy material only</em>); la geometría final del ánodo y su instalación se evalúan por separado. Todas las tablas MTO indican <strong>Peso Bruto Unitario Ensamblado (kg)</strong> en cajas de madera contrachapada libres de fumigación (&le; 1.500 kg brutos/caja).
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="preset-box" aria-label="Escenarios mineros, desalación y puertos">
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="thickener" aria-pressed="true">
+          <strong>1. Espesador de Concentrado / Relaves Ø60 m (Agua Industrial, ρ = 280 Ω·cm)</strong>
+          <span>Rastras, eje central y cono sumergido 1.450 m² · 4 años · Magnesio MG14-009</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="swro" aria-pressed="false">
+          <strong>2. Cántara de Captación Agua de Mar Planta SWRO (Antofagasta / Callao)</strong>
+          <span>2.100 m² acero + mallas dúplex · Corriente fría Humboldt 15 °C · CP-AF-21</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="muelle" aria-pressed="false">
+          <strong>3. Muelle de Embarque de Concentrado / GNL en el Pacífico (Pilotes)</strong>
+          <span>6.400 m² pilotes sumergidos · Alta energía de oleaje · 25 años · CP-AS-114</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="siad" aria-pressed="false">
+          <strong>4. Acueducto Impulsión Agua Desalada a Faena Minera (SIAD 36&quot;)</strong>
+          <span>16.000 m² tubería 3LPE · Suelo árido ρ = 2.600 Ω·cm · PKG-HP-32D5</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="esMinForm" class="card" onsubmit="return false;">
+        <h2>1. Parámetros del Equipo Minero, Planta SWRO o Muelle</h2>
+
+        <fieldset>
+          <legend>Superficie Sumergida/Enterrada y Resistividad del Fluido/Suelo</legend>
+          <div class="field-grid">
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="esmSku">Modelo de Ánodo CathPro (Fundición Directa)</label>
+              <select id="esmSku">
+                <option value="MG14-009" selected>MG14-009 — Magnesio Trapezoidal Espesadores 14 kg (15,2 kg brutos · 15,4 kAh)</option>
+                <option value="CP-AF-21">CP-AF-21 — Rasante Flush HYAL Cántaras SWRO (23,07 kg brutos · 42,35 kAh)</option>
+                <option value="AL4-012">AL4-012 — Disco HYAL Cajas de Agua Condensadores (7,6 kg brutos · 13,8 kAh)</option>
+                <option value="CP-AS-114">CP-AS-114 — Pilotes Muelle Stand-Off HYAL (121,0 kg brutos · 228,0 kAh)</option>
+                <option value="PKG-HP-32D5">PKG-HP-32D5 — Magnesio Preempacado Acueductos 32 lb (33,6 kg brutos · 15,95 kAh)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="esmUnits">Nº de Equipos / Cámaras Iguales</label>
+              <input id="esmUnits" type="number" min="1" max="30" step="1" value="2">
+            </div>
+            <div class="field">
+              <label for="esmArea">Área de Acero por Unidad A (m²)</label>
+              <input id="esmArea" type="number" min="10" max="200000" step="20" value="1450">
+            </div>
+            <div class="field">
+              <label for="esmFc">Deterioro Medio Recubrimiento f_c (%)</label>
+              <input id="esmFc" type="number" min="0.5" max="100" step="0.5" value="25">
+              <small>Rastras abrasión pulpa: 20-35% · Tubería 3LPE: 2-4%</small>
+            </div>
+            <div class="field">
+              <label for="esmJ">Densidad Corriente Acero Desnudo (mA/m²)</label>
+              <input id="esmJ" type="number" min="5" max="260" step="1" value="65">
+            </div>
+            <div class="field">
+              <label for="esmRho">Resistividad Pulpa / Agua / Suelo ρ (Ω·cm)</label>
+              <input id="esmRho" type="number" min="17" max="30000" step="5" value="280">
+              <small>Mar ~24 · Agua proceso 150-600 · Suelo Atacama 1500+</small>
+            </div>
+            <div class="field">
+              <label for="esmLife">Vida Útil / Parada de Planta (Años)</label>
+              <input id="esmLife" type="number" min="1" max="35" step="0.5" value="4">
+            </div>
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="esmPort">Puerto de Destino (CIF / FOB)</label>
+              <select id="esmPort">
+                <option value="CIF Antofagasta / Mejillones / Iquique / San Antonio (Chile)" selected>CIF Antofagasta / Mejillones / San Antonio (Chile)</option>
+                <option value="CIF Callao / Matarani / Ilo (Perú)">CIF Callao / Matarani / Ilo (Perú)</option>
+                <option value="CIF Manzanillo / Guaymas / Altamira (México) o Cartagena">CIF Manzanillo / Guaymas (México) / Cartagena</option>
+                <option value="FOB Puerto de Qingdao, China">FOB Puerto de Qingdao, China</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="esmResH">
+        <h2 id="esmResH">2. Resultados de Dimensionamiento y Resumen MTO (Peso Bruto)</h2>
+
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl">Cantidad Total MTO</div>
+            <div class="kpi-val" id="esk1V">—</div>
+            <div class="kpi-sub" id="esk1S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Peso Bruto Embarque</div>
+            <div class="kpi-val" id="esk2V">—</div>
+            <div class="kpi-sub" id="esk2S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Ánodos por Equipo</div>
+            <div class="kpi-val" id="esk3V">—</div>
+            <div class="kpi-sub" id="esk3S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Resistencia Dwight &amp; Salida</div>
+            <div class="kpi-val" id="esk4V">—</div>
+            <div class="kpi-sub" id="esk4S">—</div>
+          </div>
+        </div>
+
+        <div class="audit-note" id="esmAudit"></div>
+
+        <div class="cta-panel">
+          <h3>3. Solicitar Cotización Directa de Fundición (1-Clic WhatsApp con Lista MTO)</h3>
+          <p id="esmCtaTxt"></p>
+          <div class="btn-row">
+            <a id="esmWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hola" target="_blank" rel="noopener">WhatsApp Fábrica (+86 159 7878 1890)</a>
+            <a id="esmSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/solutions/mining-slurry-thickener-tailings-pipeline-cathodic-protection.html" target="_blank" rel="noopener">Guía Técnica Minería</a>
+            <button type="button" id="esmCsvBtn" class="btn btn-outline">Descargar MTO (.CSV)</button>
+            <a id="esmMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Enviar Correo</a>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="esmCap" class="table-wrapper">
+          <table>
+            <caption id="esmCap">4. Ánodos CathPro para Minería, Desalación SWRO y Puertos (Base Peso Bruto Unitario Ensamblado)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Modelo SKU</th>
+                <th scope="col">Rol y Aplicación</th>
+                <th scope="col">Dimensiones</th>
+                <th scope="col">Bruto Unitario</th>
+                <th scope="col">Capacidad</th>
+              </tr>
+            </thead>
+            <tbody id="esmBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · Fundición Directa de Ánodos de Aluminio HYAL, Magnesio y Zinc</div>
+      <div>
+        <a href="https://www.cathprocp.com/es/">Portal ES</a> ·
+        <a href="https://www.cathprocp.com/solutions/mining-slurry-thickener-tailings-pipeline-cathodic-protection.html">Espesadores Minería</a> ·
+        <a href="https://www.cathprocp.com/es/anodos-de-aluminio.html">Ánodos de Aluminio</a> ·
+        <a href="https://www.cathprocp.com/es/anodos-de-magnesio.html">Ánodos de Magnesio</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const MODELS = [{"sku": "MG14-009", "cat": "MINING_FRESH", "name": "Ánodo Trapezoidal Soldable de Magnesio 14 kg para Espesadores de Relaves y Clarificadores (Agua Dulce / Salobre ρ > 150 Ω·cm)", "role": "Manufacturer (Fundición Directa)", "dims": "700 × (90+110) × 95 mm (pletina soldable)", "gross_kg": 15.2, "kah": 15.4, "L_m": 0.7, "r_m": 0.062, "dv": 0.85, "url": "https://www.cathprocp.com/models/mg14-009-14kg-trapezoid-magnesium-anode.html"}, {"sku": "AL4-012", "cat": "HEAT_EX", "name": "Ánodo de Disco HYAL de Aluminio para Cajas de Agua de Condensadores e Intercambiadores (Agua de Mar / Salmuera)", "role": "Manufacturer (Fundición Directa)", "dims": "Ø250 × 55 mm (perno central)", "gross_kg": 7.6, "kah": 13.8, "L_m": 0.25, "r_m": 0.095, "dv": 0.25, "url": "https://www.cathprocp.com/models/al4-012-disc-heat-exchanger-aluminum-anode.html"}, {"sku": "CP-AF-21", "cat": "DESAL", "name": "Ánodo Rasante Flush HYAL para Cántaras de Captación de Agua de Mar SWRO y Bombas Verticales (Antofagasta / Atacama)", "role": "Manufacturer (Fundición Directa)", "dims": "600 × 200 × 80 mm", "gross_kg": 23.07, "kah": 42.35, "L_m": 0.6, "r_m": 0.088, "dv": 0.25, "url": "https://www.cathprocp.com/es/anodos-de-aluminio.html"}, {"sku": "CP-AS-114", "cat": "PORT", "name": "Ánodo Stand-Off HYAL de Aluminio para Pilotes de Muelles Mineros y Terminales Marítimos del Pacífico (DNV-RP-B401)", "role": "Manufacturer (Fundición Directa)", "dims": "1500 × (148+178) × 170 mm", "gross_kg": 121.0, "kah": 228.0, "L_m": 1.5, "r_m": 0.104, "dv": 0.25, "url": "https://www.cathprocp.com/es/anodos-de-aluminio.html"}, {"sku": "PKG-HP-32D5", "cat": "PIPE", "name": "Ánodo de Magnesio de Alto Potencial Preempacado 32 lb para Acueductos de Agua Desalada Impulsada a Mina (ASTM B843 M1C)", "role": "Manufacturer (Fundición Directa)", "dims": "750 × Ø210 mm con backfill 75/20/5", "gross_kg": 33.6, "kah": 15.95, "L_m": 0.75, "r_m": 0.105, "dv": 0.9, "url": "https://www.cathprocp.com/es/anodos-de-magnesio.html"}];
+    const PRESETS = {
+      thickener: { sku: "MG14-009", units: 2, area: 1450,  fc: 25,  j: 65,  rho: 280,  life: 4 },
+      swro:      { sku: "CP-AF-21", units: 4, area: 525,   fc: 22,  j: 145, rho: 24.5, life: 4 },
+      muelle:    { sku: "CP-AS-114",units: 1, area: 6400,  fc: 18,  j: 95,  rho: 24.8, life: 25 },
+      siad:      { sku: "PKG-HP-32D5", units: 1, area: 16000, fc: 2.5, j: 15, rho: 2600, life: 20 }
+    };
+
+    let lastEsm = null;
+
+    function recalcEsm() {
+      const sku = document.getElementById("esmSku").value;
+      const nU = Math.max(1, Math.round(Number(document.getElementById("esmUnits").value) || 1));
+      const A = Math.max(10, Number(document.getElementById("esmArea").value) || 1000);
+      const fc = Math.min(1, Math.max(0.005, (Number(document.getElementById("esmFc").value) || 20) / 100));
+      const j = Math.max(5, Number(document.getElementById("esmJ").value) || 65);
+      const rho = Math.max(17, Number(document.getElementById("esmRho").value) || 250);
+      const yr = Math.max(0.5, Number(document.getElementById("esmLife").value) || 4);
+      const port = document.getElementById("esmPort").value;
+
+      const m = MODELS.find(x => x.sku === sku) || MODELS[0];
+      const iMeanUnit = (A * fc * j) / 1000;
+      const qKahUnit = iMeanUnit * yr * 8.766;
+      const nMass = Math.ceil(qKahUnit / (m.kah * 0.85));
+
+      const rhoM = rho / 100;
+      const rDw = (rhoM / (2 * Math.PI * m.L_m)) * (Math.log((4 * Math.max(0.4, m.L_m)) / m.r_m) - 1);
+      const iUnit = m.dv / Math.max(0.02, rDw);
+      const nDw = Math.ceil((iMeanUnit * 1.30) / iUnit);
+      const nPerUnit = Math.max(2, nMass, nDw);
+      const nTot = nPerUnit * nU;
+      const totGross = nTot * m.gross_kg;
+      const crates = Math.max(1, Math.ceil(totGross / 1500));
+
+      document.getElementById("esk1V").textContent = `${nTot.toLocaleString("es-CL")} pzas`;
+      document.getElementById("esk1S").textContent = nDw > nMass ? `Gobernado por corriente Dwight (${nDw} > ${nMass}/u)` : `Gobernado por carga Faraday (${nMass} >= ${nDw}/u)`;
+      document.getElementById("esk2V").textContent = `${totGross.toLocaleString("es-CL", {maximumFractionDigits: 1})} kg`;
+      document.getElementById("esk2S").textContent = `Unitario: ${m.gross_kg} kg brutos · ${crates} cajas (<=1.500 kg)`;
+      document.getElementById("esk3V").textContent = `${nPerUnit} pzas`;
+      document.getElementById("esk3S").textContent = `Demanda ${iMeanUnit.toFixed(1)} A/unidad (${qKahUnit.toFixed(0)} kAh)`;
+      document.getElementById("esk4V").textContent = `${rDw.toFixed(2)} Ω`;
+      document.getElementById("esk4S").textContent = `${iUnit.toFixed(2)} A / ánodo a ρ=${rho} Ω·cm`;
+
+      document.getElementById("esmAudit").innerHTML =
+        `<strong>Verificación de Ingeniería:</strong> Con ρ = <strong>${rho} Ω·cm</strong>, cada unidad requiere <strong>${nPerUnit} pzas</strong> de <strong>${m.sku}</strong> ` +
+        `(&times; ${nU} = <strong>${nTot} pzas</strong>, peso bruto total de embarque <strong>${totGross.toFixed(1)} kg</strong> en ${crates} cajas de madera contrachapada libres de fumigación).`;
+
+      document.getElementById("esmBody").innerHTML = MODELS.map(x => `
+        <tr class="${x.sku === m.sku ? 'active-tr' : ''}">
+          <th scope="row"><a href="${x.url}" target="_blank" rel="noopener">${x.sku}</a></th>
+          <td><strong>${x.role}</strong><br><span style="color:#475569;font-size:0.79rem">${x.name}</span></td>
+          <td>${x.dims}</td>
+          <td><strong>${x.gross_kg.toFixed(2)} kg</strong></td>
+          <td>${x.kah.toFixed(2)} kAh</td>
+        </tr>
+      `).join("");
+
+      const msg = `Hola CathPro, solicitamos cotización directa de fábrica para el siguiente MTO (${nU} unidades x ${A} m2 acero, ρ=${rho} Ohm-cm, ${yr} años): ${m.sku} (${m.name}) x ${nTot} piezas (${nPerUnit} pzas/unidad, Peso bruto total: ${totGross.toFixed(1)} kg en ${crates} cajas de madera contrachapada libres de fumigación <= 1.500 kg). Entrega: ${port}.`;
+      document.getElementById("esmCtaTxt").textContent = msg;
+      const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+      document.getElementById("esmWaBtn").href = wa;
+      document.getElementById("waTopBtn").href = wa;
+      document.getElementById("esmSpecBtn").href = m.url;
+      document.getElementById("esmMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent('Cotizacion Anodos Mineria / Desalinizacion / Puerto - ' + m.sku)}&body=${encodeURIComponent(msg)}`;
+
+      lastEsm = { m, nU, nPerUnit, nTot, totGross, crates, port };
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("esmSku").value = p.sku;
+        document.getElementById("esmUnits").value = p.units;
+        document.getElementById("esmArea").value = p.area;
+        document.getElementById("esmFc").value = p.fc;
+        document.getElementById("esmJ").value = p.j;
+        document.getElementById("esmRho").value = p.rho;
+        document.getElementById("esmLife").value = p.life;
+        recalcEsm();
+      });
+    });
+
+    document.getElementById("esMinForm").addEventListener("input", recalcEsm);
+    document.getElementById("esMinForm").addEventListener("change", recalcEsm);
+    document.getElementById("esmCsvBtn").addEventListener("click", () => {
+      if (!lastEsm) return;
+      const csv = [
+        "SKU,Aplicacion,Unidades,Anodos_Por_Unidad,Total_Piezas,Bruto_Unitario_kg,Bruto_Total_kg,Cajas,Entrega",
+        `${lastEsm.m.sku},"${lastEsm.m.name}",${lastEsm.nU},${lastEsm.nPerUnit},${lastEsm.nTot},${lastEsm.m.gross_kg},${lastEsm.totGross.toFixed(1)},${lastEsm.crates},"${lastEsm.port}"`
+      ].join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_Mineria_Desalinizacion_MTO_${lastEsm.m.sku}.csv`;
+      a.click();
+    });
+
+    recalcEsm();
+  </script>
+</body>
+</html>

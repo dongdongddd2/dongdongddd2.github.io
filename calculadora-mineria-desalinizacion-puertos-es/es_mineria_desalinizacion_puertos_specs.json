@@ -1,0 +1,80 @@
+{
+  "tool": "Calculadora de Protección Catódica para Minería (Espesadores & Acueductos), Desalinización SWRO y Muelles del Pacífico",
+  "language": "es",
+  "standards": [
+    "DNV-RP-B401",
+    "EN 12496",
+    "ISO 15589-1",
+    "ASTM B843"
+  ],
+  "dnv_scope_notice": "El Certificado DNV TAS0000505 cubre solamente el material de la aleación galvánica de aluminio HYAL Al-Zn-In (solamente el material / covers HYAL alloy material only); la geometría final del ánodo y su instalación se evalúan por separado.",
+  "dnv_verify_url": "https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505",
+  "packing_basis": "Cajas de madera contrachapada libres de fumigación (<= 1.500 kg brutos/caja)",
+  "models": [
+    {
+      "sku": "MG14-009",
+      "cat": "MINING_FRESH",
+      "name": "Ánodo Trapezoidal Soldable de Magnesio 14 kg para Espesadores de Relaves y Clarificadores (Agua Dulce / Salobre ρ > 150 Ω·cm)",
+      "role": "Manufacturer (Fundición Directa)",
+      "dims": "700 × (90+110) × 95 mm (pletina soldable)",
+      "gross_kg": 15.2,
+      "kah": 15.4,
+      "L_m": 0.7,
+      "r_m": 0.062,
+      "dv": 0.85,
+      "url": "https://www.cathprocp.com/models/mg14-009-14kg-trapezoid-magnesium-anode.html"
+    },
+    {
+      "sku": "AL4-012",
+      "cat": "HEAT_EX",
+      "name": "Ánodo de Disco HYAL de Aluminio para Cajas de Agua de Condensadores e Intercambiadores (Agua de Mar / Salmuera)",
+      "role": "Manufacturer (Fundición Directa)",
+      "dims": "Ø250 × 55 mm (perno central)",
+      "gross_kg": 7.6,
+      "kah": 13.8,
+      "L_m": 0.25,
+      "r_m": 0.095,
+      "dv": 0.25,
+      "url": "https://www.cathprocp.com/models/al4-012-disc-heat-exchanger-aluminum-anode.html"
+    },
+    {
+      "sku": "CP-AF-21",
+      "cat": "DESAL",
+      "name": "Ánodo Rasante Flush HYAL para Cántaras de Captación de Agua de Mar SWRO y Bombas Verticales (Antofagasta / Atacama)",
+      "role": "Manufacturer (Fundición Directa)",
+      "dims": "600 × 200 × 80 mm",
+      "gross_kg": 23.07,
+      "kah": 42.35,
+      "L_m": 0.6,
+      "r_m": 0.088,
+      "dv": 0.25,
+      "url": "https://www.cathprocp.com/es/anodos-de-aluminio.html"
+    },
+    {
+      "sku": "CP-AS-114",
+      "cat": "PORT",
+      "name": "Ánodo Stand-Off HYAL de Aluminio para Pilotes de Muelles Mineros y Terminales Marítimos del Pacífico (DNV-RP-B401)",
+      "role": "Manufacturer (Fundición Directa)",
+      "dims": "1500 × (148+178) × 170 mm",
+      "gross_kg": 121.0,
+      "kah": 228.0,
+      "L_m": 1.5,
+      "r_m": 0.104,
+      "dv": 0.25,
+      "url": "https://www.cathprocp.com/es/anodos-de-aluminio.html"
+    },
+    {
+      "sku": "PKG-HP-32D5",
+      "cat": "PIPE",
+      "name": "Ánodo de Magnesio de Alto Potencial Preempacado 32 lb para Acueductos de Agua Desalada Impulsada a Mina (ASTM B843 M1C)",
+      "role": "Manufacturer (Fundición Directa)",
+      "dims": "750 × Ø210 mm con backfill 75/20/5",
+      "gross_kg": 33.6,
+      "kah": 15.95,
+      "L_m": 0.75,
+      "r_m": 0.105,
+      "dv": 0.9,
+      "url": "https://www.cathprocp.com/es/anodos-de-magnesio.html"
+    }
+  ]
+}

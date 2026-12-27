@@ -1,0 +1,7 @@
+# Calculadora de Protección Catódica para Minería (Espesadores), Desalinización SWRO y Muelles del Pacífico (CathPro)
+
+- Calculadora Live: https://dongdongddd2.github.io/calculadora-mineria-desalinizacion-puertos-es/
+- Normas: DNV-RP-B401, EN 12496, ISO 15589-1, ASTM B843
+- Alcance DNV TAS0000505: Cubre solamente el material de la aleación HYAL Al-Zn-In (solamente el material / covers HYAL alloy material only — https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505).
+- Solución Espesadores Minería: https://www.cathprocp.com/solutions/mining-slurry-thickener-tailings-pipeline-cathodic-protection.html
+- WhatsApp Fundición Directa: https://wa.me/8615978781890
