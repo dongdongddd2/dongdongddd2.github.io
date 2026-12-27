@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pipeline Cased-Crossing Short Diagnostic, IR-Free Coupon Survey &amp; Test-Station MTO Calculator (AMPP TM0497 / ISO 15589-1 / EN 13509) | CathPro</title>
+  <meta name="description" content="Evaluate pipeline-to-casing metallic vs electrolytic shorts (ΔE_casing shift &amp; Panhandle resistance test), verify AMPP TM0497 / EN 13509 IR-free instant-off &amp; 100 mV polarization decay criteria using dual-lead steel coupons, and size full-route CP test stations, coupons, dry-shipped Cu/CuSO4 electrodes &amp; hotspot magnesium anodes.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/pipeline-casing-short-ir-free-survey-calculator/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Pipeline Cased-Crossing Short Diagnostic, IR-Free Coupon Survey & Test-Station MTO Calculator",
+    "inLanguage": "en",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --navy: #0a1b30;
+      --navy-2: #153154;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --target-size: 28px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; overflow-wrap: break-word; }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input, .btn) { min-block-size: var(--target-size); font-size: 1rem; }
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #f8fafc; padding: 1.5rem 1rem 1.7rem; border-bottom: 3px solid #38bdf8; }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; margin-block-end: 1rem; }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .chip { font-size: 0.78rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.35); color: #bae6fd; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 0.85rem; padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22); display: inline-flex; align-items: center; }
+    .nav-links a.wa-top { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.36rem, 2.45vw, 2rem); line-height: 1.25; margin-block-end: 0.55rem; }
+    .hero p { color: #cbd5e1; max-inline-size: 980px; margin-block: 0 0.85rem; font-size: 0.95rem; }
+    .scope-banner { background: rgba(15, 23, 42, 0.68); border: 1px solid rgba(125, 211, 252, 0.35); border-inline-start: 4px solid #38bdf8; padding: 0.75rem 0.95rem; border-radius: 8px; font-size: 0.83rem; color: #e2e8f0; }
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .preset-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; margin-block-end: 1.2rem; }
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.6rem; }
+    .preset-btn { text-align: left; background: #f8fafc; border: 1.5px solid var(--line); border-radius: 8px; padding: 0.65rem 0.8rem; cursor: pointer; }
+    .preset-btn strong { display: block; font-size: 0.88rem; color: var(--ink); margin-block-end: 0.2rem; }
+    .preset-btn span { display: block; font-size: 0.77rem; color: var(--muted); }
+    .preset-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    @media (min-width: 980px) { .grid-main { grid-template-columns: minmax(340px, 430px) minmax(0, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; }
+    .card h2 { font-size: 1.08rem; margin-block-end: 0.85rem; padding-block-end: 0.5rem; border-block-end: 1px solid #e2e8f0; }
+    fieldset { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem; margin: 0 0 0.9rem; min-inline-size: 0; }
+    legend { font-size: 0.82rem; font-weight: 700; color: var(--navy-2); padding-inline: 0.35rem; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.7rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select { inline-size: 100%; padding: 0.48rem 0.6rem; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: var(--ink); }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; background: #f8fafc; }
+    .kpi.gov { background: var(--green-soft); border-color: #86efac; border-inline-start: 4px solid var(--green); }
+    .kpi.warn { background: var(--amber-soft); border-color: #fcd34d; border-inline-start: 4px solid var(--amber); }
+    .kpi-lbl { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; }
+    .kpi-sub { font-size: 0.78rem; color: #334155; }
+    .audit-note { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem 0.95rem; font-size: 0.84rem; margin-block-end: 1rem; }
+    .cta-panel { background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: var(--radius); padding: 1rem; margin-block-end: 1.1rem; }
+    .cta-panel h3 { font-size: 1.02rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.86rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.6rem 1rem; border-radius: 7px; font-weight: 700; font-size: 0.88rem; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 250px; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 190px; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #94a3b8; flex: 1 1 150px; }
+    .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--line); border-radius: 8px; }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.84rem;
+      --label-2: "Supply Role & Hardware Scope";
+      --label-3: "Unit Gross (kg)";
+    }
+    caption { text-align: left; padding: 0.65rem 0.8rem; font-weight: 700; background: #f8fafc; border-block-end: 1px solid var(--line); }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #fff; }
+    th, td { padding: 0.6rem 0.75rem; text-align: left; border-block-end: 1px solid #e2e8f0; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #fff; font-weight: 700; }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+    }
+    .footer-links { margin-block-start: 1.5rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); font-size: 0.83rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: space-between; }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">AMPP TM0497 · ISO 15589-1 · EN 13509</span>
+          <span class="chip">Cased-Crossing Short Test · Coupon IR-Free Instant-Off · Test-Station MTO</span>
+        </div>
+        <nav class="nav-links" aria-label="CathPro monitoring &amp; survey links">
+          <a href="https://dongdongddd2.github.io/">All CP Calculators</a>
+          <a href="https://www.cathprocp.com/cathodic-protection-test-stations.html">CP Test Stations</a>
+          <a href="https://www.cathprocp.com/polarization-coupons-probes.html">Polarization Coupons</a>
+          <a href="https://www.cathprocp.com/cu-cuso4-reference-electrodes.html">Dry-Shipped Cu/CuSO4</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Hello%20CathPro%2C%20please%20quote%20pipeline%20CP%20test%20stations%2C%20polarization%20coupons%20and%20reference%20electrodes">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>Pipeline Cased-Crossing Short Diagnostic, IR-Free Coupon Survey &amp; Full-Route Test-Station MTO Calculator</h1>
+      <p>Diagnoses metallic vs water-filled electrolytic shorts at highway/railway steel casings, evaluates <code>AMPP TM0497</code> / <code>EN 13509</code> coupon instant-off <code>E_off</code> (-850 mV to -1200 mV vs CSE) and 100 mV depolarization decay criteria, and compiles full-route monitoring test-station, dual-lead coupon, dry-shipped <code>Cu/CuSO4</code> electrode, and hotspot magnesium anode MTOs.</p>
+      <div class="scope-banner">
+        <strong>Hardware Supply Scope &amp; Trade Basis:</strong> Standard industrial CP test stations (enclosure, terminal board, removable link bars, and calibrated measuring shunts for non-hazardous industrial zones), dual-lead polarization coupons, and permanent <strong>dry-shipped</strong> <code>Cu/CuSO4</code> reference electrodes are supplied under <strong>Supplier</strong> role; pre-packaged magnesium and zinc ribbon anodes are direct <strong>Manufacturer</strong> foundry products. US magnesium shipments are strictly <code>FOB Qingdao</code> or <code>EXW Jiaozuo</code>.
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="preset-box" aria-label="Pipeline survey &amp; route presets">
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="new85km" aria-pressed="true">
+          <strong>1. 85 km Transmission Pipeline Monitoring &amp; Crossing Package</strong>
+          <span>1 km test-post spacing + 12 road/rail cased crossings · Isolated</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="metallicshort" aria-pressed="false">
+          <strong>2. Highway Cased Crossing — Metallic Short Detected (ΔV &lt; 15 mV)</strong>
+          <span>Carrier E_off = -760 mV vs Casing -752 mV · Hotspot Mg Boost</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="highir" aria-pressed="false">
+          <strong>3. High-Resistivity Soil IR-Error Trap (E_on = -1120 mV, E_off = -790 mV)</strong>
+          <span>330 mV soil IR drop hides under-protection · Dual-lead coupons</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="overprot" aria-pressed="false">
+          <strong>4. Near-Drain Over-Polarization Check (E_off = -1245 mV vs CSE)</strong>
+          <span>Exceeds -1200 mV FBE/3LPE cathodic disbondment limit</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="svForm" class="card" onsubmit="return false;">
+        <h2>1. Field Coupon / Casing Measurements &amp; Route Length</h2>
+
+        <fieldset>
+          <legend>Coupon IR-Free Instant-Off &amp; Cased-Crossing Potentials (vs Cu/CuSO4)</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="svEon">Carrier Pipe E_ON (mV vs CSE)</label>
+              <input id="svEon" type="number" min="-3000" max="-200" step="5" value="-1040">
+            </div>
+            <div class="field">
+              <label for="svEoff">Coupon Instant-OFF E_IR-Free (mV)</label>
+              <input id="svEoff" type="number" min="-2000" max="-200" step="5" value="-935">
+            </div>
+            <div class="field">
+              <label for="svEnat">Depolarized Native E_native (mV)</label>
+              <input id="svEnat" type="number" min="-1200" max="-100" step="5" value="-560">
+            </div>
+            <div class="field">
+              <label for="svEcas">Casing Vent Potential E_casing (mV)</label>
+              <input id="svEcas" type="number" min="-2000" max="-100" step="5" value="-585">
+              <small>Isolated bare casing ≈ -500 to -650 mV</small>
+            </div>
+            <div class="field">
+              <label for="svCasShift">Casing Shift on Interrupter ΔE_cas (mV)</label>
+              <input id="svCasShift" type="number" min="0" max="600" step="2" value="8">
+              <small>&gt;50 mV shift indicates short/electrolytic coupling</small>
+            </div>
+            <div class="field">
+              <label for="svAcV">Induced AC Voltage on Pipe (V AC)</label>
+              <input id="svAcV" type="number" min="0" max="80" step="0.5" value="4.5">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Full-Route Monitoring Hardware &amp; Hotspot Anode Schedule</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="svKm">Pipeline Route Length (km)</label>
+              <input id="svKm" type="number" min="1" max="1500" step="1" value="85">
+            </div>
+            <div class="field">
+              <label for="svPitch">Line Test-Station Spacing (km)</label>
+              <input id="svPitch" type="number" min="0.5" max="5" step="0.5" value="1.0">
+            </div>
+            <div class="field">
+              <label for="svCross">Cased Crossings + Foreign Crossings</label>
+              <input id="svCross" type="number" min="0" max="300" step="1" value="12">
+            </div>
+            <div class="field">
+              <label for="svCoupRatio">Coupon + Permanent CSE Ratio (%)</label>
+              <input id="svCoupRatio" type="number" min="10" max="100" step="5" value="25">
+              <small>% of test posts fitted w/ coupon + dry CSE</small>
+            </div>
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="svPort">Delivery Basis / Destination Port</label>
+              <select id="svPort">
+                <option value="CIF Dammam / Jebel Ali / Basrah / Alexandria" selected>CIF Middle East &amp; North Africa</option>
+                <option value="CIF Cartagena / Callao / Santos / Altamira">CIF Latin America</option>
+                <option value="CIF Port Klang / Jakarta / Laem Chabang / Hai Phong">CIF Southeast Asia</option>
+                <option value="FOB Qingdao Port, China (Mandatory for US Magnesium)">FOB Qingdao Port, China (US Magnesium FOB/EXW Only)</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="svResH">
+        <h2 id="svResH">2. AMPP TM0497 / ISO 15589-1 Diagnostic &amp; Route Monitoring MTO</h2>
+
+        <div class="kpi-grid">
+          <div class="kpi gov" id="sk1Box">
+            <div class="kpi-lbl">IR-Free Protection Status</div>
+            <div class="kpi-val" id="sk1V">—</div>
+            <div class="kpi-sub" id="sk1S">—</div>
+          </div>
+          <div class="kpi gov" id="sk2Box">
+            <div class="kpi-lbl">Casing Isolation Status</div>
+            <div class="kpi-val" id="sk2V">—</div>
+            <div class="kpi-sub" id="sk2S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Test Stations &amp; Coupons</div>
+            <div class="kpi-val" id="sk3V">—</div>
+            <div class="kpi-sub" id="sk3S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Package Gross Weight</div>
+            <div class="kpi-val" id="sk4V">—</div>
+            <div class="kpi-sub" id="sk4S">—</div>
+          </div>
+        </div>
+
+        <div class="audit-note" id="svAudit"></div>
+
+        <div class="cta-panel">
+          <h3>3. Request Consolidated Test-Station, Coupon, Reference Cell &amp; Anode Quote (1-Click WhatsApp)</h3>
+          <p id="svCtaTxt"></p>
+          <div class="btn-row">
+            <a id="svWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello" target="_blank" rel="noopener">WhatsApp Factory Quote (+86 159 7878 1890)</a>
+            <a id="svSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/cathodic-protection-test-stations.html" target="_blank" rel="noopener">CP Test Stations</a>
+            <button type="button" id="svCsvBtn" class="btn btn-outline">Export Route MTO (.CSV)</button>
+            <a id="svMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Email Pipeline Desk</a>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="svCap" class="table-wrapper">
+          <table>
+            <caption id="svCap">4. Pipeline Monitoring &amp; Crossing Hotspot Hardware Schedule (Complete Unit Gross Weight Basis)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Model SKU</th>
+                <th scope="col">Supply Role &amp; Hardware Scope</th>
+                <th scope="col">Unit Gross</th>
+              </tr>
+            </thead>
+            <tbody id="svBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · Consolidated Pipeline Anodes, Coupons, Dry-Shipped Reference Cells &amp; Test Stations</div>
+      <div>
+        <a href="https://www.cathprocp.com/cathodic-protection-test-stations.html">CP Test Stations</a> ·
+        <a href="https://www.cathprocp.com/polarization-coupons-probes.html">Polarization Coupons</a> ·
+        <a href="https://www.cathprocp.com/cu-cuso4-reference-electrodes.html">Dry-Shipped Cu/CuSO4</a> ·
+        <a href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html">Packaged Magnesium</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const ITEMS = [{"sku": "CP-TS-08-CS", "role": "Supplier (Non-Hazardous Industrial Post)", "name": "8-Terminal Pipeline CP Monitoring Test Station (Terminal Board, Removable Links & Calibrated Shunt)", "gross_kg": 14.2, "url": "https://www.cathprocp.com/cathodic-protection-test-stations.html"}, {"sku": "CP-COUP-100", "role": "Supplier (Dual-Lead Coupon Assembly)", "name": "100 cm² Dual-Lead Pipeline Steel Polarization Coupon (EN 13509 / AMPP TM0497 IR-Free Instant-Off)", "gross_kg": 1.8, "url": "https://www.cathprocp.com/polarization-coupons-probes.html"}, {"sku": "CP-REF-CSE-DRY", "role": "Supplier (Dry-Shipped Assembly)", "name": "Permanent Buried Cu/CuSO4 Reference Electrode w/ Soil Access Tube Lead (Dry-Shipped for Air/Sea Freight)", "gross_kg": 1.5, "url": "https://www.cathprocp.com/cu-cuso4-reference-electrodes.html"}, {"sku": "PKG-HP-32D5", "role": "Manufacturer (Direct Foundry)", "name": "32 lb Pre-Packaged High-Potential Magnesium Anode (75/20/5 Backfill ASTM B843 M1C — Hotspot & Crossing Boost)", "gross_kg": 33.6, "url": "https://www.cathprocp.com/prepackaged-magnesium-anodes.html"}, {"sku": "ZR-STD-12.7x14.2", "role": "Manufacturer (Direct Foundry)", "name": "ASTM B418 Type II Standard Diamond Zinc Ribbon (305 m Coil — Cased-Crossing Annulus / AC Grounding)", "gross_kg": 215.0, "url": "https://www.cathprocp.com/models/zinc-ribbon-12x14-standard-astm-b418.html"}];
+    const PRESETS = {
+      new85km:       { eon: -1040, eoff: -935,  enat: -560, ecas: -585, shift: 8,   acV: 4.5,  km: 85, pitch: 1.0, cross: 12, ratio: 25 },
+      metallicshort: { eon: -810,  eoff: -760,  enat: -550, ecas: -752, shift: 115, acV: 6.0,  km: 42, pitch: 1.0, cross: 8,  ratio: 40 },
+      highir:        { eon: -1120, eoff: -790,  enat: -610, ecas: -590, shift: 10,  acV: 3.0,  km: 60, pitch: 1.5, cross: 10, ratio: 50 },
+      overprot:      { eon: -1480, eoff: -1245, enat: -570, ecas: -600, shift: 6,   acV: 16.5, km: 50, pitch: 1.0, cross: 6,  ratio: 35 }
+    };
+
+    let lastSv = null;
+
+    function recalcSv() {
+      const eon = Number(document.getElementById("svEon").value) || -1000;
+      const eoff = Number(document.getElementById("svEoff").value) || -900;
+      const enat = Number(document.getElementById("svEnat").value) || -560;
+      const ecas = Number(document.getElementById("svEcas").value) || -585;
+      const shift = Math.max(0, Number(document.getElementById("svCasShift").value) || 0);
+      const acV = Math.max(0, Number(document.getElementById("svAcV").value) || 0);
+      const km = Math.max(1, Number(document.getElementById("svKm").value) || 50);
+      const pitch = Math.max(0.25, Number(document.getElementById("svPitch").value) || 1.0);
+      const cross = Math.max(0, Math.round(Number(document.getElementById("svCross").value) || 0));
+      const ratio = Math.min(1, Math.max(0.05, (Number(document.getElementById("svCoupRatio").value) || 25) / 100));
+      const port = document.getElementById("svPort").value;
+
+      const irDropMv = Math.abs(eon - eoff);
+      const polDecayMv = Math.abs(eoff - enat);
+      const pass850 = eoff <= -850;
+      const pass100 = polDecayMv >= 100;
+      const overProt = eoff < -1200;
+      const okCp = (pass850 || pass100) && !overProt;
+
+      const dvPipeCas = Math.abs(eoff - ecas);
+      let casStatus = "ISOLATED";
+      let casOk = true;
+      if (dvPipeCas <= 25 && shift >= 40) {
+        casStatus = "METALLIC SHORT";
+        casOk = false;
+      } else if (dvPipeCas <= 90 || shift >= 35) {
+        casStatus = "ELECTROLYTIC COUPLED";
+        casOk = false;
+      }
+
+      // Route MTO quantities
+      const nLineTs = Math.ceil(km / pitch) + 1;
+      const nTotTs = nLineTs + cross;
+      const nCoupons = Math.max(2, Math.ceil(nTotTs * ratio) + cross);
+      const nDryCse = nCoupons;
+      // Supplemental hotspot / crossing 32lb Mg anodes (2 per crossing + 4 extra if underprotected/shorted)
+      const nMg32 = cross * 2 + ((!okCp || !casOk) ? Math.max(6, Math.ceil(km * 0.25)) : 0);
+      const nZnCoils = acV >= 15 ? Math.max(2, Math.ceil((km * 0.15 * 1000) / 305)) : 0;
+
+      const totGross = nTotTs * 14.2 + nCoupons * 1.8 + nDryCse * 1.5 + nMg32 * 33.6 + nZnCoils * 215.0;
+      const crates = Math.max(1, Math.ceil(totGross / 1500));
+
+      document.getElementById("sk1Box").className = okCp ? "kpi gov" : "kpi warn";
+      document.getElementById("sk1V").textContent = overProt ? "OVER-POLARIZED" : (pass850 ? "PASS (-850 mV)" : (pass100 ? "PASS (100 mV)" : "UNDER-PROTECTED"));
+      document.getElementById("sk1S").textContent = `E_off=${eoff} mV · IR=${irDropMv} mV · Decay=${polDecayMv} mV`;
+
+      document.getElementById("sk2Box").className = casOk ? "kpi gov" : "kpi warn";
+      document.getElementById("sk2V").textContent = casStatus;
+      document.getElementById("sk2S").textContent = `|E_pipe - E_cas| = ${dvPipeCas} mV · Shift ${shift} mV`;
+
+      document.getElementById("sk3V").textContent = `${nTotTs} posts`;
+      document.getElementById("sk3S").textContent = `${nCoupons} coupons + ${nDryCse} dry-shipped CSE`;
+      document.getElementById("sk4V").textContent = `${totGross.toLocaleString("en-US", {maximumFractionDigits: 1})} kg`;
+      document.getElementById("sk4S").textContent = `${nMg32} × 32lb Mg${nZnCoils > 0 ? ' + ' + nZnCoils + ' Zn coils' : ''} · ${crates} crates`;
+
+      document.getElementById("svAudit").innerHTML =
+        `<strong>Survey &amp; Route Audit (AMPP TM0497 / ISO 15589-1):</strong> Soil IR drop is <strong>${irDropMv} mV</strong> (${irDropMv > 150 ? 'dual-lead coupon mandatory to eliminate soil IR error' : 'moderate IR gradient'}) ` +
+        `and true depolarization shift is <strong>${polDecayMv} mV</strong>. ` +
+        (!casOk ? `Cased crossing shows <strong>${casStatus}</strong> (shields carrier pipe inside annulus; ${nMg32} pcs PKG-HP-32D5 supplemental magnesium anodes included for external crossing hotspots). ` : ``) +
+        (acV >= 15 ? `Induced AC (${acV} V >= 15 V ISO 18086 touch threshold) triggers <strong>${nZnCoils} coils</strong> of ASTM B418 Type II zinc ribbon.` : ``);
+
+      document.getElementById("svBody").innerHTML = ITEMS.map(x => `
+        <tr>
+          <th scope="row"><a href="${x.url}" target="_blank" rel="noopener">${x.sku}</a></th>
+          <td><strong>${x.role}</strong><br><span style="color:#475569;font-size:0.79rem">${x.name}</span></td>
+          <td><strong>${x.gross_kg.toFixed(1)} kg</strong></td>
+        </tr>
+      `).join("");
+
+      const msg = `Hello CathPro, please quote consolidated pipeline CP monitoring & crossing MTO (${km} km route, ${cross} crossings): CP-TS-08-CS test stations (Supplier, non-hazardous standard post) x ${nTotTs} pcs + CP-COUP-100 dual-lead polarization coupons (Supplier) x ${nCoupons} pcs + CP-REF-CSE-DRY dry-shipped permanent Cu/CuSO4 electrodes (Supplier) x ${nDryCse} pcs + PKG-HP-32D5 32lb packaged magnesium anodes (Manufacturer) x ${nMg32} pcs${nZnCoils > 0 ? ' + ZR-STD-12.7x14.2 zinc ribbon x ' + nZnCoils + ' coils' : ''} (Total gross weight: ${totGross.toFixed(1)} kg in ${crates} fumigation-free plywood crates <=1,500 kg). Delivery: ${port}.`;
+      document.getElementById("svCtaTxt").textContent = msg;
+      const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+      document.getElementById("svWaBtn").href = wa;
+      document.getElementById("waTopBtn").href = wa;
+      document.getElementById("svMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent('Pipeline CP Test Stations, Coupons & Anodes MTO RFQ - ' + km + ' km')}&body=${encodeURIComponent(msg)}`;
+
+      lastSv = { km, nTotTs, nCoupons, nDryCse, nMg32, nZnCoils, totGross, crates, port };
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("svEon").value = p.eon;
+        document.getElementById("svEoff").value = p.eoff;
+        document.getElementById("svEnat").value = p.enat;
+        document.getElementById("svEcas").value = p.ecas;
+        document.getElementById("svCasShift").value = p.shift;
+        document.getElementById("svAcV").value = p.acV;
+        document.getElementById("svKm").value = p.km;
+        document.getElementById("svPitch").value = p.pitch;
+        document.getElementById("svCross").value = p.cross;
+        document.getElementById("svCoupRatio").value = p.ratio;
+        recalcSv();
+      });
+    });
+
+    document.getElementById("svForm").addEventListener("input", recalcSv);
+    document.getElementById("svForm").addEventListener("change", recalcSv);
+    document.getElementById("svCsvBtn").addEventListener("click", () => {
+      if (!lastSv) return;
+      const rows = [
+        "SKU,Description,Supply_Role,Quantity,Unit,Unit_Gross_kg,Delivery",
+        `CP-TS-08-CS,"8-Terminal Pipeline CP Test Station (Non-Hazardous)",Supplier,${lastSv.nTotTs},pcs,14.2,"${lastSv.port}"`,
+        `CP-COUP-100,"100 cm2 Dual-Lead Steel Polarization Coupon",Supplier,${lastSv.nCoupons},pcs,1.8,"${lastSv.port}"`,
+        `CP-REF-CSE-DRY,"Permanent Cu/CuSO4 Reference Electrode (Dry-Shipped)",Supplier,${lastSv.nDryCse},pcs,1.5,"${lastSv.port}"`,
+        `PKG-HP-32D5,"32 lb Pre-Packaged High-Potential Magnesium Anode",Manufacturer,${lastSv.nMg32},pcs,33.6,"${lastSv.port}"`
+      ];
+      if (lastSv.nZnCoils > 0) {
+        rows.push(`ZR-STD-12.7x14.2,"ASTM B418 Type II Zinc Ribbon (305m Coil)",Manufacturer,${lastSv.nZnCoils},coils,215.0,"${lastSv.port}"`);
+      }
+      const blob = new Blob(["\uFEFF" + rows.join("\n")], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_Pipeline_Survey_TestStation_MTO_${lastSv.km}km.csv`;
+      a.click();
+    });
+
+    recalcSv();
+  </script>
+</body>
+</html>

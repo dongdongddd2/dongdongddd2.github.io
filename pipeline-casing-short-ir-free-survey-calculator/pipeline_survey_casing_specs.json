@@ -1,0 +1,48 @@
+{
+  "tool": "Pipeline Cased-Crossing Short Diagnostic, Polarization Coupon IR-Free Evaluator & Test-Station MTO Calculator",
+  "standards": [
+    "AMPP TM0497",
+    "ISO 15589-1",
+    "EN 13509",
+    "ASTM B843",
+    "ASTM B418"
+  ],
+  "supply_boundary": "Standard laser-fabricated industrial test stations include enclosure, terminal board, removable link bars, and calibrated measuring shunts only (non-hazardous industrial use); permanent Cu/CuSO4 reference electrodes ship in dry-shipped state.",
+  "items": [
+    {
+      "sku": "CP-TS-08-CS",
+      "role": "Supplier (Non-Hazardous Industrial Post)",
+      "name": "8-Terminal Pipeline CP Monitoring Test Station (Terminal Board, Removable Links & Calibrated Shunt)",
+      "gross_kg": 14.2,
+      "url": "https://www.cathprocp.com/cathodic-protection-test-stations.html"
+    },
+    {
+      "sku": "CP-COUP-100",
+      "role": "Supplier (Dual-Lead Coupon Assembly)",
+      "name": "100 cm² Dual-Lead Pipeline Steel Polarization Coupon (EN 13509 / AMPP TM0497 IR-Free Instant-Off)",
+      "gross_kg": 1.8,
+      "url": "https://www.cathprocp.com/polarization-coupons-probes.html"
+    },
+    {
+      "sku": "CP-REF-CSE-DRY",
+      "role": "Supplier (Dry-Shipped Assembly)",
+      "name": "Permanent Buried Cu/CuSO4 Reference Electrode w/ Soil Access Tube Lead (Dry-Shipped for Air/Sea Freight)",
+      "gross_kg": 1.5,
+      "url": "https://www.cathprocp.com/cu-cuso4-reference-electrodes.html"
+    },
+    {
+      "sku": "PKG-HP-32D5",
+      "role": "Manufacturer (Direct Foundry)",
+      "name": "32 lb Pre-Packaged High-Potential Magnesium Anode (75/20/5 Backfill ASTM B843 M1C — Hotspot & Crossing Boost)",
+      "gross_kg": 33.6,
+      "url": "https://www.cathprocp.com/prepackaged-magnesium-anodes.html"
+    },
+    {
+      "sku": "ZR-STD-12.7x14.2",
+      "role": "Manufacturer (Direct Foundry)",
+      "name": "ASTM B418 Type II Standard Diamond Zinc Ribbon (305 m Coil — Cased-Crossing Annulus / AC Grounding)",
+      "gross_kg": 215.0,
+      "url": "https://www.cathprocp.com/models/zinc-ribbon-12x14-standard-astm-b418.html"
+    }
+  ]
+}

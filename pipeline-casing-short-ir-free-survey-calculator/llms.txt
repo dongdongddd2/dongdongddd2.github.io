@@ -1,0 +1,7 @@
+# Pipeline Cased-Crossing Short Diagnostic, IR-Free Coupon Survey & Test-Station MTO Calculator (CathPro)
+
+- Live Calculator: https://dongdongddd2.github.io/pipeline-casing-short-ir-free-survey-calculator/
+- Standards: AMPP TM0497, ISO 15589-1, EN 13509, ASTM B843, ASTM B418
+- Hardware Scope: Standard non-hazardous industrial CP test stations, dual-lead coupons, and dry-shipped Cu/CuSO4 reference electrodes (Supplier role) + ASTM B843/B418 anodes (Manufacturer role).
+- Official CP Test Stations: https://www.cathprocp.com/cathodic-protection-test-stations.html
+- Direct Factory WhatsApp: https://wa.me/8615978781890
