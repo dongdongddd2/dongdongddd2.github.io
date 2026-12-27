@@ -1,0 +1,10 @@
+# Расчет глубинных и рядных анодных заземлителей СКЗ и сетки ММО днищ РВС (CathPro)
+
+- Калькулятор: https://dongdongddd2.github.io/raschet-glubinnykh-anodnykh-zazemliteley-ru/
+- Стандарты: ISO 15589-1, AMPP SP0572, API RP 651
+- Официальные страницы CathPro на русском:
+  - https://www.cathprocp.com/ru/
+  - https://www.cathprocp.com/ru/applications/storage-tank-cathodic-protection.html
+  - https://www.cathprocp.com/ru/cu-cuso4-reference-electrodes.html
+  - https://www.cathprocp.com/ru/cathodic-protection-test-stations.html
+- Прямой запрос КП WhatsApp: https://wa.me/8615978781890

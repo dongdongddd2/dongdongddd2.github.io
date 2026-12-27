@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Расчет глубинных и рядных анодных заземлителей ЭХЗ (ММО / FeSiCr по Дуайту–Зунде) и сетки днища РВС (API RP 651) — CathPro</title>
+  <meta name="description" content="Инженерный онлайн-расчет сопротивления растеканию глубинных и вертикальных рядных анодных заземлителей ЭХЗ (формулы Г.Б. Дуайта и Э.Д. Зунде с коэффициентом взаимного экранирования), массы коксовой засыпки, мощности СКЗ и сетки титановой ленты ММО под днищем резервуаров РВС-1000..50000.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/raschet-glubinnykh-anodnykh-zazemliteley-ru/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Калькулятор анодных заземлителей ЭХЗ и сетки ММО днищ РВС",
+    "inLanguage": "ru",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --navy: #0a1b30;
+      --navy-2: #153154;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --target-size: 28px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; overflow-wrap: break-word; }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input, .btn) { min-block-size: var(--target-size); font-size: 1rem; }
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #f8fafc; padding: 1.5rem 1rem 1.7rem; border-bottom: 3px solid #38bdf8; }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; margin-block-end: 1rem; }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .chip { font-size: 0.78rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.35); color: #bae6fd; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 0.85rem; padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22); display: inline-flex; align-items: center; }
+    .nav-links a.wa-top { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.36rem, 2.45vw, 2rem); line-height: 1.25; margin-block-end: 0.55rem; }
+    .hero p { color: #cbd5e1; max-inline-size: 980px; margin-block: 0 0.85rem; font-size: 0.95rem; }
+    .scope-banner { background: rgba(15, 23, 42, 0.68); border: 1px solid rgba(125, 211, 252, 0.35); border-inline-start: 4px solid #38bdf8; padding: 0.75rem 0.95rem; border-radius: 8px; font-size: 0.83rem; color: #e2e8f0; }
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .mode-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.65rem; margin-block-end: 1.15rem; }
+    .mode-btn { text-align: left; background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius); padding: 0.8rem 1rem; cursor: pointer; }
+    .mode-btn strong { display: block; font-size: 0.94rem; color: var(--ink); margin-block-end: 0.2rem; }
+    .mode-btn span { display: block; font-size: 0.79rem; color: var(--muted); }
+    .mode-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    @media (min-width: 980px) { .grid-main { grid-template-columns: minmax(340px, 430px) minmax(0, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; }
+    .card h2 { font-size: 1.08rem; margin-block-end: 0.85rem; padding-block-end: 0.5rem; border-block-end: 1px solid #e2e8f0; }
+    fieldset { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem; margin: 0 0 0.9rem; min-inline-size: 0; }
+    legend { font-size: 0.82rem; font-weight: 700; color: var(--navy-2); padding-inline: 0.35rem; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.7rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select { inline-size: 100%; padding: 0.48rem 0.6rem; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: var(--ink); }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; background: #f8fafc; }
+    .kpi.gov { background: var(--green-soft); border-color: #86efac; border-inline-start: 4px solid var(--green); }
+    .kpi-lbl { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 1.38rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; }
+    .kpi-sub { font-size: 0.78rem; color: #334155; }
+    .audit-note { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem 0.95rem; font-size: 0.84rem; margin-block-end: 1rem; }
+    .cta-panel { background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: var(--radius); padding: 1rem; margin-block-end: 1.1rem; }
+    .cta-panel h3 { font-size: 1.02rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.86rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.6rem 1rem; border-radius: 7px; font-weight: 700; font-size: 0.88rem; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 250px; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 190px; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #94a3b8; flex: 1 1 150px; }
+    .svg-box { background: #0b192c; border-radius: 8px; padding: 0.75rem; margin-block-end: 1.1rem; }
+    .svg-box svg { display: block; inline-size: 100%; block-size: auto; }
+    .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--line); border-radius: 8px; }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.84rem;
+      --label-2: "Наименование и роль";
+      --label-3: "Кол-во";
+      --label-4: "Брутто ед.";
+      --label-5: "Брутто итого";
+    }
+    caption { text-align: left; padding: 0.65rem 0.8rem; font-weight: 700; background: #f8fafc; border-block-end: 1px solid var(--line); }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #fff; }
+    th, td { padding: 0.6rem 0.75rem; text-align: left; border-block-end: 1px solid #e2e8f0; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #fff; font-weight: 700; }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+    }
+    .footer-links { margin-block-start: 1.5rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); font-size: 0.83rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: space-between; }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">ISO 15589-1 · AMPP SP0572 · API RP 651</span>
+          <span class="chip">Анодные заземлители СКЗ и защита днищ РВС</span>
+        </div>
+        <nav class="nav-links" aria-label="Ресурсы CathPro на русском">
+          <a href="https://www.cathprocp.com/ru/">CathPro на русском</a>
+          <a href="https://dongdongddd2.github.io/kalkulyator-katodnoy-zashchity/">Калькулятор протекторов ЭХЗ</a>
+          <a href="https://www.cathprocp.com/ru/applications/storage-tank-cathodic-protection.html">Защита РВС</a>
+          <a href="https://www.cathprocp.com/ru/cu-cuso4-reference-electrodes.html">МСЭ Cu/CuSO4</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20CathPro%2C%20%D0%BF%D1%80%D0%BE%D1%88%D1%83%20%D0%BD%D0%B0%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D0%9A%D0%9F%20%D0%BD%D0%B0%20%D0%BC%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8B%20%D0%AD%D0%A5%D0%97">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>Расчет глубинных и рядных анодных заземлителей СКЗ (ММО / FeSiCr по Дуайту–Зунде) и сетки ММО днищ резервуаров РВС</h1>
+      <p>Специализированный инженерный инструмент для магистральных нефтегазопроводов и резервуарных парков: расчет сопротивления растеканию глубинных скважин и рядных вертикальных анодных заземлителей с учетом взаимного экранирования, массы коксовой засыпки, параметров СКЗ и ортогональной сетки титановой ленты ММО под днищами РВС-1000..50000.</p>
+      <div class="scope-banner">
+        <strong>База массы брутто и комплектная поставка (Supplier):</strong> Все ведомости MTO формируются в единой базе <strong>массы брутто единицы и партии (кг)</strong> в фанерных экспортных ящиках без фумигации (&le; 1 500 кг брутто/ящик). Аноды ММО, высококремнистые чугунные электроды FeSiCr, стационарные электроды сравнения <code>Cu/CuSO4</code> в сухом корпусе (<em>dry-shipped</em>), купоны поляризации и общепромышленные стойки КИП / клеммные шкафы по схеме заказчика (без взрывозащиты и без телеметрии: ATEX excluded, IECEx excluded) поставляются в статусе <strong>Supplier (комплектная поставка по спецификации проекта)</strong>.
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="mode-tabs" role="group" aria-label="Выбор расчетного модуля ЭХЗ">
+      <button type="button" class="mode-btn" id="btnModeGb" aria-pressed="true">
+        <strong>Модуль А · Глубинный или рядный вертикальный анодный заземлитель СКЗ</strong>
+        <span>Формулы Г.Б. Дуайта и Э.Д. Зунде · Трубчатые ММО / Канистры / FeSiCr · Коксовая мелочь</span>
+      </button>
+      <button type="button" class="mode-btn" id="btnModeRvs" aria-pressed="false">
+        <strong>Модуль Б · Сетка титановой ленты ММО наружной поверхности днища РВС (API RP 651)</strong>
+        <span>РВС-2000 / 5000 / 10000 / 20000 / 50000 · Интегрирование хорд круга + МСЭ Cu/CuSO4</span>
+      </button>
+    </div>
+
+    <div class="grid-main">
+      <form id="ruForm" class="card" onsubmit="return false;">
+        <h2 id="ruFormTitle">1. Исходные данные анодного заземления СКЗ</h2>
+
+        <div id="gbFields">
+          <fieldset>
+            <legend>Ток СКЗ, грунт и геометрия скважины / ряда</legend>
+            <div class="field-grid">
+              <div class="field">
+                <label for="gbType">Конструкция анодного заземления</label>
+                <select id="gbType">
+                  <option value="DEEP" selected>Глубинный анодный заземлитель (скважина)</option>
+                  <option value="SHALLOW">Рядный вертикальный заземлитель в траншее</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="reqAmp">Расчетный ток станции СКЗ I (А)</label>
+                <input id="reqAmp" type="number" min="1" max="200" step="0.5" value="18">
+              </div>
+              <div class="field">
+                <label for="rhoSoil">Уд. сопротивление горизонта ρ (Ом·м)</label>
+                <input id="rhoSoil" type="number" min="1" max="500" step="1" value="35">
+                <small>35 Ом·м = 3500 Ом·см</small>
+              </div>
+              <div class="field">
+                <label for="colDiam">Диаметр скважины / коксовой колонны (мм)</label>
+                <input id="colDiam" type="number" min="120" max="500" step="10" value="250">
+              </div>
+              <div class="field">
+                <label for="spacingM">Шаг между анодами S (м)</label>
+                <input id="spacingM" type="number" min="1.5" max="15" step="0.5" value="3.5">
+              </div>
+              <div class="field">
+                <label for="lifeRu">Срок службы заземлителя (лет)</label>
+                <input id="lifeRu" type="number" min="10" max="40" step="1" value="25">
+              </div>
+              <div class="field" style="grid-column: 1 / -1">
+                <label for="anodeModel">Тип анодного электрода (Комплектная поставка Supplier)</label>
+                <select id="anodeModel">
+                  <option value="MMO-TUB-25x1000" selected>MMO-TUB-25x1000 — Трубчатый титановый ММО Ø25×1000 мм (3,8 кг брутто)</option>
+                  <option value="MMO-CAN-84x1500">MMO-CAN-84x1500 — Канистровый ММО Ø84×1500 мм (18,5 кг брутто)</option>
+                  <option value="HSCI-TUB-75x1500">HSCI-TUB-75x1500 — Высококремнистый чугун FeSiCr Ø75×1500 мм (48,0 кг брутто)</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div id="rvsFields" hidden>
+          <fieldset>
+            <legend>Параметры резервуара РВС и сетки ММО (API RP 651)</legend>
+            <div class="field-grid">
+              <div class="field">
+                <label for="rvsPreset">Типоразмер резервуара РВС</label>
+                <select id="rvsPreset">
+                  <option value="15.2">РВС-2000 (Ø 15,2 м)</option>
+                  <option value="22.8">РВС-5000 (Ø 22,8 м)</option>
+                  <option value="28.5" selected>РВС-10000 (Ø 28,5 м)</option>
+                  <option value="39.9">РВС-20000 (Ø 39,9 м)</option>
+                  <option value="60.7">РВС-50000 (Ø 60,7 м)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="rvsCount">Количество резервуаров РВС</label>
+                <input id="rvsCount" type="number" min="1" max="24" step="1" value="2">
+              </div>
+              <div class="field">
+                <label for="rvsJ">Плотность тока защиты (мА/м²)</label>
+                <input id="rvsJ" type="number" min="5" max="40" step="1" value="15">
+              </div>
+              <div class="field">
+                <label for="rvsPitch">Шаг ленты ММО S_r (м)</label>
+                <input id="rvsPitch" type="number" min="0.8" max="2.2" step="0.1" value="1.2">
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <fieldset>
+          <legend>Базис поставки и логистический маршрут</legend>
+          <div class="field">
+            <label for="ruBasis">Условия поставки Incoterms</label>
+            <select id="ruBasis">
+              <option value="DAP Алматы / Ташкент / Атырау / Актау (ж/д или авто)" selected>DAP Алматы / Ташкент / Атырау / Актау</option>
+              <option value="CIF Санкт-Петербург / Новороссийск / Поти / Баку">CIF морской порт / Баку</option>
+              <option value="FOB Qingdao / FCA склад КНР">FOB Qingdao / FCA КНР</option>
+            </select>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="ruResHeading">
+        <h2 id="ruResHeading">2. Результаты расчета и ведомость комплектации MTO</h2>
+
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl" id="rk1L">Кол-во анодов</div>
+            <div class="kpi-val" id="rk1V">—</div>
+            <div class="kpi-sub" id="rk1S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Сопротивление / ΔU</div>
+            <div class="kpi-val" id="rk2V">—</div>
+            <div class="kpi-sub" id="rk2S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Номинал СКЗ (DC)</div>
+            <div class="kpi-val" id="rk3V">—</div>
+            <div class="kpi-sub" id="rk3S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Масса брутто MTO</div>
+            <div class="kpi-val" id="rk4V">—</div>
+            <div class="kpi-sub" id="rk4S">—</div>
+          </div>
+        </div>
+
+        <div class="audit-note" id="ruAudit"></div>
+
+        <div class="cta-panel">
+          <h3>3. Запрос заводского КП на поставку материалов ЭХЗ в 1 клик</h3>
+          <p id="ruCtaTxt"></p>
+          <div class="btn-row">
+            <a id="ruWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello" target="_blank" rel="noopener">Запросить КП в WhatsApp (+86 159 7878 1890)</a>
+            <a id="ruSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/ru/applications/storage-tank-cathodic-protection.html" target="_blank" rel="noopener">Техкаталог CathPro</a>
+            <button type="button" id="ruCsvBtn" class="btn btn-outline">Скачать MTO (.CSV)</button>
+            <a id="ruMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Отправить на E-mail</a>
+          </div>
+        </div>
+
+        <div class="svg-box" role="region" aria-label="Схема анодного заземления или сетки ММО днища РВС">
+          <svg id="ruSvg" viewBox="0 0 800 215" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="ruTblCap" class="table-wrapper">
+          <table>
+            <caption id="ruTblCap">4. Спецификация комплектной поставки ЭХЗ (база полной массы брутто)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Код модели</th>
+                <th scope="col">Наименование и роль поставки</th>
+                <th scope="col">Количество</th>
+                <th scope="col">Брутто ед.</th>
+                <th scope="col">Брутто итого</th>
+              </tr>
+            </thead>
+            <tbody id="ruTblBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · Литейное производство протекторов и комплектная поставка систем ЭХЗ</div>
+      <div>
+        <a href="https://www.cathprocp.com/ru/">Русская версия</a> ·
+        <a href="https://www.cathprocp.com/ru/aluminum-sacrificial-anodes.html">Алюминиевые аноды</a> ·
+        <a href="https://www.cathprocp.com/ru/cu-cuso4-reference-electrodes.html">Электроды МСЭ Cu/CuSO4</a> ·
+        <a href="https://www.cathprocp.com/ru/cathodic-protection-test-stations.html">Стойки КИП ЭХЗ</a> ·
+        <a href="https://www.cathprocp.com/ru/polarization-coupons-probes.html">Купоны поляризации</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    let ruMode = "GB";
+    let ruRows = [];
+
+    function setRuMode(m) {
+      ruMode = m;
+      const isGb = m === "GB";
+      document.getElementById("btnModeGb").setAttribute("aria-pressed", String(isGb));
+      document.getElementById("btnModeRvs").setAttribute("aria-pressed", String(!isGb));
+      document.getElementById("gbFields").hidden = !isGb;
+      document.getElementById("rvsFields").hidden = isGb;
+      document.getElementById("ruFormTitle").textContent = isGb
+        ? "1. Исходные данные анодного заземления СКЗ"
+        : "1. Параметры резервуаров РВС и сетки ММО";
+      recalcRu();
+    }
+
+    function recalcRu() {
+      const basis = document.getElementById("ruBasis").value;
+      if (ruMode === "GB") {
+        const gType = document.getElementById("gbType").value;
+        const I = Math.max(1, Number(document.getElementById("reqAmp").value) || 15);
+        const rhoM = Math.max(1, Number(document.getElementById("rhoSoil").value) || 35);
+        const dColM = Math.max(0.12, (Number(document.getElementById("colDiam").value) || 250) / 1000);
+        const S = Math.max(1.5, Number(document.getElementById("spacingM").value) || 3.5);
+        const yr = Math.max(5, Number(document.getElementById("lifeRu").value) || 25);
+        const sku = document.getElementById("anodeModel").value;
+
+        const mapA = {
+          "MMO-TUB-25x1000": { name: "Трубчатый титановый анод ММО Ø25×1000 мм с кабелем", uKg: 3.8, maxA: 4.5, Lm: 1.0 },
+          "MMO-CAN-84x1500": { name: "Канистровый анодный заземлитель ММО Ø84×1500 мм", uKg: 18.5, maxA: 4.0, Lm: 1.5 },
+          "HSCI-TUB-75x1500":{ name: "Высококремнистый чугунный анод FeSiCr Ø75×1500 мм", uKg: 48.0, maxA: 3.0, Lm: 1.5 }
+        };
+        const a = mapA[sku] || mapA["MMO-TUB-25x1000"];
+
+        // Minimum anodes by current rating + resistance optimization
+        let nAnodes = Math.max(4, Math.ceil((I * 1.2) / a.maxA));
+        let rBed = 0;
+        let activeLenM = 0;
+        if (gType === "DEEP") {
+          activeLenM = nAnodes * S;
+          rBed = (rhoM / (2 * Math.PI * activeLenM)) * (Math.log((8 * activeLenM) / dColM) - 1);
+        } else {
+          activeLenM = nAnodes * S;
+          const r1 = (rhoM / (2 * Math.PI * (a.Lm + 0.6))) * (Math.log((8 * (a.Lm + 0.6)) / dColM) - 1);
+          const fInt = 1 + ((rhoM / (Math.PI * S * r1)) * Math.log(0.656 * nAnodes));
+          rBed = (r1 / nAnodes) * fInt;
+        }
+        const cokeVolM3 = Math.PI * Math.pow(dColM / 2, 2) * (activeLenM + 3.0);
+        const cokeKg = Math.ceil(cokeVolM3 * 1050 / 25) * 25;
+        const vReq = Math.ceil((I * (rBed + 0.45) + 2.5) * 1.25);
+        const aRating = Math.ceil((I * 1.25) / 5) * 5;
+        const vRating = Math.max(24, Math.ceil(vReq / 6) * 6);
+
+        ruRows = [
+          { sku, desc: `${a.name} · Комплектная поставка (Supplier)`, qty: `${nAnodes} шт.`, uKg: a.uKg, tKg: nAnodes * a.uKg },
+          { sku: "CP-JB-ANODE", desc: "Клеммный шкаф распределения анодных токов по схеме проекта (общепром., ATEX excluded) · Supplier", qty: "1 шт.", uKg: 14.0, tKg: 14.0 },
+          { sku: "CP-REF-CSE-DRY", desc: "Стационарный электрод сравнения МСЭ Cu/CuSO4 в сухом корпусе (dry-shipped) + купон IR-Free · Supplier", qty: "2 компл.", uKg: 3.6, tKg: 7.2 },
+          { sku: "CP-KIP-POST", desc: "Контрольно-измерительная стойка КИП ЭХЗ (общепром., без телеметрии) · Supplier", qty: "2 шт.", uKg: 7.2, tKg: 14.4 }
+        ];
+        const hwGross = ruRows.reduce((s, r) => s + r.tKg, 0);
+        const crates = Math.max(1, Math.ceil(hwGross / 1500));
+
+        document.getElementById("rk1L").textContent = "Кол-во анодов";
+        document.getElementById("rk1V").textContent = `${nAnodes} шт.`;
+        document.getElementById("rk1S").textContent = `Активная зона ${activeLenM.toFixed(1)} м (шаг ${S} м)`;
+        document.getElementById("rk2V").textContent = `${rBed.toFixed(2)} Ом`;
+        document.getElementById("rk2S").textContent = gType === "DEEP" ? "Глубинная колонна Дуайта" : "Рядный заземлитель Зунде";
+        document.getElementById("rk3V").textContent = `${vRating} В / ${aRating} А`;
+        document.getElementById("rk3S").textContent = `Расчетное U = ${vReq} В при I = ${I} А`;
+        document.getElementById("rk4V").textContent = `${hwGross.toFixed(1)} кг`;
+        document.getElementById("rk4S").textContent = `${crates} фанерн. ящ. + кокс ~${cokeKg} кг`;
+
+        document.getElementById("ruAudit").innerHTML =
+          `<strong>Инженерная проверка (ISO 15589-1 / AMPP SP0572):</strong> Сопротивление растеканию заземлителя ` +
+          `в грунте ${rhoM} Ом·м = <strong>${rBed.toFixed(2)} Ом</strong>. Рекомендуемый объем прокаленной нефтяной коксовой мелочи ` +
+          `(Ø${Math.round(dColM*1000)} мм × ${(activeLenM+3).toFixed(1)} м) &approx; <strong>${cokeKg.toLocaleString("ru-RU")} кг</strong>.`;
+
+        document.getElementById("ruSvg").innerHTML = `
+          <rect width="800" height="215" rx="6" fill="#0b192c"/>
+          <text x="24" y="28" fill="#bae6fd" font-size="12" font-weight="700">${gType === "DEEP" ? "СХЕМА ГЛУБИННОГО АНОДНОГО ЗАЗЕМЛИТЕЛЯ В СКВАЖИНЕ" : "СХЕМА РЯДНОГО ВЕРТИКАЛЬНОГО АНОДНОГО ЗАЗЕМЛИТЕЛЯ"}</text>
+          <rect x="65" y="55" width="70" height="44" rx="5" fill="#1e3a8a" stroke="#7dd3fc" stroke-width="1.8"/>
+          <text x="100" y="75" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">СКЗ</text>
+          <text x="100" y="90" fill="#bae6fd" font-size="10" text-anchor="middle">${vRating}В/${aRating}А</text>
+          <rect x="245" y="45" width="38" height="155" rx="4" fill="#334155" stroke="#facc15" stroke-width="1.5"/>
+          <circle cx="264" cy="78" r="6" fill="#22c55e"/><circle cx="264" cy="118" r="6" fill="#22c55e"/><circle cx="264" cy="158" r="6" fill="#22c55e"/>
+          <line x1="135" y1="78" x2="258" y2="78" stroke="#ef4444" stroke-width="2.2"/>
+          <circle cx="570" cy="118" r="28" fill="#475569" stroke="#cbd5e1" stroke-width="2.5"/>
+          <text x="570" y="122" fill="#fff" font-size="11" text-anchor="middle">Труба</text>
+          <line x1="135" y1="68" x2="542" y2="110" stroke="#38bdf8" stroke-width="2.2"/>
+          <text x="315" y="80" fill="#86efac" font-size="12" font-weight="700">${nAnodes} × ${sku} (${hwGross.toFixed(1)} кг брутто)</text>
+          <text x="315" y="106" fill="#fef08a" font-size="11">Коксовая колонна Ø${Math.round(dColM*1000)} мм · R = ${rBed.toFixed(2)} Ом</text>
+          <text x="315" y="132" fill="#cbd5e1" font-size="11">+ Клеммный шкаф JB + 2 × МСЭ Cu/CuSO4 dry-shipped + 2 × КИП</text>
+        `;
+
+        const msg = `Здравствуйте, CathPro! Прошу направить КП на комплект анодного заземления СКЗ (${gType === "DEEP" ? "глубинный" : "рядный"}, I=${I}А, ρ=${rhoM} Ом·м): ${sku} x ${nAnodes} шт. + клеммный шкаф + 2 МСЭ Cu/CuSO4 dry-shipped + 2 стойки КИП (масса брутто комплекта ${hwGross.toFixed(1)} кг, ${crates} фанерн. ящ. без фумигации). Базис: ${basis}.`;
+        document.getElementById("ruCtaTxt").textContent = msg;
+        const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+        document.getElementById("ruWaBtn").href = wa;
+        document.getElementById("waTopBtn").href = wa;
+        document.getElementById("ruSpecBtn").href = "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html";
+        document.getElementById("ruMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent('Запрос КП Анодное заземление ЭХЗ ' + sku)}&body=${encodeURIComponent(msg)}`;
+      } else {
+        const D = Number(document.getElementById("rvsPreset").value) || 28.5;
+        const nTanks = Math.max(1, Number(document.getElementById("rvsCount").value) || 1);
+        const j = Math.max(5, Number(document.getElementById("rvsJ").value) || 15);
+        const sr = Math.max(0.6, Number(document.getElementById("rvsPitch").value) || 1.2);
+        const sc = 3.5;
+
+        const R = D / 2;
+        const Reff = Math.max(1, R - 0.3);
+        const area1 = Math.PI * R * R;
+        const i1 = (area1 * j) / 1000;
+
+        const nh = Math.floor(Reff / sr);
+        let mmo1 = 0;
+        for (let k = -nh; k <= nh; k++) mmo1 += 2 * Math.sqrt(Math.max(0, Reff * Reff - (k * sr) * (k * sr)));
+        mmo1 *= 1.05;
+
+        const nbh = Math.floor(Reff / sc);
+        let bar1 = 0;
+        for (let k = -nbh; k <= nbh; k++) bar1 += 2 * Math.sqrt(Math.max(0, Reff * Reff - (k * sc) * (k * sc)));
+        bar1 *= 1.05;
+
+        const totMmo = mmo1 * nTanks;
+        const totBar = bar1 * nTanks;
+        const cMmo = Math.ceil(totMmo / 152);
+        const cBar = Math.ceil(totBar / 152);
+        const refs = Math.max(3, Math.ceil(D / 14)) * nTanks;
+        const dVmV = ((i1 / mmo1) * 0.135 * Math.pow(sc / 2, 2) / 2) * 1000;
+        const trA = Math.ceil((i1 * 1.25) / 5) * 5;
+
+        ruRows = [
+          { sku: "MMO-RIB-0635", desc: `Титановая анодная лента ММО 6,35×0,635 мм (${Math.round(totMmo)} м, бухты 152 м) · Supplier`, qty: `${cMmo} бухт`, uKg: 3.2, tKg: cMmo * 3.2 },
+          { sku: "TI-BAR-1270", desc: `Токораспределительная титановая шина 12,7×0,9 мм (${Math.round(totBar)} м) · Supplier`, qty: `${cBar} бухт`, uKg: 8.4, tKg: cBar * 8.4 },
+          { sku: "CP-REF-CSE-DRY", desc: "Подднищевой стационарный МСЭ Cu/CuSO4 в сухом корпусе (dry-shipped) · Supplier", qty: `${refs} шт.`, uKg: 3.1, tKg: refs * 3.1 },
+          { sku: "CP-JB-RVS", desc: "Распределительный шкаф днища РВС (общепром., ATEX excluded) · Supplier", qty: `${nTanks * 2} шт.`, uKg: 7.5, tKg: nTanks * 15.0 }
+        ];
+        const totGross = ruRows.reduce((s, r) => s + r.tKg, 0);
+        const crates = Math.max(1, Math.ceil(totGross / 1500));
+
+        document.getElementById("rk1L").textContent = "Бухты ленты ММО";
+        document.getElementById("rk1V").textContent = `${cMmo} бухт`;
+        document.getElementById("rk1S").textContent = `${Math.round(totMmo)} м + ${cBar} бухт Ti шины`;
+        document.getElementById("rk2V").textContent = `${dVmV.toFixed(1)} мВ`;
+        document.getElementById("rk2S").textContent = "Затухание ΔU < 200 мВ (API 651)";
+        document.getElementById("rk3V").textContent = `24 В / ${trA} А`;
+        document.getElementById("rk3S").textContent = `На 1 РВС (суммарно ${(i1*nTanks).toFixed(1)} А)`;
+        document.getElementById("rk4V").textContent = `${totGross.toFixed(1)} кг`;
+        document.getElementById("rk4S").textContent = `${crates} фанерн. ящ. (<= 1 500 кг)`;
+
+        document.getElementById("ruAudit").innerHTML =
+          `<strong>Сетка днища РВС (${nTanks} × Ø${D} м = ${(area1*nTanks).toFixed(0)} м²):</strong> ` +
+          `Интегрированная длина хорд ленты ММО = <strong>${Math.round(totMmo)} м</strong>, титановой шины = <strong>${Math.round(totBar)} м</strong>.`;
+
+        document.getElementById("ruSvg").innerHTML = `
+          <rect width="800" height="215" rx="6" fill="#0b192c"/>
+          <text x="24" y="28" fill="#bae6fd" font-size="12" font-weight="700">ОРТОГОНАЛЬНАЯ СЕТКА ММО ПОД ДНИЩЕМ РВС (Ø${D} м × ${nTanks} шт.)</text>
+          <circle cx="155" cy="118" r="76" fill="#132c4c" stroke="#38bdf8" stroke-width="2.2"/>
+          <g stroke="#22c55e" stroke-width="1.5">
+            <line x1="92" y1="75" x2="218" y2="75"/><line x1="82" y1="96" x2="228" y2="96"/>
+            <line x1="79" y1="118" x2="231" y2="118"/><line x1="82" y1="140" x2="228" y2="140"/><line x1="92" y1="161" x2="218" y2="161"/>
+          </g>
+          <g stroke="#facc15" stroke-width="2">
+            <line x1="125" y1="48" x2="125" y2="188"/><line x1="155" y1="42" x2="155" y2="194"/><line x1="185" y1="48" x2="185" y2="188"/>
+          </g>
+          <text x="290" y="78" fill="#86efac" font-size="12" font-weight="700">■ Лента ММО 6,35×0,635 мм: ${Math.round(totMmo)} м (${cMmo} бухт)</text>
+          <text x="290" y="108" fill="#fef08a" font-size="12" font-weight="700">■ Титановая шина 12,7×0,9 мм: ${Math.round(totBar)} м (${cBar} бухт)</text>
+          <text x="290" y="138" fill="#fdba74" font-size="12">● Стационарные МСЭ Cu/CuSO4 dry-shipped: ${refs} шт.</text>
+          <text x="290" y="166" fill="#bae6fd" font-size="12">Масса брутто поставки: ${totGross.toFixed(1)} кг (${crates} ящ.)</text>
+        `;
+
+        const msg = `Здравствуйте, CathPro! Прошу направить КП на комплект ЭХЗ днища РВС (${nTanks} x Ø${D} м по API RP 651): лента ММО x ${cMmo} бухт (${Math.round(totMmo)} м) + титановая шина x ${cBar} бухт (${Math.round(totBar)} м) + ${refs} МСЭ Cu/CuSO4 dry-shipped. Масса брутто: ${totGross.toFixed(1)} кг (${crates} фанерн. ящ. без фумигации). Базис: ${basis}.`;
+        document.getElementById("ruCtaTxt").textContent = msg;
+        const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+        document.getElementById("ruWaBtn").href = wa;
+        document.getElementById("waTopBtn").href = wa;
+        document.getElementById("ruSpecBtn").href = "https://www.cathprocp.com/ru/applications/storage-tank-cathodic-protection.html";
+        document.getElementById("ruMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent('Запрос КП Сетка ММО днища РВС')}&body=${encodeURIComponent(msg)}`;
+      }
+
+      document.getElementById("ruTblBody").innerHTML = ruRows.map(r => `
+        <tr>
+          <th scope="row">${r.sku}</th>
+          <td>${r.desc}</td>
+          <td><strong>${r.qty}</strong></td>
+          <td>${r.uKg.toFixed(1)} кг</td>
+          <td><strong>${r.tKg.toFixed(1)} кг</strong></td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("btnModeGb").addEventListener("click", () => setRuMode("GB"));
+    document.getElementById("btnModeRvs").addEventListener("click", () => setRuMode("RVS"));
+    document.getElementById("ruForm").addEventListener("input", recalcRu);
+    document.getElementById("ruForm").addEventListener("change", recalcRu);
+    document.getElementById("ruCsvBtn").addEventListener("click", () => {
+      const lines = ["SKU,Naimenovanie_i_Rol,Kolichestvo,Brutto_Ed_kg,Brutto_Itogo_kg"];
+      ruRows.forEach(r => lines.push(`${r.sku},"${r.desc}","${r.qty}",${r.uKg.toFixed(1)},${r.tKg.toFixed(1)}`));
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_MTO_${ruMode}_RU.csv`;
+      a.click();
+    });
+
+    recalcRu();
+  </script>
+</body>
+</html>
