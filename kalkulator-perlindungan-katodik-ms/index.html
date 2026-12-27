@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kalkulator Perlindungan Katodik &amp; Anod Korban MTO — Pelantar Luar Pesisir Malaysia/Brunei, Jeti Pelabuhan, Limbungan Kapal &amp; Talian Paip | CathPro</title>
+  <meta name="description" content="Kalkulator kejuruteraan MTO perlindungan katodik untuk perairan tropika Laut China Selatan &amp; Selat Melaka (ρ = 19.5–21 Ω·cm): pelantar jacket luar pesisir (DNV-RP-B401), talian paip dasar laut (DNV-RP-F103), cerucuk jeti LNG Bintulu/Pengerang/Pelabuhan Klang (BS EN 12496), limbungan kapal (IMPA 67) dan paip bawah tanah (ASTM B843).">
+  <link rel="canonical" href="https://dongdongddd2.github.io/kalkulator-perlindungan-katodik-ms/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Kalkulator Perlindungan Katodik & Anod Korban MTO (DNV-RP-B401 / BS EN 12496 / ASTM B843)",
+    "inLanguage": "ms",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --navy: #0a1b30;
+      --navy-2: #153359;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --target-size: 28px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.56; overflow-wrap: break-word; }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input, .btn) { min-block-size: var(--target-size); font-size: 1rem; }
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #f8fafc; padding: 1.5rem 1rem 1.7rem; border-bottom: 3px solid #38bdf8; }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; margin-block-end: 1rem; }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .chip { font-size: 0.78rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.35); color: #bae6fd; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 0.85rem; padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22); display: inline-flex; align-items: center; }
+    .nav-links a.wa-top { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.34rem, 2.4vw, 1.98rem); line-height: 1.26; margin-block-end: 0.55rem; }
+    .hero p { color: #cbd5e1; max-inline-size: 980px; margin-block: 0 0.85rem; font-size: 0.95rem; }
+    .scope-banner { background: rgba(15, 23, 42, 0.68); border: 1px solid rgba(125, 211, 252, 0.35); border-inline-start: 4px solid #38bdf8; padding: 0.75rem 0.95rem; border-radius: 8px; font-size: 0.83rem; color: #e2e8f0; }
+    .scope-banner a { color: #7dd3fc; font-weight: 600; }
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .preset-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; margin-block-end: 1.2rem; }
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.6rem; }
+    .preset-btn { text-align: left; background: #f8fafc; border: 1.5px solid var(--line); border-radius: 8px; padding: 0.65rem 0.8rem; cursor: pointer; }
+    .preset-btn strong { display: block; font-size: 0.88rem; color: var(--ink); margin-block-end: 0.2rem; }
+    .preset-btn span { display: block; font-size: 0.77rem; color: var(--muted); }
+    .preset-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    @media (min-width: 980px) { .grid-main { grid-template-columns: minmax(340px, 430px) minmax(0, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; }
+    .card h2 { font-size: 1.08rem; margin-block-end: 0.85rem; padding-block-end: 0.5rem; border-block-end: 1px solid #e2e8f0; }
+    fieldset { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem; margin: 0 0 0.9rem; min-inline-size: 0; }
+    legend { font-size: 0.82rem; font-weight: 700; color: var(--navy-2); padding-inline: 0.35rem; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.7rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select { inline-size: 100%; padding: 0.48rem 0.6rem; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: var(--ink); }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; background: #f8fafc; }
+    .kpi.gov { background: var(--green-soft); border-color: #86efac; border-inline-start: 4px solid var(--green); }
+    .kpi-lbl { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 1.38rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; }
+    .kpi-sub { font-size: 0.78rem; color: #334155; }
+    .audit-note { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem 0.95rem; font-size: 0.84rem; margin-block-end: 1rem; }
+    .cta-panel { background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: var(--radius); padding: 1rem; margin-block-end: 1.1rem; }
+    .cta-panel h3 { font-size: 1.02rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.86rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.6rem 1rem; border-radius: 7px; font-weight: 700; font-size: 0.88rem; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 250px; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 190px; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #94a3b8; flex: 1 1 150px; }
+    .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--line); border-radius: 8px; }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.84rem;
+      --label-2: "Peranan & Penerangan";
+      --label-3: "Dimensi";
+      --label-4: "Berat Kasar Unit (kg)";
+      --label-5: "Kapasiti (kAh)";
+    }
+    caption { text-align: left; padding: 0.65rem 0.8rem; font-weight: 700; background: #f8fafc; border-block-end: 1px solid var(--line); }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #fff; }
+    th, td { padding: 0.6rem 0.75rem; text-align: left; border-block-end: 1px solid #e2e8f0; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #fff; font-weight: 700; }
+    tbody tr.active-tr th, tbody tr.active-tr td { background: #e0f2fe; }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+    }
+    .footer-links { margin-block-start: 1.5rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); font-size: 0.83rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: space-between; }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">DNV-RP-B401 · DNV-RP-F103 · BS EN 12496 · IMPA 67 · ASTM B843</span>
+          <span class="chip">Bintulu · Miri · Kemaman · Labuan · Pelabuhan Klang · Pasir Gudang</span>
+        </div>
+        <nav class="nav-links" aria-label="Pautan produk CathPro">
+          <a href="https://dongdongddd2.github.io/">Semua Kalkulator CP</a>
+          <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">Anod Aluminium</a>
+          <a href="https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html">Anod Bracelet Subsea</a>
+          <a href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html">Anod Magnesium</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Hello%20CathPro%2C%20sila%20beri%20sebut%20harga%20anod%20perlindungan%20katodik">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>Kalkulator Perlindungan Katodik &amp; Anod Korban MTO: Pelantar Luar Pesisir Malaysia/Brunei, Jeti LNG, Limbungan Kapal &amp; Talian Paip</h1>
+      <p>Pengiraan MTO dwi-kriteria (imbangan cas Faraday + rintangan penyebaran H.B. Dwight untuk air laut tropika Laut China Selatan &amp; Selat Melaka 29–30 &deg;C, &rho; &approx; 19.8 &Omega;&middot;cm): pelantar jacket minyak &amp; gas Sarawak/Sabah/Terengganu/Brunei, talian paip dasar laut, cerucuk jeti pelabuhan, kapal OSV/tunda dan paip bawah tanah.</p>
+      <div class="scope-banner">
+        <strong>Skop Sijil DNV TAS0000505 &amp; Asas Berat Kasar:</strong> Sijil Kelulusan Jenis DNV <code>TAS0000505</code> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">sahkan di DNV Approval Finder</a>) <strong>meliputi bahan aloi anod korban HYAL Al-Zn-In sahaja</strong> (<em>covers HYAL alloy material only</em>); geometri tuangan akhir, teras keluli dan pemasangan dinilai secara berasingan. Semua berat MTO menyatakan <strong>Berat Kasar Unit Pemasangan Lengkap (kg)</strong> dalam peti papan lapis bebas pewasapan (&le; 1,500 kg kasar/peti).
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="preset-box" aria-label="Pratetap projek Malaysia dan Brunei">
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="sarawak_jacket" aria-pressed="true">
+          <strong>1. Pelantar Jacket Luar Pesisir Sarawak / Sabah / Terengganu</strong>
+          <span>5,400 m² keluli · Laut China Selatan &rho; = 19.8 &Omega;&middot;cm · 25 tahun · CP-AS-291</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="jeti_lng" aria-pressed="false">
+          <strong>2. Cerucuk Jeti LNG Bintulu / Pengerang / Pelabuhan Klang</strong>
+          <span>6,200 m² cerucuk keluli · &rho; = 21.0 &Omega;&middot;cm · 30 tahun · Stand-Off CP-AS-114</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="osv_dock" aria-pressed="false">
+          <strong>3. Kapal OSV / Tunda Limbungan Pasir Gudang / Labuan (IMPA 67)</strong>
+          <span>4,900 m² badan kapal &amp; balast · Kitaran dok 5 tahun · AL16-003</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="paip_gas" aria-pressed="false">
+          <strong>4. Talian Paip Gas &amp; Air Bawah Tanah (ASTM B843)</strong>
+          <span>1,700 m² keluli 3LPE · Tanah &rho; = 2,400 &Omega;&middot;cm · 20 tahun · PKG-HP-32D5</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="msForm" class="card" onsubmit="return false;">
+        <h2>1. Parameter Struktur &amp; Persekitaran Elektrolit</h2>
+        <fieldset>
+          <legend>Keluasan Keluli, Kerosakan Salutan &amp; Kerintangan</legend>
+          <div class="field-grid">
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="msSku">Model Anod CathPro</label>
+              <select id="msSku">
+                <option value="CP-AS-291" selected>CP-AS-291 — Pelantar Jacket Luar Pesisir HYAL (318.0 kg kasar · 599.0 kAh)</option>
+                <option value="CP-AS-114">CP-AS-114 — Cerucuk Jeti &amp; Pelabuhan HYAL (121.0 kg kasar · 228.0 kAh)</option>
+                <option value="CP-AB-16IN">CP-AB-16IN — Gelang Paip Dasar Laut 16&quot; HYAL (96.0 kg kasar · 178.0 kAh)</option>
+                <option value="AL16-003">AL16-003 — Badan Kapal OSV &amp; Balast HYAL IMPA 67 (17.8 kg kasar · 32.0 kAh)</option>
+                <option value="PKG-HP-32D5">PKG-HP-32D5 — Anod Magnesium 32 lb M1C Pra-Bungkus (33.6 kg kasar · 15.95 kAh)</option>
+                <option value="MMO-RIB-12.7">MMO-RIB-12.7 — Reben Titanium MMO Tangki API 651 152m (7.8 kg kasar)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="msArea">Luas Permukaan Keluli A (m²)</label>
+              <input id="msArea" type="number" min="10" max="200000" step="50" value="5400">
+            </div>
+            <div class="field">
+              <label for="msFc">Faktor Kerosakan Salutan Purata f_c (%)</label>
+              <input id="msFc" type="number" min="0.5" max="100" step="0.5" value="14">
+            </div>
+            <div class="field">
+              <label for="msJ">Ketumpatan Arus Keluli Terdedah (mA/m²)</label>
+              <input id="msJ" type="number" min="10" max="260" step="1" value="85">
+              <small>Perairan tropika 75-95 · Tanah 15-25 mA/m²</small>
+            </div>
+            <div class="field">
+              <label for="msRho">Kerintangan Elektrolit &rho; (&Omega;&middot;cm)</label>
+              <input id="msRho" type="number" min="18" max="25000" step="0.5" value="19.8">
+              <small>Laut China Selatan ~19.8 · Muara sungai 45-160 · Tanah 600-4500</small>
+            </div>
+            <div class="field">
+              <label for="msLife">Hayat Reka Bentuk (Tahun)</label>
+              <input id="msLife" type="number" min="1" max="40" step="0.5" value="25">
+            </div>
+            <div class="field">
+              <label for="msPort">Pelabuhan Penghantaran (CIF / FOB)</label>
+              <select id="msPort">
+                <option value="CIF Port Klang / Tanjung Pelepas / Pasir Gudang (Malaysia)" selected>CIF Port Klang / Tanjung Pelepas / Pasir Gudang</option>
+                <option value="CIF Bintulu / Labuan / Kota Kinabalu / Kemaman (Malaysia)">CIF Bintulu / Labuan / Kemaman</option>
+                <option value="CIF Muara Port (Brunei Darussalam)">CIF Muara Port (Brunei)</option>
+                <option value="FOB Qingdao Port, China">FOB Pelabuhan Qingdao, China</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="msResH">
+        <h2 id="msResH">2. Keputusan Pengiraan &amp; Ringkasan MTO Berat Kasar</h2>
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl">Kuantiti Anod Diperlukan</div>
+            <div class="kpi-val" id="msk1V">—</div>
+            <div class="kpi-sub" id="msk1S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Jumlah Berat Kasar Hantaran</div>
+            <div class="kpi-val" id="msk2V">—</div>
+            <div class="kpi-sub" id="msk2S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Arus Purata &amp; Cas</div>
+            <div class="kpi-val" id="msk3V">—</div>
+            <div class="kpi-sub" id="msk3S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Rintangan Dwight &amp; Arus</div>
+            <div class="kpi-val" id="msk4V">—</div>
+            <div class="kpi-sub" id="msk4S">—</div>
+          </div>
+        </div>
+
+        <div class="audit-note" id="msAudit"></div>
+
+        <div class="cta-panel">
+          <h3>3. Mohon Sebut Harga Terus Foundri (1-Klik WhatsApp dengan Senarai MTO)</h3>
+          <p id="msCtaTxt"></p>
+          <div class="btn-row">
+            <a id="msWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello" target="_blank" rel="noopener">Sebut Harga WhatsApp (+86 159 7878 1890)</a>
+            <a id="msSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/models/a1td-1-standoff-offshore-aluminum-anode.html" target="_blank" rel="noopener">Helaian Data Rasmi</a>
+            <button type="button" id="msCsvBtn" class="btn btn-outline">Muat Turun MTO (.CSV)</button>
+            <a id="msMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Hantar E-mel</a>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="msCap" class="table-wrapper">
+          <table>
+            <caption id="msCap">4. Spesifikasi Anod CathPro untuk Luar Pesisir, Pelabuhan, Kapal &amp; Talian Paip (Berat Kasar Seunit)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Kod SKU</th>
+                <th scope="col">Peranan &amp; Penerangan</th>
+                <th scope="col">Dimensi Nominal</th>
+                <th scope="col">Berat Kasar Unit</th>
+                <th scope="col">Kapasiti</th>
+              </tr>
+            </thead>
+            <tbody id="msBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · Foundri Langsung Anod Aluminium HYAL, Magnesium &amp; Zink · Supplier Anod Titanium MMO</div>
+      <div>
+        <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">Anod Aluminium</a> ·
+        <a href="https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html">Anod Bracelet Subsea</a> ·
+        <a href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html">Anod Magnesium</a> ·
+        <a href="https://www.cathprocp.com/mmo-titanium-ribbon-anode.html">Reben Titanium MMO</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const MODELS = [{"sku": "CP-AS-291", "cat": "OFFSHORE", "name": "Anod Korban Aluminium HYAL Stand-Off Berat untuk Pelantar Jacket Laut China Selatan (Bintulu / Miri / Terengganu / Brunei — DNV-RP-B401)", "role": "Manufacturer (Foundri Langsung)", "dims": "2500 × (225+265) × 235 mm", "gross_kg": 318.0, "kah": 599.0, "L_m": 2.5, "r_m": 0.14, "dv": 0.25, "url": "https://www.cathprocp.com/models/a1td-1-standoff-offshore-aluminum-anode.html"}, {"sku": "CP-AS-114", "cat": "PORT", "name": "Anod Aluminium HYAL Stand-Off untuk Cerucuk Jeti LNG, Pelabuhan Klang, Tanjung Pelepas & Pengerang (BS EN 12496)", "role": "Manufacturer (Foundri Langsung)", "dims": "1500 × (148+178) × 170 mm", "gross_kg": 121.0, "kah": 228.0, "L_m": 1.5, "r_m": 0.104, "dv": 0.25, "url": "https://www.cathprocp.com/aluminum-sacrificial-anodes.html"}, {"sku": "CP-AB-16IN", "cat": "SUBSEA", "name": "Anod Gelang Talian Paip Dasar Laut (Bracelet) 16\" Aluminium HYAL (DNV-RP-F103 / ISO 15589-2)", "role": "Manufacturer (Foundri Langsung)", "dims": "ID 406 mm × L 600 × t 52 mm", "gross_kg": 96.0, "kah": 178.0, "L_m": 0.6, "r_m": 0.255, "dv": 0.25, "url": "https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html"}, {"sku": "AL16-003", "cat": "SHIP", "name": "Anod Badan Kapal & Tangki Balast HYAL Bebas Kadmium untuk Limbungan Pasir Gudang, Lumut & Labuan (IMPA 67)", "role": "Manufacturer (Foundri Langsung)", "dims": "800 × 140 × 65 mm (kaki kimpalan)", "gross_kg": 17.8, "kah": 32.0, "L_m": 0.8, "r_m": 0.068, "dv": 0.25, "url": "https://www.cathprocp.com/models/al16-003-hull-flush-aluminum-anode.html"}, {"sku": "PKG-HP-32D5", "cat": "SOIL", "name": "Anod Magnesium Berpotensi Tinggi M1C 32 lb Pra-Bungkus untuk Talian Paip Gas & Air Bawah Tanah (ASTM B843)", "role": "Manufacturer (Foundri Langsung)", "dims": "130 × 135 × 535 mm (beg backfill)", "gross_kg": 33.6, "kah": 15.95, "L_m": 0.75, "r_m": 0.105, "dv": 0.9, "url": "https://www.cathprocp.com/models/hp-32d5-magnesium-anode.html"}, {"sku": "MMO-RIB-12.7", "cat": "ICCP", "name": "Reben Titanium Bersalut MMO (12.7×0.6 mm × Gegelung 152 m) untuk Lantai Tangki Simpanan Petroleum API RP 651", "role": "Supplier (Pakej Projek Berdokumen)", "dims": "12.7 × 0.6 mm × 152 m / gegelung", "gross_kg": 7.8, "kah": 1330.0, "L_m": 152.0, "r_m": 0.004, "dv": 3.5, "url": "https://www.cathprocp.com/mmo-titanium-ribbon-anode.html"}];
+    const PRESETS = {
+      sarawak_jacket: { sku: "CP-AS-291",  area: 5400, fc: 14,  j: 85, rho: 19.8, life: 25 },
+      jeti_lng:       { sku: "CP-AS-114",  area: 6200, fc: 18,  j: 85, rho: 21.0, life: 30 },
+      osv_dock:       { sku: "AL16-003",   area: 4900, fc: 20,  j: 85, rho: 20.0, life: 5 },
+      paip_gas:       { sku: "PKG-HP-32D5",area: 1700, fc: 3.5, j: 18, rho: 2400, life: 20 }
+    };
+    let lastMs = null;
+
+    function recalcMs() {
+      const sku = document.getElementById("msSku").value;
+      const A = Math.max(10, Number(document.getElementById("msArea").value) || 1000);
+      const fc = Math.min(1, Math.max(0.005, (Number(document.getElementById("msFc").value) || 14) / 100));
+      const j = Math.max(5, Number(document.getElementById("msJ").value) || 85);
+      const rho = Math.max(18, Number(document.getElementById("msRho").value) || 19.8);
+      const yr = Math.max(0.5, Number(document.getElementById("msLife").value) || 25);
+      const port = document.getElementById("msPort").value;
+
+      const m = MODELS.find(x => x.sku === sku) || MODELS[0];
+      const uf = m.cat === "SUBSEA" ? 0.80 : (m.cat === "OFFSHORE" ? 0.90 : (m.cat === "ICCP" ? 1.0 : 0.85));
+      const iMean = (A * fc * j) / 1000;
+      const qKah = iMean * yr * 8.766;
+      const nMass = Math.ceil(qKah / (m.kah * uf));
+
+      const rhoM = rho / 100;
+      const rDw = (rhoM / (2 * Math.PI * m.L_m)) * (Math.log((4 * m.L_m) / m.r_m) - 1);
+      const iUnit = m.cat === "ICCP" ? 6.08 : (m.dv / Math.max(0.015, rDw));
+      const nDw = Math.ceil((iMean * 1.30) / Math.max(0.005, iUnit));
+      let nGov = Math.max(1, nMass, nDw);
+      if (m.cat === "SHIP" && nGov % 2 !== 0) nGov += 1;
+
+      const unitWord = m.sku.startsWith("MMO-RIB") ? "gegelung" : "unit";
+      const totGross = nGov * m.gross_kg;
+      const crates = Math.max(1, Math.ceil(totGross / 1500));
+
+      document.getElementById("msk1V").textContent = `${nGov.toLocaleString("en-MY")} ${unitWord}`;
+      document.getElementById("msk1S").textContent = nDw > nMass ? `Dikawal oleh arus Dwight (${nDw} > ${nMass})` : `Dikawal oleh cas Faraday (${nMass} >= ${nDw})`;
+      document.getElementById("msk2V").textContent = `${totGross.toLocaleString("en-MY", {maximumFractionDigits: 1})} kg`;
+      document.getElementById("msk2S").textContent = `Seunit: ${m.gross_kg} kg kasar · ${crates} peti (<=1,500 kg)`;
+      document.getElementById("msk3V").textContent = `${iMean.toFixed(2)} A`;
+      document.getElementById("msk3S").textContent = `${qKah.toFixed(1)} kAh sepanjang ${yr} tahun`;
+      document.getElementById("msk4V").textContent = `${rDw.toFixed(2)} Ω`;
+      document.getElementById("msk4S").textContent = `${iUnit.toFixed(2)} A / ${unitWord}`;
+
+      document.getElementById("msAudit").innerHTML =
+        `<strong>Pengesahan Kejuruteraan:</strong> Model dipilih <strong>${m.sku}</strong> (${m.name}) &mdash; ` +
+        `Berat kasar seunit: <strong>${m.gross_kg} kg</strong>, jumlah berat kasar penghantaran: <strong>${totGross.toFixed(1)} kg</strong> dalam ${crates} peti papan lapis bebas pewasapan.`;
+
+      document.getElementById("msBody").innerHTML = MODELS.map(x => `
+        <tr class="${x.sku === m.sku ? 'active-tr' : ''}">
+          <th scope="row"><a href="${x.url}" target="_blank" rel="noopener">${x.sku}</a></th>
+          <td><strong>${x.role}</strong><br><span style="color:#475569;font-size:0.79rem">${x.name}</span></td>
+          <td>${x.dims}</td>
+          <td><strong>${x.gross_kg.toFixed(2)} kg</strong></td>
+          <td>${x.kah.toFixed(2)} kAh</td>
+        </tr>
+      `).join("");
+
+      const msg = `Hello CathPro / Mohon sebut harga terus untuk MTO anod perlindungan katodik (${A} m2 keluli, ρ=${rho} Ohm-cm, ${yr} tahun): ${m.sku} (${m.name}) x ${nGov} ${unitWord} (Jumlah berat kasar: ${totGross.toFixed(1)} kg dalam ${crates} peti papan lapis bebas pewasapan <= 1,500 kg). Penghantaran: ${port}.`;
+      document.getElementById("msCtaTxt").textContent = msg;
+      const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+      document.getElementById("msWaBtn").href = wa;
+      document.getElementById("waTopBtn").href = wa;
+      document.getElementById("msSpecBtn").href = m.url;
+      document.getElementById("msMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent('Cathodic Protection Anode MTO Inquiry (Malaysia/Brunei) - ' + m.sku)}&body=${encodeURIComponent(msg)}`;
+
+      lastMs = { m, nGov, unitWord, totGross, crates, port };
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("msSku").value = p.sku;
+        document.getElementById("msArea").value = p.area;
+        document.getElementById("msFc").value = p.fc;
+        document.getElementById("msJ").value = p.j;
+        document.getElementById("msRho").value = p.rho;
+        document.getElementById("msLife").value = p.life;
+        recalcMs();
+      });
+    });
+
+    document.getElementById("msForm").addEventListener("input", recalcMs);
+    document.getElementById("msForm").addEventListener("change", recalcMs);
+    document.getElementById("msCsvBtn").addEventListener("click", () => {
+      if (!lastMs) return;
+      const csv = [
+        "SKU,Penerangan,Kuantiti,Unit,Berat_Kasar_Unit_kg,Jumlah_Berat_Kasar_kg,Peti,Penghantaran",
+        `${lastMs.m.sku},"${lastMs.m.name}",${lastMs.nGov},"${lastMs.unitWord}",${lastMs.m.gross_kg},${lastMs.totGross.toFixed(1)},${lastMs.crates},"${lastMs.port}"`
+      ].join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_Malaysia_Brunei_CP_MTO_${lastMs.m.sku}.csv`;
+      a.click();
+    });
+
+    recalcMs();
+  </script>
+</body>
+</html>
