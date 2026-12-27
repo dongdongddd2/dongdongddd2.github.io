@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>โปรแกรมคำนวณระบบป้องกันการกัดกร่อน Cathodic Protection (CP) &amp; Sacrificial Anode — แท่นขุดเจาะอ่าวไทย ท่าเรือแหลมฉบัง ถังน้ำมัน API 651 และท่อฝังดิน | CathPro</title>
+  <meta name="description" content="เครื่องมือคำนวณปริมาณอาโนด MTO ตามมาตรฐาน DNV-RP-B401, DNV-RP-F103, ASTM B843, API RP 651 และ IMPA 67 สำหรับน้ำทะเลเขตร้อนอ่าวไทย (ρ = 19.5 Ω·cm) ท่าเทียบเรือแหลมฉบัง/มาบตาพุด ถังเก็บปิโตรเคมี และท่อส่งก๊าซฝังดิน">
+  <link rel="canonical" href="https://dongdongddd2.github.io/cathodic-protection-calculator-th/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "โปรแกรมคำนวณระบบป้องกันการกัดกร่อน Cathodic Protection & Sacrificial Anode MTO (DNV-RP-B401 / ASTM B843 / API RP 651)",
+    "inLanguage": "th",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --navy: #0a1b30;
+      --navy-2: #153359;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --target-size: 28px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: "Noto Sans Thai", "Sarabun", "Thonburi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.62; overflow-wrap: break-word; }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input, .btn) { min-block-size: var(--target-size); font-size: 1rem; font-family: inherit; }
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #f8fafc; padding: 1.5rem 1rem 1.7rem; border-bottom: 3px solid #38bdf8; }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; margin-block-end: 1rem; }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .chip { font-size: 0.78rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.35); color: #bae6fd; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 0.85rem; padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22); display: inline-flex; align-items: center; }
+    .nav-links a.wa-top { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.32rem, 2.35vw, 1.92rem); line-height: 1.32; margin-block-end: 0.55rem; }
+    .hero p { color: #cbd5e1; max-inline-size: 980px; margin-block: 0 0.85rem; font-size: 0.95rem; }
+    .scope-banner { background: rgba(15, 23, 42, 0.68); border: 1px solid rgba(125, 211, 252, 0.35); border-inline-start: 4px solid #38bdf8; padding: 0.75rem 0.95rem; border-radius: 8px; font-size: 0.84rem; color: #e2e8f0; }
+    .scope-banner a { color: #7dd3fc; font-weight: 600; }
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .preset-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; margin-block-end: 1.2rem; }
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.6rem; }
+    .preset-btn { text-align: left; background: #f8fafc; border: 1.5px solid var(--line); border-radius: 8px; padding: 0.65rem 0.8rem; cursor: pointer; }
+    .preset-btn strong { display: block; font-size: 0.88rem; color: var(--ink); margin-block-end: 0.2rem; }
+    .preset-btn span { display: block; font-size: 0.77rem; color: var(--muted); }
+    .preset-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    @media (min-width: 980px) { .grid-main { grid-template-columns: minmax(340px, 430px) minmax(0, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; }
+    .card h2 { font-size: 1.08rem; margin-block-end: 0.85rem; padding-block-end: 0.5rem; border-block-end: 1px solid #e2e8f0; }
+    fieldset { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem; margin: 0 0 0.9rem; min-inline-size: 0; }
+    legend { font-size: 0.82rem; font-weight: 700; color: var(--navy-2); padding-inline: 0.35rem; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.7rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; }
+    .field label { font-size: 0.83rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select { inline-size: 100%; padding: 0.48rem 0.6rem; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: var(--ink); }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; background: #f8fafc; }
+    .kpi.gov { background: var(--green-soft); border-color: #86efac; border-inline-start: 4px solid var(--green); }
+    .kpi-lbl { font-size: 0.75rem; font-weight: 700; color: var(--muted); }
+    .kpi-val { font-size: 1.38rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; }
+    .kpi-sub { font-size: 0.78rem; color: #334155; }
+    .audit-note { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem 0.95rem; font-size: 0.85rem; margin-block-end: 1rem; }
+    .cta-panel { background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: var(--radius); padding: 1rem; margin-block-end: 1.1rem; }
+    .cta-panel h3 { font-size: 1.02rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.86rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.6rem 1rem; border-radius: 7px; font-weight: 700; font-size: 0.88rem; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 250px; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 190px; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #94a3b8; flex: 1 1 150px; }
+    .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--line); border-radius: 8px; }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.84rem;
+      --label-2: "ผู้ผลิต & รายละเอียด";
+      --label-3: "ขนาดระบุ";
+      --label-4: "น้ำหนักรวมต่อชิ้น (kg)";
+      --label-5: "ความจุไฟฟ้า (kAh)";
+    }
+    caption { text-align: left; padding: 0.65rem 0.8rem; font-weight: 700; background: #f8fafc; border-block-end: 1px solid var(--line); }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #fff; }
+    th, td { padding: 0.6rem 0.75rem; text-align: left; border-block-end: 1px solid #e2e8f0; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #fff; font-weight: 700; }
+    tbody tr.active-tr th, tbody tr.active-tr td { background: #e0f2fe; }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+    }
+    .footer-links { margin-block-start: 1.5rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); font-size: 0.83rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: space-between; }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">DNV-RP-B401 · DNV-RP-F103 · ASTM B843 · API RP 651 · IMPA 67</span>
+          <span class="chip">อ่าวไทย (Gulf of Thailand) · แหลมฉบัง · มาบตาพุด · สงขลา</span>
+        </div>
+        <nav class="nav-links" aria-label="ลิงก์ผลิตภัณฑ์ CathPro">
+          <a href="https://dongdongddd2.github.io/">เครื่องมือคำนวณ CP ทั้งหมด</a>
+          <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">อาโนดอลูมิเนียม</a>
+          <a href="https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html">อาโนดรัดท่อใต้ทะเล</a>
+          <a href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html">อาโนดแมกนีเซียม</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Hello%20CathPro%2C%20please%20quote%20CP%20anodes%20for%20Thailand%20project">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>โปรแกรมคำนวณระบบป้องกันการกัดกร่อน Cathodic Protection (CP) &amp; อาโนดกัลวานิก: แท่นขุดเจาะอ่าวไทย ท่าเรือน้ำลึก ถังน้ำมัน และท่อฝังดิน</h1>
+      <p>คำนวณปริมาณอาโนด MTO แบบตรวจสอบคู่ (สมดุลประจุไฟฟ้าของฟาราเดย์ + ความต้านทานการกระจายกระแส H.B. Dwight) สำหรับน้ำทะเลเขตร้อนอ่าวไทย (29–31 °C, ρ ≈ 19.5 Ω·cm) เสาเข็มเหล็กท่าเทียบเรือแหลมฉบัง/มาบตาพุด/สงขลา อู่ซ่อมเรือ ระบบ ICCP พื้นถังเก็บปิโตรเคมี (API RP 651) และท่อก๊าซฝังดิน (ASTM B843)</p>
+      <div class="scope-banner">
+        <strong>ขอบเขตใบรับรอง DNV TAS0000505 และเกณฑ์น้ำหนักรวม (Gross Weight Basis):</strong> ใบรับรอง DNV Type Approval <code>TAS0000505</code> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">ตรวจสอบบน DNV Approval Finder</a>) <strong>ครอบคลุมเฉพาะวัสดุโลหะผสมอาโนดอลูมิเนียม HYAL Al-Zn-In เท่านั้น</strong> (<em>covers HYAL alloy material only</em>) โดยรูปทรงชิ้นงานหล่อ แกนเหล็ก และการติดตั้งจะพิจารณาแยกตามแบบโครงการ น้ำหนักทั้งหมดในตาราง MTO คือ <strong>น้ำหนักรวมทั้งชุดต่อชิ้น (Complete Unit Assembly Gross Weight, kg)</strong> บรรจุในลังไม้อัดปลอดการรมยา (&le; 1,500 kg gross/ลัง)
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="preset-box" aria-label="ชุดค่ามาตรฐานโครงการในประเทศไทย">
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="gulf_pier" aria-pressed="true">
+          <strong>1. ท่าเทียบเรือน้ำลึกแหลมฉบัง / มาบตาพุด &amp; แท่นอ่าวไทย</strong>
+          <span>พื้นที่เหล็กจมน้ำ 5,800 m² · น้ำทะเลอ่าวไทย ρ = 19.5 Ω·cm · 25 ปี · CP-AS-114</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="subsea_pipe" aria-pressed="false">
+          <strong>2. ท่อส่งก๊าซใต้ทะเลอ่าวไทย 16 นิ้ว (DNV-RP-F103)</strong>
+          <span>พื้นที่ท่อ 3,600 m² (3LPP) · 25 ปี · อาโนดรัดท่อ Bracelet CP-AB-16IN</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="drydock" aria-pressed="false">
+          <strong>3. อู่ต่อเรือแหลมฉบัง / ศรีราชา / สมุทรปราการ (IMPA 67)</strong>
+          <span>พื้นที่ตัวเรือและถังอับเฉา 4,800 m² · รอบเข้าอู่ 5 ปี · AL16-003</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="buried_gas" aria-pressed="false">
+          <strong>4. ท่อส่งก๊าซและท่อประปาเหล็กฝังดิน (ASTM B843)</strong>
+          <span>พื้นที่ท่อ 1,600 m² · ความต้านทานดิน ρ = 2,200 Ω·cm · 20 ปี · PKG-HP-32D5</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="thForm" class="card" onsubmit="return false;">
+        <h2>1. ข้อมูลโครงสร้างและสภาพแวดล้อม (น้ำทะเล / ดิน)</h2>
+        <fieldset>
+          <legend>พื้นที่ผิวเหล็ก ค่าเสื่อมสภาพสีเคลือบ และความต้านทานจำเพาะ</legend>
+          <div class="field-grid">
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="thSku">รุ่นอาโนด CathPro (ส่งตรงจากโรงหล่อผู้ผลิต)</label>
+              <select id="thSku">
+                <option value="CP-AS-114" selected>CP-AS-114 — อาโนดอลูมิเนียม Stand-Off ท่าเรือและแท่นอ่าวไทย (121.0 kg gross · 228.0 kAh)</option>
+                <option value="CP-AB-16IN">CP-AB-16IN — อาโนดรัดท่อใต้ทะเล Bracelet 16&quot; HYAL (96.0 kg gross · 178.0 kAh)</option>
+                <option value="AL16-003">AL16-003 — อาโนดอลูมิเนียมติดตัวเรือ IMPA 67 (17.8 kg gross · 32.0 kAh)</option>
+                <option value="PKG-HP-32D5">PKG-HP-32D5 — อาโนดแมกนีเซียม 32 ปอนด์ M1C พร้อมถุง Backfill (33.6 kg gross · 15.95 kAh)</option>
+                <option value="MMO-RIB-12.7">MMO-RIB-12.7 — ริบบิ้นไทเทเนียม MMO พื้นถัง API 651 ม้วนละ 152 m (7.8 kg gross)</option>
+                <option value="ZR-STD-12.7x14.2">ZR-STD-12.7x14.2 — สังกะสีเส้น Zinc Ribbon AC Mitigation ม้วนละ 305 m (215.0 kg gross)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="thArea">พื้นที่ผิวเหล็กที่ต้องการป้องกัน A (m²)</label>
+              <input id="thArea" type="number" min="10" max="200000" step="50" value="5800">
+            </div>
+            <div class="field">
+              <label for="thFc">ค่าเสื่อมสภาพสีเคลือบเฉลี่ย f_c (%)</label>
+              <input id="thFc" type="number" min="0.5" max="100" step="0.5" value="18">
+            </div>
+            <div class="field">
+              <label for="thJ">ความหนาแน่นกระแสบนเหล็กเปลือย (mA/m²)</label>
+              <input id="thJ" type="number" min="10" max="260" step="1" value="85">
+              <small>น้ำทะเลอ่าวไทย 75-95 · ดิน/พื้นถัง 15-25 mA/m²</small>
+            </div>
+            <div class="field">
+              <label for="thRho">ความต้านทานจำเพาะ ρ (Ω·cm)</label>
+              <input id="thRho" type="number" min="18" max="25000" step="0.5" value="19.5">
+              <small>อ่าวไทย ~19.5 · ปากแม่น้ำเจ้าพระยา/บางปะกง 45-180 · ดิน 500-5000</small>
+            </div>
+            <div class="field">
+              <label for="thLife">อายุการใช้งานที่ออกแบบ (ปี)</label>
+              <input id="thLife" type="number" min="1" max="40" step="0.5" value="25">
+            </div>
+            <div class="field">
+              <label for="thPort">ท่าเรือปลายทาง (CIF / FOB)</label>
+              <select id="thPort">
+                <option value="CIF Laem Chabang / Map Ta Phut (Thailand)" selected>CIF แหลมฉบัง / มาบตาพุด (Laem Chabang / Map Ta Phut)</option>
+                <option value="CIF Bangkok Port (Klong Toey) / Songkhla (Thailand)">CIF ท่าเรือกรุงเทพ (คลองเตย) / สงขลา</option>
+                <option value="FOB Qingdao Port, China">FOB ท่าเรือชิงเต่า (Qingdao, China)</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="thResH">
+        <h2 id="thResH">2. ผลการคำนวณทางวิศวกรรมและสรุปใบถอดแบบ MTO</h2>
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl">จำนวนอาโนดที่ต้องใช้</div>
+            <div class="kpi-val" id="thk1V">—</div>
+            <div class="kpi-sub" id="thk1S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">น้ำหนักรวมจัดส่ง (Gross)</div>
+            <div class="kpi-val" id="thk2V">—</div>
+            <div class="kpi-sub" id="thk2S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">กระแสเฉลี่ย &amp; ประจุรวม</div>
+            <div class="kpi-val" id="thk3V">—</div>
+            <div class="kpi-sub" id="thk3S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">ความต้านทาน Dwight &amp; กระแสต่อชิ้น</div>
+            <div class="kpi-val" id="thk4V">—</div>
+            <div class="kpi-sub" id="thk4S">—</div>
+          </div>
+        </div>
+
+        <div class="audit-note" id="thAudit"></div>
+
+        <div class="cta-panel">
+          <h3>3. ขอใบเสนอราคาตรงจากโรงหล่อ (คลิกเดียวส่งรายการ MTO ทาง WhatsApp)</h3>
+          <p id="thCtaTxt"></p>
+          <div class="btn-row">
+            <a id="thWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello" target="_blank" rel="noopener">ขอราคาทาง WhatsApp (+86 159 7878 1890)</a>
+            <a id="thSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html" target="_blank" rel="noopener">ดูสเปกผลิตภัณฑ์ (Datasheet)</a>
+            <button type="button" id="thCsvBtn" class="btn btn-outline">ดาวน์โหลดตาราง MTO (.CSV)</button>
+            <a id="thMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">ส่งอีเมลขอใบเสนอราคา</a>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="thCap" class="table-wrapper">
+          <table>
+            <caption id="thCap">4. ตารางข้อมูลจำเพาะอาโนด CathPro สำหรับงานทะเล ท่าเรือ ถังน้ำมัน และท่อฝังดิน (น้ำหนักรวมต่อชิ้น)</caption>
+            <thead>
+              <tr>
+                <th scope="col">รหัสรุ่น SKU</th>
+                <th scope="col">ผู้ผลิต &amp; รายละเอียด</th>
+                <th scope="col">ขนาดระบุ</th>
+                <th scope="col">น้ำหนักรวมต่อชิ้น</th>
+                <th scope="col">ความจุไฟฟ้า</th>
+              </tr>
+            </thead>
+            <tbody id="thBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · โรงหล่อผู้ผลิตอาโนดอลูมิเนียม HYAL แมกนีเซียม สังกะสี และไทเทเนียม MMO โดยตรง</div>
+      <div>
+        <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">อาโนดอลูมิเนียม</a> ·
+        <a href="https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html">อาโนดรัดท่อใต้ทะเล</a> ·
+        <a href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html">อาโนดแมกนีเซียม</a> ·
+        <a href="https://www.cathprocp.com/mmo-titanium-ribbon-anode.html">ริบบิ้นไทเทเนียม MMO</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const MODELS = [{"sku": "CP-AS-114", "cat": "OFFSHORE", "name": "อาโนดอลูมิเนียม HYAL แบบ Stand-Off สำหรับแท่นขุดเจาะอ่าวไทยและท่าเทียบเรือน้ำลึกแหลมฉบัง/มาบตาพุด (DNV-RP-B401 / EN 12496)", "role": "Manufacturer (โรงหล่อผู้ผลิตโดยตรง)", "dims": "1500 × (148+178) × 170 mm", "gross_kg": 121.0, "kah": 228.0, "L_m": 1.5, "r_m": 0.104, "dv": 0.25, "url": "https://www.cathprocp.com/aluminum-sacrificial-anodes.html"}, {"sku": "CP-AB-16IN", "cat": "SUBSEA", "name": "อาโนดรัดท่อใต้ทะเล Bracelet HYAL ขนาด 16 นิ้ว สำหรับท่อส่งก๊าซและน้ำมันอ่าวไทย (DNV-RP-F103)", "role": "Manufacturer (โรงหล่อผู้ผลิตโดยตรง)", "dims": "ID 406 mm × L 600 × t 52 mm", "gross_kg": 96.0, "kah": 178.0, "L_m": 0.6, "r_m": 0.255, "dv": 0.25, "url": "https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html"}, {"sku": "AL16-003", "cat": "SHIP", "name": "อาโนดอลูมิเนียมติดตัวเรือและถังอับเฉา HYAL ปลอดแคดเมียม สำหรับอู่ต่อเรือและเรือซัพพลาย (IMPA 67)", "role": "Manufacturer (โรงหล่อผู้ผลิตโดยตรง)", "dims": "800 × 140 × 65 mm (ขาเหล็กเชื่อม)", "gross_kg": 17.8, "kah": 32.0, "L_m": 0.8, "r_m": 0.068, "dv": 0.25, "url": "https://www.cathprocp.com/models/al16-003-hull-flush-aluminum-anode.html"}, {"sku": "PKG-HP-32D5", "cat": "SOIL", "name": "อาโนดแมกนีเซียมศักย์ไฟฟ้าสูง M1C ขนาด 32 ปอนด์ บรรจุถุง Backfill สำเร็จรูป สำหรับท่อก๊าซและท่อประปาฝังดิน (ASTM B843)", "role": "Manufacturer (โรงหล่อผู้ผลิตโดยตรง)", "dims": "130 × 135 × 535 mm (พร้อมถุงเคมี Backfill)", "gross_kg": 33.6, "kah": 15.95, "L_m": 0.75, "r_m": 0.105, "dv": 0.9, "url": "https://www.cathprocp.com/models/hp-32d5-magnesium-anode.html"}, {"sku": "MMO-RIB-12.7", "cat": "ICCP", "name": "แถบริบบิ้นไทเทเนียมเคลือบ MMO (12.7×0.6 mm × ม้วนละ 152 m) สำหรับระบบ ICCP พื้นถังเก็บน้ำมัน API RP 651 นิคมมาบตาพุด", "role": "Manufacturer (โรงงานผู้ผลิตโดยตรง)", "dims": "12.7 × 0.6 mm × 152 m / ม้วน", "gross_kg": 7.8, "kah": 1330.0, "L_m": 152.0, "r_m": 0.004, "dv": 3.5, "url": "https://www.cathprocp.com/mmo-titanium-ribbon-anode.html"}, {"sku": "ZR-STD-12.7x14.2", "cat": "SOIL", "name": "สังกะสีเส้น Zinc Ribbon ASTM B418 Type II (12.7×14.2 mm × ม้วนละ 305 m) สำหรับสายดินลดแรงดันเหนี่ยวนำไฟฟ้าแรงสูง AC Mitigation", "role": "Manufacturer (โรงหล่อผู้ผลิตโดยตรง)", "dims": "12.7 × 14.2 mm × 305 m / ม้วน", "gross_kg": 215.0, "kah": 141.0, "L_m": 305.0, "r_m": 0.007, "dv": 0.25, "url": "https://www.cathprocp.com/models/zinc-ribbon-12x14-standard-astm-b418.html"}];
+    const PRESETS = {
+      gulf_pier:   { sku: "CP-AS-114",  area: 5800, fc: 18,  j: 85, rho: 19.5, life: 25 },
+      subsea_pipe: { sku: "CP-AB-16IN", area: 3600, fc: 3.5, j: 70, rho: 19.5, life: 25 },
+      drydock:     { sku: "AL16-003",   area: 4800, fc: 20,  j: 85, rho: 20.0, life: 5 },
+      buried_gas:  { sku: "PKG-HP-32D5",area: 1600, fc: 3.5, j: 18, rho: 2200, life: 20 }
+    };
+    let lastTh = null;
+
+    function recalcTh() {
+      const sku = document.getElementById("thSku").value;
+      const A = Math.max(10, Number(document.getElementById("thArea").value) || 1000);
+      const fc = Math.min(1, Math.max(0.005, (Number(document.getElementById("thFc").value) || 18) / 100));
+      const j = Math.max(5, Number(document.getElementById("thJ").value) || 85);
+      const rho = Math.max(18, Number(document.getElementById("thRho").value) || 19.5);
+      const yr = Math.max(0.5, Number(document.getElementById("thLife").value) || 25);
+      const port = document.getElementById("thPort").value;
+
+      const m = MODELS.find(x => x.sku === sku) || MODELS[0];
+      const uf = m.cat === "SUBSEA" ? 0.80 : (m.cat === "ICCP" ? 1.0 : 0.85);
+      const iMean = (A * fc * j) / 1000;
+      const qKah = iMean * yr * 8.766;
+      const nMass = Math.ceil(qKah / (m.kah * uf));
+
+      const rhoM = rho / 100;
+      const rDw = (rhoM / (2 * Math.PI * m.L_m)) * (Math.log((4 * m.L_m) / m.r_m) - 1);
+      const iUnit = m.cat === "ICCP" ? 6.08 : (m.dv / Math.max(0.015, rDw));
+      const nDw = Math.ceil((iMean * 1.30) / Math.max(0.005, iUnit));
+      let nGov = Math.max(1, nMass, nDw);
+      if (m.cat === "SHIP" && nGov % 2 !== 0) nGov += 1;
+
+      const unitWord = (m.sku.startsWith("MMO-RIB") || m.sku.startsWith("ZR-")) ? "ม้วน" : "ชิ้น";
+      const totGross = nGov * m.gross_kg;
+      const crates = Math.max(1, Math.ceil(totGross / 1500));
+
+      document.getElementById("thk1V").textContent = `${nGov.toLocaleString("th-TH")} ${unitWord}`;
+      document.getElementById("thk1S").textContent = nDw > nMass ? `ควบคุมโดยกระแส Dwight (${nDw} > ${nMass})` : `ควบคุมโดยประจุฟาราเดย์ (${nMass} >= ${nDw})`;
+      document.getElementById("thk2V").textContent = `${totGross.toLocaleString("th-TH", {maximumFractionDigits: 1})} kg`;
+      document.getElementById("thk2S").textContent = `ต่อหน่วย: ${m.gross_kg} kg gross · ${crates} ลังไม้ (<=1,500 kg)`;
+      document.getElementById("thk3V").textContent = `${iMean.toFixed(2)} A`;
+      document.getElementById("thk3S").textContent = `${qKah.toFixed(1)} kAh ตลอด ${yr} ปี`;
+      document.getElementById("thk4V").textContent = `${rDw.toFixed(2)} Ω`;
+      document.getElementById("thk4S").textContent = `${iUnit.toFixed(2)} A / ${unitWord}`;
+
+      document.getElementById("thAudit").innerHTML =
+        `<strong>สรุปการตรวจสอบทางวิศวกรรม:</strong> รุ่นที่เลือก <strong>${m.sku}</strong> (${m.name}) &mdash; ` +
+        `น้ำหนักรวมต่อหน่วย: <strong>${m.gross_kg} kg gross</strong>, น้ำหนักจัดส่งรวมทั้งหมด: <strong>${totGross.toFixed(1)} kg gross</strong> บรรจุในลังไม้อัดปลอดการรมยาจำนวน ${crates} ลัง`;
+
+      document.getElementById("thBody").innerHTML = MODELS.map(x => `
+        <tr class="${x.sku === m.sku ? 'active-tr' : ''}">
+          <th scope="row"><a href="${x.url}" target="_blank" rel="noopener">${x.sku}</a></th>
+          <td><strong>${x.role}</strong><br><span style="color:#475569;font-size:0.79rem">${x.name}</span></td>
+          <td>${x.dims}</td>
+          <td><strong>${x.gross_kg.toFixed(2)} kg</strong></td>
+          <td>${x.kah.toFixed(2)} kAh</td>
+        </tr>
+      `).join("");
+
+      const msg = `Hello CathPro / ขอใบเสนอราคาตรงจากโรงหล่อสำหรับรายการอาโนด MTO (${A} m2 steel, ρ=${rho} Ohm-cm, ${yr} yrs): ${m.sku} (${m.name}) จำนวน ${nGov} ${unitWord} (น้ำหนักจัดส่งรวม: ${totGross.toFixed(1)} kg gross, บรรจุ ${crates} ลังไม้อัด <= 1,500 kg). เงื่อนไขส่งมอบ: ${port}.`;
+      document.getElementById("thCtaTxt").textContent = msg;
+      const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+      document.getElementById("thWaBtn").href = wa;
+      document.getElementById("waTopBtn").href = wa;
+      document.getElementById("thSpecBtn").href = m.url;
+      document.getElementById("thMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent('Cathodic Protection Anode MTO Inquiry (Thailand) - ' + m.sku)}&body=${encodeURIComponent(msg)}`;
+
+      lastTh = { m, nGov, unitWord, totGross, crates, port };
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("thSku").value = p.sku;
+        document.getElementById("thArea").value = p.area;
+        document.getElementById("thFc").value = p.fc;
+        document.getElementById("thJ").value = p.j;
+        document.getElementById("thRho").value = p.rho;
+        document.getElementById("thLife").value = p.life;
+        recalcTh();
+      });
+    });
+
+    document.getElementById("thForm").addEventListener("input", recalcTh);
+    document.getElementById("thForm").addEventListener("change", recalcTh);
+    document.getElementById("thCsvBtn").addEventListener("click", () => {
+      if (!lastTh) return;
+      const csv = [
+        "SKU,Description,Quantity,Unit,Unit_Gross_kg,Total_Gross_kg,Crates,Delivery",
+        `${lastTh.m.sku},"${lastTh.m.name}",${lastTh.nGov},"${lastTh.unitWord}",${lastTh.m.gross_kg},${lastTh.totGross.toFixed(1)},${lastTh.crates},"${lastTh.port}"`
+      ].join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_Thailand_CP_MTO_${lastTh.m.sku}.csv`;
+      a.click();
+    });
+
+    recalcTh();
+  </script>
+</body>
+</html>
