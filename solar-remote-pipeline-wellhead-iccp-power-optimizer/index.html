@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Solar-Powered Cathodic Protection (ICCP) DC Power, Battery Autonomy &amp; Low-Resistance MMO Groundbed Optimizer | CathPro</title>
+  <meta name="description" content="Free off-grid Solar Cathodic Protection (Solar ICCP) calculator for remote oil &amp; gas pipelines and desert wellhead casings (ISO 15589-1 / AMPP SP0169 / E.D. Sunde): optimizes tubular MMO groundbed count to slash I²R DC wattage, solar PV array Wp, and battery bank Ah by 50%+ while generating complete MMO anode &amp; cable MTO.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/solar-remote-pipeline-wellhead-iccp-power-optimizer/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Solar-Powered Remote Pipeline & Wellhead ICCP DC Power & Low-Resistance MMO Groundbed Optimizer",
+    "inLanguage": "en",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --navy: #0a1b30;
+      --navy-2: #153359;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --target-size: 28px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.56; overflow-wrap: break-word; }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input, .btn) { min-block-size: var(--target-size); font-size: 1rem; }
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #f8fafc; padding: 1.5rem 1rem 1.7rem; border-bottom: 3px solid #f59e0b; }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; margin-block-end: 1rem; }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .chip { font-size: 0.78rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgba(245, 158, 11, 0.18); border: 1px solid rgba(251, 191, 36, 0.4); color: #fde68a; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 0.85rem; padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22); display: inline-flex; align-items: center; }
+    .nav-links a.wa-top { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.36rem, 2.45vw, 2.02rem); line-height: 1.25; margin-block-end: 0.55rem; }
+    .hero p { color: #cbd5e1; max-inline-size: 980px; margin-block: 0 0.85rem; font-size: 0.95rem; }
+    .scope-banner { background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(251, 191, 36, 0.38); border-inline-start: 4px solid #f59e0b; padding: 0.75rem 0.95rem; border-radius: 8px; font-size: 0.83rem; color: #e2e8f0; }
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .preset-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; margin-block-end: 1.2rem; }
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.6rem; }
+    .preset-btn { text-align: left; background: #f8fafc; border: 1.5px solid var(--line); border-radius: 8px; padding: 0.65rem 0.8rem; cursor: pointer; }
+    .preset-btn strong { display: block; font-size: 0.88rem; color: var(--ink); margin-block-end: 0.2rem; }
+    .preset-btn span { display: block; font-size: 0.77rem; color: var(--muted); }
+    .preset-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    @media (min-width: 980px) { .grid-main { grid-template-columns: minmax(340px, 430px) minmax(0, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; }
+    .card h2 { font-size: 1.08rem; margin-block-end: 0.85rem; padding-block-end: 0.5rem; border-block-end: 1px solid #e2e8f0; }
+    fieldset { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem; margin: 0 0 0.9rem; min-inline-size: 0; }
+    legend { font-size: 0.82rem; font-weight: 700; color: var(--navy-2); padding-inline: 0.35rem; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.7rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select { inline-size: 100%; padding: 0.48rem 0.6rem; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: var(--ink); }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; background: #f8fafc; }
+    .kpi.gov { background: var(--green-soft); border-color: #86efac; border-inline-start: 4px solid var(--green); }
+    .kpi-lbl { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; }
+    .kpi-sub { font-size: 0.78rem; color: #334155; }
+    .audit-note { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem 0.95rem; font-size: 0.84rem; margin-block-end: 1rem; }
+    .cta-panel { background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: var(--radius); padding: 1rem; margin-block-end: 1.1rem; }
+    .cta-panel h3 { font-size: 1.02rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.86rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.6rem 1rem; border-radius: 7px; font-weight: 700; font-size: 0.88rem; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 250px; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 190px; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #94a3b8; flex: 1 1 150px; }
+    .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--line); border-radius: 8px; }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.83rem;
+      --label-2: "Sunde R_N & Loop V";
+      --label-3: "Continuous DC Power";
+      --label-4: "Solar PV Array (Wp)";
+      --label-5: "48V Battery Bank (Ah)";
+    }
+    caption { text-align: left; padding: 0.65rem 0.8rem; font-weight: 700; background: #f8fafc; border-block-end: 1px solid var(--line); }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #fff; }
+    th, td { padding: 0.6rem 0.72rem; text-align: left; border-block-end: 1px solid #e2e8f0; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #fff; font-weight: 700; }
+    tbody tr.opt-tr th, tbody tr.opt-tr td { background: #dcfce7; }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+    }
+    .footer-links { margin-block-start: 1.5rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); font-size: 0.83rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: space-between; }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">Off-Grid Solar ICCP · I²R Loop Power Reduction · E.D. Sunde Groundbed</span>
+          <span class="chip">ISO 15589-1 · AMPP SP0169 · Desert Wellheads &amp; Remote Transmission Pipelines</span>
+        </div>
+        <nav class="nav-links" aria-label="CathPro ICCP links">
+          <a href="https://dongdongddd2.github.io/">All CP Calculators</a>
+          <a href="https://www.cathprocp.com/mmo-tubular-titanium-anodes.html">Tubular MMO Anodes</a>
+          <a href="https://www.cathprocp.com/cp-cables-splice-welding-materials.html">PVDF / HMWPE Cables</a>
+          <a href="https://www.cathprocp.com/junction-bonding-boxes.html">316L SS Shunt Boxes</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Hello%20CathPro%2C%20please%20quote%20low-resistance%20MMO%20groundbed%20package%20for%20Solar%20ICCP">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>Solar-Powered Remote Pipeline &amp; Wellhead ICCP DC Power, Battery Autonomy &amp; Low-Resistance MMO Groundbed Optimizer</h1>
+      <p>Off-grid Solar CP power consumption scales with <code>P_DC = I_CP&sup2; &times; R_loop + I_CP &times; E_back</code>. Adding low-cost <code>CP-MMO-25x1000</code> anodes in calcined petroleum coke breeze cuts E.D. Sunde groundbed resistance (<code>R_N</code>) dramatically — slashing solar PV array wattage (<code>Wp</code>) and 48 V battery bank capacity (<code>Ah</code>) by 50–68%!</p>
+      <div class="scope-banner">
+        <strong>Supplier Equipment Scope &amp; Non-Hazardous Enclosure Basis:</strong> Tubular MMO titanium anodes, pre-packaged MMO canisters, PVDF/HMWPE cables, and 316L stainless steel shunt junction boxes (standard non-hazardous industrial construction) are supplied by CathPro as a documented project package under <strong>Supplier</strong> role (solar PV panels and battery banks are sized as engineering reference for your local electrical integrator). All MTO weights state <strong>Complete Unit Assembly Gross Weight (kg)</strong> in fumigation-free plywood crates (&le; 1,500 kg gross/crate).
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="preset-box" aria-label="Off-grid solar cathodic protection presets">
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="desert_well" aria-pressed="true">
+          <strong>1. MENA / Gulf Desert Oil &amp; Gas Wellhead Casing Solar ICCP</strong>
+          <span>18 A CP current · Deep aquifer &rho; = 2,800 &Omega;&middot;cm · PSH 5.8 h/d · 3 days autonomy</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="remote_pipe" aria-pressed="false">
+          <strong>2. Remote Cross-Country Gas Transmission Pipeline Solar Station</strong>
+          <span>12 A CP current · Soil &rho; = 3,600 &Omega;&middot;cm · PSH 5.0 h/d · 4 days autonomy</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="multi_well" aria-pressed="false">
+          <strong>3. Multi-Well Pad Cluster Off-Grid Solar CP Skid (30 A)</strong>
+          <span>30 A CP current · Subsoil &rho; = 2,200 &Omega;&middot;cm · PSH 5.5 h/d · Cuts PV by &gt;1.4 kWp</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="northern_remote" aria-pressed="false">
+          <strong>4. Low-Insolation Winter Remote Pipeline Solar/Hybrid Station</strong>
+          <span>8 A CP current · Winter PSH 2.6 h/d · 5 days autonomy · Ultra-low R_N critical</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="solForm" class="card" onsubmit="return false;">
+        <h2>1. Solar ICCP Load, Insolation &amp; Groundbed Horizon</h2>
+        <fieldset>
+          <legend>CP Current, Soil Resistivity &amp; Off-Grid Autonomy</legend>
+          <div class="field-grid">
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="solSku">CathPro MMO Groundbed Anode (Supplier)</label>
+              <select id="solSku">
+                <option value="CP-MMO-25x1000" selected>CP-MMO-25x1000 — Bare Tubular MMO Anode Ø25×1000 mm for Coke Column (2.2 kg gross)</option>
+                <option value="CP-MMO-25x1500">CP-MMO-25x1500 — Extended Tubular MMO Anode Ø25×1500 mm (3.1 kg gross)</option>
+                <option value="CP-MMO-CAN-25x1000">CP-MMO-CAN-25x1000 — Pre-Packaged Canister MMO Ø125×1500 mm with Coke (28.0 kg gross)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="solI">Required CP Current I_CP (A)</label>
+              <input id="solI" type="number" min="2" max="80" step="1" value="18">
+            </div>
+            <div class="field">
+              <label for="solRho">Deep/Active Soil &rho; (&Omega;&middot;cm)</label>
+              <input id="solRho" type="number" min="300" max="15000" step="100" value="2800">
+            </div>
+            <div class="field">
+              <label for="solSpace">Anode Spacing s (m)</label>
+              <input id="solSpace" type="number" min="2.5" max="15" step="0.5" value="5.0">
+            </div>
+            <div class="field">
+              <label for="solColL">Coke Column Length L_c (m)</label>
+              <input id="solColL" type="number" min="2.0" max="8.0" step="0.5" value="3.5">
+              <small>Ø250 mm calcined coke column</small>
+            </div>
+            <div class="field">
+              <label for="solPsh">Worst-Month Peak Sun (h/d)</label>
+              <input id="solPsh" type="number" min="1.5" max="7.5" step="0.1" value="5.8">
+            </div>
+            <div class="field">
+              <label for="solDays">Battery Autonomy (Days)</label>
+              <input id="solDays" type="number" min="2" max="10" step="1" value="3">
+            </div>
+            <div class="field">
+              <label for="solCabM">DC Header Cable Loop (m)</label>
+              <input id="solCabM" type="number" min="40" max="800" step="20" value="160">
+              <small>25 mm² Cu PVDF/HMWPE loop</small>
+            </div>
+            <div class="field">
+              <label for="solPort">Export Port / Terms</label>
+              <select id="solPort">
+                <option value="CIF Jebel Ali / Dammam / Sohar / Basrah" selected>CIF Jebel Ali / Dammam / Sohar / Basrah</option>
+                <option value="CIF Houston / Vancouver / Cartagena / Lagos">CIF Houston / Vancouver / Cartagena / Lagos</option>
+                <option value="FOB Qingdao Port, China">FOB Qingdao Port, China</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="solResH">
+        <h2 id="solResH">2. Solar-Optimized Groundbed vs Minimum-Anode Baseline</h2>
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl">Solar-Optimized Anodes</div>
+            <div class="kpi-val" id="solk1V">—</div>
+            <div class="kpi-sub" id="solk1S">—</div>
+          </div>
+          <div class="kpi gov">
+            <div class="kpi-lbl">Solar PV &amp; Power Saved</div>
+            <div class="kpi-val" id="solk2V">—</div>
+            <div class="kpi-sub" id="solk2S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Optimized Solar Array</div>
+            <div class="kpi-val" id="solk3V">—</div>
+            <div class="kpi-sub" id="solk3S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">48V Battery &amp; MTO Gross</div>
+            <div class="kpi-val" id="solk4V">—</div>
+            <div class="kpi-sub" id="solk4S">—</div>
+          </div>
+        </div>
+
+        <div class="audit-note" id="solAudit"></div>
+
+        <div class="cta-panel">
+          <h3>3. Request Low-Resistance Solar ICCP Groundbed MTO Quote (1-Click WhatsApp)</h3>
+          <p id="solCtaTxt"></p>
+          <div class="btn-row">
+            <a id="solWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello" target="_blank" rel="noopener">WhatsApp Solar Groundbed MTO (+86 159 7878 1890)</a>
+            <a id="solSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/mmo-tubular-titanium-anodes.html" target="_blank" rel="noopener">Tubular MMO Datasheet</a>
+            <button type="button" id="solCsvBtn" class="btn btn-outline">Export Solar ICCP Study (.CSV)</button>
+            <a id="solMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Email Engineering</a>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="solCap" class="table-wrapper">
+          <table>
+            <caption id="solCap">4. E.D. Sunde Groundbed Count vs Solar PV Array (Wp) &amp; 48V LiFePO4/VRLA Battery Bank (Ah) Trade-Off</caption>
+            <thead>
+              <tr>
+                <th scope="col">Groundbed Option</th>
+                <th scope="col">Sunde R_N &amp; Loop V</th>
+                <th scope="col">Continuous DC Load</th>
+                <th scope="col">Solar PV Array</th>
+                <th scope="col">48V Battery Bank</th>
+              </tr>
+            </thead>
+            <tbody id="solBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · Documented Project Supplier of MMO ICCP Anodes, PVDF/HMWPE Cables &amp; 316L SS Shunt Boxes</div>
+      <div>
+        <a href="https://www.cathprocp.com/mmo-tubular-titanium-anodes.html">Tubular MMO Anodes</a> ·
+        <a href="https://www.cathprocp.com/cp-cables-splice-welding-materials.html">CP PVDF / HMWPE Cables</a> ·
+        <a href="https://www.cathprocp.com/junction-bonding-boxes.html">316L SS Shunt Boxes</a> ·
+        <a href="https://dongdongddd2.github.io/shallow-distributed-anode-groundbed-sunde-calculator/">E.D. Sunde Groundbed Calculator</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const ANODES = {
+      "CP-MMO-25x1000":     { name: "Tubular MMO Titanium Anode Ø25×1000 mm", gross: 2.2, maxA: 8.0, url: "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html" },
+      "CP-MMO-25x1500":     { name: "Tubular MMO Titanium Anode Ø25×1500 mm", gross: 3.1, maxA: 11.0, url: "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html" },
+      "CP-MMO-CAN-25x1000": { name: "Canister MMO Anode Ø125×1500 mm Pre-Filled Coke", gross: 28.0, maxA: 6.0, url: "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html" }
+    };
+    const PRESETS = {
+      desert_well:     { sku: "CP-MMO-25x1000", I: 18, rho: 2800, s: 5.0, Lc: 3.5, psh: 5.8, days: 3, cab: 160 },
+      remote_pipe:     { sku: "CP-MMO-25x1000", I: 12, rho: 3600, s: 5.0, Lc: 3.5, psh: 5.0, days: 4, cab: 200 },
+      multi_well:      { sku: "CP-MMO-25x1500", I: 30, rho: 2200, s: 6.0, Lc: 4.5, psh: 5.5, days: 3, cab: 240 },
+      northern_remote: { sku: "CP-MMO-25x1000", I: 8,  rho: 3200, s: 5.0, Lc: 4.0, psh: 2.6, days: 5, cab: 140 }
+    };
+    let lastSol = null;
+
+    function evalOption(label, N, I, rhoM, s, Lc, rc, rCab, psh, days) {
+      const r1 = (rhoM / (2 * Math.PI * Lc)) * (Math.log((4 * Lc) / rc) - 1) + 0.12;
+      let sumMut = 0;
+      for (let k = 1; k < N; k++) {
+        const d = k * s;
+        sumMut += (N - k) * Math.log((d + Math.sqrt(d * d + Lc * Lc)) / d);
+      }
+      const rMut = N > 1 ? (rhoM / (Math.PI * N * N * Lc)) * sumMut : 0;
+      const rN = (r1 / N) + rMut;
+      const vLoop = I * (rN + rCab + 0.15) + 2.2;
+      const pDc = (I * vLoop) / 0.88; // 88% DC-DC MPPT CP controller efficiency
+      const dailyWh = pDc * 24;
+      const pvWp = Math.ceil((dailyWh * 1.30) / (psh * 0.78) / 50) * 50; // 1.30 recharge factor, 0.78 PV derating
+      const battAh48 = Math.ceil((dailyWh * days) / (48 * 0.80) / 10) * 10; // 80% DoD LiFePO4 48V bank
+      return { label, N, rN, vLoop, pDc, pvWp, battAh48 };
+    }
+
+    function recalcSol() {
+      const sku = document.getElementById("solSku").value;
+      const I = Math.max(1, Number(document.getElementById("solI").value) || 18);
+      const rho = Math.max(200, Number(document.getElementById("solRho").value) || 2800);
+      const s = Math.max(2.0, Number(document.getElementById("solSpace").value) || 5.0);
+      const Lc = Math.max(1.5, Number(document.getElementById("solColL").value) || 3.5);
+      const psh = Math.max(1.0, Number(document.getElementById("solPsh").value) || 5.8);
+      const days = Math.max(1, Number(document.getElementById("solDays").value) || 3);
+      const cabM = Math.max(20, Number(document.getElementById("solCabM").value) || 160);
+      const port = document.getElementById("solPort").value;
+
+      const an = ANODES[sku] || ANODES["CP-MMO-25x1000"];
+      const rhoM = rho / 100;
+      const rc = sku.includes("CAN") ? 0.08 : 0.125;
+      const rCab = (0.0178 * cabM) / 25.0; // 25 mm2 Cu header loop
+
+      const nMin = Math.max(3, Math.ceil(I / (an.maxA * 0.75)));
+      const nMid = Math.max(nMin + 3, Math.round(nMin * 1.8));
+      const nOpt = Math.max(nMid + 4, Math.min(32, Math.round(nMin * 2.8)));
+
+      const base = evalOption(`Baseline Minimum (${nMin} × ${sku})`, nMin, I, rhoM, s, Lc, rc, rCab, psh, days);
+      const mid  = evalOption(`Intermediate (${nMid} × ${sku})`, nMid, I, rhoM, s, Lc, rc, rCab, psh, days);
+      const opt  = evalOption(`Solar-Optimized (${nOpt} × ${sku})`, nOpt, I, rhoM, s, Lc, rc, rCab, psh, days);
+
+      const pvSaved = Math.max(0, base.pvWp - opt.pvWp);
+      const pctSaved = base.pDc > 0 ? Math.round(((base.pDc - opt.pDc) / base.pDc) * 100) : 0;
+
+      const tailCableM = Math.ceil((nOpt * (Lc + 6) + nOpt * s) / 10) * 10;
+      const jbQty = Math.max(1, Math.ceil(nOpt / 10));
+      const totGross = nOpt * an.gross + tailCableM * 0.24 + cabM * 0.36 + jbQty * 14.5;
+      const crates = Math.max(1, Math.ceil(totGross / 1500));
+
+      document.getElementById("solk1V").textContent = `${nOpt} pcs (${sku})`;
+      document.getElementById("solk1S").textContent = `Sunde R_N = ${opt.rN.toFixed(2)} Ω (vs ${base.rN.toFixed(2)} Ω)`;
+      document.getElementById("solk2V").textContent = `-${pctSaved}% DC Load`;
+      document.getElementById("solk2S").textContent = `Saves ${pvSaved.toLocaleString("en-US")} Wp solar PV`;
+      document.getElementById("solk3V").textContent = `${opt.pvWp.toLocaleString("en-US")} Wp`;
+      document.getElementById("solk3S").textContent = `${opt.pDc.toFixed(0)} W DC (${opt.vLoop.toFixed(1)} V @ ${I} A)`;
+      document.getElementById("solk4V").textContent = `${opt.battAh48.toLocaleString("en-US")} Ah @ 48V`;
+      document.getElementById("solk4S").textContent = `CP MTO gross: ${totGross.toFixed(1)} kg (${crates} crate)`;
+
+      document.getElementById("solAudit").innerHTML =
+        `<strong>Solar Capex Optimization:</strong> Expanding groundbed from <strong>${nMin}</strong> to <strong>${nOpt} pcs of ${sku}</strong> drops E.D. Sunde groundbed resistance from <strong>${base.rN.toFixed(2)} &Omega;</strong> to <strong>${opt.rN.toFixed(2)} &Omega;</strong> &mdash; cutting continuous off-grid DC power from <strong>${base.pDc.toFixed(0)} W</strong> to <strong>${opt.pDc.toFixed(0)} W (-${pctSaved}%)</strong> and shrinking the 48 V battery bank from <strong>${base.battAh48} Ah</strong> to <strong>${opt.battAh48} Ah</strong>.`;
+
+      document.getElementById("solBody").innerHTML = [base, mid, opt].map((o, idx) => `
+        <tr class="${idx === 2 ? 'opt-tr' : ''}">
+          <th scope="row">${o.label}</th>
+          <td><strong>${o.rN.toFixed(2)} Ω</strong> · ${o.vLoop.toFixed(1)} V</td>
+          <td>${o.pDc.toFixed(0)} W (${(o.pDc * 24 / 1000).toFixed(2)} kWh/d)</td>
+          <td><strong>${o.pvWp.toLocaleString("en-US")} Wp</strong></td>
+          <td>${o.battAh48.toLocaleString("en-US")} Ah (${days}d @ 48V)</td>
+        </tr>
+      `).join("");
+
+      const msg = `Hello CathPro, please quote Solar-Optimized ICCP Groundbed Equipment MTO (Supplier, I=${I} A, rho=${rho} Ohm-cm, Sunde R_N=${opt.rN.toFixed(2)} Ohm, Solar load ${opt.pDc.toFixed(0)} W): ${sku} (${an.name}) x ${nOpt} pcs + 10mm2 PVDF/HMWPE anode tail cable x ${tailCableM} m + 25mm2 header cable x ${cabM} m + non-hazardous 316L SS shunt junction box x ${jbQty} pcs (Total CP equipment gross weight: ${totGross.toFixed(1)} kg in ${crates} fumigation-free crates <=1,500 kg). Delivery: ${port}.`;
+      document.getElementById("solCtaTxt").textContent = msg;
+      const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+      document.getElementById("solWaBtn").href = wa;
+      document.getElementById("waTopBtn").href = wa;
+      document.getElementById("solSpecBtn").href = an.url;
+      document.getElementById("solMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent('Solar ICCP Low-Resistance MMO Groundbed MTO RFQ - ' + sku)}&body=${encodeURIComponent(msg)}`;
+
+      lastSol = { sku, an, base, mid, opt, tailCableM, cabM, jbQty, totGross, crates, port };
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("solSku").value = p.sku;
+        document.getElementById("solI").value = p.I;
+        document.getElementById("solRho").value = p.rho;
+        document.getElementById("solSpace").value = p.s;
+        document.getElementById("solColL").value = p.Lc;
+        document.getElementById("solPsh").value = p.psh;
+        document.getElementById("solDays").value = p.days;
+        document.getElementById("solCabM").value = p.cab;
+        recalcSol();
+      });
+    });
+
+    document.getElementById("solForm").addEventListener("input", recalcSol);
+    document.getElementById("solForm").addEventListener("change", recalcSol);
+    document.getElementById("solCsvBtn").addEventListener("click", () => {
+      if (!lastSol) return;
+      const rows = [
+        "Option,Anode_Count,Sunde_RN_Ohm,Loop_Voltage_V,Continuous_DC_W,Solar_PV_Wp,Battery_48V_Ah",
+        ...[lastSol.base, lastSol.mid, lastSol.opt].map(o => `"${o.label}",${o.N},${o.rN.toFixed(2)},${o.vLoop.toFixed(1)},${o.pDc.toFixed(0)},${o.pvWp},${o.battAh48}`),
+        `MTO_ANODES,"${lastSol.sku} (${lastSol.an.name})",${lastSol.opt.N},TailCable_m=${lastSol.tailCableM},HeaderCable_m=${lastSol.cabM},TotalGross_kg=${lastSol.totGross.toFixed(1)},Crates=${lastSol.crates}`
+      ];
+      const blob = new Blob(["\uFEFF" + rows.join("\n")], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_Solar_ICCP_Groundbed_Optimization_${lastSol.sku}.csv`;
+      a.click();
+    });
+
+    recalcSol();
+  </script>
+</body>
+</html>
