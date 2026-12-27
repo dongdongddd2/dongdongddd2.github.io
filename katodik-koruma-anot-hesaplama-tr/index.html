@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Katodik Koruma ve Galvanik Anot Hesaplama — Tersane Gemi Havuzlama (IMPA 67), Liman Kazık &amp; Boru Hattı MTO | CathPro</title>
+  <meta name="description" content="Tuzla, Yalova ve Aliağa tersaneleri (IMPA 67 kadmiyumsuz alüminyum ve çinko gemi anotları), liman çelik kazık/palplanş iskeleleri (DNV-RP-B401 / TS EN 12496) ve gömülü doğal gaz/petrol boru hatları (ASTM B843 magnezyum anot &amp; Cu/CuSO4 referans elektrot dönüşümü) için çift kriterli (Faraday + H.B. Dwight) mühendislik hesaplayıcısı.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/katodik-koruma-anot-hesaplama-tr/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Katodik Koruma ve Galvanik Anot Hesaplama Aracı (Tersane, Liman & Boru Hattı)",
+    "inLanguage": "tr",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --navy: #0a1b30;
+      --navy-2: #153154;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --target-size: 28px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; overflow-wrap: break-word; }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input, .btn) { min-block-size: var(--target-size); font-size: 1rem; }
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #f8fafc; padding: 1.5rem 1rem 1.7rem; border-bottom: 3px solid #38bdf8; }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; margin-block-end: 1rem; }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .chip { font-size: 0.78rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.35); color: #bae6fd; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 0.85rem; padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22); display: inline-flex; align-items: center; }
+    .nav-links a.wa-top { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.36rem, 2.45vw, 2rem); line-height: 1.25; margin-block-end: 0.55rem; }
+    .hero p { color: #cbd5e1; max-inline-size: 980px; margin-block: 0 0.85rem; font-size: 0.95rem; }
+    .scope-banner { background: rgba(15, 23, 42, 0.68); border: 1px solid rgba(125, 211, 252, 0.35); border-inline-start: 4px solid #38bdf8; padding: 0.75rem 0.95rem; border-radius: 8px; font-size: 0.83rem; color: #e2e8f0; }
+    .scope-banner a { color: #7dd3fc; font-weight: 600; }
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .preset-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; margin-block-end: 1.2rem; }
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.6rem; }
+    .preset-btn { text-align: left; background: #f8fafc; border: 1.5px solid var(--line); border-radius: 8px; padding: 0.65rem 0.8rem; cursor: pointer; }
+    .preset-btn strong { display: block; font-size: 0.88rem; color: var(--ink); margin-block-end: 0.2rem; }
+    .preset-btn span { display: block; font-size: 0.77rem; color: var(--muted); }
+    .preset-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    @media (min-width: 980px) { .grid-main { grid-template-columns: minmax(340px, 430px) minmax(0, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; }
+    .card h2 { font-size: 1.08rem; margin-block-end: 0.85rem; padding-block-end: 0.5rem; border-block-end: 1px solid #e2e8f0; }
+    fieldset { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem; margin: 0 0 0.9rem; min-inline-size: 0; }
+    legend { font-size: 0.82rem; font-weight: 700; color: var(--navy-2); padding-inline: 0.35rem; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.7rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select { inline-size: 100%; padding: 0.48rem 0.6rem; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: var(--ink); }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; background: #f8fafc; }
+    .kpi.gov { background: var(--green-soft); border-color: #86efac; border-inline-start: 4px solid var(--green); }
+    .kpi-lbl { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 1.4rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; }
+    .kpi-sub { font-size: 0.78rem; color: #334155; }
+    .audit-note { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem 0.95rem; font-size: 0.84rem; margin-block-end: 1rem; }
+    .cta-panel { background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: var(--radius); padding: 1rem; margin-block-end: 1.1rem; }
+    .cta-panel h3 { font-size: 1.02rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.86rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.6rem 1rem; border-radius: 7px; font-weight: 700; font-size: 0.88rem; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 250px; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 190px; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #94a3b8; flex: 1 1 150px; }
+    .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--line); border-radius: 8px; }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.84rem;
+      --label-2: "Tedarik Rolü ve Tanım";
+      --label-3: "Boyutlar";
+      --label-4: "Birim Brüt (kg)";
+      --label-5: "Kapasite (kAh)";
+    }
+    caption { text-align: left; padding: 0.65rem 0.8rem; font-weight: 700; background: #f8fafc; border-block-end: 1px solid var(--line); }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #fff; }
+    th, td { padding: 0.6rem 0.75rem; text-align: left; border-block-end: 1px solid #e2e8f0; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #fff; font-weight: 700; }
+    tbody tr.active-tr th, tbody tr.active-tr td { background: #e0f2fe; }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+    }
+    .footer-links { margin-block-start: 1.5rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); font-size: 0.83rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: space-between; }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">IMPA 67 · DNV-RP-B401 · TS EN 12496 · ASTM B843</span>
+          <span class="chip">Tuzla / Yalova Tersaneleri · Liman &amp; Boru Hattı EPC</span>
+        </div>
+        <nav class="nav-links" aria-label="CathPro teknik bağlantılar">
+          <a href="https://dongdongddd2.github.io/">Tüm CP Hesaplayıcılar</a>
+          <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">Alüminyum Anotlar</a>
+          <a href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html">Magnezyum Anotlar</a>
+          <a href="https://www.cathprocp.com/zinc-sacrificial-anodes.html">Çinko Anotlar</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Merhaba%20CathPro%2C%20katodik%20koruma%20anot%20MTO%20i%C3%A7in%20fabrika%20fiyat%20teklifi%20rica%20ederiz">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>Katodik Koruma ve Galvanik Anot Hesaplama: Tersane Havuzlama (IMPA 67), Liman Çelik Kazık &amp; Gömülü Boru Hattı</h1>
+      <p>Gemi bakım/onarım tersaneleri (Tuzla, Yalova, Altınova, Aliağa), konteyner ve LNG iskele kazıkları ile kara boru hatları için Faraday elektrokimyasal yük kapasitesi ve H.B. Dwight yayılma direncini birlikte doğrulayan doğrudan dökümhane MTO hesaplayıcısı (Cu/CuSO4 ↔ Ag/AgCl potansiyel çevirici dahil).</p>
+      <div class="scope-banner">
+        <strong>DNV TAS0000505 Kapsamı ve Brüt Ağırlık Esası:</strong> DNV Tip Onay Sertifikası <code>TAS0000505</code> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">DNV Approval Finder doğrulaması</a>) <strong>yalnızca HYAL Al-Zn-In galvanik anot alaşım malzemesini kapsar</strong> (<em>covers HYAL alloy material only</em>); nihai anot döküm geometrisi ve saha montajı ayrıca değerlendirilir. Tüm MTO tabloları fümigasyonsuz kontrplak sandıklarda (&le; 1.500 kg brüt/sandık) <strong>Tamamlanmış Birim Montajlı Brüt Ağırlık (kg)</strong> esasına göre hazırlanır.
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="preset-box" aria-label="Hazır mühendislik senaryoları">
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="drydock" aria-pressed="true">
+          <strong>1. Tuzla / Yalova Tersane 5 Yıllık Gemi Havuzlama (IMPA 67)</strong>
+          <span>6.400 m² ıslak karina · IMO IHM Kadmiyumsuz AL16-003</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="port" aria-pressed="false">
+          <strong>2. Liman Çelik Boru Kazık &amp; İskele (Marmara / Akdeniz)</strong>
+          <span>5.200 m² ıslak çelik · 25 Yıl Ömür · Stand-Off CP-AS-114</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="pipeline" aria-pressed="false">
+          <strong>3. Gömülü Doğal Gaz / Petrol Boru Hattı (ASTM B843 M1C)</strong>
+          <span>14.500 m² 3LPE boru · ρ = 2.400 Ω·cm · Ön Paketli PKG-HP-32D5</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="ac" aria-pressed="false">
+          <strong>4. Yüksek Gerilim Koridoru AC Mitigasyon Çinko Şerit</strong>
+          <span>380 kV paralel hat · ASTM B418 Tip II ZR-PLS-15.9x22.2</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="trForm" class="card" onsubmit="return false;">
+        <h2>1. Yapı Parametreleri ve Elektrolit Ortamı</h2>
+
+        <fieldset>
+          <legend>Korunacak Çelik Yüzey ve Ortam Direnci</legend>
+          <div class="field-grid">
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="trSku">CathPro Anot Modeli (Doğrudan Dökümhane)</label>
+              <select id="trSku">
+                <option value="AL16-003" selected>AL16-003 — Gemi Karinası HYAL Alüminyum (17,8 kg brüt · 32,0 kAh)</option>
+                <option value="AL6-015">AL6-015 — Kompakt Karina / Römorkör HYAL (7,0 kg brüt · 12,4 kAh)</option>
+                <option value="ZHS-42">ZHS-42 — ASTM B418 Deniz Tipi Çinko Blok (19,72 kg brüt · 14,51 kAh)</option>
+                <option value="CP-AS-114">CP-AS-114 — Liman Kazık Stand-Off HYAL (121,0 kg brüt · 228,0 kAh)</option>
+                <option value="PKG-HP-32D5">PKG-HP-32D5 — Ön Paketli Magnezyum 32 lb (33,6 kg brüt · 15,95 kAh)</option>
+                <option value="ZR-PLS-15.9x22.2">ZR-PLS-15.9x22.2 — Çinko Şerit Anot 152 m Kangal (231,0 kg brüt)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="trArea">Korunacak Çelik Alan A (m²)</label>
+              <input id="trArea" type="number" min="10" max="200000" step="50" value="6400">
+            </div>
+            <div class="field">
+              <label for="trFc">Ortalama Kaplama Hasarı f_c (%)</label>
+              <input id="trFc" type="number" min="0.5" max="100" step="0.5" value="20">
+            </div>
+            <div class="field">
+              <label for="trJ">Çıplak Çelik Akım Yoğunluğu (mA/m²)</label>
+              <input id="trJ" type="number" min="2" max="300" step="1" value="90">
+            </div>
+            <div class="field">
+              <label for="trRho">Su / Zemin Özdirenci ρ (Ω·cm)</label>
+              <input id="trRho" type="number" min="15" max="30000" step="5" value="24">
+              <small>Akdeniz ~20 · Marmara ~28 · Toprak 1500+</small>
+            </div>
+            <div class="field">
+              <label for="trLife">Tasarım Ömrü / Havuz Periyodu (Yıl)</label>
+              <input id="trLife" type="number" min="1" max="40" step="0.5" value="5">
+            </div>
+            <div class="field">
+              <label for="trPort">Teslim Limanı (CIF / FOB)</label>
+              <select id="trPort">
+                <option value="CIF Ambarlı / Evyap / Gebze / Tuzla (İstanbul-Yalova)" selected>CIF İstanbul / Gebze / Yalova</option>
+                <option value="CIF Aliağa (İzmir) / Mersin / İskenderun">CIF Aliağa / Mersin / İskenderun</option>
+                <option value="CIF Köstence / Pire / Novorossiysk">CIF Karadeniz / Doğu Akdeniz</option>
+                <option value="FOB Qingdao Limanı, Çin">FOB Qingdao Limanı, Çin</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Hızlı Referans Elektrot Potansiyel Çevirici (25 °C)</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="trMvIn">Ölçülen Potansiyel (mV)</label>
+              <input id="trMvIn" type="number" step="5" value="-850">
+            </div>
+            <div class="field">
+              <label for="trRefFrom">Referans Elektrot Tipi</label>
+              <select id="trRefFrom">
+                <option value="CSE" selected>Cu/CuSO4 (Doymuş CSE)</option>
+                <option value="AGSW">Ag/AgCl (Deniz Suyu)</option>
+                <option value="ZN">Saf Çinko (ASTM B418)</option>
+              </select>
+            </div>
+          </div>
+          <div id="trRefOut" style="margin-top:0.55rem;font-size:0.81rem;color:#075985;font-weight:600"></div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="trResH">
+        <h2 id="trResH">2. Çift Kriterli Hesap Sonucu ve Brüt Ağırlık MTO Özeti</h2>
+
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl">Belirleyici Miktar</div>
+            <div class="kpi-val" id="tk1V">—</div>
+            <div class="kpi-sub" id="tk1S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Toplam Sevkiyat Brüt</div>
+            <div class="kpi-val" id="tk2V">—</div>
+            <div class="kpi-sub" id="tk2S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Koruma Akımı &amp; Yük</div>
+            <div class="kpi-val" id="tk3V">—</div>
+            <div class="kpi-sub" id="tk3S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Dwight Direnci &amp; Çıkış</div>
+            <div class="kpi-val" id="tk4V">—</div>
+            <div class="kpi-sub" id="tk4S">—</div>
+          </div>
+        </div>
+
+        <div class="audit-note" id="trAudit"></div>
+
+        <div class="cta-panel">
+          <h3>3. Doğrudan Fabrika Teklifi İste (Hazır MTO Listesi ile 1-Tık WhatsApp)</h3>
+          <p id="trCtaTxt"></p>
+          <div class="btn-row">
+            <a id="trWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Merhaba" target="_blank" rel="noopener">WhatsApp Fabrika Teklifi (+86 159 7878 1890)</a>
+            <a id="trSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/models/al16-003-hull-flush-aluminum-anode.html" target="_blank" rel="noopener">Resmi Teknik Föy</a>
+            <button type="button" id="trCsvBtn" class="btn btn-outline">MTO İndir (.CSV)</button>
+            <a id="trMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">E-posta Gönder</a>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="trCap" class="table-wrapper">
+          <table>
+            <caption id="trCap">4. Standart CathPro Galvanik Anot Referans Tablosu (Birim Montajlı Brüt Ağırlık Esası)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Model SKU</th>
+                <th scope="col">Tedarik Rolü ve Tanım</th>
+                <th scope="col">Nominal Boyutlar</th>
+                <th scope="col">Birim Brüt</th>
+                <th scope="col">Kapasite</th>
+              </tr>
+            </thead>
+            <tbody id="trBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · Doğrudan Alüminyum, Magnezyum ve Çinko Anot Dökümhanesi</div>
+      <div>
+        <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">Alüminyum Anotlar</a> ·
+        <a href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html">Magnezyum Anotlar</a> ·
+        <a href="https://www.cathprocp.com/zinc-sacrificial-anodes.html">Çinko Anotlar</a> ·
+        <a href="https://www.cathprocp.com/cu-cuso4-reference-electrodes.html">Referans Elektrotlar</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const MODELS = [{"sku": "AL16-003", "cat": "SHIP", "name": "Düşük Profilli Gemi Karinası & Balast Tankı HYAL Alüminyum Anot (IMPA 67)", "role": "Manufacturer (Doğrudan Dökümhane)", "dims": "800 × 140 × 65 mm (kaynak kulaklı)", "gross_kg": 17.8, "kah": 32.0, "L_m": 0.8, "r_m": 0.068, "dv": 0.25, "url": "https://www.cathprocp.com/models/al16-003-hull-flush-aluminum-anode.html"}, {"sku": "AL6-015", "cat": "SHIP", "name": "Kompakt Kaynaklı Gemi Karinası & Römorkör HYAL Alüminyum Anot", "role": "Manufacturer (Doğrudan Dökümhane)", "dims": "500 × 125 × 50 mm (600×40×6 lama)", "gross_kg": 7.0, "kah": 12.4, "L_m": 0.5, "r_m": 0.052, "dv": 0.25, "url": "https://www.cathprocp.com/models/al6-015-weld-on-hull-aluminum-anode.html"}, {"sku": "ZHS-42", "cat": "SHIP", "name": "ASTM B418 Tip I / MIL-DTL-18001L Deniz Tipi Çinko Gemi Anodu", "role": "Manufacturer (Doğrudan Dökümhane)", "dims": "305 × 152 × 64 mm", "gross_kg": 19.72, "kah": 14.51, "L_m": 0.305, "r_m": 0.062, "dv": 0.2, "url": "https://www.cathprocp.com/zinc-sacrificial-anodes.html"}, {"sku": "CP-AS-114", "cat": "PORT", "name": "Liman Çelik Kazık & İskele Stand-Off HYAL Alüminyum Anot (DNV-RP-B401)", "role": "Manufacturer (Doğrudan Dökümhane)", "dims": "1500 × (148+178) × 170 mm", "gross_kg": 121.0, "kah": 228.0, "L_m": 1.5, "r_m": 0.104, "dv": 0.25, "url": "https://www.cathprocp.com/aluminum-sacrificial-anodes.html"}, {"sku": "PKG-HP-32D5", "cat": "PIPE", "name": "Ön Paketli Yüksek Potansiyelli Magnezyum Anot 32 lb (75/20/5 Dolgulu ASTM B843 M1C)", "role": "Manufacturer (Doğrudan Dökümhane)", "dims": "750 × Ø210 mm pamuklu dolgu torbalı", "gross_kg": 33.6, "kah": 15.95, "L_m": 0.75, "r_m": 0.105, "dv": 0.9, "url": "https://www.cathprocp.com/prepackaged-magnesium-anodes.html"}, {"sku": "ZR-PLS-15.9x22.2", "cat": "AC", "name": "ASTM B418 Tip II Yüksek Saflıkta (%99,99) AC Mitigasyon Çinko Şerit Anot (152 m)", "role": "Manufacturer (Doğrudan Döküm & Ekstrüzyon)", "dims": "15,9 × 22,2 mm elmas kesit (152 m kangal)", "gross_kg": 231.0, "kah": 151.0, "L_m": 152.0, "r_m": 0.01, "dv": 0.2, "url": "https://www.cathprocp.com/zinc_ribbon_anodes/zinc.html"}];
+    const PRESETS = {
+      drydock:  { sku: "AL16-003", area: 6400,  fc: 20,  j: 90, rho: 24,   life: 5 },
+      port:     { sku: "CP-AS-114",area: 5200,  fc: 18,  j: 85, rho: 26,   life: 25 },
+      pipeline: { sku: "PKG-HP-32D5", area: 14500, fc: 2.5, j: 15, rho: 2400, life: 20 },
+      ac:       { sku: "ZR-PLS-15.9x22.2", area: 4200, fc: 2.0, j: 18, rho: 1800, life: 25 }
+    };
+
+    let lastTr = null;
+
+    function updateRef() {
+      const val = Number(document.getElementById("trMvIn").value) || -850;
+      const from = document.getElementById("trRefFrom").value;
+      const offsets = { CSE: 316, AGSW: 250, ZN: -780 };
+      const she = val + offsets[from];
+      const cse = Math.round(she - 316);
+      const ag = Math.round(she - 250);
+      const zn = Math.round(she + 780);
+      document.getElementById("trRefOut").textContent = `Karşılıklar (25 °C): ${cse} mV vs Cu/CuSO4 | ${ag} mV vs Ag/AgCl (Deniz) | +${zn} mV vs Çinko`;
+    }
+
+    function recalcTr() {
+      const sku = document.getElementById("trSku").value;
+      const A = Math.max(10, Number(document.getElementById("trArea").value) || 1000);
+      const fc = Math.min(1, Math.max(0.005, (Number(document.getElementById("trFc").value) || 15) / 100));
+      const j = Math.max(1, Number(document.getElementById("trJ").value) || 80);
+      const rho = Math.max(15, Number(document.getElementById("trRho").value) || 25);
+      const yr = Math.max(0.5, Number(document.getElementById("trLife").value) || 5);
+      const port = document.getElementById("trPort").value;
+
+      const m = MODELS.find(x => x.sku === sku) || MODELS[0];
+      const iMean = (A * fc * j) / 1000;
+      const qKah = iMean * yr * 8.766;
+      const nMass = Math.ceil(qKah / (m.kah * 0.85));
+
+      const rhoM = rho / 100;
+      const rDw = (rhoM / (2 * Math.PI * m.L_m)) * (Math.log((4 * m.L_m) / m.r_m) - 1);
+      const iUnit = m.dv / Math.max(0.015, rDw);
+      const nDw = Math.ceil((iMean * 1.35) / iUnit);
+      let nGov = Math.max(2, nMass, nDw);
+      if (m.cat === "SHIP" && nGov % 2 !== 0) nGov += 1;
+
+      const unitWord = m.sku.startsWith("ZR-") ? "kangal" : "adet";
+      const totGross = nGov * m.gross_kg;
+      const crates = Math.max(1, Math.ceil(totGross / 1500));
+
+      document.getElementById("tk1V").textContent = `${nGov.toLocaleString("tr-TR")} ${unitWord}`;
+      document.getElementById("tk1S").textContent = nDw > nMass ? `Dwight akım çıkışı belirleyici (${nDw} > ${nMass})` : `Faraday yük kapasitesi belirleyici (${nMass} >= ${nDw})`;
+      document.getElementById("tk2V").textContent = `${totGross.toLocaleString("tr-TR", {maximumFractionDigits: 1})} kg`;
+      document.getElementById("tk2S").textContent = `Birim: ${m.gross_kg} kg brüt · ${crates} sandık (<=1.500 kg)`;
+      document.getElementById("tk3V").textContent = `${iMean.toFixed(2)} A`;
+      document.getElementById("tk3S").textContent = `${qKah.toFixed(1)} kAh / ${yr} yıl`;
+      document.getElementById("tk4V").textContent = `${rDw.toFixed(2)} Ω`;
+      document.getElementById("tk4S").textContent = `${iUnit.toFixed(2)} A / birim`;
+
+      document.getElementById("trAudit").innerHTML =
+        `<strong>Mühendislik Doğrulaması:</strong> Seçilen model <strong>${m.sku}</strong> (${m.name}) &mdash; ` +
+        `Birim montajlı brüt ağırlık: <strong>${m.gross_kg} kg</strong>, toplam sevkiyat brüt ağırlığı: <strong>${totGross.toFixed(1)} kg</strong> (${crates} adet fümigasyonsuz kontrplak sandık).`;
+
+      document.getElementById("trBody").innerHTML = MODELS.map(x => `
+        <tr class="${x.sku === m.sku ? 'active-tr' : ''}">
+          <th scope="row"><a href="${x.url}" target="_blank" rel="noopener">${x.sku}</a></th>
+          <td><strong>${x.role}</strong><br><span style="color:#475569;font-size:0.79rem">${x.name}</span></td>
+          <td>${x.dims}</td>
+          <td><strong>${x.gross_kg.toFixed(2)} kg</strong></td>
+          <td>${x.kah.toFixed(2)} kAh</td>
+        </tr>
+      `).join("");
+
+      const msg = `Merhaba CathPro, aşağıdaki katodik koruma anot MTO listesi için doğrudan fabrika teklifi rica ederiz: ${m.sku} (${m.name}) x ${nGov} ${unitWord} (Toplam sevkiyat brüt ağırlığı: ${totGross.toFixed(1)} kg, ${crates} fümigasyonsuz kontrplak sandık <= 1.500 kg). Proje: ${A} m2 çelik, ρ=${rho} Ohm-cm, ${yr} yıl. Teslimat: ${port}.`;
+      document.getElementById("trCtaTxt").textContent = msg;
+      const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+      document.getElementById("trWaBtn").href = wa;
+      document.getElementById("waTopBtn").href = wa;
+      document.getElementById("trSpecBtn").href = m.url;
+      document.getElementById("trMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent('Katodik Koruma Anot Teklif Talebi - ' + m.sku)}&body=${encodeURIComponent(msg)}`;
+
+      lastTr = { m, nGov, unitWord, totGross, crates, port };
+      updateRef();
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("trSku").value = p.sku;
+        document.getElementById("trArea").value = p.area;
+        document.getElementById("trFc").value = p.fc;
+        document.getElementById("trJ").value = p.j;
+        document.getElementById("trRho").value = p.rho;
+        document.getElementById("trLife").value = p.life;
+        recalcTr();
+      });
+    });
+
+    document.getElementById("trForm").addEventListener("input", recalcTr);
+    document.getElementById("trForm").addEventListener("change", recalcTr);
+    document.getElementById("trCsvBtn").addEventListener("click", () => {
+      if (!lastTr) return;
+      const csv = [
+        "SKU,Tanim,Miktar,Birim,Birim_Brut_kg,Toplam_Brut_kg,Sandik,Teslimat",
+        `${lastTr.m.sku},"${lastTr.m.name}",${lastTr.nGov},${lastTr.unitWord},${lastTr.m.gross_kg},${lastTr.totGross.toFixed(1)},${lastTr.crates},"${lastTr.port}"`
+      ].join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_Katodik_Koruma_MTO_${lastTr.m.sku}.csv`;
+      a.click();
+    });
+
+    recalcTr();
+  </script>
+</body>
+</html>

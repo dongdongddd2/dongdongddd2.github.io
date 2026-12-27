@@ -1,0 +1,7 @@
+# Katodik Koruma ve Galvanik Anot Hesaplama — Tersane (IMPA 67), Liman & Boru Hattı (CathPro)
+
+- Canlı Hesaplayıcı: https://dongdongddd2.github.io/katodik-koruma-anot-hesaplama-tr/
+- Standartlar: IMPA 67, DNV-RP-B401, TS EN 12496, TS EN ISO 15589, ASTM B843, ASTM B418
+- DNV TAS0000505 Kapsamı: Yalnızca HYAL Al-Zn-In alaşım malzemesini kapsar (covers HYAL alloy material only — https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505).
+- Resmi Ürün Sayfaları: https://www.cathprocp.com/products.html
+- Doğrudan Fabrika WhatsApp: https://wa.me/8615978781890
