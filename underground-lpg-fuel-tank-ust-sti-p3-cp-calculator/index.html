@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Underground Fuel &amp; LPG Bullet Storage Tank (UST / STI-P3 / AMPP SP0285) Magnesium Anode Calculator | CathPro</title>
+  <meta name="description" content="Free STI-P3, AMPP SP0285 &amp; ASTM B843 cathodic protection MTO calculator for underground fuel storage tanks (USTs) and mounded LPG bullets: dished-head surface area, coating breakdown, dielectric isolation verification, and prepackaged M1C vs AZ63B magnesium anode sizing.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://dongdongddd2.github.io/underground-lpg-fuel-tank-ust-sti-p3-cp-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Underground Fuel &amp; LPG Bullet Storage Tank (UST / STI-P3 / AMPP SP0285) Magnesium Anode Calculator">
+  <meta property="og:description" content="Calculate dished-head area, coating breakdown, dielectric isolation allowance, and prepackaged ASTM B843 M1C vs AZ63B magnesium anode MTO with unit assembly gross weight and fumigation-free crate counts.">
+  <meta property="og:url" content="https://dongdongddd2.github.io/underground-lpg-fuel-tank-ust-sti-p3-cp-calculator/">
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Underground Fuel & LPG Bullet Storage Tank (UST / STI-P3 / AMPP SP0285) Magnesium Anode Calculator",
+      "inLanguage": "en",
+      "applicationCategory": "EngineeringApplication",
+      "operatingSystem": "Web Browser (Static HTML/JS)",
+      "url": "https://dongdongddd2.github.io/underground-lpg-fuel-tank-ust-sti-p3-cp-calculator/",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "CathPro (Jiaozuo Huayu Magnesium Co., Ltd.)",
+        "url": "https://www.cathprocp.com",
+        "email": "sales@cathprocp.com",
+        "telephone": "+86 159 7878 1890"
+      },
+      "featureList": [
+        "Dished-head buried cylindrical tank & mounded LPG bullet wetted surface area calculator (2:1 semi-ellipsoidal, hemispherical, ASME F&D torispherical, flat end-cap)",
+        "STI-P3 / AMPP SP0285 coating efficiency and dielectric isolation verification check",
+        "Prepackaged ASTM B843 M1C High-Potential (-1.72 V vs CSE) vs AZ63B Standard-Potential (-1.52 V vs CSE) resistance and current output comparison",
+        "Unit Assembly Gross Weight (kg), Total Shipment Gross Weight (kg), and fumigation-free plywood crate count (<= 1,500 kg gross/crate)",
+        "US destination FOB Qingdao / EXW Jiaozuo compliance enforcement and 1-click WhatsApp & CSV MTO export"
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@context": "https://schema.org",
+          "@type": "Question",
+          "name": "How is dished-head surface area calculated for buried LPG mounded bullets and fuel USTs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Total buried steel surface area equals the cylindrical shell area (pi * D * L_tan) plus two end heads: 2.168 * D^2 for ASME 2:1 semi-ellipsoidal heads, pi * D^2 (3.142 * D^2) for hemispherical LPG heads, 2.00 * D^2 for standard ASME F&D torispherical heads, or 1.571 * D^2 for flat end-caps."
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "Question",
+          "name": "Why is dielectric isolation mandatory under STI-P3 and AMPP SP0285 for sacrificial magnesium anodes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "STI-P3 and AMPP SP0285 require dielectric bushings or monolithic insulating joints on all product, vent, vapor-recovery, and gauge piping risers. An unisolated metallic short to station copper grounding grids drains galvanic current away from the tank shell and prematurely depletes magnesium anodes."
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "Question",
+          "name": "When do I choose ASTM B843 M1C versus AZ63B prepackaged magnesium anodes for USTs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Select ASTM B843 Grade M1C (-1.72 V vs Cu/CuSO4) for dry mounded sand or medium-to-high resistivity soils (1,500 to 10,000+ ohm-cm) where higher driving voltage is needed. Select Grade AZ63B (-1.52 V vs Cu/CuSO4) in low-resistivity damp clays (500 to 2,000 ohm-cm) to minimize over-polarization and coating disbondment risk."
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "Question",
+          "name": "What Incoterms apply to CathPro magnesium anode shipments to the United States?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "United States destination shipments of magnesium anodes are supplied strictly on FOB Qingdao or EXW Jiaozuo terms, with US import AD/CVD duties for the importer's account. Non-US international destinations support EXW Jiaozuo, FOB Qingdao, CFR, and CIF in fumigation-free plywood crates (<= 1,500 kg gross/crate)."
+          }
+        }
+      ]
+    }
+  ]
+  </script>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --subtle: #f1f5f9;
+      --navy: #0c192c;
+      --navy-2: #162d4c;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --border-input: #64748b;
+      --accent: #b45309;
+      --accent-bright: #d97706;
+      --accent-soft: #fef3c7;
+      --blue: #0369a1;
+      --blue-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --warn-bg: #fff7ed;
+      --warn-border: #ea580c;
+      --danger-bg: #fef2f2;
+      --danger-border: #dc2626;
+      --target-size: 36px;
+      --radius: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    @media (pointer: coarse) {
+      :root {
+        --target-size: 44px;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :where(a, code) {
+      overflow-wrap: anywhere;
+    }
+
+    h1, h2, h3 {
+      text-wrap: balance;
+      margin-top: 0;
+      line-height: 1.24;
+    }
+
+    p, li {
+      text-wrap: pretty;
+    }
+
+    img, svg {
+      max-inline-size: 100%;
+      block-size: auto;
+      display: block;
+    }
+
+    :focus-visible {
+      outline: 3px solid #0284c7;
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      inset-inline-start: 0.75rem;
+      inset-block-start: -3rem;
+      z-index: 100;
+      background: var(--navy);
+      color: #fff;
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      inset-block-start: 0.75rem;
+    }
+
+    :where(button, select, input, .btn, .nav-links a) {
+      min-block-size: var(--target-size);
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    .wrap {
+      inline-size: 100%;
+      max-inline-size: 1320px;
+      margin-inline: auto;
+      padding-inline: 1rem;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #f8fafc;
+      padding-block: 1.35rem 1.6rem;
+      border-block-end: 4px solid var(--accent-bright);
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-block-end: 0.95rem;
+    }
+
+    .badge-row, .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .chip {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      color: #fde68a;
+    }
+
+    .nav-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-links a.wa-top {
+      background: var(--green);
+      border-color: #22c55e;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.32rem, 2.4vw, 1.98rem);
+      margin-block-end: 0.55rem;
+      color: #ffffff;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      max-inline-size: 980px;
+      margin-block: 0 0.85rem;
+      font-size: 0.95rem;
+    }
+
+    .scope-banner {
+      background: rgba(15, 23, 42, 0.76);
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      border-inline-start: 4px solid var(--accent-bright);
+      padding: 0.75rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+    }
+
+    .scope-banner a {
+      color: #fde68a;
+      font-weight: 600;
+    }
+
+    main {
+      padding-block: 1.25rem 2.5rem;
+    }
+
+    .preset-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-block-end: 1.2rem;
+    }
+
+    .preset-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-block-end: 0.65rem;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: 0.6rem;
+    }
+
+    .preset-btn {
+      text-align: left;
+      background: #f8fafc;
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+      padding: 0.7rem 0.82rem;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .preset-btn strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--ink);
+      margin-block-end: 0.22rem;
+    }
+
+    .preset-btn span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .preset-btn[aria-pressed="true"] {
+      border-color: var(--accent-bright);
+      background: var(--accent-soft);
+    }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (min-width: 980px) {
+      .grid-main {
+        grid-template-columns: minmax(340px, 435px) minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.1rem;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+    }
+
+    .card h2 {
+      font-size: 1.08rem;
+      margin-block-end: 0.85rem;
+      padding-block-end: 0.5rem;
+      border-block-end: 1px solid #e2e8f0;
+    }
+
+    fieldset {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 0.82rem;
+      margin: 0 0 0.9rem;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+    }
+
+    fieldset:last-child {
+      margin-block-end: 0;
+    }
+
+    legend {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--navy-2);
+      padding-inline: 0.4rem;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      align-items: end;
+      min-inline-size: 0;
+    }
+
+    @media (min-width: 520px) {
+      .field-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      min-inline-size: 0;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .field input, .field select {
+      inline-size: 100%;
+      max-inline-size: 100%;
+      min-inline-size: 0;
+      padding: 0.45rem 0.6rem;
+      border: 1px solid var(--border-input);
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .field input:user-invalid {
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+    }
+
+    .field small {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+      gap: 0.75rem;
+      margin-block-end: 1rem;
+    }
+
+    .kpi {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.82rem;
+      background: #f8fafc;
+      min-inline-size: 0;
+    }
+
+    .kpi.gov {
+      background: var(--green-soft);
+      border-color: #86efac;
+      border-inline-start: 4px solid var(--green);
+    }
+
+    .kpi-lbl {
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+
+    .kpi-val {
+      font-size: 1.32rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      margin-block: 0.22rem;
+      color: var(--ink);
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: #334155;
+    }
+
+    .audit-note {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-inline-start: 4px solid var(--blue);
+      border-radius: 8px;
+      padding: 0.82rem 0.95rem;
+      font-size: 0.85rem;
+      margin-block-end: 0.9rem;
+    }
+
+    .audit-note.warn {
+      background: var(--warn-bg);
+      border-color: #fdba74;
+      border-inline-start-color: var(--warn-border);
+    }
+
+    .audit-note.danger {
+      background: var(--danger-bg);
+      border-color: #fca5a5;
+      border-inline-start-color: var(--danger-border);
+    }
+
+    .svg-box {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0b192c;
+      margin-block-end: 1rem;
+      max-inline-size: 100%;
+    }
+
+    .svg-box svg {
+      inline-size: 100%;
+      block-size: auto;
+    }
+
+    .cta-panel {
+      background: #f0fdf4;
+      border: 1.5px solid #22c55e;
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-block-end: 1.1rem;
+    }
+
+    .cta-panel h3 {
+      font-size: 1.02rem;
+      color: #14532d;
+      margin-block-end: 0.35rem;
+    }
+
+    .cta-panel p {
+      font-size: 0.86rem;
+      color: #166534;
+      margin-block: 0 0.75rem;
+      font-family: var(--font-mono);
+      overflow-wrap: anywhere;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 0.95rem;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-align: center;
+    }
+
+    .btn-wa {
+      background: var(--green);
+      color: #ffffff;
+      flex: 1 1 250px;
+    }
+
+    .btn-dark {
+      background: var(--navy);
+      color: #ffffff;
+      flex: 1 1 185px;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: var(--border-input);
+      flex: 1 1 155px;
+    }
+
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin-block-end: 1rem;
+    }
+
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.83rem;
+      --label-2: "Alloy & Supply Role";
+      --label-3: "Nominal Dimensions";
+      --label-4: "Unit Gross & Cap.";
+      --label-5: "R_a / Output";
+      --label-6: "Tank Qty & Shipment Gross";
+    }
+
+    table.aux-table {
+      --label-2: "Supply Role & Scope";
+      --label-3: "Recommended Qty / Specs";
+      --label-4: "Shipping & Compliance Basis";
+    }
+
+    caption {
+      text-align: left;
+      padding: 0.68rem 0.85rem;
+      font-weight: 700;
+      background: #f8fafc;
+      border-block-end: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    th, td {
+      padding: 0.6rem 0.72rem;
+      text-align: left;
+      border-block-end: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      background: #ffffff;
+      font-weight: 700;
+    }
+
+    tbody tr.active-tr th,
+    tbody tr.active-tr td {
+      background: var(--blue-soft);
+    }
+
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td {
+        display: block;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tr {
+        margin: 0.65rem;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #ffffff;
+      }
+
+      tbody th {
+        position: static;
+        background: #f1f5f9;
+        border-radius: 8px 8px 0 0;
+      }
+
+      td::before {
+        font-weight: 700;
+        color: var(--muted);
+      }
+
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+      td:nth-child(6)::before { content: var(--label-6) ": "; }
+    }
+
+    .supply-boundary {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-block-start: 1.25rem;
+      font-size: 0.85rem;
+    }
+
+    .supply-boundary h2 {
+      font-size: 1rem;
+      margin-block-end: 0.55rem;
+    }
+
+    .supply-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: 0.85rem;
+    }
+
+    .supply-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 0.8rem 0.9rem;
+    }
+
+    .supply-card strong {
+      display: block;
+      margin-block-end: 0.3rem;
+      color: var(--navy);
+    }
+
+    .footer-links {
+      margin-block-start: 1.5rem;
+      padding-block-start: 1rem;
+      border-block-start: 1px solid var(--line);
+      font-size: 0.83rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: space-between;
+    }
+
+    .footer-links a {
+      color: var(--blue);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to calculator</a>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">STI-P3 &middot; AMPP SP0285 &middot; ASTM B843 M1C vs AZ63B</span>
+          <span class="chip">Buried Fuel USTs &amp; Mounded LPG Bullets</span>
+        </div>
+        <nav class="nav-links" aria-label="CathPro Official Technical Links">
+          <a href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html" target="_blank" rel="noopener">Prepackaged Mg Anodes</a>
+          <a href="https://www.cathprocp.com/products.html" target="_blank" rel="noopener">All CP Products</a>
+          <a href="https://www.cathprocp.com/magnesium-anode-specifications.html" target="_blank" rel="noopener">Mg Specifications</a>
+          <a href="https://www.cathprocp.com/applications/storage-tank-cathodic-protection.html" target="_blank" rel="noopener">Storage Tank CP</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Hello%20CathPro%2C%20please%20quote%20UST%20LPG%20tank%20prepackaged%20magnesium%20anodes" target="_blank" rel="noopener">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>Underground Fuel &amp; LPG Bullet Storage Tank (UST / STI-P3 / AMPP SP0285) Magnesium Anode Calculator</h1>
+      <p>Calculates exact dished-head wetted surface area (2:1 semi-ellipsoidal, hemispherical, ASME F&amp;D torispherical, or flat end-caps), coating breakdown current demand, dielectric riser isolation allowance, and H.B. Dwight + E.D. Sunde resistance for prepackaged <strong>ASTM B843 M1C High-Potential (-1.72 V vs CSE)</strong> versus <strong>AZ63B Standard-Potential (-1.52 V vs CSE)</strong> magnesium anodes in 75% gypsum + 20% bentonite + 5% Na<sub>2</sub>SO<sub>4</sub> backfill bags.</p>
+      <div class="scope-banner">
+        <strong>Weight, Packaging &amp; US Destination Trade Basis:</strong> All quantities report <strong>Unit Assembly Gross Weight (kg)</strong> and <strong>Total Shipment Gross Weight (kg)</strong> packed in <strong>fumigation-free plywood crates (&le; 1,500 kg gross/crate)</strong>. United States destination shipments of magnesium anodes are supplied strictly on <strong>FOB Qingdao</strong> or <strong>EXW Jiaozuo</strong> terms (US import AD/CVD duties for importer's account). Verify <a href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html" target="_blank" rel="noopener">CathPro Prepackaged Magnesium Anodes</a>.
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap" tabindex="-1">
+    <section class="preset-box" aria-label="Typical UST and Mounded LPG Bullet Engineering Presets">
+      <div class="preset-title">Quick Engineering Presets (Click to Populate Geometry &amp; Soil Parameters)</div>
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="stirp3_ust" aria-pressed="true">
+          <strong>1. Retail Fuel Station STI-P3 UST Bank (3 × 38 m³)</strong>
+          <span>D = 2.44 m × L_tan 7.6 m · ASME F&amp;D Heads · &rho; = 2,500 &Omega;&middot;cm · HP-17D3</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="lpg_bullet" aria-pressed="false">
+          <strong>2. Mounded LPG Storage Bullet (2 × 150 m³ Sand Fill)</strong>
+          <span>D = 3.60 m × L_tan 14.0 m · 2:1 Ellipsoidal · &rho; = 6,500 &Omega;&middot;cm · HP-32D3</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="aviation_clay" aria-pressed="false">
+          <strong>3. Jet-A1 Fuel Depot UST Farm (4 × 85 m³ Coastal Clay)</strong>
+          <span>D = 3.00 m × L_tan 12.0 m · 2:1 Ellipsoidal · &rho; = 1,100 &Omega;&middot;cm · AZ63B-32D5</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="legacy_retrofit" aria-pressed="false">
+          <strong>4. Legacy Bitumen-Coated UST Retrofit (Isolation Check)</strong>
+          <span>D = 2.50 m × L_tan 9.0 m · Hemispherical · 25% Breakdown · Partial Isolation</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="ustForm" class="card" aria-labelledby="formHeading">
+        <h2 id="formHeading">1. Tank Geometry, Isolation &amp; Soil Inputs</h2>
+
+        <fieldset>
+          <legend>Tank Shell, Dished Heads &amp; Coating</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="tankCount">Parallel Tanks</label>
+              <input id="tankCount" name="tankCount" type="number" min="1" max="40" step="1" value="3" required>
+            </div>
+            <div class="field">
+              <label for="tankDia">Tank Diameter D (m)</label>
+              <input id="tankDia" name="tankDia" type="number" min="0.8" max="8.0" step="0.05" value="2.44" required>
+            </div>
+            <div class="field">
+              <label for="tankLen">Tangent Length L_tan (m)</label>
+              <input id="tankLen" name="tankLen" type="number" min="1.5" max="80.0" step="0.2" value="7.6" required>
+            </div>
+            <div class="field">
+              <label for="headType">Dished Head Profile</label>
+              <select id="headType" name="headType">
+                <option value="2_1_ellip">2:1 Semi-Ellipsoidal (ASME LPG Bullet)</option>
+                <option value="torispherical" selected>ASME F&amp;D Torispherical (STI-P3 UST)</option>
+                <option value="hemi">Hemispherical (High-Pressure Bullet)</option>
+                <option value="flat">Flat End-Cap Cylindrical</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="coatPreset">Coating System &amp; Efficiency Preset</label>
+              <select id="coatPreset" name="coatPreset">
+                <option value="stirp3" selected>Factory STI-P3 Urethane / Epoxy (96% EOL Efficiency · f_c = 4.0%)</option>
+                <option value="fbe_bullet">Mounded LPG Bullet High-Build FBE/PU (97% EOL · f_c = 3.0%)</option>
+                <option value="aged_enamel">Aged Coal-Tar / Tape Retrofit (82% EOL · f_c = 18.0%)</option>
+                <option value="degraded">Severely Degraded / Bare Spot Retrofit (75% EOL · f_c = 25.0%)</option>
+                <option value="custom">Custom Coating Breakdown Factor f_c (%)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fcPct">Coating Breakdown f_c (%)</label>
+              <input id="fcPct" name="fcPct" type="number" min="0.5" max="100" step="0.5" value="4.0" aria-describedby="fcHint" required>
+              <small id="fcHint">Coating efficiency = 100% &minus; f_c</small>
+            </div>
+            <div class="field">
+              <label for="jBare">Bare Steel Density (mA/m&sup2;)</label>
+              <input id="jBare" name="jBare" type="number" min="5" max="60" step="1" value="20" aria-describedby="jHint" required>
+              <small id="jHint">AMPP SP0285: 15&ndash;25 typical</small>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Dielectric Isolation &amp; Soil Environment</legend>
+          <div class="field-grid">
+            <div class="field full">
+              <label for="isoState">STI-P3 / AMPP SP0285 Dielectric Isolation Status</label>
+              <select id="isoState" name="isoState" aria-describedby="isoHint">
+                <option value="isolated" selected>Verified 100% Dielectric Isolation (Nylon Bushings / MIJs Intact)</option>
+                <option value="partial">Suspected Partial Grounding (+1.5 A/tank Riser/Vent Drain)</option>
+                <option value="shorted">Dead Metallic Short to Station Earthing Grid (+12 A/tank Drain)</option>
+              </select>
+              <small id="isoHint">Verify flanges, risers, and gauge conduits before commissioning.</small>
+            </div>
+            <div class="field">
+              <label for="soilRho">Soil / Mound &rho; (&Omega;&middot;cm)</label>
+              <input id="soilRho" name="soilRho" type="number" min="200" max="20000" step="100" value="2500" required>
+              <small>Sand mound 4,000&ndash;10,000 &middot; Clay 800&ndash;2,000</small>
+            </div>
+            <div class="field">
+              <label for="burialDepth">Anode Depth h (m)</label>
+              <input id="burialDepth" name="burialDepth" type="number" min="1.0" max="6.0" step="0.2" value="2.2" required>
+            </div>
+            <div class="field">
+              <label for="anodeSpace">Anode Spacing S (m)</label>
+              <input id="anodeSpace" name="anodeSpace" type="number" min="1.5" max="15.0" step="0.5" value="3.0" required>
+            </div>
+            <div class="field">
+              <label for="designLife">Design Life (Years)</label>
+              <input id="designLife" name="designLife" type="number" min="5" max="40" step="1" value="30" required>
+            </div>
+            <div class="field full">
+              <label for="skuSelect">Prepackaged Magnesium Anode SKU (75/20/5 Bag)</label>
+              <select id="skuSelect" name="skuSelect">
+                <option value="HP-17D3" selected>HP-17D3 &mdash; M1C High-Potential (-1.72 V · 20.4 kg gross · 8.47 kAh)</option>
+                <option value="HP-20D2">HP-20D2 &mdash; M1C Slender (-1.72 V · 23.5 kg gross · 9.98 kAh)</option>
+                <option value="HP-32D3">HP-32D3 &mdash; M1C Slim Long (-1.72 V · 33.6 kg gross · 15.95 kAh)</option>
+                <option value="HP-32D5">HP-32D5 &mdash; M1C Standard Bag (-1.72 V · 33.6 kg gross · 15.95 kAh)</option>
+                <option value="HP-48D5">HP-48D5 &mdash; M1C Heavy Long-Life (-1.72 V · 45.0 kg gross · 23.98 kAh)</option>
+                <option value="AZ63B-17D3">AZ63B-17D3 &mdash; AZ63B Standard (-1.52 V · 20.4 kg gross · 8.47 kAh)</option>
+                <option value="AZ63B-32D5">AZ63B-32D5 &mdash; AZ63B Heavy (-1.52 V · 33.6 kg gross · 15.95 kAh)</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="portSelect">Destination Region &amp; Incoterms</label>
+              <select id="portSelect" name="portSelect">
+                <option value="FOB Qingdao Port, China (US Destination - AD/CVD duties for importer's account)" selected>United States &mdash; Strictly FOB Qingdao Port, China</option>
+                <option value="EXW Jiaozuo Foundry, China (US Destination - AD/CVD duties for importer's account)">United States &mdash; Strictly EXW Jiaozuo Foundry, China</option>
+                <option value="CIF Jebel Ali / Dammam / Sohar (MENA Downstream)">MENA &mdash; CIF Jebel Ali / Dammam / Sohar</option>
+                <option value="CIF Rotterdam / Antwerp / Singapore (International)">Europe / APAC &mdash; CIF Rotterdam / Antwerp / Singapore</option>
+                <option value="FOB Qingdao Port, China (Non-US International)">Other International &mdash; FOB Qingdao Port, China</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="resHeading">
+        <h2 id="resHeading">2. UST / LPG Bullet Sizing Results &amp; Gross MTO</h2>
+
+        <div class="kpi-grid" aria-live="polite">
+          <div class="kpi gov">
+            <div class="kpi-lbl">Total Prepackaged Anodes</div>
+            <div class="kpi-val" id="kAnodesV">&mdash;</div>
+            <div class="kpi-sub" id="kAnodesS">&mdash;</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Total Shipment Gross</div>
+            <div class="kpi-val" id="kGrossV">&mdash;</div>
+            <div class="kpi-sub" id="kGrossS">&mdash;</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Dished Tank Surface &amp; Current</div>
+            <div class="kpi-val" id="kAreaV">&mdash;</div>
+            <div class="kpi-sub" id="kAreaS">&mdash;</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Unit Output &amp; Actual Life</div>
+            <div class="kpi-val" id="kOutV">&mdash;</div>
+            <div class="kpi-sub" id="kOutS">&mdash;</div>
+          </div>
+        </div>
+
+        <div class="audit-note" id="engAudit" role="status" aria-live="polite"></div>
+
+        <div class="svg-box">
+          <svg id="tankDiagram" viewBox="0 0 820 315" width="820" height="315" role="img" aria-labelledby="svgTitle svgDesc">
+            <title id="svgTitle">Buried Cylindrical UST or Mounded LPG Bullet Cathodic Protection Schematic</title>
+            <desc id="svgDesc">Dynamic engineering schematic showing buried tank shell, dished heads, dielectric riser isolation bushings, prepackaged 75/20/5 magnesium anode bags on both flanks, permanent Cu/CuSO4 reference cell, and CP test station.</desc>
+            <rect width="820" height="315" fill="#0b192c"/>
+            <!-- Ground Grade / Mound Soil Surface -->
+            <path d="M 0,88 L 150,88 Q 190,58 250,58 L 570,58 Q 630,58 670,88 L 820,88" fill="#162d4c" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4"/>
+            <text x="24" y="30" fill="#fde68a" font-size="12" font-weight="700" id="svgHeaderTxt">STI-P3 / AMPP SP0285 BURIED STORAGE TANK CP LAYOUT</text>
+            <text x="24" y="54" fill="#94a3b8" font-size="11" id="svgMoundLabel">Grade / Sand Mound Cover</text>
+
+            <!-- Tank Shell + Dished Heads -->
+            <path id="svgTankPath" d="M 215,122 L 605,122 C 660,122 660,222 605,222 L 215,222 C 160,222 160,122 215,122 Z" fill="#1e3a5f" stroke="#38bdf8" stroke-width="2.4"/>
+            <line x1="215" y1="122" x2="215" y2="222" stroke="#38bdf8" stroke-width="1" stroke-dasharray="4 3" opacity="0.6"/>
+            <line x1="605" y1="122" x2="605" y2="222" stroke="#38bdf8" stroke-width="1" stroke-dasharray="4 3" opacity="0.6"/>
+
+            <!-- Dielectric Isolation Risers & Test Station -->
+            <rect x="295" y="80" width="12" height="42" fill="#cbd5e1"/>
+            <rect x="291" y="96" width="20" height="7" rx="2" fill="#f59e0b" stroke="#fff" stroke-width="0.8"/>
+            <rect x="505" y="80" width="12" height="42" fill="#cbd5e1"/>
+            <rect x="501" y="96" width="20" height="7" rx="2" fill="#f59e0b" stroke="#fff" stroke-width="0.8"/>
+            <text x="410" y="76" fill="#fcd34d" font-size="10.5" font-weight="700" text-anchor="middle" id="svgIsoTxt">Dielectric Isolation Bushings / MIJs</text>
+
+            <!-- Test Station Post -->
+            <rect x="705" y="42" width="22" height="46" rx="3" fill="#0f172a" stroke="#22c55e" stroke-width="1.8"/>
+            <circle cx="716" cy="58" r="4" fill="#22c55e"/>
+            <text x="716" y="30" fill="#86efac" font-size="10.5" font-weight="700" text-anchor="middle">CP Test Station</text>
+            <polyline points="716,88 716,172 648,172" fill="none" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+            <!-- Dry-Shipped Permanent Cu/CuSO4 Reference Cell -->
+            <rect x="396" y="256" width="28" height="13" rx="3" fill="#0284c7" stroke="#bae6fd" stroke-width="1.2"/>
+            <text x="410" y="282" fill="#bae6fd" font-size="10" text-anchor="middle">Permanent Cu/CuSO4 Ref Cell (Dry-Shipped)</text>
+
+            <!-- Prepackaged Anode Bags (Dynamic Group) -->
+            <g id="svgAnodeGroup"></g>
+
+            <!-- Dynamic Geometry & MTO Text -->
+            <text x="410" y="166" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle" id="svgCenterDim">D = 2.44 m × L_tan = 7.60 m</text>
+            <text x="410" y="186" fill="#bae6fd" font-size="11.5" text-anchor="middle" id="svgCenterArea">Wetted Area: 70.2 m²/tank · Coating Eff: 96.0%</text>
+            <text x="410" y="303" fill="#86efac" font-size="11.5" font-weight="700" text-anchor="middle" id="svgBottomMto">Prepackaged 75/20/5 Mg Anode MTO Summary</text>
+          </svg>
+        </div>
+
+        <div class="cta-panel">
+          <h3>3. Request Direct Foundry UST / LPG Anode Quote (1-Click WhatsApp)</h3>
+          <p id="ctaSummary"></p>
+          <div class="btn-row">
+            <a id="waBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello" target="_blank" rel="noopener">WhatsApp Foundry Desk (+86 159 7878 1890)</a>
+            <a id="specBtn" class="btn btn-dark" href="https://www.cathprocp.com/models/hp-17d3-magnesium-anode.html" target="_blank" rel="noopener">View Selected SKU Spec</a>
+            <button type="button" id="csvBtn" class="btn btn-outline">Export MTO (.CSV)</button>
+            <a id="mailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Email Engineering</a>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="skuTableCap" class="table-wrapper">
+          <table>
+            <caption id="skuTableCap">4. ASTM B843 M1C vs AZ63B Prepackaged Magnesium Anode Comparison (Unit Assembly Gross Weight Basis)</caption>
+            <thead>
+              <tr>
+                <th scope="col">SKU</th>
+                <th scope="col">Alloy &amp; Supply Role</th>
+                <th scope="col">Nominal Dimensions (Body / Bag)</th>
+                <th scope="col">Unit Gross &amp; Cap.</th>
+                <th scope="col">Dwight R_a / Output</th>
+                <th scope="col">Total Qty &amp; Shipment Gross</th>
+              </tr>
+            </thead>
+            <tbody id="skuBody"></tbody>
+          </table>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="auxTableCap" class="table-wrapper">
+          <table class="aux-table">
+            <caption id="auxTableCap">5. STI-P3 / AMPP SP0285 Monitoring Accessories &amp; Supply Boundary</caption>
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Supply Role &amp; Scope</th>
+                <th scope="col">Recommended Quantity / Spec</th>
+                <th scope="col">Shipping &amp; Compliance Basis</th>
+              </tr>
+            </thead>
+            <tbody id="auxBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section class="supply-boundary" aria-labelledby="boundaryH">
+      <h2 id="boundaryH">Foundry Manufacturing Scope, Export Packaging &amp; Reference Links</h2>
+      <div class="supply-grid">
+        <div class="supply-card">
+          <strong>Manufacturer (Direct Foundry)</strong>
+          CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) directly casts and prepackages all <strong>ASTM B843 M1C</strong> and <strong>AZ63B</strong> magnesium anodes, bare aluminum/zinc sacrificial anodes, and extruded zinc ribbons. Every MTO item reports finished <strong>Unit Assembly Gross Weight (kg)</strong> and <strong>Total Shipment Gross Weight (kg)</strong> in fumigation-free plywood crates (&le; 1,500 kg gross/crate).
+        </div>
+        <div class="supply-card">
+          <strong>Supplier (Documented Project Package)</strong>
+          Non-hazardous standard-location CP test stations (calibrated shunt terminals, no explosion-proof certification and no wireless telemetry), dry-shipped permanent Cu/CuSO<sub>4</sub> reference electrodes (shipped empty without electrolyte; prepared on site), polarization coupons, MMO anodes, and TR cabinets are supplied as documented project packages.
+        </div>
+        <div class="supply-card">
+          <strong>Verified Official Technical Pages</strong>
+          Explore <a href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html" target="_blank" rel="noopener">Prepackaged Magnesium Anodes</a>, <a href="https://www.cathprocp.com/guides/prepackaged-magnesium-anode-net-alloy-vs-gross-bag-weight.html" target="_blank" rel="noopener">Gross Bag Weight Basis Guide</a>, <a href="https://www.cathprocp.com/guides/us-magnesium-anode-ad-cvd-tariff-compliance-and-alternatives.html" target="_blank" rel="noopener">US Destination Trade Compliance</a>, <a href="https://www.cathprocp.com/cu-cuso4-reference-electrodes.html" target="_blank" rel="noopener">Cu/CuSO4 Reference Electrodes</a>, and <a href="https://www.cathprocp.com/cathodic-protection-test-stations.html" target="_blank" rel="noopener">CP Test Stations</a>.
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) &middot; Manufacturer (Direct Foundry) of ASTM B843 Magnesium Anodes &amp; Supplier of Documented CP Monitoring Packages</div>
+      <div>
+        <a href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html" target="_blank" rel="noopener">Prepackaged Mg Anodes</a> &middot;
+        <a href="https://www.cathprocp.com/products.html" target="_blank" rel="noopener">Products Catalog</a> &middot;
+        <a href="https://www.cathprocp.com/magnesium-anode-specifications.html" target="_blank" rel="noopener">ASTM B843 Specs</a> &middot;
+        <a href="https://www.cathprocp.com/contact.html" target="_blank" rel="noopener">Contact Foundry</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const SKUS = [
+      {
+        sku: "HP-17D3",
+        grade: "M1C",
+        role: "Manufacturer (Direct Foundry)",
+        eOpen: -1.72,
+        dims: "Body 89×95×654 mm / Bag Ø191×864 mm + 3 m #12 AWG",
+        gross_kg: 20.4,
+        kah: 8.47,
+        da_m: 0.104,
+        la_m: 0.654,
+        dc_m: 0.191,
+        lc_m: 0.864,
+        url: "https://www.cathprocp.com/models/hp-17d3-magnesium-anode.html"
+      },
+      {
+        sku: "HP-20D2",
+        grade: "M1C",
+        role: "Manufacturer (Direct Foundry)",
+        eOpen: -1.72,
+        dims: "Body 70×76×1518 mm / Bag Ø127×1676 mm + 3 m #12 AWG",
+        gross_kg: 23.5,
+        kah: 9.98,
+        da_m: 0.082,
+        la_m: 1.518,
+        dc_m: 0.127,
+        lc_m: 1.676,
+        url: "https://www.cathprocp.com/models/hp-20d2-magnesium-anode.html"
+      },
+      {
+        sku: "HP-32D3",
+        grade: "M1C",
+        role: "Manufacturer (Direct Foundry)",
+        eOpen: -1.72,
+        dims: "Body 89×95×1149 mm / Bag Ø165×1346 mm + 3 m #12 AWG",
+        gross_kg: 33.6,
+        kah: 15.95,
+        da_m: 0.104,
+        la_m: 1.149,
+        dc_m: 0.165,
+        lc_m: 1.346,
+        url: "https://www.cathprocp.com/models/hp-32d3-slim-magnesium-anode.html"
+      },
+      {
+        sku: "HP-32D5",
+        grade: "M1C",
+        role: "Manufacturer (Direct Foundry)",
+        eOpen: -1.72,
+        dims: "Body 140×127×521 mm / Bag Ø203×711 mm + 3 m #12 AWG",
+        gross_kg: 33.6,
+        kah: 15.95,
+        da_m: 0.150,
+        la_m: 0.521,
+        dc_m: 0.203,
+        lc_m: 0.711,
+        url: "https://www.cathprocp.com/models/hp-32d5-magnesium-anode.html"
+      },
+      {
+        sku: "HP-48D5",
+        grade: "M1C",
+        role: "Manufacturer (Direct Foundry)",
+        eOpen: -1.72,
+        dims: "Body 140×146×787 mm / Bag Ø203×965 mm + 3 m #12 AWG",
+        gross_kg: 45.0,
+        kah: 23.98,
+        da_m: 0.161,
+        la_m: 0.787,
+        dc_m: 0.203,
+        lc_m: 0.965,
+        url: "https://www.cathprocp.com/models/hp-48d5-magnesium-anode.html"
+      },
+      {
+        sku: "AZ63B-17D3",
+        grade: "AZ63B",
+        role: "Manufacturer (Direct Foundry)",
+        eOpen: -1.52,
+        dims: "Body 89×95×605 mm / Bag Ø191×864 mm + 3 m #12 AWG",
+        gross_kg: 20.4,
+        kah: 8.47,
+        da_m: 0.104,
+        la_m: 0.605,
+        dc_m: 0.191,
+        lc_m: 0.864,
+        url: "https://www.cathprocp.com/models/az63b-17d3-standard-magnesium-anode.html"
+      },
+      {
+        sku: "AZ63B-32D5",
+        grade: "AZ63B",
+        role: "Manufacturer (Direct Foundry)",
+        eOpen: -1.52,
+        dims: "Body 140×146×470 mm / Bag Ø203×711 mm + 3 m #12 AWG",
+        gross_kg: 33.6,
+        kah: 15.95,
+        da_m: 0.161,
+        la_m: 0.470,
+        dc_m: 0.203,
+        lc_m: 0.711,
+        url: "https://www.cathprocp.com/models/az63b-32d5-standard-magnesium-anode.html"
+      }
+    ];
+
+    const PRESETS = {
+      stirp3_ust: {
+        tanks: 3, dia: 2.44, len: 7.6, head: "torispherical", coat: "stirp3", fc: 4.0, jBare: 20,
+        iso: "isolated", rho: 2500, depth: 2.2, space: 3.0, life: 30, sku: "HP-17D3"
+      },
+      lpg_bullet: {
+        tanks: 2, dia: 3.60, len: 14.0, head: "2_1_ellip", coat: "fbe_bullet", fc: 3.0, jBare: 22,
+        iso: "isolated", rho: 6500, depth: 2.5, space: 3.5, life: 25, sku: "HP-32D3"
+      },
+      aviation_clay: {
+        tanks: 4, dia: 3.00, len: 12.0, head: "2_1_ellip", coat: "stirp3", fc: 5.0, jBare: 25,
+        iso: "isolated", rho: 1100, depth: 2.2, space: 3.0, life: 25, sku: "AZ63B-32D5"
+      },
+      legacy_retrofit: {
+        tanks: 2, dia: 2.50, len: 9.0, head: "hemi", coat: "degraded", fc: 25.0, jBare: 25,
+        iso: "partial", rho: 3200, depth: 2.4, space: 3.0, life: 15, sku: "HP-48D5"
+      }
+    };
+
+    const COAT_FC_MAP = {
+      stirp3: 4.0,
+      fbe_bullet: 3.0,
+      aged_enamel: 18.0,
+      degraded: 25.0
+    };
+
+    let lastCalc = null;
+
+    function calcTwoHeadsArea(dia, headType) {
+      if (headType === "2_1_ellip") return 2.168 * dia * dia;
+      if (headType === "hemi") return Math.PI * dia * dia;
+      if (headType === "torispherical") return 2.00 * dia * dia;
+      return (Math.PI / 2) * dia * dia;
+    }
+
+    function calcAnodePerf(item, rhoOhmCm, depthM, spaceM, nGuess, iTank, lifeYr) {
+      const rhoM = rhoOhmCm / 100;
+      const rhoBf = 0.50; // Wetted 75/20/5 gypsum-bentonite backfill (50 Ohm-cm)
+      const rInt = (rhoBf / (2 * Math.PI * item.la_m)) * Math.log(item.dc_m / item.da_m);
+
+      // Horizontal/vertical prepackaged Dwight + buried depth image + Sunde crowding factor
+      const L = item.lc_m;
+      const d = item.dc_m;
+      const h = Math.max(0.8, depthM);
+      const rSingle = (rhoM / (2 * Math.PI * L)) * (
+        Math.log((8 * L) / d) - 1 + Math.log((L + Math.sqrt(L * L + 4 * h * h)) / (2 * h)) * 0.35
+      ) + rInt;
+
+      // Apply Sunde multi-anode crowding estimate for nPerTank anodes around the tank
+      const nCrowd = Math.max(2, nGuess);
+      const crowdFactor = 1 + ((2 * L) / (Math.max(1.2, spaceM) * (Math.log((8 * L) / d) - 1))) * Math.log(0.656 * nCrowd) * 0.35;
+      const rLead = 0.045; // 3 m #12 AWG Cu lead + connection
+      const rEff = Math.max(0.5, rSingle * crowdFactor + rLead);
+
+      const dE = Math.abs(item.eOpen - (-0.85)); // vs -0.85 V CSE polarized steel
+      const iAnodeA = dE / rEff;
+      const iAnodeMa = iAnodeA * 1000;
+      const uf = 0.85;
+
+      // Total charge demand over life (mean factor approx 0.65 * EOL breakdown)
+      const qTankKah = (iTank * 0.65 * lifeYr * 8.760);
+      const nCharge = Math.ceil(qTankKah / (item.kah * uf));
+      const nCurrent = Math.ceil(iTank / Math.max(0.005, iAnodeA));
+      const nRaw = Math.max(2, nCharge, nCurrent);
+      // Bilateral symmetric placement on both tank flanks (even count)
+      const nPerTank = nRaw % 2 === 0 ? nRaw : nRaw + 1;
+      const actualLifeYr = (uf * item.kah * 1000) / Math.max(1e-4, (iTank / nPerTank) * 8760);
+
+      return { rEff, iAnodeA, iAnodeMa, nCharge, nCurrent, nPerTank, actualLifeYr, dE };
+    }
+
+    function updateSvg(dia, len, headType, areaTank, coatEff, nPerTank, tanks, sku, totGross, crates, isoState) {
+      const tankPath = document.getElementById("svgTankPath");
+      const headCurve = headType === "hemi" ? 75 : (headType === "2_1_ellip" ? 55 : (headType === "torispherical" ? 42 : 12));
+      const x1 = 215, x2 = 605;
+      tankPath.setAttribute(
+        "d",
+        `M ${x1},122 L ${x2},122 C ${x2 + headCurve},122 ${x2 + headCurve},222 ${x2},222 L ${x1},222 C ${x1 - headCurve},222 ${x1 - headCurve},122 ${x1},122 Z`
+      );
+
+      document.getElementById("svgHeaderTxt").textContent =
+        `${headType === "2_1_ellip" ? "MOUNDED LPG BULLET" : "BURIED UST"} CP LAYOUT · ${sku} × ${nPerTank}/TANK`;
+      document.getElementById("svgMoundLabel").textContent =
+        headType === "2_1_ellip" || headType === "hemi" ? "Sand Mound Cover" : "Native / Backfill Cover";
+      document.getElementById("svgCenterDim").textContent =
+        `D = ${dia.toFixed(2)} m × L_tan = ${len.toFixed(1)} m (${tanks} tank${tanks > 1 ? "s" : ""})`;
+      document.getElementById("svgCenterArea").textContent =
+        `Dished + Shell Area: ${areaTank.toFixed(1)} m²/tank · Coating Eff: ${coatEff.toFixed(1)}%`;
+      document.getElementById("svgBottomMto").textContent =
+        `Selected MTO: ${sku} × ${nPerTank * tanks} pcs · ${totGross.toLocaleString("en-US", { maximumFractionDigits: 1 })} kg gross (${crates} fumigation-free crate${crates > 1 ? "s" : ""})`;
+
+      const isoTxt = document.getElementById("svgIsoTxt");
+      if (isoState === "isolated") {
+        isoTxt.textContent = "Dielectric Isolation Bushings / MIJs Verified (100%)";
+        isoTxt.setAttribute("fill", "#fcd34d");
+      } else if (isoState === "partial") {
+        isoTxt.textContent = "Warning: Partial Riser Grounding (+1.5 A/tank Drain)";
+        isoTxt.setAttribute("fill", "#fb923c");
+      } else {
+        isoTxt.textContent = "Alert: Metallic Short to Earthing Grid (+12 A/tank Drain)";
+        isoTxt.setAttribute("fill", "#f87171");
+      }
+
+      const g = document.getElementById("svgAnodeGroup");
+      const showPerSide = Math.min(6, Math.max(1, Math.round(nPerTank / 2)));
+      let svgMarkup = "";
+      for (let i = 0; i < showPerSide; i++) {
+        const xPos = showPerSide === 1 ? 410 : 210 + (i * 400) / (showPerSide - 1);
+        // Top/far-flank prepackaged bag
+        svgMarkup += `<rect x="${(xPos - 14).toFixed(1)}" y="98" width="28" height="12" rx="4" fill="#d97706" stroke="#fde68a" stroke-width="1.2"/>`;
+        svgMarkup += `<line x1="${xPos.toFixed(1)}" y1="110" x2="${xPos.toFixed(1)}" y2="122" stroke="#94a3b8" stroke-width="1.2"/>`;
+        // Bottom/near-flank prepackaged bag
+        svgMarkup += `<rect x="${(xPos - 14).toFixed(1)}" y="234" width="28" height="12" rx="4" fill="#d97706" stroke="#fde68a" stroke-width="1.2"/>`;
+        svgMarkup += `<line x1="${xPos.toFixed(1)}" y1="222" x2="${xPos.toFixed(1)}" y2="234" stroke="#94a3b8" stroke-width="1.2"/>`;
+      }
+      g.innerHTML = svgMarkup;
+    }
+
+    function recalculate() {
+      const tanks = Math.max(1, Math.round(Number(document.getElementById("tankCount").value) || 1));
+      const dia = Math.max(0.5, Number(document.getElementById("tankDia").value) || 2.44);
+      const len = Math.max(1.0, Number(document.getElementById("tankLen").value) || 7.6);
+      const headType = document.getElementById("headType").value;
+      const fcPct = Math.min(100, Math.max(0.5, Number(document.getElementById("fcPct").value) || 4.0));
+      const jBare = Math.max(2, Number(document.getElementById("jBare").value) || 20);
+      const isoState = document.getElementById("isoState").value;
+      const rho = Math.max(200, Number(document.getElementById("soilRho").value) || 2500);
+      const depth = Math.max(0.8, Number(document.getElementById("burialDepth").value) || 2.2);
+      const space = Math.max(1.2, Number(document.getElementById("anodeSpace").value) || 3.0);
+      const lifeYr = Math.max(1, Number(document.getElementById("designLife").value) || 30);
+      const selSku = document.getElementById("skuSelect").value;
+      const port = document.getElementById("portSelect").value;
+
+      const shellArea = Math.PI * dia * len;
+      const headsArea = calcTwoHeadsArea(dia, headType);
+      const areaTank = shellArea + headsArea;
+      const areaTot = areaTank * tanks;
+      const coatEff = 100 - fcPct;
+
+      const isoDrainTank = isoState === "isolated" ? 0 : (isoState === "partial" ? 1.5 : 12.0);
+      const iCoatTank = (areaTank * (fcPct / 100) * jBare) / 1000;
+      const iTank = iCoatTank + isoDrainTank;
+      const iPlant = iTank * tanks;
+
+      // Evaluate all SKUs so table compares M1C vs AZ63B dynamically
+      const evaluated = SKUS.map(item => {
+        const pass1 = calcAnodePerf(item, rho, depth, space, 6, iTank, lifeYr);
+        const pass2 = calcAnodePerf(item, rho, depth, space, pass1.nPerTank, iTank, lifeYr);
+        const nTot = pass2.nPerTank * tanks;
+        const totGross = nTot * item.gross_kg;
+        const crates = Math.max(1, Math.ceil(totGross / 1500));
+        return { ...item, ...pass2, nTot, totGross, crates };
+      });
+
+      const active = evaluated.find(x => x.sku === selSku) || evaluated[0];
+      const isUS = port.includes("United States") || port.includes("AD/CVD");
+
+      document.getElementById("kAnodesV").textContent = `${active.nTot.toLocaleString("en-US")} pcs`;
+      document.getElementById("kAnodesS").textContent = `${active.nPerTank} pcs/tank × ${tanks} tank${tanks > 1 ? "s" : ""} (bilateral)`;
+      document.getElementById("kGrossV").textContent = `${active.totGross.toLocaleString("en-US", { maximumFractionDigits: 1 })} kg`;
+      document.getElementById("kGrossS").textContent = `${active.gross_kg.toFixed(1)} kg/pc · ${active.crates} crate${active.crates > 1 ? "s" : ""} (<=1,500 kg)`;
+      document.getElementById("kAreaV").textContent = `${areaTank.toFixed(1)} m²/tank`;
+      document.getElementById("kAreaS").textContent = `${iTank.toFixed(2)} A/tank · ${iPlant.toFixed(2)} A total`;
+      document.getElementById("kOutV").textContent = `${active.iAnodeMa.toFixed(1)} mA/pc`;
+      document.getElementById("kOutS").textContent = `R_a = ${active.rEff.toFixed(2)} Ω · Est. ${Math.min(60, active.actualLifeYr).toFixed(1)} yrs`;
+
+      // Engineering & Isolation Audit Banner
+      const auditEl = document.getElementById("engAudit");
+      let auditCls = "audit-note";
+      let notices = [];
+      notices.push(`<strong>Dished-Head Breakdown:</strong> Cylindrical shell = ${shellArea.toFixed(1)} m² + 2 dished heads = ${headsArea.toFixed(1)} m² (${areaTot.toFixed(1)} m² across ${tanks} tank${tanks > 1 ? "s" : ""}; coating efficiency ${coatEff.toFixed(1)}%).`);
+
+      if (isoState === "shorted") {
+        auditCls = "audit-note danger";
+        notices.push(`<strong>Critical Dielectric Isolation Failure:</strong> A dead metallic short to the station copper grounding grid adds ~12.0 A/tank parasitic drain. Isolate riser flanges / monolithic insulating joints per STI-P3 &amp; AMPP SP0285 before energizing sacrificial anodes, or evaluate an ICCP system.`);
+      } else if (isoState === "partial") {
+        auditCls = "audit-note warn";
+        notices.push(`<strong>Dielectric Isolation Advisory:</strong> Suspected partial grounding adds +1.5 A/tank allowance. Verify dielectric bushings at product, vent, and gauge conduits during commissioning.`);
+      }
+
+      if (active.grade === "AZ63B" && rho > 3500) {
+        auditCls = auditCls === "audit-note" ? "audit-note warn" : auditCls;
+        notices.push(`<strong>Soil Driving Voltage Alert:</strong> At &rho; = ${rho.toLocaleString("en-US")} &Omega;&middot;cm, AZ63B (-1.52 V) delivers only ${active.iAnodeMa.toFixed(1)} mA/pc. Switch to <strong>ASTM B843 M1C</strong> (<code>HP-32D3</code> or <code>HP-17D3</code>, -1.72 V) for 30% higher driving voltage.`);
+      } else if (active.grade === "M1C" && rho < 850) {
+        auditCls = auditCls === "audit-note" ? "audit-note warn" : auditCls;
+        notices.push(`<strong>Low-Resistivity Clay Check:</strong> Below 850 &Omega;&middot;cm, unthrottled M1C (-1.72 V) can polarize coated steel past -1.20 V vs CSE (coating cathodic disbondment risk). Consider <strong>AZ63B-17D3 / AZ63B-32D5</strong> (-1.52 V) or inline resistor shunts.`);
+      }
+
+      if (isUS) {
+        notices.push(`<strong>US Trade Term Enforcement:</strong> Magnesium anode shipments to the United States are quoted strictly on <strong>FOB Qingdao</strong> or <strong>EXW Jiaozuo</strong> terms (US import AD/CVD duties for importer's account).`);
+      }
+
+      auditEl.className = auditCls;
+      auditEl.innerHTML = notices.join("<br>");
+
+      updateSvg(dia, len, headType, areaTank, coatEff, active.nPerTank, tanks, active.sku, active.totGross, active.crates, isoState);
+
+      // Update Table 4
+      document.getElementById("skuBody").innerHTML = evaluated.map(x => `
+        <tr class="${x.sku === active.sku ? "active-tr" : ""}">
+          <th scope="row"><a href="${x.url}" target="_blank" rel="noopener">${x.sku}</a></th>
+          <td><strong>ASTM B843 ${x.grade}</strong> (${x.eOpen.toFixed(2)} V vs CSE)<br><span style="color:#475569;font-size:0.78rem">${x.role}</span></td>
+          <td>${x.dims}</td>
+          <td><strong>${x.gross_kg.toFixed(1)} kg gross</strong><br><span style="color:#475569;font-size:0.78rem">${x.kah.toFixed(2)} kAh nominal</span></td>
+          <td>${x.rEff.toFixed(2)} &Omega;<br><span style="color:#475569;font-size:0.78rem">${x.iAnodeMa.toFixed(1)} mA/pc (${x.actualLifeYr.toFixed(1)} yr)</span></td>
+          <td><strong>${x.nTot} pcs</strong> (${x.nPerTank}/tank)<br><span style="color:#15803d;font-weight:700">${x.totGross.toLocaleString("en-US", { maximumFractionDigits: 1 })} kg gross (${x.crates} crate${x.crates > 1 ? "s" : ""})</span></td>
+        </tr>
+      `).join("");
+
+      // Update Table 5 (STI-P3 Monitoring Accessories - Supplier Role)
+      const testStations = tanks;
+      const refCells = tanks;
+      const coupons = tanks;
+      document.getElementById("auxBody").innerHTML = `
+        <tr>
+          <th scope="row"><a href="https://www.cathprocp.com/cathodic-protection-test-stations.html" target="_blank" rel="noopener">CP Test Station (0.01 &Omega; Shunt)</a></th>
+          <td><strong>Supplier (Documented Project Package)</strong><br><span style="color:#475569;font-size:0.78rem">Standard-location non-hazardous enclosure; manual shunt &amp; disconnect link (no explosion-proof rating, no wireless telemetry)</span></td>
+          <td><strong>${testStations} sets</strong> (1 per tank manhole / grade box)</td>
+          <td>Packed in fumigation-free plywood crate (&le; 1,500 kg gross/crate)</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://www.cathprocp.com/cu-cuso4-reference-electrodes.html" target="_blank" rel="noopener">Permanent Cu/CuSO4 Reference Electrode</a></th>
+          <td><strong>Supplier (Documented Project Package)</strong><br><span style="color:#475569;font-size:0.78rem">Underground long-life CSE cell + 10 m cable for tank midpoint &amp; dished-head instant-off verification</span></td>
+          <td><strong>${refCells} pcs</strong> (1 per tank minimum; 2 recommended for bullets &gt;12 m)</td>
+          <td><strong>Dry-shipped empty chamber</strong> (no electrolyte shipped; prepared on site)</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://www.cathprocp.com/polarization-coupons-probes.html" target="_blank" rel="noopener">DC Polarization Coupon (10 cm&sup2;)</a></th>
+          <td><strong>Supplier (Documented Project Package)</strong><br><span style="color:#475569;font-size:0.78rem">IR-free polarized potential check without disconnecting magnesium anodes</span></td>
+          <td><strong>${coupons} pcs</strong> (paired with reference cell)</td>
+          <td>Co-packed with test stations in fumigation-free plywood crate</td>
+        </tr>
+      `;
+
+      // Dynamic CTA & Links
+      const msg = `Hello CathPro, please quote UST / LPG Storage Tank CP MTO (${tanks} tanks, D=${dia.toFixed(2)}m x L=${len.toFixed(1)}m, ${areaTank.toFixed(1)} m2/tank, rho=${rho} Ohm-cm, ${lifeYr} yrs): ${active.sku} (ASTM B843 ${active.grade} prepackaged 75/20/5 bag) x ${active.nTot} pcs (${active.nPerTank} pcs/tank; Unit assembly gross: ${active.gross_kg.toFixed(1)} kg; Total shipment gross weight: ${active.totGross.toFixed(1)} kg in ${active.crates} fumigation-free plywood crates <=1,500 kg). Plus ${testStations} non-hazardous test stations & ${refCells} dry-shipped Cu/CuSO4 cells. Terms: ${port}.`;
+      document.getElementById("ctaSummary").textContent = msg;
+      const waHref = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+      document.getElementById("waBtn").href = waHref;
+      document.getElementById("waTopBtn").href = waHref;
+      document.getElementById("specBtn").href = active.url;
+      document.getElementById("mailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent("UST / LPG Tank Magnesium Anode MTO RFQ - " + active.sku)}&body=${encodeURIComponent(msg)}`;
+
+      lastCalc = { tanks, dia, len, headType, areaTank, coatEff, fcPct, rho, lifeYr, active, testStations, refCells, port };
+    }
+
+    document.getElementById("coatPreset").addEventListener("change", (e) => {
+      const val = e.target.value;
+      if (COAT_FC_MAP[val] !== undefined) {
+        document.getElementById("fcPct").value = COAT_FC_MAP[val];
+      }
+      recalculate();
+    });
+
+    document.getElementById("fcPct").addEventListener("input", () => {
+      document.getElementById("coatPreset").value = "custom";
+    });
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("tankCount").value = p.tanks;
+        document.getElementById("tankDia").value = p.dia;
+        document.getElementById("tankLen").value = p.len;
+        document.getElementById("headType").value = p.head;
+        document.getElementById("coatPreset").value = p.coat;
+        document.getElementById("fcPct").value = p.fc;
+        document.getElementById("jBare").value = p.jBare;
+        document.getElementById("isoState").value = p.iso;
+        document.getElementById("soilRho").value = p.rho;
+        document.getElementById("burialDepth").value = p.depth;
+        document.getElementById("anodeSpace").value = p.space;
+        document.getElementById("designLife").value = p.life;
+        document.getElementById("skuSelect").value = p.sku;
+        recalculate();
+      });
+    });
+
+    const ustForm = document.getElementById("ustForm");
+    ustForm.addEventListener("input", recalculate);
+    ustForm.addEventListener("change", recalculate);
+
+    document.getElementById("csvBtn").addEventListener("click", () => {
+      if (!lastCalc) return;
+      const c = lastCalc;
+      const rows = [
+        "Item_SKU,Supply_Role,Alloy_Grade,Tanks,Anodes_Per_Tank,Total_Anodes_Pcs,Unit_Assembly_Gross_kg,Total_Shipment_Gross_kg,Plywood_Crates_Max_1500kg,Wetted_Area_Per_Tank_m2,Soil_Rho_Ohm_cm,Design_Life_Yrs,Delivery_Terms",
+        `${c.active.sku},"${c.active.role}","ASTM B843 ${c.active.grade}",${c.tanks},${c.active.nPerTank},${c.active.nTot},${c.active.gross_kg.toFixed(1)},${c.active.totGross.toFixed(1)},${c.active.crates},${c.areaTank.toFixed(2)},${c.rho},${c.lifeYr},"${c.port}"`,
+        `CP-TS-SHUNT,"Supplier (Documented Project Package) - Non-hazardous standard-location",N/A,${c.tanks},1,${c.testStations},N/A,Co-packed,Included,${c.areaTank.toFixed(2)},${c.rho},${c.lifeYr},"${c.port}"`,
+        `CP-REF-CSE,"Supplier (Documented Project Package) - Dry-shipped empty Cu/CuSO4 cell",N/A,${c.tanks},1,${c.refCells},N/A,Co-packed,Included,${c.areaTank.toFixed(2)},${c.rho},${c.lifeYr},"${c.port}"`
+      ];
+      const blob = new Blob(["\uFEFF" + rows.join("\n")], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_UST_LPG_Tank_CP_MTO_${c.active.sku}.csv`;
+      a.click();
+    });
+
+    recalculate();
+  </script>
+</body>
+</html>

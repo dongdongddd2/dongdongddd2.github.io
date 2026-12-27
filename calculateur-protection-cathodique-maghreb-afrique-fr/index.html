@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Calculateur de Protection Cathodique Maghreb &amp; Afrique de l'Ouest : Pipelines, Ports, GNL &amp; Offshore</title>
+  <meta name="description" content="Calculateur technique gratuit en français pour les ingénieurs EPC au Maghreb et en Afrique de l'Ouest (Arzew, Skikda, Tanger Med, Jorf Lasfar, Dakar, Abidjan, Pointe-Noire) : pipelines sahariens ASTM B843 M1C, palplanches portuaires NF EN 12496, offshore Golfe de Guinée HYAL DNV-RP-B401 et bacs GNL MMO.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/calculateur-protection-cathodique-maghreb-afrique-fr/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Calculateur de Protection Cathodique Maghreb & Afrique de l'Ouest : Pipelines, Ports, GNL & Offshore",
+    "inLanguage": "fr",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --navy: #0a1b30;
+      --navy-2: #153359;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --target-size: 36px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; inline-size: 100%; max-inline-size: 100%; overflow-x: clip; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.56;
+      overflow-wrap: break-word;
+    }
+    :where(a, code, p, li, h1, h2, h3, span, strong) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input, .btn) { min-block-size: var(--target-size); font-size: max(1rem, 1em); font-family: inherit; max-inline-size: 100%; }
+    :where(a:any-link, button, select, input):focus-visible {
+      outline: 3px solid #0284c7;
+      outline-offset: 2px;
+    }
+    .visually-hidden {
+      position: absolute;
+      clip-path: inset(50%);
+      overflow: hidden;
+      inline-size: 1px;
+      block-size: 1px;
+      margin: -1px;
+      padding: 0;
+      border: 0;
+      white-space: nowrap;
+    }
+    .skip-link:focus-visible {
+      position: fixed;
+      inset-block-start: 0.75rem;
+      inset-inline-start: 0.75rem;
+      clip-path: none;
+      inline-size: auto;
+      block-size: auto;
+      padding: 0.6rem 1rem;
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 6px;
+      z-index: 1000;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #f8fafc;
+      padding: 1.45rem 1rem 1.7rem;
+      border-block-end: 3px solid #06b6d4;
+    }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; inline-size: 100%; }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-block-end: 1rem;
+    }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; min-inline-size: 0; max-inline-size: 100%; }
+    .chip {
+      font-size: 0.77rem;
+      font-weight: 600;
+      padding: 0.25rem 0.62rem;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.18);
+      border: 1px solid rgba(103, 232, 249, 0.38);
+      color: #a5f3fc;
+      max-inline-size: 100%;
+    }
+    .nav-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.84rem;
+      padding: 0.38rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav-links a:hover { background: rgba(255, 255, 255, 0.12); color: #ffffff; }
+    .nav-links a.wa-top {
+      background: #16a34a;
+      border-color: #22c55e;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .hero h1 { font-size: clamp(1.32rem, 2.4vw, 1.98rem); line-height: 1.25; margin-block-end: 0.55rem; }
+    .hero p { color: #cbd5e1; max-inline-size: 980px; margin-block: 0 0.85rem; font-size: 0.94rem; }
+    .scope-banner {
+      background: rgba(15, 23, 42, 0.76);
+      border: 1px solid rgba(103, 232, 249, 0.35);
+      border-inline-start: 4px solid #06b6d4;
+      padding: 0.78rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      color: #e2e8f0;
+    }
+    .scope-banner a { color: #67e8f9; font-weight: 600; }
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .preset-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-block-end: 1.2rem;
+    }
+    .preset-title { font-size: 0.92rem; font-weight: 700; color: var(--navy-2); margin-block: 0 0.65rem; }
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 0.65rem; }
+    .preset-btn {
+      text-align: left;
+      background: #f8fafc;
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+      padding: 0.7rem 0.82rem;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .preset-btn strong { display: block; font-size: 0.88rem; color: var(--ink); margin-block-end: 0.22rem; }
+    .preset-btn span { display: block; font-size: 0.77rem; color: var(--muted); }
+    .preset-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    @media (min-width: 980px) { .grid-main { grid-template-columns: minmax(340px, 440px) minmax(0, 1fr); } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.1rem;
+      min-inline-size: 0;
+    }
+    .card h2 {
+      font-size: 1.08rem;
+      margin-block-end: 0.85rem;
+      padding-block-end: 0.5rem;
+      border-block-end: 1px solid #e2e8f0;
+    }
+    fieldset { border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.85rem; margin: 0 0 0.9rem; min-inline-size: 0; inline-size: 100%; }
+    legend { font-size: 0.82rem; font-weight: 700; color: var(--navy-2); padding-inline: 0.35rem; max-inline-size: 100%; }
+    .field-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.72rem; }
+    @media (min-width: 520px) { .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; inline-size: 100%; }
+    .field-full { grid-column: 1 / -1; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select {
+      inline-size: 100%;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+      padding: 0.48rem 0.62rem;
+      border: 1px solid #64748b;
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--ink);
+      text-overflow: ellipsis;
+    }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+    .role-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-inline-start: 4px solid var(--navy-2);
+      border-radius: 8px;
+      padding: 0.8rem 0.9rem;
+      font-size: 0.81rem;
+      color: #1e293b;
+    }
+    .role-card strong { color: var(--navy); }
+    .role-card ul { margin: 0.45rem 0 0; padding-inline-start: 1.15rem; }
+    .role-card li { margin-block-end: 0.28rem; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; background: #f8fafc; min-inline-size: 0; }
+    .kpi.gov { background: var(--green-soft); border-color: #86efac; border-inline-start: 4px solid var(--green); }
+    .kpi-lbl { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 1.32rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; }
+    .kpi-sub { font-size: 0.78rem; color: #334155; }
+    .audit-note {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 0.82rem 0.95rem;
+      font-size: 0.84rem;
+      margin-block-end: 1rem;
+    }
+    .audit-warn {
+      background: var(--amber-soft);
+      border-color: #f59e0b;
+      border-inline-start: 4px solid var(--amber);
+      margin-block-start: 0.55rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.81rem;
+      color: #78350f;
+    }
+    .svg-box {
+      background: #0b192c;
+      border-radius: 8px;
+      padding: 0.75rem;
+      margin-block-end: 1.05rem;
+      border: 1px solid #1e3a5f;
+    }
+    .svg-box svg { display: block; inline-size: 100%; block-size: auto; }
+    .cta-panel {
+      background: #f0fdf4;
+      border: 1.5px solid #22c55e;
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-block-end: 1.1rem;
+    }
+    .cta-panel h3 { font-size: 1.02rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.85rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.6rem 0.95rem;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .btn-wa { background: #15803d; color: #ffffff; flex: 1 1 235px; }
+    .btn-wa:hover { background: #166534; }
+    .btn-dark { background: var(--navy); color: #ffffff; flex: 1 1 180px; }
+    .btn-dark:hover { background: var(--navy-2); }
+    .btn-outline { background: #ffffff; color: var(--ink); border-color: #64748b; flex: 1 1 150px; }
+    .btn-outline:hover { background: #f1f5f9; }
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.83rem;
+      --label-2: "Statut Industriel & Service";
+      --label-3: "Dimensions Nominales";
+      --label-4: "Poids Brut Unitaire (kg)";
+      --label-5: "Capacité (kAh)";
+    }
+    caption {
+      text-align: left;
+      padding: 0.65rem 0.8rem;
+      font-weight: 700;
+      background: #f8fafc;
+      border-block-end: 1px solid var(--line);
+    }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #ffffff; }
+    th, td { padding: 0.6rem 0.72rem; text-align: left; border-block-end: 1px solid #e2e8f0; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #ffffff; font-weight: 700; }
+    tbody tr.active-tr th, tbody tr.active-tr td { background: #e0f2fe; }
+    .badge-mfg {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.12rem 0.45rem;
+      border-radius: 4px;
+      background: #dcfce7;
+      color: #14532d;
+      border: 1px solid #86efac;
+    }
+    .badge-sup {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.12rem 0.45rem;
+      border-radius: 4px;
+      background: #fef3c7;
+      color: #78350f;
+      border: 1px solid #fcd34d;
+    }
+    @container (inline-size < 620px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) " : "; }
+      td:nth-child(3)::before { content: var(--label-3) " : "; }
+      td:nth-child(4)::before { content: var(--label-4) " : "; }
+      td:nth-child(5)::before { content: var(--label-5) " : "; }
+    }
+    .epc-box {
+      margin-block-start: 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.1rem;
+    }
+    .epc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 0.85rem; }
+    .epc-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.85rem; font-size: 0.84rem; }
+    .epc-item h3 { font-size: 0.95rem; color: var(--navy-2); margin-block-end: 0.35rem; }
+    .footer-links {
+      margin-block-start: 1.5rem;
+      padding-block-start: 1rem;
+      border-block-start: 1px solid var(--line);
+      font-size: 0.83rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: space-between;
+    }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Aller au contenu principal</a>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">ASTM B843 M1C · NF EN 12496 · DNV-RP-B401 · DNV-RP-F103 · API RP 651</span>
+          <span class="chip">Algérie · Maroc · Tunisie · Sénégal · Côte d'Ivoire · Congo · Gabon</span>
+        </div>
+        <nav class="nav-links" aria-label="Liens CathPro Maghreb et Afrique de l'Ouest">
+          <a href="https://www.cathprocp.com/fr/anodes-aluminium.html">Anodes Aluminium HYAL</a>
+          <a href="https://www.cathprocp.com/products.html">Catalogue Produits</a>
+          <a href="https://www.cathprocp.com/fr/normes-sonatrach-totalenergies-protection-cathodique-pipelines-bacs.html">Normes Pipelines &amp; Bacs</a>
+          <a href="https://www.cathprocp.com/fr/appels-offres-protection-cathodique-afrique-du-nord.html">Appels d'Offres Afrique du Nord</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Bonjour%20CathPro%2C%20merci%20de%20chiffrer%20notre%20bordereau%20MTO%20Maghreb%20%2F%20Afrique%20de%20l%27Ouest">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>Calculateur de Protection Cathodique Maghreb &amp; Afrique de l'Ouest : Pipelines, Ports, GNL &amp; Offshore</h1>
+      <p>Dimensionnement double critère Faraday et résistance H.B. Dwight pour les ingénieries EPC au Maghreb et en Afrique Atlantique : pipelines sahariens et sebkhas (Arzew, Skikda, Hassi R'Mel — <code>ASTM B843 M1C</code>), quais en palplanches et appontements GNL/phosphates (Tanger Med, Jorf Lasfar, Dakar, Abidjan — <code>NF EN 12496</code>), et ouvrages offshore du Golfe de Guinée (Pointe-Noire, Port-Gentil — anodes <code>HYAL</code> <code>DNV-RP-B401</code>).</p>
+      <div class="scope-banner">
+        <strong>Portée DNV TAS0000505 &amp; Poids Brut Unitaire Monté :</strong> Le certificat d'approbation de type DNV <code>TAS0000505</code> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">vérifier sur DNV Approval Finder</a>) couvre <strong>uniquement le matériau d'alliage sacrificiel HYAL Al-Zn-In</strong> (<em>covers HYAL alloy material only</em>) ; la géométrie finale de fonderie, les inserts acier et la pose sur site font l'objet d'une validation de projet distincte. Tous les bordereaux MTO affichent uniquement le <strong>Poids Brut Unitaire Monté (kg)</strong> et le <strong>Poids Brut Total d'Expédition (kg)</strong> en caisses contreplaqué sans fumigation (&le; 1 500 kg brut/caisse).
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="wrap">
+    <section class="preset-box" aria-labelledby="presetHeading">
+      <h2 id="presetHeading" class="preset-title">Scénarios Types EPC Maghreb &amp; Afrique de l'Ouest (Cliquer pour pré-remplir)</h2>
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="pipeline_sahara" aria-pressed="true">
+          <strong>1. Pipeline Aride / Sebkha (Arzew – Hassi R'Mel)</strong>
+          <span>3 400 m² 3LPE · Sol &rho; = 3 200 &Omega;&middot;cm · 20 ans · PKG-HP-32D5 (M1C)</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="port_gnl" aria-pressed="false">
+          <strong>2. Quai Palplanches &amp; Appontement GNL/Phosphates</strong>
+          <span>Jorf Lasfar / Tanger Med / Skikda · 5 800 m² · &rho; = 24 &Omega;&middot;cm · CP-AS-59</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="offshore_guinee" aria-pressed="false">
+          <strong>3. Offshore Golfe de Guinée (Pointe-Noire / Abidjan)</strong>
+          <span>Jacket &amp; Flowline · 6 400 m² · Eau chaude &rho; = 19,8 &Omega;&middot;cm · CP-AS-291</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="bacs_gnl_mmo" aria-pressed="false">
+          <strong>4. Fond de Bac Terminal GNL / Dépôt (Package MMO)</strong>
+          <span>Dakar / Skikda · 2 600 m² fond nu · Ruban Titane MMO-RIB-12.7 (Supplier)</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="maForm" class="card" aria-labelledby="formHeading" novalidate>
+        <h2 id="formHeading">1. Paramètres d'Ouvrage, Sol / Eau &amp; Modèle CathPro</h2>
+        <fieldset>
+          <legend>Système Anodique &amp; Corridor Régional</legend>
+          <div class="field-grid">
+            <div class="field field-full">
+              <label for="maSku">Référence Anode CathPro</label>
+              <select id="maSku" name="sku" aria-describedby="skuHelp">
+                <option value="PKG-HP-32D5" selected>PKG-HP-32D5 — Magnésium M1C Pré-emballée 32 lb (33,60 kg brut · Manufacturer)</option>
+                <option value="PKG-HP-17D3">PKG-HP-17D3 — Magnésium M1C Pré-emballée 17 lb (19,50 kg brut · Manufacturer)</option>
+                <option value="CP-AS-59">CP-AS-59 — Aluminium HYAL Palplanches U/Z (67,20 kg brut · Manufacturer)</option>
+                <option value="CP-AS-114">CP-AS-114 — Aluminium HYAL Quais GNL &amp; Pieux (121,00 kg brut · Manufacturer)</option>
+                <option value="CP-AS-291">CP-AS-291 — Aluminium HYAL Jacket Offshore Lourde (318,00 kg brut · Manufacturer)</option>
+                <option value="CP-AB-16IN">CP-AB-16IN — Aluminium HYAL Bracelet Sous-Marin 16" (96,00 kg brut · Manufacturer)</option>
+                <option value="ZR-PLS-II">ZR-PLS-II — Ruban de Zinc ASTM B418 Type II 152 m (271,30 kg brut · Manufacturer)</option>
+                <option value="MMO-RIB-12.7">MMO-RIB-12.7 — Ruban Titane MMO 152 m Fond de Bac (7,80 kg brut · Supplier)</option>
+                <option value="MMO-TUB-25x1000">MMO-TUB-25x1000 — Tube Titane MMO Ø25×1000 mm (2,20 kg brut · Supplier)</option>
+              </select>
+              <small id="skuHelp">Al/Mg/Zn : Fonderie Directe (Manufacturer) · MMO : Package Projet Documenté (Supplier)</small>
+            </div>
+
+            <div class="field">
+              <label for="maArea">Surface d'Acier (m²)</label>
+              <input id="maArea" name="area" type="number" min="10" max="300000" step="10" value="3400" aria-describedby="areaHelp" required>
+              <small id="areaHelp">Surface mouillée / enterrée totale</small>
+            </div>
+
+            <div class="field">
+              <label for="maFc">Dégradation Revêtement (%)</label>
+              <input id="maFc" name="fc" type="number" min="0.5" max="100" step="0.5" value="3" aria-describedby="fcHelp" required>
+              <small id="fcHelp">3LPE 1–5 % · Quai époxy 15–30 % · Nu 100 %</small>
+            </div>
+
+            <div class="field">
+              <label for="maJ">Densité Acier Nu (mA/m²)</label>
+              <input id="maJ" name="j" type="number" min="5" max="240" step="1" value="18" aria-describedby="jHelp" required>
+              <small id="jHelp">Sol aride 15–22 · Mer chaude 85–100</small>
+            </div>
+
+            <div class="field">
+              <label for="maRho">Résistivité &rho; (&Omega;&middot;cm)</label>
+              <input id="maRho" name="rho" type="number" min="15" max="25000" step="1" value="3200" aria-describedby="rhoHelp" required>
+              <small id="rhoHelp">Mer 19,8–25 · Sebkha 250–1 500 · Sahara &gt;2 500</small>
+            </div>
+
+            <div class="field">
+              <label for="maLife">Durée de Calcul (ans)</label>
+              <input id="maLife" name="life" type="number" min="1" max="40" step="1" value="20" required>
+            </div>
+
+            <div class="field">
+              <label for="maSoilMode">Conditions Locales</label>
+              <select id="maSoilMode" name="soilMode">
+                <option value="1.00" selected>Standard (Sol/Mer nominal)</option>
+                <option value="1.20">Sol sablonneux sec / Fort courant marin (+20 %)</option>
+                <option value="0.85">Sol sebkha / vase anaérobie (-15 %)</option>
+              </select>
+            </div>
+
+            <div class="field field-full">
+              <label for="maPort">Port de Livraison / Incoterm Export</label>
+              <select id="maPort" name="port">
+                <option value="CIF Alger / Oran / Arzew / Skikda / Béjaïa (Algérie)" selected>CIF Alger / Arzew / Skikda / Béjaïa (Algérie)</option>
+                <option value="CIF Tanger Med / Casablanca / Jorf Lasfar / Mohammedia (Maroc)">CIF Tanger Med / Casablanca / Jorf Lasfar (Maroc)</option>
+                <option value="CIF Radès / La Skhira / Gabès (Tunisie)">CIF Radès / La Skhira / Gabès (Tunisie)</option>
+                <option value="CIF Dakar (Sénégal) / Abidjan (Côte d'Ivoire) / Lomé">CIF Dakar (Sénégal) / Abidjan (Côte d'Ivoire)</option>
+                <option value="CIF Pointe-Noire (Congo) / Port-Gentil & Owendo (Gabon)">CIF Pointe-Noire (Congo) / Port-Gentil (Gabon)</option>
+                <option value="FOB Port de Qingdao, Chine">FOB Port de Qingdao, Chine</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="role-card">
+          <strong>Périmètre Industriel Vérifié CathPro :</strong>
+          <ul>
+            <li><strong>Manufacturer (Fonderie Directe) :</strong> Anodes sacrificielles coulées Al (<code>HYAL</code>), Mg (<code>ASTM B843 M1C / AZ63B</code>), Zn (<code>ASTM B418</code>) et ruban de zinc extrudé.</li>
+            <li><strong>Supplier (Package Projet Documenté) :</strong> Anodes titane <code>MMO</code>, <code>FeSiCr</code>, électrodes de référence <code>Cu/CuSO4</code> / <code>Ag/AgCl</code> <strong>expédiées à sec</strong> (cellule sèche à hydrater sur site), coupons, postes de mesure hors zone explosible (sans télémesure sans fil) et armoires redresseurs TR.</li>
+          </ul>
+        </div>
+      </form>
+
+      <section class="card" aria-labelledby="resHeading" aria-live="polite">
+        <h2 id="resHeading">2. Résultats de Dimensionnement &amp; Bordereau MTO Expédition</h2>
+
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl">Quantité Gouvernante</div>
+            <div class="kpi-val" id="k1V">—</div>
+            <div class="kpi-sub" id="k1S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Poids Brut Total</div>
+            <div class="kpi-val" id="k2V">—</div>
+            <div class="kpi-sub" id="k2S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Courant &amp; Charge Totale</div>
+            <div class="kpi-val" id="k3V">—</div>
+            <div class="kpi-sub" id="k3S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Résistance Dwight &amp; Débit</div>
+            <div class="kpi-val" id="k4V">—</div>
+            <div class="kpi-sub" id="k4S">—</div>
+          </div>
+        </div>
+
+        <div class="audit-note" id="maAudit"></div>
+
+        <div class="svg-box">
+          <svg id="maSvg" role="img" aria-labelledby="svgTitle svgDesc" viewBox="0 0 800 235" xmlns="http://www.w3.org/2000/svg">
+            <title id="svgTitle">Schéma technique dynamique d'implantation anodique Maghreb et Afrique de l'Ouest</title>
+            <desc id="svgDesc">Coupe technique illustrant la structure acier, le milieu électrolytique et le nombre d'anodes calculé.</desc>
+            <rect width="800" height="235" rx="8" fill="#0b192c"/>
+            <text x="22" y="26" fill="#7dd3fc" font-size="13" font-weight="700" id="svgHdr">SCHÉMA D'IMPLANTATION — PIPELINE SAHARIEN ASTM B843 M1C</text>
+            <rect id="svgBgTop" x="20" y="38" width="760" height="44" rx="4" fill="#1e293b"/>
+            <rect id="svgBgBot" x="20" y="86" width="760" height="112" rx="4" fill="#334155"/>
+            <line id="svgSteel" x1="40" y1="126" x2="760" y2="126" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/>
+            <g id="svgAnodes"></g>
+            <text x="34" y="65" fill="#fde68a" font-size="12" font-weight="600" id="svgTopTxt">Zone de surface / Poste de mesure (sec, sans télémesure)</text>
+            <text x="34" y="106" fill="#f8fafc" font-size="12" font-weight="700" id="svgMidTxt">Ouvrage protégé : 3 400 m² · f_c = 3 %</text>
+            <text x="34" y="186" fill="#86efac" font-size="12" font-weight="600" id="svgBotTxt">Lit anodique : PKG-HP-32D5</text>
+            <rect x="20" y="203" width="760" height="22" rx="4" fill="#0f172a"/>
+            <text x="34" y="218" fill="#cbd5e1" font-size="11" id="svgPackTxt">Colisage export : Caisses contreplaqué sans fumigation (&le; 1 500 kg brut/caisse)</text>
+          </svg>
+        </div>
+
+        <div class="cta-panel">
+          <h3>3. Chiffrage Direct Fonderie / Package MTO (1 Clic WhatsApp &amp; Courriel)</h3>
+          <p id="maCtaTxt"></p>
+          <div class="btn-row">
+            <a id="maWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Bonjour%20CathPro" target="_blank" rel="noopener">WhatsApp Devis Direct (+86 159 7878 1890)</a>
+            <a id="maSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/fr/anodes-aluminium.html" target="_blank" rel="noopener">Fiche Officielle CathPro</a>
+            <button type="button" id="maCsvBtn" class="btn btn-outline">Exporter Bordereau (.CSV)</button>
+            <a id="maMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Courriel Ingénierie</a>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="maTableCap" class="table-wrapper">
+          <table>
+            <caption id="maTableCap">4. Catalogue de Référence Maghreb &amp; Afrique de l'Ouest (Base Poids Brut Unitaire Monté uniquement)</caption>
+            <thead>
+              <tr>
+                <th scope="col">SKU</th>
+                <th scope="col">Statut Industriel &amp; Service</th>
+                <th scope="col">Dimensions Nominales</th>
+                <th scope="col">Poids Brut Unitaire</th>
+                <th scope="col">Capacité</th>
+              </tr>
+            </thead>
+            <tbody id="maBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section class="epc-box" aria-labelledby="epcHeading">
+      <h2 id="epcHeading" style="font-size:1.05rem;margin-block-end:0.85rem;">5. Repères d'Ingénierie EPC : Maghreb &amp; Façade Atlantique Africaine</h2>
+      <div class="epc-grid">
+        <div class="epc-item">
+          <h3>Pipelines Sahariens &amp; Sebkhas (Algérie / Tunisie)</h3>
+          <p>En sols désertiques secs (&rho; &gt; 2 500 &Omega;&middot;cm), la résistance de mise à la terre H.B. Dwight gouverne le nombre d'anodes : privilégier les anodes magnésium <code>M1C</code> haut potentiel pré-emballées (<code>PKG-HP-32D5</code>) avec backfill gypse-bentonite hydraté à la pose. Pour le parallélisme HT, associer le ruban de zinc <code>ZR-PLS-II</code> (<a href="https://www.cathprocp.com/fr/anodes-sacrificielles-magnesium-pre-emballees-m1c.html">détails M1C</a>).</p>
+        </div>
+        <div class="epc-item">
+          <h3>Ports Phosphatiers &amp; Terminaux GNL (Maroc / Algérie / Sénégal)</h3>
+          <p>À Tanger Med, Jorf Lasfar, Skikda, Arzew ou Dakar, les rideaux de palplanches U/Z et pieux tubulaires utilisent l'alliage aluminium <code>HYAL</code> (<code>CP-AS-59</code> / <code>CP-AS-114</code>) sous <code>NF EN 12496</code>. Le certificat DNV <code>TAS0000505</code> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">DNV Approval Finder</a>) couvre <strong>uniquement le matériau d'alliage sacrificiel HYAL Al-Zn-In</strong> (<em>covers HYAL alloy material only</em>).</p>
+        </div>
+        <div class="epc-item">
+          <h3>Offshore Golfe de Guinée &amp; Bacs (Côte d'Ivoire / Congo / Gabon)</h3>
+          <p>Les eaux tropicales du Golfe de Guinée (&rho; &approx; 19,8 &Omega;&middot;cm) exigent une protection durable 25 ans par anodes lourdes <code>CP-AS-291</code> (<code>DNV-RP-B401</code>) et bracelets <code>CP-AB-16IN</code> (<code>DNV-RP-F103</code>). Les fonds de bacs et déversoirs recourent aux packages documentés MMO (<code>Supplier</code> : <a href="https://www.cathprocp.com/fr/anodes-mmo-courant-impose.html">anodes MMO CathPro</a>) avec électrodes de référence expédiées à sec.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-links">
+      <div><strong>CathPro</strong> (Jiaozuo Huayu Magnesium Co., Ltd.) · Manufacturer (Fonderie Directe Al/Mg/Zn &amp; Ruban Zinc) · Supplier (Package Projet Documenté MMO / Monitoring sec)</div>
+      <div>
+        <a href="https://www.cathprocp.com/fr/">Portail Français</a> ·
+        <a href="https://www.cathprocp.com/fr/anodes-aluminium.html">Anodes Aluminium</a> ·
+        <a href="https://www.cathprocp.com/fr/anodes-sacrificielles-magnesium-pre-emballees-m1c.html">Magnésium M1C</a> ·
+        <a href="https://www.cathprocp.com/fr/bracelets-anodes-aluminium-pipelines-sous-marins.html">Bracelets Sous-Marins</a> ·
+        <a href="https://www.cathprocp.com/fr/materiel-protection-cathodique-mto.html">Packages MTO</a> ·
+        <a href="https://www.cathprocp.com/products.html">All Products</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const MODELS = [
+      {
+        sku: "PKG-HP-32D5",
+        cat: "SOIL",
+        role: "Manufacturer (Direct Foundry)",
+        role_fr: "Fonderie Directe (Manufacturer)",
+        name: "Anode Magnésium M1C Haut Potentiel Pré-emballée 32 lb (-1,72 V CSE) pour Pipelines Sahariens & Sebkhas (ASTM B843)",
+        dims: "130 × 135 × 535 mm (sac backfill coton)",
+        gross_kg: 33.6,
+        kah: 15.95,
+        L_m: 0.75,
+        r_m: 0.105,
+        dv: 0.90,
+        uf: 0.85,
+        unit: "anodes",
+        url: "https://www.cathprocp.com/fr/anodes-sacrificielles-magnesium-pre-emballees-m1c.html"
+      },
+      {
+        sku: "PKG-HP-17D3",
+        cat: "SOIL",
+        role: "Manufacturer (Direct Foundry)",
+        role_fr: "Fonderie Directe (Manufacturer)",
+        name: "Anode Magnésium M1C Haut Potentiel Pré-emballée 17 lb pour Réseaux Gaz/Eau & Conduites Secondaires (ASTM B843)",
+        dims: "Ø160 × 710 mm (sac backfill 75/20/5)",
+        gross_kg: 19.5,
+        kah: 8.48,
+        L_m: 0.71,
+        r_m: 0.080,
+        dv: 0.87,
+        uf: 0.85,
+        unit: "anodes",
+        url: "https://www.cathprocp.com/fr/anodes-magnesium.html"
+      },
+      {
+        sku: "CP-AS-59",
+        cat: "PORT",
+        role: "Manufacturer (Direct Foundry)",
+        role_fr: "Fonderie Directe (Manufacturer)",
+        name: "Anode Aluminium HYAL Alvéole Rideau de Palplanches U/Z Portuaires (Tanger Med, Jorf Lasfar, Skikda — NF EN 12496)",
+        dims: "900 × (150+170) × 160 mm",
+        gross_kg: 67.2,
+        kah: 118.2,
+        L_m: 0.90,
+        r_m: 0.098,
+        dv: 0.25,
+        uf: 0.88,
+        unit: "anodes",
+        url: "https://www.cathprocp.com/fr/anodes-aluminium.html"
+      },
+      {
+        sku: "CP-AS-114",
+        cat: "PORT",
+        role: "Manufacturer (Direct Foundry)",
+        role_fr: "Fonderie Directe (Manufacturer)",
+        name: "Anode Aluminium HYAL Stand-Off Appontements GNL, Quais Phosphates & Pieux Tubulaires (Arzew, Dakar, Abidjan — NF EN 12496)",
+        dims: "1500 × (148+178) × 170 mm",
+        gross_kg: 121.0,
+        kah: 228.0,
+        L_m: 1.50,
+        r_m: 0.104,
+        dv: 0.25,
+        uf: 0.88,
+        unit: "anodes",
+        url: "https://www.cathprocp.com/fr/anodes-marines-aluminium-dnv-ports-navires.html"
+      },
+      {
+        sku: "CP-AS-291",
+        cat: "OFFSHORE",
+        role: "Manufacturer (Direct Foundry)",
+        role_fr: "Fonderie Directe (Manufacturer)",
+        name: "Anode Aluminium HYAL Lourde Jacket Offshore, FPSO & Collecteurs Golfe de Guinée (Pointe-Noire, Port-Gentil — DNV-RP-B401)",
+        dims: "2500 × (225+265) × 235 mm",
+        gross_kg: 318.0,
+        kah: 599.0,
+        L_m: 2.50,
+        r_m: 0.140,
+        dv: 0.25,
+        uf: 0.90,
+        unit: "anodes",
+        url: "https://www.cathprocp.com/fr/anodes-aluminium.html"
+      },
+      {
+        sku: "CP-AB-16IN",
+        cat: "OFFSHORE",
+        role: "Manufacturer (Direct Foundry)",
+        role_fr: "Fonderie Directe (Manufacturer)",
+        name: "Anode Bracelet Demi-Coquille Aluminium HYAL 16\" pour Conduites Sous-Marines & PLEM (DNV-RP-F103)",
+        dims: "DI 406 mm × L 600 × ép. 52 mm",
+        gross_kg: 96.0,
+        kah: 178.0,
+        L_m: 0.60,
+        r_m: 0.255,
+        dv: 0.25,
+        uf: 0.80,
+        unit: "bracelets",
+        url: "https://www.cathprocp.com/fr/bracelets-anodes-aluminium-pipelines-sous-marins.html"
+      },
+      {
+        sku: "ZR-PLS-II",
+        cat: "SOIL",
+        role: "Manufacturer (Direct Foundry)",
+        role_fr: "Fonderie Directe (Manufacturer)",
+        name: "Ruban de Zinc Losange Plus Âme Acier Bobine 152 m pour Atténuation CA & Mise à la Terre (ASTM B418 Type II)",
+        dims: "15,88 × 22,23 mm (bobine 152 m)",
+        gross_kg: 271.3,
+        kah: 190.0,
+        L_m: 152.0,
+        r_m: 0.0095,
+        dv: 0.25,
+        uf: 0.85,
+        unit: "bobines",
+        url: "https://www.cathprocp.com/fr/ruban-de-zinc.html"
+      },
+      {
+        sku: "MMO-RIB-12.7",
+        cat: "ICCP",
+        role: "Supplier (Documented Project Package)",
+        role_fr: "Fournisseur Package Documenté (Supplier)",
+        name: "Ruban Titane MMO IrO2/Ta2O5 Bobine 152 m pour Fonds de Bacs GNL/Hydrocarbures (API RP 651 — Supplier)",
+        dims: "12,7 × 0,6 mm × 152 m / bobine",
+        gross_kg: 7.8,
+        kah: 1330.0,
+        L_m: 152.0,
+        r_m: 0.004,
+        dv: 3.50,
+        uf: 1.00,
+        unit: "bobines",
+        url: "https://www.cathprocp.com/fr/anodes-mmo-courant-impose.html"
+      },
+      {
+        sku: "MMO-TUB-25x1000",
+        cat: "ICCP",
+        role: "Supplier (Documented Project Package)",
+        role_fr: "Fournisseur Package Documenté (Supplier)",
+        name: "Anode Tubulaire Titane MMO Ø25×1000 mm Câble PVDF pour Déversoirs Profonds & Bassins (Supplier)",
+        dims: "Ø25 × 1000 mm + câble PVDF",
+        gross_kg: 2.2,
+        kah: 2190.0,
+        L_m: 1.00,
+        r_m: 0.0125,
+        dv: 4.00,
+        uf: 1.00,
+        unit: "unités",
+        url: "https://www.cathprocp.com/fr/anodes-mmo-courant-impose.html"
+      }
+    ];
+
+    const PRESETS = {
+      pipeline_sahara: {
+        sku: "PKG-HP-32D5",
+        area: 3400,
+        fc: 3,
+        j: 18,
+        rho: 3200,
+        life: 20,
+        soilMode: "1.00",
+        port: "CIF Alger / Oran / Arzew / Skikda / Béjaïa (Algérie)"
+      },
+      port_gnl: {
+        sku: "CP-AS-59",
+        area: 5800,
+        fc: 20,
+        j: 90,
+        rho: 24,
+        life: 25,
+        soilMode: "1.00",
+        port: "CIF Tanger Med / Casablanca / Jorf Lasfar / Mohammedia (Maroc)"
+      },
+      offshore_guinee: {
+        sku: "CP-AS-291",
+        area: 6400,
+        fc: 15,
+        j: 88,
+        rho: 19.8,
+        life: 25,
+        soilMode: "1.20",
+        port: "CIF Pointe-Noire (Congo) / Port-Gentil & Owendo (Gabon)"
+      },
+      bacs_gnl_mmo: {
+        sku: "MMO-RIB-12.7",
+        area: 2600,
+        fc: 100,
+        j: 15,
+        rho: 4500,
+        life: 30,
+        soilMode: "1.00",
+        port: "CIF Dakar (Sénégal) / Abidjan (Côte d'Ivoire) / Lomé"
+      }
+    };
+
+    let lastCalc = null;
+
+    function updateSvg(m, nGov, area, fcPct, rho, crates) {
+      const hdr = document.getElementById("svgHdr");
+      const bgTop = document.getElementById("svgBgTop");
+      const bgBot = document.getElementById("svgBgBot");
+      const steel = document.getElementById("svgSteel");
+      const gAnodes = document.getElementById("svgAnodes");
+      const topTxt = document.getElementById("svgTopTxt");
+      const midTxt = document.getElementById("svgMidTxt");
+      const botTxt = document.getElementById("svgBotTxt");
+      const packTxt = document.getElementById("svgPackTxt");
+      const svgDesc = document.getElementById("svgDesc");
+
+      const visualCount = Math.min(10, Math.max(2, nGov));
+      let anodeShapes = "";
+
+      if (m.cat === "PORT") {
+        hdr.textContent = `COUPE PORTUAIRE NF EN 12496 — PALPLANCHES / APPONTEMENT (${m.sku})`;
+        bgTop.setAttribute("fill", "#0369a1");
+        bgTop.setAttribute("fill-opacity", "0.45");
+        bgBot.setAttribute("fill", "#075985");
+        bgBot.setAttribute("fill-opacity", "0.75");
+        steel.setAttribute("x1", "95");
+        steel.setAttribute("y1", "42");
+        steel.setAttribute("x2", "95");
+        steel.setAttribute("y2", "194");
+        for (let i = 0; i < visualCount; i++) {
+          const x = 132 + i * 62;
+          anodeShapes += `<rect x="${x}" y="122" width="18" height="36" rx="3" fill="#22c55e" stroke="#ffffff" stroke-width="1.2"/>`;
+        }
+        topTxt.setAttribute("x", "126");
+        midTxt.setAttribute("x", "126");
+        botTxt.setAttribute("x", "126");
+        topTxt.textContent = `Marnage & Eau Atlantique / Méditerranée (ρ = ${rho} Ω·cm)`;
+        midTxt.textContent = `Quai / Pieux : ${area.toLocaleString("fr-FR")} m² (f_c = ${fcPct}%)`;
+        botTxt.textContent = `${nGov.toLocaleString("fr-FR")} × ${m.sku} HYAL (${m.gross_kg.toFixed(1)} kg brut/u)`;
+      } else if (m.cat === "OFFSHORE") {
+        hdr.textContent = `SCHÉMA OFFSHORE GOLFE DE GUINÉE DNV-RP-B401 / F103 (${m.sku})`;
+        bgTop.setAttribute("fill", "#0c4a6e");
+        bgTop.setAttribute("fill-opacity", "0.55");
+        bgBot.setAttribute("fill", "#075985");
+        bgBot.setAttribute("fill-opacity", "0.85");
+        steel.setAttribute("x1", "45");
+        steel.setAttribute("y1", "134");
+        steel.setAttribute("x2", "755");
+        steel.setAttribute("y2", "134");
+        for (let i = 0; i < visualCount; i++) {
+          const x = 75 + i * 68;
+          anodeShapes += `<rect x="${x}" y="120" width="26" height="28" rx="4" fill="#38bdf8" stroke="#ffffff" stroke-width="1.3"/>`;
+        }
+        topTxt.setAttribute("x", "34");
+        midTxt.setAttribute("x", "34");
+        botTxt.setAttribute("x", "34");
+        topTxt.textContent = `Eau de mer tropicale (ρ = ${rho} Ω·cm) · Alliage HYAL (TAS0000505 matériau seul)`;
+        midTxt.textContent = `Jacket / Flowline : ${area.toLocaleString("fr-FR")} m² (f_c = ${fcPct}%)`;
+        botTxt.textContent = `Implantation : ${nGov.toLocaleString("fr-FR")} ${m.unit} × ${m.sku} (${m.gross_kg.toFixed(1)} kg brut/u)`;
+      } else if (m.cat === "ICCP") {
+        hdr.textContent = `SCHÉMA COURANT IMPOSÉ ICCP — PACKAGE FOURNISSEUR (${m.sku})`;
+        bgTop.setAttribute("fill", "#1e293b");
+        bgTop.setAttribute("fill-opacity", "1");
+        bgBot.setAttribute("fill", "#334155");
+        bgBot.setAttribute("fill-opacity", "1");
+        steel.setAttribute("x1", "55");
+        steel.setAttribute("y1", "124");
+        steel.setAttribute("x2", "745");
+        steel.setAttribute("y2", "124");
+        for (let i = 0; i < visualCount; i++) {
+          const x = 85 + i * 66;
+          anodeShapes += `<rect x="${x}" y="144" width="38" height="10" rx="2" fill="#f59e0b" stroke="#ffffff" stroke-width="1.1"/>`;
+        }
+        topTxt.setAttribute("x", "34");
+        midTxt.setAttribute("x", "34");
+        botTxt.setAttribute("x", "34");
+        topTxt.textContent = `Redresseur TR & boîtier standard (hors zone explosible, sans télémesure sans fil)`;
+        midTxt.textContent = `Fond de bac / ouvrage : ${area.toLocaleString("fr-FR")} m² (f_c = ${fcPct}%) · ρ = ${rho} Ω·cm`;
+        botTxt.textContent = `Grille / Lit MMO : ${nGov.toLocaleString("fr-FR")} ${m.unit} × ${m.sku} (${m.gross_kg.toFixed(1)} kg brut/u)`;
+      } else {
+        hdr.textContent = `TRANCHÉE PIPELINE SAHARIEN / SEBKHA ASTM B843 (${m.sku})`;
+        bgTop.setAttribute("fill", "#78350f");
+        bgTop.setAttribute("fill-opacity", "0.42");
+        bgBot.setAttribute("fill", "#92400e");
+        bgBot.setAttribute("fill-opacity", "0.38");
+        steel.setAttribute("x1", "45");
+        steel.setAttribute("y1", "126");
+        steel.setAttribute("x2", "755");
+        steel.setAttribute("y2", "126");
+        for (let i = 0; i < visualCount; i++) {
+          const x = 80 + i * 66;
+          anodeShapes += `<rect x="${x}" y="142" width="32" height="20" rx="4" fill="#22c55e" stroke="#fef08a" stroke-width="1.2"/>`;
+        }
+        topTxt.setAttribute("x", "34");
+        midTxt.setAttribute("x", "34");
+        botTxt.setAttribute("x", "34");
+        topTxt.textContent = `Poste de mesure standard & électrode Cu/CuSO4 expédiée à sec (à hydrater sur site)`;
+        midTxt.textContent = `Pipeline revêtu : ${area.toLocaleString("fr-FR")} m² (f_c = ${fcPct}%) · Sol ρ = ${rho} Ω·cm`;
+        botTxt.textContent = `Lit anodique backfill : ${nGov.toLocaleString("fr-FR")} ${m.unit} × ${m.sku} (${m.gross_kg.toFixed(1)} kg brut/u)`;
+      }
+
+      gAnodes.innerHTML = anodeShapes;
+      packTxt.textContent = `Colisage export : ${crates} caisse(s) contreplaqué sans fumigation (<= 1 500 kg brut/caisse) · Poids brut total : ${(nGov * m.gross_kg).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} kg`;
+      svgDesc.textContent = `${hdr.textContent}. ${midTxt.textContent}. ${botTxt.textContent}.`;
+    }
+
+    function recalcMa() {
+      const sku = document.getElementById("maSku").value;
+      const area = Math.max(10, Number(document.getElementById("maArea").value) || 3400);
+      const fcPct = Math.min(100, Math.max(0.5, Number(document.getElementById("maFc").value) || 3));
+      const fc = fcPct / 100;
+      const j = Math.max(5, Number(document.getElementById("maJ").value) || 18);
+      const rho = Math.max(15, Number(document.getElementById("maRho").value) || 3200);
+      const yr = Math.max(1, Number(document.getElementById("maLife").value) || 20);
+      const soilMult = Number(document.getElementById("maSoilMode").value) || 1.0;
+      const port = document.getElementById("maPort").value;
+
+      const m = MODELS.find(x => x.sku === sku) || MODELS[0];
+      const iMean = (area * fc * j * soilMult) / 1000;
+      const qKah = iMean * yr * 8.766;
+      const nMass = Math.max(1, Math.ceil(qKah / (m.kah * m.uf)));
+
+      const rhoM = rho / 100;
+      const rDw = (rhoM / (2 * Math.PI * m.L_m)) * Math.max(0.5, Math.log((4 * m.L_m) / m.r_m) - 1);
+      const iUnit = m.cat === "ICCP" ? (m.sku === "MMO-RIB-12.7" ? 6.08 : 6.50) : (m.dv / Math.max(0.015, rDw));
+      const nDw = Math.max(1, Math.ceil((iMean * 1.25) / Math.max(0.005, iUnit)));
+
+      const nGov = Math.max(2, nMass, nDw);
+      const totGross = nGov * m.gross_kg;
+      const crates = Math.max(1, Math.ceil(totGross / 1500));
+
+      document.getElementById("k1V").textContent = `${nGov.toLocaleString("fr-FR")} ${m.unit}`;
+      document.getElementById("k1S").textContent = nDw > nMass
+        ? `Gouverné par Dwight (${nDw} > ${nMass})`
+        : `Gouverné par Faraday (${nMass} >= ${nDw})`;
+      document.getElementById("k2V").textContent = `${totGross.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} kg`;
+      document.getElementById("k2S").textContent = `Unité : ${m.gross_kg.toFixed(2)} kg brut · ${crates} caisse(s) (<= 1 500 kg)`;
+      document.getElementById("k3V").textContent = `${iMean.toFixed(2)} A`;
+      document.getElementById("k3S").textContent = `${qKah.toFixed(0)} kAh sur ${yr} ans`;
+      document.getElementById("k4V").textContent = `${rDw.toFixed(2)} Ω`;
+      document.getElementById("k4S").textContent = `${iUnit.toFixed(2)} A / unité à ρ = ${rho} Ω·cm`;
+
+      let warnHtml = "";
+      if (m.cat === "SOIL" && rho > 4000) {
+        warnHtml = `<div class="audit-warn"><strong>Alerte Sol Aride Saharien (&rho; = ${rho} &Omega;&middot;cm) :</strong> En sol très résistif, hydrater impérativement le backfill gypse-bentonite à la pose ou envisager une liaison par lit MMO à courant imposé (<code>Supplier</code>).</div>`;
+      } else if ((m.cat === "PORT" || m.cat === "OFFSHORE") && rho > 150) {
+        warnHtml = `<div class="audit-warn"><strong>Note Eau Saumâtre / Sol :</strong> Pour une résistivité de ${rho} &Omega;&middot;cm, vérifiez le passage sur anode magnésium <code>M1C</code> (<code>PKG-HP-32D5</code>) ou <code>MMO</code> si l'ouvrage est enterré.</div>`;
+      }
+
+      document.getElementById("maAudit").innerHTML =
+        `<strong>Vérification Technique &amp; Colisage :</strong> Modèle sélectionné <strong>${m.sku}</strong> (${m.role_fr}) &mdash; ` +
+        `Poids brut unitaire monté : <strong>${m.gross_kg.toFixed(2)} kg</strong>, poids brut total d'expédition : <strong>${totGross.toFixed(1)} kg</strong> en <strong>${crates} caisse(s) contreplaqué sans fumigation (&le; 1 500 kg brut/caisse)</strong>.` +
+        warnHtml;
+
+      updateSvg(m, nGov, area, fcPct, rho, crates);
+
+      document.getElementById("maBody").innerHTML = MODELS.map(x => {
+        const badge = x.role.startsWith("Manufacturer")
+          ? `<span class="badge-mfg">${x.role_fr}</span>`
+          : `<span class="badge-sup">${x.role_fr}</span>`;
+        return `
+          <tr class="${x.sku === m.sku ? 'active-tr' : ''}">
+            <th scope="row"><a href="${x.url}" target="_blank" rel="noopener">${x.sku}</a></th>
+            <td>${badge}<br><span style="color:#475569;font-size:0.79rem">${x.name}</span></td>
+            <td>${x.dims}</td>
+            <td><strong>${x.gross_kg.toFixed(2)} kg</strong></td>
+            <td>${x.kah.toFixed(2)} kAh</td>
+          </tr>
+        `;
+      }).join("");
+
+      const msg = `Bonjour CathPro, merci de chiffrer notre bordereau MTO Maghreb/Afrique (${area} m2, fc=${fcPct}%, rho=${rho} Ohm-cm, ${yr} ans) : ${m.sku} (${m.role}) x ${nGov} ${m.unit} — Poids brut total expédition : ${totGross.toFixed(1)} kg (${crates} caisses contreplaqué sans fumigation <= 1 500 kg). Livraison : ${port}.`;
+      document.getElementById("maCtaTxt").textContent = msg;
+      const waUrl = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+      document.getElementById("maWaBtn").href = waUrl;
+      document.getElementById("waTopBtn").href = waUrl;
+      document.getElementById("maSpecBtn").href = m.url;
+      document.getElementById("maMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent('RFQ Protection Cathodique Maghreb/Afrique - ' + m.sku + ' x ' + nGov)}&body=${encodeURIComponent(msg)}`;
+
+      lastCalc = { m, nGov, totGross, crates, port, area, fcPct, rho, yr };
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("maSku").value = p.sku;
+        document.getElementById("maArea").value = p.area;
+        document.getElementById("maFc").value = p.fc;
+        document.getElementById("maJ").value = p.j;
+        document.getElementById("maRho").value = p.rho;
+        document.getElementById("maLife").value = p.life;
+        document.getElementById("maSoilMode").value = p.soilMode;
+        document.getElementById("maPort").value = p.port;
+        recalcMa();
+      });
+    });
+
+    document.getElementById("maForm").addEventListener("input", recalcMa);
+    document.getElementById("maForm").addEventListener("change", recalcMa);
+
+    document.getElementById("maCsvBtn").addEventListener("click", () => {
+      if (!lastCalc) return;
+      const csv = [
+        "SKU,Statut_Industriel,Designation,Quantite,Unite,Poids_Brut_Unitaire_kg,Poids_Brut_Total_kg,Caisses_Sans_Fumigation,Livraison",
+        `${lastCalc.m.sku},"${lastCalc.m.role}","${lastCalc.m.name.replace(/"/g, '""')}",${lastCalc.nGov},"${lastCalc.m.unit}",${lastCalc.m.gross_kg.toFixed(2)},${lastCalc.totGross.toFixed(1)},${lastCalc.crates},"${lastCalc.port}"`
+      ].join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_MTO_Maghreb_Afrique_${lastCalc.m.sku}.csv`;
+      a.click();
+    });
+
+    recalcMa();
+  </script>
+</body>
+</html>

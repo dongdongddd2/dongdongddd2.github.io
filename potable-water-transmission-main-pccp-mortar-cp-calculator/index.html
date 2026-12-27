@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Large-Diameter Steel Water Transmission Trunkline &amp; PCCP Prestressed Wire Zinc CP Calculator (AMPP SP0100) | CathPro</title>
+  <meta name="description" content="Free AMPP SP0100 &amp; ISO 15589-1 cathodic protection MTO calculator for DN800-DN3000 steel water transmission mains and PCCP mortar-coated prestressed wire pipes. Enforces -1000 mV CSE hydrogen embrittlement cap comparing ASTM B418 Type II Zinc Ribbon &amp; Prepackaged Zinc against Magnesium anodes.">
+  <meta name="keywords" content="PCCP cathodic protection calculator, AMPP SP0100, ASTM B418 Type II zinc ribbon, prestressed concrete cylinder pipe CP, -1000 mV CSE hydrogen embrittlement, DN800 DN3000 water transmission main CP, prepackaged zinc anode">
+  <link rel="canonical" href="https://dongdongddd2.github.io/potable-water-transmission-main-pccp-mortar-cp-calculator/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Large-Diameter Steel Water Transmission Trunkline & PCCP Prestressed Wire Zinc CP Calculator (AMPP SP0100)",
+        "inLanguage": "en",
+        "applicationCategory": "EngineeringApplication",
+        "operatingSystem": "Web",
+        "url": "https://dongdongddd2.github.io/potable-water-transmission-main-pccp-mortar-cp-calculator/",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "CathPro (Jiaozuo Huayu Magnesium Co., Ltd.)",
+          "url": "https://www.cathprocp.com",
+          "email": "sales@cathprocp.com",
+          "telephone": "+86 159 7878 1890"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why must cathodic protection potential on PCCP prestressed wire be capped at -1000 mV vs CSE?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under AMPP SP0100, cold-drawn high-strength prestressing wire (ASTM A648) wrapped around Prestressed Concrete Cylinder Pipe is vulnerable to hydrogen embrittlement if polarized more negative than -1000 mV vs Cu/CuSO4 instant-off. ASTM B418 Type II Zinc Ribbon and Prepackaged Zinc anodes operate near -1.05 to -1.10 V vs CSE, naturally capping wire potential safer than -1000 mV CSE, whereas unthrottled Magnesium (-1.52 V to -1.72 V CSE) risks over-polarization."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are export weights and packaging reported for CathPro zinc ribbon and anodes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "All commercial MTO outputs report Unit Assembly Gross Weight (kg) or coil/reel gross weight (kg) and Total Shipment Gross Weight (kg), packed in fumigation-free plywood crates limited to <= 1,500 kg gross weight per crate."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --navy: #0a1b30;
+      --navy-2: #143054;
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --line-soft: #e2e8f0;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --accent-soft: #e0f2fe;
+      --wa-green: #15803d;
+      --wa-green-dark: #166534;
+      --wa-soft: #dcfce7;
+      --warn-bg: #fffbeb;
+      --warn-border: #d97706;
+      --warn-ink: #92400e;
+      --danger-bg: #fef2f2;
+      --danger-border: #dc2626;
+      --danger-ink: #991b1b;
+      --focus-ring: #0284c7;
+      --target-min: 48px;
+      --radius: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    @media (pointer: coarse) {
+      :root { --target-min: 52px; }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-wrap: break-word;
+      overflow-x: clip;
+    }
+
+    :where(h1, h2, h3) {
+      text-wrap: balance;
+      line-height: 1.25;
+      margin-block-start: 0;
+    }
+
+    :where(p, li) { text-wrap: pretty; }
+    :where(a, code) { overflow-wrap: anywhere; }
+
+    svg {
+      display: block;
+      max-inline-size: 100%;
+      block-size: auto;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      max-inline-size: 1320px;
+      inline-size: 100%;
+      margin-inline: auto;
+      min-inline-size: 0;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #f8fafc;
+      padding-block: 1.25rem 1.5rem;
+      padding-inline: max(1rem, env(safe-area-inset-left, 0px)) max(1rem, env(safe-area-inset-right, 0px));
+      border-block-end: 3px solid #06b6d4;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-block-end: 0.9rem;
+      padding-block-end: 0.75rem;
+      border-block-end: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .badge-row, .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+      min-inline-size: 0;
+    }
+
+    .chip {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 8px;
+      background: rgba(6, 182, 212, 0.18);
+      border: 1px solid rgba(103, 232, 249, 0.4);
+      color: #bae6fd;
+      max-inline-size: 100%;
+    }
+
+    .nav-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.45rem 0.75rem;
+      min-block-size: 40px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .nav-links a:hover { background: rgba(255, 255, 255, 0.12); color: #ffffff; }
+
+    .nav-links a.wa-top {
+      background: var(--wa-green);
+      border-color: #22c55e;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.32rem, 2.5vw, 1.98rem);
+      margin-block-end: 0.5rem;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      max-inline-size: 960px;
+      margin-block: 0 0.85rem;
+      font-size: 0.94rem;
+    }
+
+    .scope-banner {
+      background: rgba(15, 23, 42, 0.76);
+      border: 1px solid rgba(103, 232, 249, 0.35);
+      border-inline-start: 4px solid #06b6d4;
+      padding: 0.75rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+    }
+
+    .scope-banner a { color: #67e8f9; font-weight: 600; }
+
+    main {
+      padding-block: 1.25rem 2.5rem;
+      padding-inline: max(0.85rem, env(safe-area-inset-left, 0px)) max(0.85rem, env(safe-area-inset-right, 0px));
+    }
+
+    .preset-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-block-end: 1.2rem;
+    }
+
+    .preset-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-block-end: 0.6rem;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: 0.6rem;
+    }
+
+    .preset-btn {
+      text-align: left;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+      min-block-size: var(--target-min);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .preset-btn strong { display: block; font-size: 0.88rem; color: var(--ink); margin-block-end: 0.18rem; }
+    .preset-btn span { display: block; font-size: 0.77rem; color: var(--muted); }
+    .preset-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (min-width: 980px) {
+      .grid-main { grid-template-columns: minmax(340px, 430px) minmax(0, 1fr); }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.1rem;
+      min-inline-size: 0;
+    }
+
+    .card h2 {
+      font-size: 1.06rem;
+      margin-block-end: 0.85rem;
+      padding-block-end: 0.5rem;
+      border-block-end: 1px solid var(--line-soft);
+    }
+
+    fieldset {
+      border: 1px solid var(--line-soft);
+      border-radius: 8px;
+      padding: 0.85rem;
+      margin: 0 0 0.9rem;
+      min-inline-size: 0;
+    }
+
+    legend {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy-2);
+      padding-inline: 0.35rem;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+      gap: 0.75rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      min-inline-size: 0;
+    }
+
+    .field.full { grid-column: 1 / -1; }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .field input, .field select {
+      inline-size: 100%;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+      min-block-size: var(--target-min);
+      padding: 0.5rem 0.65rem;
+      border: 1px solid #64748b;
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: max(1rem, 1em);
+      text-overflow: ellipsis;
+    }
+
+    .field input:user-invalid { border-color: var(--danger-border); }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+      gap: 0.75rem;
+      margin-block-end: 1rem;
+    }
+
+    .kpi {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.8rem;
+      background: var(--bg-subtle);
+      min-inline-size: 0;
+    }
+
+    .kpi.gov {
+      background: var(--wa-soft);
+      border-color: #86efac;
+      border-inline-start: 4px solid var(--wa-green);
+    }
+
+    .kpi.he-safe { background: var(--wa-soft); border-color: #86efac; border-inline-start: 4px solid var(--wa-green); }
+    .kpi.he-warn { background: var(--warn-bg); border-color: var(--warn-border); border-inline-start: 4px solid var(--warn-border); }
+    .kpi.he-risk { background: var(--danger-bg); border-color: var(--danger-border); border-inline-start: 4px solid var(--danger-border); }
+
+    .kpi-lbl { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 1.28rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; }
+    .kpi-sub { font-size: 0.77rem; color: var(--ink-2); }
+
+    .alert-box {
+      border-radius: 8px;
+      padding: 0.85rem 0.95rem;
+      font-size: 0.85rem;
+      margin-block-end: 1rem;
+      border: 1px solid var(--line-soft);
+      background: var(--bg-subtle);
+    }
+
+    .alert-box.pass { background: #ecfdf5; border-color: #059669; border-inline-start: 4px solid #059669; color: #065f46; }
+    .alert-box.warn { background: var(--warn-bg); border-color: var(--warn-border); border-inline-start: 4px solid var(--warn-border); color: var(--warn-ink); }
+    .alert-box.danger { background: var(--danger-bg); border-color: var(--danger-border); border-inline-start: 4px solid var(--danger-border); color: var(--danger-ink); }
+
+    .diagram-panel {
+      margin: 0 0 1rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 0.75rem;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+    }
+
+    .diagram-caption {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-block-start: 0.45rem;
+    }
+
+    .cta-panel {
+      background: #f0fdf4;
+      border: 1.5px solid #22c55e;
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-block-end: 1.1rem;
+    }
+
+    .cta-panel h3 { font-size: 1rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.85rem; color: #166534; margin-block: 0 0.75rem; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-block-size: var(--target-min);
+      padding: 0.6rem 1rem;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      font-family: inherit;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-wa { background: var(--wa-green); color: #ffffff; flex: 1 1 250px; }
+    .btn-wa:hover { background: var(--wa-green-dark); }
+    .btn-dark { background: var(--navy); color: #ffffff; flex: 1 1 180px; }
+    .btn-outline { background: #ffffff; color: var(--ink); border-color: #64748b; flex: 1 1 150px; }
+
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin-block-end: 1rem;
+    }
+
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.83rem;
+      --label-2: "Supply Role & Scope";
+      --label-3: "Dimensions / Coating";
+      --label-4: "Unit Gross";
+      --label-5: "MTO Qty / Gross";
+    }
+
+    caption {
+      text-align: left;
+      padding: 0.65rem 0.8rem;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      border-block-end: 1px solid var(--line);
+    }
+
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #ffffff; }
+    th, td { padding: 0.6rem 0.72rem; text-align: left; border-block-end: 1px solid var(--line-soft); vertical-align: top; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #ffffff; font-weight: 700; }
+    tbody tr.active-tr th, tbody tr.active-tr td { background: var(--accent-soft); }
+
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; background: #ffffff; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+    }
+
+    .tech-notes {
+      margin-block-start: 1.25rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.1rem;
+      font-size: 0.86rem;
+    }
+
+    .tech-notes h2 { font-size: 1.02rem; margin-block-end: 0.6rem; }
+    .tech-notes ul { margin: 0.4rem 0 0; padding-inline-start: 1.2rem; }
+    .tech-notes li { margin-block-end: 0.4rem; }
+
+    .footer-links {
+      margin-block-start: 1.5rem;
+      padding-block-start: 1rem;
+      border-block-start: 1px solid var(--line);
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: space-between;
+    }
+
+    .footer-links a { color: var(--accent-dark); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">AMPP SP0100 · AWWA C301 PCCP · ISO 15589-1</span>
+          <span class="chip">ASTM B418 Type II Zinc (-1000 mV CSE HE Cap) vs ASTM B843 Mg</span>
+        </div>
+        <nav class="nav-links" aria-label="CathPro Official Water Pipeline Links">
+          <a href="https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html">Zinc Ribbon Foundry</a>
+          <a href="https://www.cathprocp.com/zinc-sacrificial-anodes.html">Zinc Anodes</a>
+          <a href="https://www.cathprocp.com/products.html">All Products</a>
+          <a href="https://www.cathprocp.com/cathodic-protection-test-stations.html">Test Stations</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Hello%20CathPro%2C%20please%20quote%20PCCP%20and%20water%20transmission%20main%20CP%20anodes.">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>Large-Diameter Steel Water Transmission Trunkline &amp; PCCP Prestressed Wire Zinc CP Calculator (AMPP SP0100)</h1>
+      <p>Sizes continuous <strong>ASTM B418 Type II (UNS Z13000)</strong> diamond steel-core zinc ribbon and prepackaged zinc or magnesium anode beds for <code>DN800–DN3000</code> water transmission mains and <strong>Prestressed Concrete Cylinder Pipe (PCCP)</strong>. Enforces the <strong>-1000 mV vs Cu/CuSO<sub>4</sub></strong> hydrogen embrittlement ceiling on high-strength prestressing wire alongside H.B. Dwight trench resistance and longitudinal attenuation.</p>
+      <div class="scope-banner">
+        <strong>Foundry Role &amp; Packing Basis:</strong> CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) is a <strong>Manufacturer (Direct Foundry)</strong> for ASTM B418 Zinc Ribbon, Prepackaged Zinc Anodes, and ASTM B843 Magnesium Anodes, and a <strong>Supplier (Documented Project Package)</strong> for dry-shipped Cu/CuSO<sub>4</sub> reference electrodes, IR-free coupons, and non-hazardous SS316L test stations (zero wireless telemetry; field hydraulic crimp tools Not Supplied by foundry). All MTO weights report <strong>Unit Assembly Gross Weight (kg)</strong> and <strong>Total Shipment Gross Weight (kg)</strong> in fumigation-free plywood crates (&le; 1,500 kg gross/crate). Note: DNV Certificate <code>TAS0000505</code> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">verify on DNV Approval Finder</a>) <strong>covers HYAL Al-Zn-In sacrificial-anode alloy material only</strong> for marine/brine duty; soil zinc and magnesium anodes ship with EN 10204 3.1 batch MTCs.
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="preset-box" aria-label="Water transmission trunkline scenarios">
+      <div class="preset-title">Quick Engineering Presets (DN800–DN3000 Water Mains &amp; PCCP)</div>
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="pccp_trunk" aria-pressed="true">
+          <strong>1. DN1800 PCCP Municipal Water Main (12 km)</strong>
+          <span>Mortar prestressed wire · -1000 mV HE cap · 1,400 &Omega;&middot;cm · Dual ZR-PLS-II</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="pccp_ac" aria-pressed="false">
+          <strong>2. DN2400 PCCP + 230 kV HVAC Corridor (8 km)</strong>
+          <span>Dual-trench AC + CP · 950 &Omega;&middot;cm clay · ZR-SUP-II (30.7 kA fault)</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="cmlc_steel" aria-pressed="false">
+          <strong>3. DN1400 Mortar-Coated Steel Trunkline (15 km)</strong>
+          <span>AWWA C205 mortar jacket · 1,100 &Omega;&middot;cm · PKG-ZN-30 zinc beds</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="coated_steel" aria-pressed="false">
+          <strong>4. DN1000 FBE / 3LPE Steel Water Main (20 km)</strong>
+          <span>No prestressed wire (-1200 mV limit) · 3,800 &Omega;&middot;cm · PKG-HP-32D5 Mg</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="pccpForm" class="card" aria-labelledby="formHeading" onsubmit="return false;">
+        <h2 id="formHeading">1. Trunkline Geometry, Soil &amp; Alloy Parameters</h2>
+        <fieldset>
+          <legend>Pipeline Type &amp; Dimensions (DN800–DN3000)</legend>
+          <div class="field-grid">
+            <div class="field full">
+              <label for="pwPipe">Pipe Wall &amp; Coating Architecture</label>
+              <select id="pwPipe" name="pipeType">
+                <option value="PCCP" selected>PCCP — Prestressed Wire + Mortar (-1000 mV CSE HE Cap)</option>
+                <option value="CMLC_STEEL">CMLC Steel — Mortar-Coated Welded Steel (-1150 mV CSE Cap)</option>
+                <option value="COATED_STEEL">FBE / 3LPE Coated Steel Main (-1200 mV CSE Disbondment Cap)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pwDn">Nominal Diameter DN (mm)</label>
+              <input id="pwDn" name="dn" type="number" min="800" max="3000" step="100" value="1800" required>
+              <small>800 to 3,000 mm</small>
+            </div>
+            <div class="field">
+              <label for="pwLen">Trunkline Length (km)</label>
+              <input id="pwLen" name="lengthKm" type="number" min="0.5" max="200" step="0.5" value="12" required>
+            </div>
+            <div class="field">
+              <label for="pwFc">Exposed / Mortar Demand (%)</label>
+              <input id="pwFc" name="fc" type="number" min="0.5" max="100" step="0.5" value="100" required>
+              <small>PCCP/CMLC 100% · 3LPE 1–5%</small>
+            </div>
+            <div class="field">
+              <label for="pwJ">Design Density j (mA/m&sup2;)</label>
+              <input id="pwJ" name="j" type="number" min="0.4" max="40" step="0.1" value="0.6" required>
+              <small>Sound mortar 0.5–1.5 · bare/defect 15–25</small>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Soil Resistivity &amp; Anode Selection</legend>
+          <div class="field-grid">
+            <div class="field full">
+              <label for="pwSku">CathPro Anode Model</label>
+              <select id="pwSku" name="sku">
+                <option value="ZR-PLS-II" selected>ZR-PLS-II — ASTM B418 Type II Plus Zinc Ribbon (15.88×22.23 mm · 272.0 kg/reel)</option>
+                <option value="ZR-STD-II">ZR-STD-II — ASTM B418 Type II Standard Zinc Ribbon (12.70×14.28 mm · 136.1 kg/coil)</option>
+                <option value="ZR-SUP-II">ZR-SUP-II — ASTM B418 Type II Super Zinc Ribbon (25.40×31.75 mm · 272.0 kg/reel)</option>
+                <option value="PKG-ZN-30">PKG-ZN-30 — Prepackaged 75/20/5 ASTM B418 Type II Zinc Anode (31.0 kg gross)</option>
+                <option value="PKG-AZ63B-17D3">PKG-AZ63B-17D3 — Standard-Potential AZ63B Mg Anode (-1.52 V CSE · 20.4 kg gross)</option>
+                <option value="PKG-HP-32D5">PKG-HP-32D5 — High-Potential M1C Mg Anode (-1.72 V CSE · 33.6 kg gross)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pwRho">Soil Resistivity &rho; (&Omega;&middot;cm)</label>
+              <input id="pwRho" name="rho" type="number" min="200" max="20000" step="50" value="1400" required>
+            </div>
+            <div class="field">
+              <label for="pwLife">Design Life (Years)</label>
+              <input id="pwLife" name="life" type="number" min="5" max="50" step="1" value="25" required>
+            </div>
+            <div class="field">
+              <label for="pwTrench">Ribbon Trench / Backfill</label>
+              <select id="pwTrench" name="trench">
+                <option value="1_BF">Single Trench + 75/20/5 Backfill</option>
+                <option value="2_BF" selected>Dual Symmetric Trenches + 75/20/5</option>
+                <option value="1_NATIVE">Single Trench (Native Soil)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pwTarget">Target Pipe Potential (CSE)</label>
+              <select id="pwTarget" name="targetMv">
+                <option value="-850" selected>-850 mV vs CSE (AMPP SP0100 Steel/Active)</option>
+                <option value="-750">-750 mV vs CSE (Alkaline Mortar Polarization)</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="pwPort">Export Delivery Terms</label>
+              <select id="pwPort" name="port">
+                <option value="FOB Qingdao Port, China" selected>FOB Qingdao Port, China</option>
+                <option value="CIF Jebel Ali / Dammam / Sohar">CIF Jebel Ali / Dammam / Sohar (MENA Water)</option>
+                <option value="CIF Los Angeles / Houston (US Water Utility)">CIF Los Angeles / Houston (Note: Mg US AD/CVD FOB/EXW only)</option>
+                <option value="CIF Rotterdam / Alexandria / Singapore">CIF Rotterdam / Alexandria / Singapore</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="resHeading">
+        <h2 id="resHeading">2. Governing CP MTO, HE Safety Gate &amp; Trench Schematic</h2>
+
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl">Governing Anode MTO</div>
+            <div class="kpi-val" id="k1V">—</div>
+            <div class="kpi-sub" id="k1S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Total Shipment Gross</div>
+            <div class="kpi-val" id="k2V">—</div>
+            <div class="kpi-sub" id="k2S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Current &amp; Trench Life</div>
+            <div class="kpi-val" id="k3V">—</div>
+            <div class="kpi-sub" id="k3S">—</div>
+          </div>
+          <div class="kpi" id="heCard">
+            <div class="kpi-lbl">Instant-Off HE Check</div>
+            <div class="kpi-val" id="k4V">—</div>
+            <div class="kpi-sub" id="k4S">—</div>
+          </div>
+        </div>
+
+        <div class="alert-box pass" id="heBanner" role="status" aria-live="polite"></div>
+
+        <figure class="diagram-panel">
+          <svg id="cpSvg" viewBox="0 0 760 270" width="760" height="270" role="img" aria-labelledby="svgTitle svgDesc">
+            <title id="svgTitle">Water Transmission Main &amp; PCCP Cathodic Protection Schematic and CSE Potential Gauge</title>
+            <desc id="svgDesc">Dynamic cross-section of DN800-DN3000 buried trunkline with anode trench and Cu/CuSO4 hydrogen embrittlement safety bar.</desc>
+            <rect x="0" y="0" width="760" height="270" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+            <!-- Left Section: Buried Trench Cross-Section -->
+            <rect x="12" y="12" width="435" height="246" rx="6" fill="#ffffff" stroke="#e2e8f0" />
+            <text x="24" y="32" font-size="12" font-weight="700" fill="#0f172a">A. Buried Trunkline &amp; Anode Trench Cross-Section</text>
+            <rect x="20" y="64" width="419" height="184" rx="4" fill="#f1ece1" />
+            <line x1="20" y1="64" x2="439" y2="64" stroke="#15803d" stroke-width="2" />
+            <text x="28" y="56" font-size="10" fill="#166534" font-weight="600">Grade Level · Soil &rho; = <tspan id="svgRho">2200</tspan> &Omega;&middot;cm</text>
+
+            <!-- Test Station & Reference Electrode -->
+            <rect x="366" y="42" width="20" height="24" rx="2" fill="#334155" />
+            <text x="376" y="36" font-size="9" text-anchor="middle" fill="#0f172a" font-weight="700">CP-TS-SS316L</text>
+            <polyline id="svgWireA" points="371,66 371,96 226,96" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="4 2" />
+            <polyline id="svgWireB" points="381,66 381,168" fill="none" stroke="#dc2626" stroke-width="1.8" />
+            <circle cx="272" cy="176" r="7" fill="#0284c7" stroke="#ffffff" stroke-width="1.5" />
+            <text x="272" y="196" font-size="9" text-anchor="middle" fill="#0369a1" font-weight="700">CP-REF-CSE</text>
+
+            <!-- Pipe Cross Section -->
+            <circle id="svgMortar" cx="195" cy="156" r="54" fill="#94a3b8" stroke="#475569" stroke-width="2" />
+            <circle id="svgWireRing" cx="195" cy="156" r="48" fill="none" stroke="#1e293b" stroke-width="2" stroke-dasharray="3 2" />
+            <circle cx="195" cy="156" r="42" fill="#cbd5e1" stroke="#334155" stroke-width="2" />
+            <circle cx="195" cy="156" r="34" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" />
+            <text x="195" y="152" font-size="11" font-weight="800" text-anchor="middle" fill="#0c4a6e" id="svgDnTxt">DN1800</text>
+            <text x="195" y="166" font-size="9" font-weight="600" text-anchor="middle" fill="#0369a1" id="svgPipeTxt">PCCP Wire</text>
+
+            <!-- Left Anode / Ribbon -->
+            <rect id="svgAnodeL" x="64" y="148" width="24" height="24" rx="4" fill="#059669" stroke="#064e3b" stroke-width="1.5" />
+            <polygon id="svgDiamondL" points="76,151 84,160 76,169 68,160" fill="#e2e8f0" stroke="#0f172a" stroke-width="1" />
+            <text x="76" y="188" font-size="9" font-weight="700" text-anchor="middle" fill="#065f46" id="svgSkuL">ZR-PLS-II</text>
+            <polyline points="76,148 76,96 195,96 195,102" fill="none" stroke="#059669" stroke-width="2" />
+
+            <!-- Right Dual Trench Anode (toggled) -->
+            <g id="svgDualGroup">
+              <rect x="352" y="154" width="24" height="24" rx="4" fill="#059669" stroke="#064e3b" stroke-width="1.5" />
+              <polygon points="364,157 372,166 364,175 356,166" fill="#e2e8f0" stroke="#0f172a" stroke-width="1" />
+              <text x="364" y="196" font-size="9" font-weight="700" text-anchor="middle" fill="#065f46">Dual Ribbon</text>
+            </g>
+
+            <text x="28" y="238" font-size="10" fill="#334155" font-weight="600" id="svgBotTxt">Demand: 100% Mortar · 1.2 mA/m² · Total I = 92.3 A</text>
+
+            <!-- Right Section: Hydrogen Embrittlement & Protection Potential Scale -->
+            <rect x="458" y="12" width="290" height="246" rx="6" fill="#ffffff" stroke="#e2e8f0" />
+            <text x="470" y="32" font-size="12" font-weight="700" fill="#0f172a">B. AMPP SP0100 Potential Window (mV CSE)</text>
+            <text x="470" y="49" font-size="10" fill="#475569">Safe protection vs Hydrogen Embrittlement cap</text>
+
+            <!-- Potential Gradient Track (-500 mV top to -1800 mV bottom) -->
+            <rect x="486" y="64" width="28" height="44" fill="#fef3c7" stroke="#d97706" />
+            <rect x="486" y="108" width="28" height="42" fill="#bbf7d0" stroke="#16a34a" />
+            <rect x="486" y="150" width="28" height="92" fill="#fecaca" stroke="#dc2626" />
+
+            <!-- Reference Lines -->
+            <line x1="480" y1="64" x2="540" y2="64" stroke="#64748b" stroke-width="1" />
+            <text x="545" y="68" font-size="10" fill="#475569">-500 mV (Native)</text>
+            <line x1="480" y1="108" x2="540" y2="108" stroke="#15803d" stroke-width="1.5" />
+            <text x="545" y="112" font-size="10" font-weight="700" fill="#15803d">-850 mV (Protected)</text>
+            <line x1="480" y1="150" x2="736" y2="150" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4 2" />
+            <text x="545" y="146" font-size="10" font-weight="800" fill="#b91c1c">-1000 mV PCCP HE LIMIT</text>
+            <line x1="480" y1="186" x2="540" y2="186" stroke="#991b1b" stroke-width="1" />
+            <text x="545" y="190" font-size="10" fill="#991b1b">-1200 mV (3LPE Limit)</text>
+            <line x1="480" y1="242" x2="540" y2="242" stroke="#64748b" stroke-width="1" />
+            <text x="545" y="244" font-size="10" fill="#475569">-1720 mV (M1C OCV)</text>
+
+            <!-- Live Drain Marker -->
+            <g id="svgMarkerDrain" transform="translate(0, 128)">
+              <polygon points="472,0 484,-6 484,6" fill="#0f172a" />
+              <rect x="524" y="-11" width="214" height="22" rx="4" fill="#0f172a" />
+              <text x="532" y="4" font-size="10" font-weight="700" fill="#ffffff" id="svgDrainTxt">Drain Off: -945 mV CSE (SAFE)</text>
+            </g>
+          </svg>
+          <figcaption class="diagram-caption">Interactive schematic updates live with DN diameter, single/dual trench layout, soil resistivity, and estimated instant-off potential vs the AMPP SP0100 <code>-1000 mV CSE</code> PCCP hydrogen embrittlement ceiling.</figcaption>
+        </figure>
+
+        <div class="cta-panel">
+          <h3>3. Request Direct Foundry Zinc / Pipeline CP Quotation (1-Click WhatsApp)</h3>
+          <p id="ctaTxt"></p>
+          <div class="btn-row">
+            <a id="waBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello" target="_blank" rel="noopener">WhatsApp MTO Quote (+86 159 7878 1890)</a>
+            <a id="specBtn" class="btn btn-dark" href="https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html" target="_blank" rel="noopener">Official Spec Page</a>
+            <button type="button" id="csvBtn" class="btn btn-outline">Export MTO (.CSV)</button>
+            <a id="mailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Email Engineering</a>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="tblCap" class="table-wrapper">
+          <table>
+            <caption id="tblCap">4. Complete CathPro Anode &amp; Monitoring Package MTO Schedule (Unit Assembly Gross Weight)</caption>
+            <thead>
+              <tr>
+                <th scope="col">SKU</th>
+                <th scope="col">Supply Role &amp; Scope</th>
+                <th scope="col">Dimensions / Alloy</th>
+                <th scope="col">Unit Gross</th>
+                <th scope="col">MTO Qty / Gross</th>
+              </tr>
+            </thead>
+            <tbody id="mtoBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section class="tech-notes" aria-labelledby="notesHeading">
+      <h2 id="notesHeading">AMPP SP0100 PCCP &amp; Large-Diameter Water Main Engineering Rules</h2>
+      <ul>
+        <li><strong>Hydrogen Embrittlement Protection (-1000 mV vs Cu/CuSO<sub>4</sub> Max):</strong> Cold-drawn high-strength prestressing wire inside AWWA C301 PCCP pipes can suffer brittle hydrogen embrittlement when instant-off polarized potentials fall more negative than <code>-1000 mV CSE</code>. Pure <strong>ASTM B418 Type II (`UNS Z13000`, 99.995% SHG, Fe &le; 0.0014%)</strong> Zinc Ribbon and Prepackaged Zinc operate near <code>-1.05 to -1.10 V CSE</code>, making them self-limiting against over-polarization.</li>
+        <li><strong>Why Magnesium Is Restricted on PCCP:</strong> Standard (<code>AZ63B</code>, <code>-1.52 V CSE</code>) and High-Potential (<code>M1C</code>, <code>-1.72 V CSE</code>) magnesium anodes are suited for dielectric-coated steel mains (FBE/3LPE) in higher-resistivity soils (&gt; 2,500 &Omega;&middot;cm) where no prestressing wire exists. Using unthrottled magnesium on PCCP in low-to-moderate soil resistivity risks over-polarization past <code>-1000 mV CSE</code>.</li>
+        <li><strong>Continuous Ribbon Attenuation Advantage:</strong> For <code>DN800–DN3000</code> mains with large wetted mortar area, continuous parallel zinc ribbon distributes current evenly without drain-point hot spots and provides dual-duty AC mitigation per AMPP SP0177.</li>
+        <li><strong>Packaging &amp; Companion Boundary:</strong> All coils, reels, and prepackaged anodes ship in fumigation-free plywood crates (&le; 1,500 kg gross/crate). Reference electrodes (<code>CP-REF-CSE</code>) are dry-shipped without loose crystals or liquid bottles; SS316L test stations (<code>CP-TS-SS316L</code>) are non-hazardous without wireless telemetry; field hydraulic crimp tools are Not Supplied by foundry.</li>
+      </ul>
+    </section>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · Manufacturer (Direct Foundry): ASTM B418 Zinc Ribbon, Prepackaged Zinc &amp; ASTM B843 Mg · Supplier: Dry-Shipped Reference Electrodes, Coupons &amp; Test Stations</div>
+      <div>
+        <a href="https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html">Zinc Ribbon Manufacturer</a> ·
+        <a href="https://www.cathprocp.com/zinc_ribbon_anodes/zinc.html">Zinc Ribbon Catalog</a> ·
+        <a href="https://www.cathprocp.com/models/zinc-ribbon-16x22-plus-astm-b418.html">ZR-PLS-II Spec</a> ·
+        <a href="https://www.cathprocp.com/models/zinc-ribbon-12x14-standard-astm-b418.html">ZR-STD-II Spec</a> ·
+        <a href="https://www.cathprocp.com/guides/magnesium-vs-zinc-vs-aluminum-anodes.html">Mg vs Zn vs Al Guide</a> ·
+        <a href="https://www.cathprocp.com/cu-cuso4-reference-electrodes.html">Cu/CuSO4 Electrodes</a> ·
+        <a href="https://www.cathprocp.com/products.html">All CP Products</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const MODELS = [
+      {
+        sku: "ZR-PLS-II",
+        cat: "RIBBON",
+        alloy: "ZN_II",
+        role: "Manufacturer (Direct Foundry)",
+        name: "ASTM B418 Type II Plus Diamond Steel-Core Zinc Ribbon (15.88 × 22.23 mm)",
+        dims: "15.88 × 22.23 mm · 152.4 m Heavy Reel (1.785 kg/m gross)",
+        gross_kg: 272.0,
+        kah: 201.17,
+        kah_per_m: 1.320,
+        unit_len_m: 152.4,
+        unit_word: "reels",
+        d_eq: 0.0190,
+        e_closed: -1.05,
+        e_ocv: -1.10,
+        url: "https://www.cathprocp.com/models/zinc-ribbon-16x22-plus-astm-b418.html"
+      },
+      {
+        sku: "ZR-STD-II",
+        cat: "RIBBON",
+        alloy: "ZN_II",
+        role: "Manufacturer (Direct Foundry)",
+        name: "ASTM B418 Type II Standard Diamond Steel-Core Zinc Ribbon (12.70 × 14.28 mm)",
+        dims: "12.70 × 14.28 mm · 152.4 m Coil (0.893 kg/m gross)",
+        gross_kg: 136.1,
+        kah: 100.58,
+        kah_per_m: 0.660,
+        unit_len_m: 152.4,
+        unit_word: "coils",
+        d_eq: 0.0135,
+        e_closed: -1.05,
+        e_ocv: -1.10,
+        url: "https://www.cathprocp.com/models/zinc-ribbon-12x14-standard-astm-b418.html"
+      },
+      {
+        sku: "ZR-SUP-II",
+        cat: "RIBBON",
+        alloy: "ZN_II",
+        role: "Manufacturer (Direct Foundry)",
+        name: "ASTM B418 Type II Super Diamond Steel-Core Zinc Ribbon (25.40 × 31.75 mm)",
+        dims: "25.40 × 31.75 mm · 76.2 m Heavy Reel (3.570 kg/m gross)",
+        gross_kg: 272.0,
+        kah: 201.17,
+        kah_per_m: 2.640,
+        unit_len_m: 76.2,
+        unit_word: "reels",
+        d_eq: 0.0286,
+        e_closed: -1.05,
+        e_ocv: -1.10,
+        url: "https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html"
+      },
+      {
+        sku: "PKG-ZN-30",
+        cat: "DISCRETE",
+        alloy: "ZN_II",
+        role: "Manufacturer (Direct Foundry)",
+        name: "ASTM B418 Type II 30 lb Prepackaged Soil Zinc Anode (75/20/5 Backfill)",
+        dims: "1780 × Ø165 mm cotton backfill bag",
+        gross_kg: 31.0,
+        kah: 10.05,
+        L_m: 1.78,
+        r_m: 0.0825,
+        unit_word: "pcs",
+        e_closed: -1.05,
+        e_ocv: -1.10,
+        url: "https://www.cathprocp.com/zinc-sacrificial-anodes.html"
+      },
+      {
+        sku: "PKG-AZ63B-17D3",
+        cat: "DISCRETE",
+        alloy: "MG_AZ",
+        role: "Manufacturer (Direct Foundry)",
+        name: "ASTM B843 AZ63B Standard-Potential 17 lb Prepackaged Magnesium Anode",
+        dims: "650 × Ø190 mm 75/20/5 cotton backfill bag",
+        gross_kg: 20.4,
+        kah: 8.50,
+        L_m: 0.65,
+        r_m: 0.095,
+        unit_word: "pcs",
+        e_closed: -1.52,
+        e_ocv: -1.55,
+        url: "https://www.cathprocp.com/models/az63b-17d3-standard-magnesium-anode.html"
+      },
+      {
+        sku: "PKG-HP-32D5",
+        cat: "DISCRETE",
+        alloy: "MG_HP",
+        role: "Manufacturer (Direct Foundry)",
+        name: "ASTM B843 M1C High-Potential 32 lb Prepackaged Magnesium Anode",
+        dims: "750 × Ø210 mm 75/20/5 cotton backfill bag",
+        gross_kg: 33.6,
+        kah: 15.95,
+        L_m: 0.75,
+        r_m: 0.105,
+        unit_word: "pcs",
+        e_closed: -1.70,
+        e_ocv: -1.75,
+        url: "https://www.cathprocp.com/models/hp-32d5-magnesium-anode.html"
+      }
+    ];
+
+    const COMPANIONS = [
+      {
+        sku: "CP-TS-SS316L",
+        role: "Supplier (Documented Project Package)",
+        name: "Non-Hazardous SS316L Cathodic Protection Test Station & Shunt Post (zero wireless telemetry)",
+        dims: "SS316L post + phenolic board + 0.01 ohm shunt",
+        gross_kg: 7.28,
+        url: "https://www.cathprocp.com/cathodic-protection-test-stations.html"
+      },
+      {
+        sku: "CP-REF-CSE",
+        role: "Supplier (Documented Project Package)",
+        name: "Permanent Dry-Shipped Cu/CuSO4 Soil Reference Electrode (shipped empty without crystals/liquids)",
+        dims: "Ø65 × 260 mm ceramic plug chamber + lead",
+        gross_kg: 1.85,
+        url: "https://www.cathprocp.com/cu-cuso4-reference-electrodes.html"
+      },
+      {
+        sku: "CP-COUPON-POL",
+        role: "Supplier (Documented Project Package)",
+        name: "IR-Free Polarization Coupon (1 cm² / 10 cm²) for AMPP SP0100 Instant-Off Verification",
+        dims: "Carbon steel coupon + soil tube + dual leads",
+        gross_kg: 1.34,
+        url: "https://www.cathprocp.com/polarization-coupons-probes.html"
+      }
+    ];
+
+    const PRESETS = {
+      pccp_trunk:   { pipe: "PCCP",         dn: 1800, len: 12, fc: 100, j: 0.6, sku: "ZR-PLS-II",   rho: 1400, life: 25, trench: "2_BF", target: "-850" },
+      pccp_ac:      { pipe: "PCCP",         dn: 2400, len: 8,  fc: 100, j: 1.0, sku: "ZR-SUP-II",   rho: 950,  life: 30, trench: "2_BF", target: "-850" },
+      cmlc_steel:   { pipe: "CMLC_STEEL",   dn: 1400, len: 15, fc: 100, j: 0.8, sku: "PKG-ZN-30",   rho: 1100, life: 25, trench: "1_BF", target: "-850" },
+      coated_steel: { pipe: "COATED_STEEL", dn: 1000, len: 20, fc: 2.5, j: 18,  sku: "PKG-HP-32D5", rho: 3800, life: 25, trench: "1_BF", target: "-850" }
+    };
+
+    let lastMto = null;
+
+    function recalc() {
+      const pipe = document.getElementById("pwPipe").value;
+      const dn = Math.min(3000, Math.max(800, Number(document.getElementById("pwDn").value) || 1800));
+      const lenKm = Math.max(0.5, Number(document.getElementById("pwLen").value) || 12);
+      const fc = Math.min(100, Math.max(0.5, Number(document.getElementById("pwFc").value) || 100));
+      const j = Math.max(0.3, Number(document.getElementById("pwJ").value) || 1.2);
+      const sku = document.getElementById("pwSku").value;
+      const rho = Math.max(200, Number(document.getElementById("pwRho").value) || 2200);
+      const life = Math.max(1, Number(document.getElementById("pwLife").value) || 25);
+      const trenchMode = document.getElementById("pwTrench").value;
+      const targetMv = Number(document.getElementById("pwTarget").value) || -850;
+      const port = document.getElementById("pwPort").value;
+
+      const m = MODELS.find(x => x.sku === sku) || MODELS[0];
+      const odExtra = pipe === "PCCP" ? 0.24 : (pipe === "CMLC_STEEL" ? 0.08 : 0.025);
+      const odM = (dn / 1000) + odExtra;
+      const areaM2 = Math.PI * odM * (lenKm * 1000);
+      const iTot = areaM2 * (fc / 100) * (j / 1000);
+      const qTotKah = iTot * life * 8.766;
+
+      const rhoM = rho / 100;
+      const dV = Math.max(0.05, Math.abs(m.e_closed) - Math.abs(targetMv / 1000));
+      const uf = 0.85;
+
+      let nUnits = 1;
+      let govReason = "";
+      let rEarth = 0;
+      let iAvail = 0;
+      let ribbonLenM = 0;
+      let actualLife = life;
+      const dualTrenches = trenchMode === "2_BF" ? 2 : 1;
+      const hasBf = trenchMode !== "1_NATIVE";
+
+      if (m.cat === "RIBBON") {
+        const Lspan = lenKm * 1000;
+        const h = 1.2;
+        const dBf = hasBf ? 0.15 : m.d_eq;
+        const rhoBf = hasBf ? 1.5 : rhoM;
+        const rH1 = (hasBf ? (rhoBf / (2 * Math.PI * Lspan)) * Math.log(dBf / m.d_eq) : 0) +
+          (rhoM / (2 * Math.PI * Lspan)) * (Math.log((4 * Lspan) / dBf) + Math.log(Lspan / h) - 2 + (2 * h) / Lspan);
+
+        if (dualTrenches === 2) {
+          const S = odM + 1.2;
+          const r12 = (rhoM / (2 * Math.PI * Lspan)) * (Math.log((2 * Lspan) / S) + Math.log((2 * Lspan) / Math.hypot(S, 2 * h)) - 2 + (S + Math.hypot(S, 2 * h)) / (2 * Lspan));
+          rEarth = (rH1 + Math.max(0, r12)) / 2;
+        } else {
+          rEarth = rH1;
+        }
+
+        iAvail = dV / Math.max(0.0005, rEarth);
+        const lTrench = Lspan * dualTrenches;
+        const lMass = qTotKah / (m.kah_per_m * uf);
+        ribbonLenM = Math.max(lTrench, lMass);
+        nUnits = Math.max(1, Math.ceil(ribbonLenM / m.unit_len_m));
+        actualLife = (ribbonLenM * m.kah_per_m * uf) / Math.max(0.01, iTot * 8.766);
+
+        if (lMass > lTrench) {
+          govReason = `Faraday mass-governed (${Math.round(lMass).toLocaleString("en-US")} m > ${lTrench.toLocaleString("en-US")} m trench)`;
+        } else if (iAvail < iTot) {
+          govReason = `Output-limited (${iAvail.toFixed(1)} A < ${iTot.toFixed(1)} A — add dual trench)`;
+        } else {
+          govReason = `Continuous corridor (${dualTrenches}x ${lenKm} km trench · ${iAvail.toFixed(1)} A cap)`;
+        }
+      } else {
+        const dBf = m.r_m * 2;
+        const rDw = (rhoM / (2 * Math.PI * m.L_m)) * (Math.log((4 * m.L_m) / m.r_m) - 1);
+        rEarth = rDw;
+        const iUnit = dV / Math.max(0.05, rDw);
+        const nMass = Math.ceil(qTotKah / (m.kah * uf));
+        const nDw = Math.ceil((iTot * 1.15) / Math.max(0.002, iUnit));
+        nUnits = Math.max(4, nMass, nDw);
+        iAvail = nUnits * iUnit;
+        actualLife = (nUnits * m.kah * uf) / Math.max(0.01, iTot * 8.766);
+        govReason = nDw > nMass
+          ? `Dwight soil-governed (${nDw} > ${nMass} pcs @ ${iUnit.toFixed(3)} A/pc)`
+          : `Faraday mass-governed (${nMass} >= ${nDw} pcs)`;
+      }
+
+      const anodeGrossKg = nUnits * m.gross_kg;
+
+      // Companion Supplier Monitoring Package
+      const nTs = Math.max(2, Math.ceil(lenKm * 2)); // every 500 m
+      const nRef = Math.max(2, Math.ceil(lenKm));    // every 1,000 m at critical PCCP zones
+      const nCoup = nTs;
+      const compGrossKg = nTs * COMPANIONS[0].gross_kg + nRef * COMPANIONS[1].gross_kg + nCoup * COMPANIONS[2].gross_kg;
+      const totalShipmentGrossKg = anodeGrossKg + compGrossKg;
+      const crates = Math.max(1, Math.ceil(totalShipmentGrossKg / 1500));
+
+      // Estimate Instant-Off Drain Potential vs HE Threshold (-1000 mV CSE for PCCP)
+      let estDrainMv = Math.round((m.e_closed * 1000) + Math.min(180, Math.max(35, (rho / 45) * (m.cat === "RIBBON" ? 0.45 : 1.0))));
+      if (m.cat === "RIBBON") {
+        estDrainMv = Math.round((m.e_closed * 1000) + Math.min(160, 45 + rho / 60));
+      } else {
+        estDrainMv = Math.round((m.e_closed * 1000) + Math.min(260, 50 + rho / 25));
+      }
+      const heLimitMv = pipe === "PCCP" ? -1000 : (pipe === "CMLC_STEEL" ? -1150 : -1200);
+      const isHeRisk = estDrainMv < heLimitMv;
+      const isUnder = iAvail < iTot * 0.98;
+
+      // Update KPIs
+      document.getElementById("k1V").textContent = `${nUnits.toLocaleString("en-US")} ${m.unit_word}`;
+      document.getElementById("k1S").textContent = m.cat === "RIBBON"
+        ? `${Math.round(ribbonLenM).toLocaleString("en-US")} m total · ${govReason}`
+        : govReason;
+      document.getElementById("k2V").textContent = `${totalShipmentGrossKg.toLocaleString("en-US", { maximumFractionDigits: 1 })} kg`;
+      document.getElementById("k2S").textContent = `Anodes ${anodeGrossKg.toFixed(1)} kg + Mon. ${compGrossKg.toFixed(1)} kg · ${crates} crate(s) <= 1,500 kg`;
+      document.getElementById("k3V").textContent = `${iTot.toFixed(1)} A`;
+      document.getElementById("k3S").textContent = `R_earth ${rEarth.toFixed(3)} Ω · Est. life ${actualLife.toFixed(1)} yrs`;
+      document.getElementById("k4V").textContent = `${estDrainMv} mV CSE`;
+      document.getElementById("k4S").textContent = `Limit: ${heLimitMv} mV CSE (${pipe === "PCCP" ? "HE Cap" : "Coating Cap"})`;
+
+      const heCard = document.getElementById("heCard");
+      const heBanner = document.getElementById("heBanner");
+      if (isHeRisk) {
+        heCard.className = "kpi he-risk";
+        heBanner.className = "alert-box danger";
+        heBanner.innerHTML = `<strong>HYDROGEN EMBRITTLEMENT RISK (AMPP SP0100 VIOLATION):</strong> Selected magnesium anode (<code>${m.sku}</code>, ${m.e_ocv.toFixed(2)} V OCV) drives drain-point instant-off potential near <strong>${estDrainMv} mV CSE</strong>, exceeding the <strong>${heLimitMv} mV CSE</strong> limit for ${pipe === "PCCP" ? "PCCP high-strength prestressed wire" : "mortar/steel coating"}. Switch to <strong>ASTM B418 Type II Zinc (<code>ZR-PLS-II</code>, <code>ZR-STD-II</code>, or <code>PKG-ZN-30</code>)</strong>.`;
+      } else if (isUnder) {
+        heCard.className = "kpi he-warn";
+        heBanner.className = "alert-box warn";
+        heBanner.innerHTML = `<strong>LOW-DRIVING-VOLTAGE OUTPUT ADVISORY:</strong> At &rho; = ${rho.toLocaleString("en-US")} &Omega;&middot;cm, available output (<strong>${iAvail.toFixed(1)} A</strong>) is below required demand (<strong>${iTot.toFixed(1)} A</strong>). Switch to <strong>Dual Symmetric Trenches + 75/20/5 Backfill</strong> or upgrade to <code>ZR-SUP-II</code> (or <code>PKG-HP-32D5</code> only on non-prestressed coated steel).`;
+      } else {
+        heCard.className = "kpi he-safe";
+        heBanner.className = "alert-box pass";
+        heBanner.innerHTML = `<strong>AMPP SP0100 COMPLIANT &amp; HE-SAFE:</strong> Estimated drain instant-off potential (<strong>${estDrainMv} mV CSE</strong>) remains safely positive of the <strong>${heLimitMv} mV CSE</strong> limit while supplying <strong>${iAvail.toFixed(1)} A</strong> (&ge; ${iTot.toFixed(1)} A demand) for ${actualLife.toFixed(1)} years.`;
+      }
+
+      // Update Interactive SVG
+      document.getElementById("svgRho").textContent = rho.toLocaleString("en-US");
+      document.getElementById("svgDnTxt").textContent = `DN${dn}`;
+      document.getElementById("svgPipeTxt").textContent = pipe === "PCCP" ? "PCCP Wire" : (pipe === "CMLC_STEEL" ? "CMLC Steel" : "3LPE Steel");
+      document.getElementById("svgWireRing").setAttribute("opacity", pipe === "PCCP" ? "1" : "0.18");
+      document.getElementById("svgMortar").setAttribute("fill", pipe === "COATED_STEEL" ? "#334155" : "#94a3b8");
+      document.getElementById("svgSkuL").textContent = m.sku;
+      document.getElementById("svgDualGroup").setAttribute("opacity", (m.cat === "RIBBON" && dualTrenches === 2) ? "1" : "0.12");
+      document.getElementById("svgDiamondL").setAttribute("opacity", m.cat === "RIBBON" ? "1" : "0.15");
+      document.getElementById("svgBotTxt").textContent = `Demand: ${fc}% surface · ${j} mA/m² · Total I = ${iTot.toFixed(1)} A · ${nUnits} ${m.unit_word}`;
+
+      // Map -500 mV -> y=64, -1720 mV -> y=242
+      const clampedMv = Math.max(-1720, Math.min(-500, estDrainMv));
+      const markerY = 64 + ((Math.abs(clampedMv) - 500) / 1220) * 178;
+      const markerGroup = document.getElementById("svgMarkerDrain");
+      markerGroup.setAttribute("transform", `translate(0, ${markerY.toFixed(1)})`);
+      const drainTxt = document.getElementById("svgDrainTxt");
+      drainTxt.textContent = `Drain Off: ${estDrainMv} mV CSE (${isHeRisk ? "HE RISK" : (isUnder ? "LOW I" : "SAFE")})`;
+      markerGroup.querySelector("rect").setAttribute("fill", isHeRisk ? "#b91c1c" : (isUnder ? "#b45309" : "#065f46"));
+
+      // Build MTO Table (Anode lines + Companion Monitoring lines)
+      const anodeRows = MODELS.map(x => {
+        const active = x.sku === m.sku;
+        const qtyStr = active ? `<strong>${nUnits.toLocaleString("en-US")} ${x.unit_word}</strong><br>${anodeGrossKg.toFixed(1)} kg gross` : "Alternative";
+        return `
+          <tr class="${active ? "active-tr" : ""}">
+            <th scope="row"><a href="${x.url}" target="_blank" rel="noopener">${x.sku}</a></th>
+            <td><strong>${x.role}</strong><br><span style="color:#475569;font-size:0.79rem">${x.name}</span></td>
+            <td>${x.dims}</td>
+            <td><strong>${x.gross_kg.toFixed(1)} kg</strong></td>
+            <td>${qtyStr}</td>
+          </tr>
+        `;
+      });
+
+      const compQtys = [nTs, nRef, nCoup];
+      const compRows = COMPANIONS.map((c, idx) => {
+        const q = compQtys[idx];
+        const g = q * c.gross_kg;
+        return `
+          <tr>
+            <th scope="row"><a href="${c.url}" target="_blank" rel="noopener">${c.sku}</a></th>
+            <td><strong>${c.role}</strong><br><span style="color:#475569;font-size:0.79rem">${c.name}</span></td>
+            <td>${c.dims}</td>
+            <td><strong>${c.gross_kg.toFixed(2)} kg</strong></td>
+            <td><strong>${q} pcs</strong><br>${g.toFixed(1)} kg gross</td>
+          </tr>
+        `;
+      });
+
+      document.getElementById("mtoBody").innerHTML = [...anodeRows, ...compRows].join("");
+
+      const msg = `Hello CathPro, please quote Water Transmission / PCCP CP MTO (DN${dn} ${pipe}, ${lenKm} km, rho=${rho} Ohm-cm, ${life} yrs): ${m.sku} x ${nUnits} ${m.unit_word} (${anodeGrossKg.toFixed(1)} kg gross) + ${nTs}x CP-TS-SS316L + ${nRef}x CP-REF-CSE (dry-shipped) + ${nCoup}x CP-COUPON-POL. Total shipment gross weight: ${totalShipmentGrossKg.toFixed(1)} kg in ${crates} fumigation-free plywood crates <= 1,500 kg. Terms: ${port}.`;
+      document.getElementById("ctaTxt").textContent = msg;
+      const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+      document.getElementById("waBtn").href = wa;
+      document.getElementById("waTopBtn").href = wa;
+      document.getElementById("specBtn").href = m.url;
+      document.getElementById("mailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent("PCCP & Water Transmission Main CP MTO RFQ - " + m.sku)}&body=${encodeURIComponent(msg)}`;
+
+      lastMto = { pipe, dn, lenKm, rho, life, m, nUnits, anodeGrossKg, nTs, nRef, nCoup, totalShipmentGrossKg, crates, port, estDrainMv };
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("pwPipe").value = p.pipe;
+        document.getElementById("pwDn").value = p.dn;
+        document.getElementById("pwLen").value = p.len;
+        document.getElementById("pwFc").value = p.fc;
+        document.getElementById("pwJ").value = p.j;
+        document.getElementById("pwSku").value = p.sku;
+        document.getElementById("pwRho").value = p.rho;
+        document.getElementById("pwLife").value = p.life;
+        document.getElementById("pwTrench").value = p.trench;
+        document.getElementById("pwTarget").value = p.target;
+        recalc();
+      });
+    });
+
+    document.getElementById("pccpForm").addEventListener("input", recalc);
+    document.getElementById("pccpForm").addEventListener("change", recalc);
+
+    document.getElementById("csvBtn").addEventListener("click", () => {
+      if (!lastMto) return;
+      const lines = [
+        "SKU,Supply_Role,Description,Unit_Gross_kg,Quantity,Line_Total_Gross_kg,Crates_Max_1500kg,Delivery_Terms",
+        `${lastMto.m.sku},"${lastMto.m.role}","${lastMto.m.name} (DN${lastMto.dn} ${lastMto.pipe} ${lastMto.lenKm} km)",${lastMto.m.gross_kg.toFixed(2)},${lastMto.nUnits},${lastMto.anodeGrossKg.toFixed(1)},${lastMto.crates},"${lastMto.port}"`,
+        `CP-TS-SS316L,"${COMPANIONS[0].role}","${COMPANIONS[0].name}",${COMPANIONS[0].gross_kg.toFixed(2)},${lastMto.nTs},${(lastMto.nTs * COMPANIONS[0].gross_kg).toFixed(1)},Included,"${lastMto.port}"`,
+        `CP-REF-CSE,"${COMPANIONS[1].role}","${COMPANIONS[1].name}",${COMPANIONS[1].gross_kg.toFixed(2)},${lastMto.nRef},${(lastMto.nRef * COMPANIONS[1].gross_kg).toFixed(1)},Included,"${lastMto.port}"`,
+        `CP-COUPON-POL,"${COMPANIONS[2].role}","${COMPANIONS[2].name}",${COMPANIONS[2].gross_kg.toFixed(2)},${lastMto.nCoup},${(lastMto.nCoup * COMPANIONS[2].gross_kg).toFixed(1)},Included,"${lastMto.port}"`,
+        `TOTAL_SHIPMENT,"Fumigation-free plywood crates (<= 1500 kg gross/crate)","Est Drain Off: ${lastMto.estDrainMv} mV CSE",,1,${lastMto.totalShipmentGrossKg.toFixed(1)},${lastMto.crates},"${lastMto.port}"`
+      ];
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_Water_Trunkline_PCCP_CP_MTO_${lastMto.m.sku}.csv`;
+      a.click();
+    });
+
+    recalc();
+  </script>
+</body>
+</html>

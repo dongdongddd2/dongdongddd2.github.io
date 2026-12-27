@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Refinery, LNG &amp; Petrochemical Buried Firewater Ring-Main &amp; Complex Plant Piping CP Calculator | CathPro</title>
+  <meta name="description" content="Free cathodic protection calculator for congested refinery, LNG, and petrochemical buried carbon-steel firewater ring mains and utility piping coupled to bare copper grounding grids. Solves galvanic copper-ground drain, isolating flange status, and distributed MMO flexible linear anode, prepackaged M1C magnesium, and ASTM B418 Type II zinc ribbon MTOs.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/petrochemical-firewater-ring-main-buried-piping-cp-calculator/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Refinery, LNG & Petrochemical Buried Firewater Ring-Main & Complex Plant Piping CP Calculator",
+    "inLanguage": "en",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": {
+      "@type": "Organization",
+      "name": "CathPro (Jiaozuo Huayu Magnesium Co., Ltd.)",
+      "url": "https://www.cathprocp.com",
+      "email": "sales@cathprocp.com",
+      "telephone": "+86 159 7878 1890"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --navy: #0a1b30;
+      --navy-2: #153359;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --red: #b91c1c;
+      --red-soft: #fee2e2;
+      --target-size: 32px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; max-inline-size: 100%; overflow-x: clip; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.56;
+      overflow-wrap: break-word;
+      max-inline-size: 100%;
+      overflow-x: clip;
+    }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    img, svg { max-inline-size: 100%; block-size: auto; }
+    :focus-visible { outline: 3px solid #0284c7; outline-offset: 2px; }
+    :where(button, select, input, .btn) { min-block-size: var(--target-size); font-size: max(1rem, 1em); }
+    .skip-link {
+      position: absolute;
+      inset-inline-start: 0.75rem;
+      inset-block-start: -3rem;
+      background: #ffffff;
+      color: var(--navy);
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+      font-weight: 700;
+      z-index: 20;
+      text-decoration: none;
+    }
+    .skip-link:focus { inset-block-start: 0.75rem; }
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #f8fafc;
+      padding: 1.4rem 1rem 1.7rem;
+      border-block-end: 3px solid #f59e0b;
+    }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; inline-size: 100%; }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-block-end: 1rem;
+    }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(252, 211, 77, 0.42);
+      color: #fde68a;
+    }
+    .nav-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      display: inline-flex;
+      align-items: center;
+      min-block-size: var(--target-size);
+    }
+    .nav-links a:hover { background: rgba(255, 255, 255, 0.12); }
+    .nav-links a.wa-top { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.36rem, 2.45vw, 2.02rem); line-height: 1.24; margin-block-end: 0.55rem; }
+    .hero p { color: #cbd5e1; max-inline-size: 980px; margin-block: 0 0.85rem; font-size: 0.95rem; }
+    .scope-banner {
+      background: rgba(15, 23, 42, 0.74);
+      border: 1px solid rgba(252, 211, 77, 0.38);
+      border-inline-start: 4px solid #f59e0b;
+      padding: 0.78rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      color: #e2e8f0;
+    }
+    .scope-banner a { color: #fde68a; font-weight: 600; }
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .preset-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-block-end: 1.2rem;
+    }
+    .preset-head { font-size: 0.9rem; font-weight: 700; color: var(--navy-2); margin-block-end: 0.6rem; }
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 0.6rem; }
+    .preset-btn {
+      text-align: left;
+      background: #f8fafc;
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+      padding: 0.65rem 0.8rem;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .preset-btn strong { display: block; font-size: 0.88rem; color: var(--ink); margin-block-end: 0.2rem; }
+    .preset-btn span { display: block; font-size: 0.77rem; color: var(--muted); }
+    .preset-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    @media (min-width: 980px) { .grid-main { grid-template-columns: minmax(340px, 435px) minmax(0, 1fr); } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.1rem;
+      min-inline-size: 0;
+    }
+    .card h2 {
+      font-size: 1.08rem;
+      margin-block-end: 0.85rem;
+      padding-block-end: 0.5rem;
+      border-block-end: 1px solid #e2e8f0;
+    }
+    fieldset {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 0.8rem;
+      margin: 0 0 0.9rem;
+      min-inline-size: 0;
+    }
+    legend { font-size: 0.82rem; font-weight: 700; color: var(--navy-2); padding-inline: 0.35rem; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr)); gap: 0.7rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; max-inline-size: 100%; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select {
+      inline-size: 100%;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+      padding: 0.48rem 0.6rem;
+      border: 1px solid #767676;
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink);
+      text-overflow: ellipsis;
+    }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; background: #f8fafc; min-inline-size: 0; }
+    .kpi.gov { background: var(--green-soft); border-color: #86efac; border-inline-start: 4px solid var(--green); }
+    .kpi.warn { background: var(--amber-soft); border-color: #fcd34d; border-inline-start: 4px solid var(--amber); }
+    .kpi.alert { background: var(--red-soft); border-color: #fca5a5; border-inline-start: 4px solid var(--red); }
+    .kpi-lbl { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 1.32rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; }
+    .kpi-sub { font-size: 0.78rem; color: #334155; }
+    .svg-box {
+      background: #0f172a;
+      border-radius: 9px;
+      padding: 0.85rem;
+      margin-block-end: 1rem;
+      color: #e2e8f0;
+      border: 1px solid #1e293b;
+    }
+    .svg-box h3 { font-size: 0.9rem; color: #fde68a; margin-block-end: 0.45rem; }
+    .svg-box svg { display: block; inline-size: 100%; block-size: auto; }
+    .svg-cap { font-size: 0.76rem; color: #94a3b8; margin-block-start: 0.45rem; }
+    .audit-note {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-inline-start: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.8rem 0.95rem;
+      font-size: 0.84rem;
+      margin-block-end: 1rem;
+    }
+    .audit-note.warn { background: var(--amber-soft); border-color: #fcd34d; border-inline-start-color: var(--amber); }
+    .audit-note.alert { background: var(--red-soft); border-color: #fca5a5; border-inline-start-color: var(--red); }
+    .cta-panel {
+      background: #f0fdf4;
+      border: 1.5px solid #22c55e;
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-block-end: 1.1rem;
+    }
+    .cta-panel h3 { font-size: 1.02rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.85rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 1rem;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-align: center;
+    }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 250px; }
+    .btn-wa:hover { background: #166534; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 190px; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #64748b; flex: 1 1 150px; }
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin-block-end: 1rem;
+    }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.83rem;
+      font-variant-numeric: tabular-nums;
+      --label-2: "Supply Role & Description";
+      --label-3: "Dimensions / Packing";
+      --label-4: "Unit Gross";
+      --label-5: "Rating / Capacity";
+    }
+    table.mto-table {
+      --label-2: "Supply Role";
+      --label-3: "Calculated Qty";
+      --label-4: "Unit Gross (kg)";
+      --label-5: "Line Gross (kg)";
+    }
+    caption {
+      text-align: left;
+      padding: 0.65rem 0.8rem;
+      font-weight: 700;
+      background: #f8fafc;
+      border-block-end: 1px solid var(--line);
+    }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #fff; }
+    th, td { padding: 0.6rem 0.72rem; text-align: left; border-block-end: 1px solid #e2e8f0; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #fff; font-weight: 700; }
+    tbody tr.active-tr th, tbody tr.active-tr td { background: #e0f2fe; }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+    }
+    .eng-notes {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+      margin-block-start: 1.25rem;
+      font-size: 0.86rem;
+    }
+    .eng-notes h2 { font-size: 1.02rem; margin-block-end: 0.6rem; }
+    .eng-notes ul { margin: 0; padding-inline-start: 1.2rem; display: grid; gap: 0.4rem; }
+    .footer-links {
+      margin-block-start: 1.5rem;
+      padding-block-start: 1rem;
+      border-block-start: 1px solid var(--line);
+      font-size: 0.83rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: space-between;
+    }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#mainCalc">Skip to calculator</a>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">Refinery · LNG · Petrochemical Yard CP</span>
+          <span class="chip">Copper-Ground Galvanic Drain &amp; Isolating Flange Solver</span>
+          <span class="chip">AMPP SP0169 · ISO 15589-1 · API RP 651</span>
+        </div>
+        <nav class="nav-links" aria-label="Primary CathPro links">
+          <a href="https://dongdongddd2.github.io/">All CP Calculators</a>
+          <a href="https://www.cathprocp.com/mmo-flexible-linear-anode.html">MMO Linear Anodes</a>
+          <a href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html">Prepackaged Mg</a>
+          <a href="https://www.cathprocp.com/zinc_ribbon_anodes/zinc.html">Zinc Ribbon</a>
+          <a href="https://www.cathprocp.com/products.html">All Products</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Hello%20CathPro%2C%20please%20quote%20firewater%20ring-main%20CP%20materials">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>Refinery, LNG &amp; Petrochemical Buried Firewater Ring-Main &amp; Complex Plant Piping CP Calculator</h1>
+      <p>Sizes cathodic protection across congested tank-farm and process-unit pipe alleys where buried carbon-steel firewater loops and utility headers run alongside bare copper grounding grids. Computes pipe current demand, galvanic copper-ground drain across shorted or isolated flanges, close-coupled MMO flexible linear anode runs, prepackaged high-potential magnesium anodes, or ASTM B418 Type II zinc ribbons.</p>
+      <div class="scope-banner">
+        <strong>Supply Role &amp; Gross-Weight Scope:</strong> CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) acts as <strong>Manufacturer (Direct Foundry)</strong> for prepackaged M1C magnesium anodes &amp; ASTM B418 Type II diamond zinc ribbon, and as <strong>Supplier (Documented Project Package)</strong> for MMO flexible linear anodes, dry-shipped Cu/CuSO4 reference electrodes (supplied empty for field hydration), IR-free polarization coupons, and non-hazardous test stations / shunt junction boxes (no explosion-proof hazardous-area certification; no wireless telemetry). All weights report <strong>Complete Unit Assembly Gross Weight (kg)</strong> and <strong>Total Shipment Gross Weight (kg)</strong> in <strong>Fumigation-free plywood crates (&le; 1,500 kg gross/crate)</strong>.
+      </div>
+    </div>
+  </header>
+
+  <main id="mainCalc" tabindex="-1" class="wrap">
+    <section class="preset-box" aria-label="Plant firewater and piping CP scenarios">
+      <div class="preset-head">Select a Plant Yard Scenario or Enter Custom Ring-Main Parameters</div>
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="mmo_shorted" aria-pressed="true">
+          <strong>1. Refinery Firewater Loop — Shorted Cu Ground Grid</strong>
+          <span>650 m × 12" CS · 420 m² bare Cu coupled (Shorted IF) · MMO-FLEX-52MA</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="mmo_isolated" aria-pressed="false">
+          <strong>2. LNG Terminal Firewater Main — Verified Isolated Flanges</strong>
+          <span>1,200 m × 16" CS · 600 m² Cu grid isolated · 30 yrs · MMO-FLEX-52MA</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="mg_headers" aria-pressed="false">
+          <strong>3. Petrochemical Cooling &amp; Utility Headers (Bridged Conduit)</strong>
+          <span>380 m × 10" CS · 250 m² Cu partial leak · 20 yrs · PKG-HP-32D5</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="zr_substation" aria-pressed="false">
+          <strong>4. HV Substation Adjacent Firewater Loop (Low-ρ Soil)</strong>
+          <span>450 m × 8" CS · ρ = 950 Ω·cm · Trench ribbon + AC drain · ZR-STD-II</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="fwForm" class="card" onsubmit="return false;" aria-labelledby="formHeading">
+        <h2 id="formHeading">1. Ring-Main Piping, Copper Grid &amp; Isolating Flange Inputs</h2>
+
+        <fieldset>
+          <legend>Anode System &amp; Firewater Header Geometry</legend>
+          <div class="field-grid">
+            <div class="field full">
+              <label for="fwSku">CathPro Primary CP Anode System</label>
+              <select id="fwSku" name="sku">
+                <option value="MMO-FLEX-52MA" selected>MMO-FLEX-52MA — Close-Coupled MMO Flexible Linear Anode (115.0 kg gross / 100 m reel · Supplier)</option>
+                <option value="PKG-HP-32D5">PKG-HP-32D5 — 32 lb Prepackaged M1C Magnesium Anode (33.6 kg gross · Foundry)</option>
+                <option value="PKG-HP-48D5">PKG-HP-48D5 — 48 lb Prepackaged M1C Magnesium Anode (45.8 kg gross · Foundry)</option>
+                <option value="PKG-HP-17D3">PKG-HP-17D3 — 17 lb Compact Prepackaged M1C Mg Anode (19.5 kg gross · Foundry)</option>
+                <option value="ZR-STD-II">ZR-STD-II — ASTM B418 Type II Zinc Ribbon 12.7×14.28 mm (136.1 kg gross / 152.4 m coil · Foundry)</option>
+                <option value="ZR-PLS-II">ZR-PLS-II — ASTM B418 Type II Plus Zinc Ribbon 15.88×22.23 mm (108.9 kg gross / 61.0 m coil · Foundry)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fwLen">Ring-Main Pipe Length L (m)</label>
+              <input id="fwLen" name="length_m" type="number" min="20" max="20000" step="10" value="650">
+            </div>
+            <div class="field">
+              <label for="fwOd">Pipe Outer Diameter D (mm)</label>
+              <input id="fwOd" name="od_mm" type="number" min="50" max="2000" step="0.5" value="323.9">
+              <small>8"=219.1 · 12"=323.9 · 16"=406.4</small>
+            </div>
+            <div class="field">
+              <label for="fwFc">Coating Breakdown f_c (%)</label>
+              <input id="fwFc" name="fc_pct" type="number" min="0.5" max="100" step="0.5" value="4.0">
+              <small>Aged plant ring main 3–10%</small>
+            </div>
+            <div class="field">
+              <label for="fwJ">Bare Steel Current j (mA/m²)</label>
+              <input id="fwJ" name="j_steel" type="number" min="5" max="120" step="1" value="20">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Bare Copper Grounding Grid &amp; Isolating Flange Check</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="fwCuArea">Bare Copper Grid Area (m²)</label>
+              <input id="fwCuArea" name="cu_area" type="number" min="0" max="10000" step="10" value="420">
+              <small>Buried Cu earth cable &amp; rods</small>
+            </div>
+            <div class="field">
+              <label for="fwRho">Yard Soil Resistivity ρ (Ω·cm)</label>
+              <input id="fwRho" name="rho_ohm_cm" type="number" min="100" max="50000" step="50" value="1800">
+            </div>
+            <div class="field full">
+              <label for="fwIf">Isolating Flange / Monolithic Isolating Joint (MIJ) Status</label>
+              <select id="fwIf" name="if_status">
+                <option value="isolated">Isolated &amp; Verified (R_IF &ge; 100 Ω · 0% Cu grid drain)</option>
+                <option value="partial">Partial Conduit / Gasket Bridge (R_IF ≈ 0.8 Ω · 25% Cu drain)</option>
+                <option value="shorted" selected>Shorted / Unisolated Pump &amp; Hydrant Risers (R_IF &le; 0.05 Ω · 100% Cu drain)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fwLife">Design Life (Years)</label>
+              <input id="fwLife" name="life_yr" type="number" min="5" max="40" step="1" value="25">
+            </div>
+            <div class="field">
+              <label for="fwPort">Delivery Terms / Hub</label>
+              <select id="fwPort" name="port">
+                <option value="CIF Jebel Ali / Dammam / Jubail / Sohar (MENA Energy Hub)" selected>CIF Jebel Ali / Dammam / Jubail / Sohar</option>
+                <option value="CIF Rotterdam / Antwerp / Fos-sur-Mer">CIF Rotterdam / Antwerp / Fos-sur-Mer</option>
+                <option value="CIF Singapore / Jurong / Pengerang / Rayong">CIF Singapore / Jurong / Pengerang</option>
+                <option value="FOB Qingdao Port, China (Mandatory for US Magnesium)">FOB Qingdao Port, China (US Mg FOB/EXW)</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="resHeading">
+        <h2 id="resHeading">2. Galvanic Copper-Ground Drain, Isolating Check &amp; Anode MTO</h2>
+
+        <div class="kpi-grid">
+          <div class="kpi" id="k1Box">
+            <div class="kpi-lbl">Total CP Current &amp; Cu Drain</div>
+            <div class="kpi-val" id="k1V">—</div>
+            <div class="kpi-sub" id="k1S">—</div>
+          </div>
+          <div class="kpi gov">
+            <div class="kpi-lbl">Anode Qty / Linear Length</div>
+            <div class="kpi-val" id="k2V">—</div>
+            <div class="kpi-sub" id="k2S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Total Shipment Gross Weight</div>
+            <div class="kpi-val" id="k3V">—</div>
+            <div class="kpi-sub" id="k3S">—</div>
+          </div>
+          <div class="kpi" id="k4Box">
+            <div class="kpi-lbl">Isolating Flange &amp; Shielding</div>
+            <div class="kpi-val" id="k4V">—</div>
+            <div class="kpi-sub" id="k4S">—</div>
+          </div>
+        </div>
+
+        <div class="svg-box">
+          <h3 id="svgTitle">Congested Plant Pipe Trench: Firewater Ring Main vs Bare Copper Grounding Grid &amp; Anode Coupling</h3>
+          <svg id="plantSvg" viewBox="0 0 680 225" role="img" aria-labelledby="svgTitle"></svg>
+          <div class="svg-cap" id="svgCap">Live engineering schematic updates with isolating flange condition, copper drain current, and selected anode type.</div>
+        </div>
+
+        <div class="audit-note" id="fwAudit" role="status" aria-live="polite"></div>
+
+        <div class="cta-panel">
+          <h3>3. Request Plant Firewater CP Package Quote (1-Click Pre-Filled WhatsApp)</h3>
+          <p id="fwCtaTxt"></p>
+          <div class="btn-row">
+            <a id="fwWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello" target="_blank" rel="noopener">WhatsApp Plant CP MTO (+86 159 7878 1890)</a>
+            <a id="fwSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/mmo-flexible-linear-anode.html" target="_blank" rel="noopener">View Official Product Page</a>
+            <button type="button" id="fwCsvBtn" class="btn btn-outline">Export Plant MTO (.CSV)</button>
+            <a id="fwMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Email Engineering</a>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="mtoCap" class="table-wrapper">
+          <table class="mto-table">
+            <caption id="mtoCap">4. Calculated Plant Bill of Materials (Complete Unit Assembly Gross Weight Basis)</caption>
+            <thead>
+              <tr>
+                <th scope="col">SKU</th>
+                <th scope="col">Supply Role</th>
+                <th scope="col">Calculated Qty</th>
+                <th scope="col">Unit Gross (kg)</th>
+                <th scope="col">Line Gross (kg)</th>
+              </tr>
+            </thead>
+            <tbody id="mtoBody"></tbody>
+          </table>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="catCap" class="table-wrapper">
+          <table>
+            <caption id="catCap">5. Plant Piping Anode Technology Comparison (MMO Linear vs Prepackaged Mg vs Zinc Ribbon)</caption>
+            <thead>
+              <tr>
+                <th scope="col">SKU</th>
+                <th scope="col">Supply Role &amp; Description</th>
+                <th scope="col">Dimensions / Packing</th>
+                <th scope="col">Unit Gross</th>
+                <th scope="col">Rating / Capacity</th>
+              </tr>
+            </thead>
+            <tbody id="catBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section class="eng-notes" aria-labelledby="notesHeading">
+      <h2 id="notesHeading">Plant Yard Engineering Basis &amp; Commissioning References</h2>
+      <ul>
+        <li><strong>Copper Grounding-Grid Galvanic Coupling:</strong> Bare copper earthing mats sit near <code>-150 to -200 mV vs Cu/CuSO4</code> and draw <code>35–110 mA/m²</code> when shorted to carbon-steel firewater piping, often exceeding bare-pipe holiday demand by <code>3×–10×</code>. Isolating each pump skid and hydrant riser with monolithic isolating joints (MIJs) or flange isolation kits eliminates copper drain.</li>
+        <li><strong>Why Close-Coupled Linear Anodes Beat Remote Deep Beds Inside Pipe Alleys:</strong> Dense reinforced concrete pipe-sleeper foundations, electrical cable trenches, and copper grids shield remote groundbed current. Laying <code>MMO-FLEX-52MA</code> (continuous coke-breeze flexible linear anode) or <code>ZR-STD-II</code> / <code>ZR-PLS-II</code> ribbon <code>0.3–0.8 m</code> parallel to the firewater header delivers uniform current directly to the pipe wall.</li>
+        <li><strong>Official Technical Datasheets &amp; Guides:</strong> <a href="https://www.cathprocp.com/mmo-flexible-linear-anode.html" target="_blank" rel="noopener">MMO Flexible Linear Anode</a> · <a href="https://www.cathprocp.com/downloads/mmo-flexible-linear-anode-datasheet.pdf" target="_blank" rel="noopener">MMO Linear Datasheet (PDF)</a> · <a href="https://www.cathprocp.com/guides/flexible-linear-anode-mmo-vs-conductive-polymer-selection.html" target="_blank" rel="noopener">MMO vs Polymer Linear Selection Guide</a> · <a href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html" target="_blank" rel="noopener">Prepackaged M1C Magnesium Anodes</a> · <a href="https://www.cathprocp.com/cathodic-protection-test-stations.html" target="_blank" rel="noopener">CP Test Stations</a> · <a href="https://www.cathprocp.com/cu-cuso4-reference-electrodes.html" target="_blank" rel="noopener">Dry-Shipped Cu/CuSO4 Reference Electrodes</a>.</li>
+      </ul>
+    </section>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · Manufacturer (Direct Foundry) for Mg &amp; Zn Anodes · Supplier for MMO &amp; Monitoring Packages</div>
+      <div>
+        <a href="https://www.cathprocp.com/mmo-flexible-linear-anode.html">MMO Flexible Linear</a> ·
+        <a href="https://www.cathprocp.com/products.html">CathPro Product Catalog</a> ·
+        <a href="https://www.cathprocp.com/junction-bonding-boxes.html">Shunt &amp; Bonding Boxes</a> ·
+        <a href="https://www.cathprocp.com/polarization-coupons-probes.html">Polarization Coupons</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const MODELS = [
+      {
+        sku: "MMO-FLEX-52MA",
+        role: "Supplier (Documented Project Package)",
+        cat: "MMO_LIN",
+        name: "Close-Coupled IrO2/Ta2O5 MMO/Ti Flexible Linear Anode in Coke-Breeze Fabric Sleeve (100 m reel)",
+        dims: "100 m drum (38 mm coke sleeve, HMWPE/PVDF core)",
+        gross_kg: 115.0,
+        unit_label: "100 m reel",
+        rating_txt: "52 mA/m nominal (5.2 A/reel)",
+        rate_am: 0.052,
+        url: "https://www.cathprocp.com/mmo-flexible-linear-anode.html"
+      },
+      {
+        sku: "PKG-HP-32D5",
+        role: "Manufacturer (Direct Foundry)",
+        cat: "MG_PKG",
+        name: "Prepackaged High-Potential ASTM B843 M1C Magnesium Anode (-1.75 V CSE) + Backfill & Lead",
+        dims: "Ø200 × 760 mm prepackaged bag",
+        gross_kg: 33.6,
+        unit_label: "assembly",
+        rating_txt: "15.95 kAh",
+        kah: 15.95,
+        d_bf: 0.20,
+        l_bf: 0.76,
+        url: "https://www.cathprocp.com/models/hp-32d5-magnesium-anode.html"
+      },
+      {
+        sku: "PKG-HP-48D5",
+        role: "Manufacturer (Direct Foundry)",
+        cat: "MG_PKG",
+        name: "Heavy Prepackaged High-Potential ASTM B843 M1C Magnesium Anode (-1.75 V CSE) + Backfill & Lead",
+        dims: "Ø230 × 860 mm prepackaged bag",
+        gross_kg: 45.8,
+        unit_label: "assembly",
+        rating_txt: "23.90 kAh",
+        kah: 23.90,
+        d_bf: 0.23,
+        l_bf: 0.86,
+        url: "https://www.cathprocp.com/models/hp-48d5-magnesium-anode.html"
+      },
+      {
+        sku: "PKG-HP-17D3",
+        role: "Manufacturer (Direct Foundry)",
+        cat: "MG_PKG",
+        name: "Compact Prepackaged High-Potential ASTM B843 M1C Magnesium Anode (-1.75 V CSE) + Backfill & Lead",
+        dims: "Ø180 × 610 mm prepackaged bag",
+        gross_kg: 19.5,
+        unit_label: "assembly",
+        rating_txt: "8.50 kAh",
+        kah: 8.50,
+        d_bf: 0.18,
+        l_bf: 0.61,
+        url: "https://www.cathprocp.com/models/hp-17d3-magnesium-anode.html"
+      },
+      {
+        sku: "ZR-STD-II",
+        role: "Manufacturer (Direct Foundry)",
+        cat: "ZN_RIB",
+        name: "ASTM B418 Type II Steel-Core Diamond Zinc Ribbon (99.995% SHG, Fe <=0.0014%, 152.4 m coil)",
+        dims: "12.70 × 14.28 mm · 152.4 m coil",
+        gross_kg: 136.1,
+        unit_label: "152.4 m coil",
+        rating_txt: "660 Ah/m (100.6 kAh/coil)",
+        coil_m: 152.4,
+        ah_per_m: 660,
+        d_eq: 0.015,
+        url: "https://www.cathprocp.com/models/zinc-ribbon-12x14-standard-astm-b418.html"
+      },
+      {
+        sku: "ZR-PLS-II",
+        role: "Manufacturer (Direct Foundry)",
+        cat: "ZN_RIB",
+        name: "ASTM B418 Type II Plus Steel-Core Diamond Zinc Ribbon (99.995% SHG, Fe <=0.0014%, 61.0 m coil)",
+        dims: "15.88 × 22.23 mm · 61.0 m coil",
+        gross_kg: 108.9,
+        unit_label: "61.0 m coil",
+        rating_txt: "1,320 Ah/m (80.5 kAh/coil)",
+        coil_m: 61.0,
+        ah_per_m: 1320,
+        d_eq: 0.021,
+        url: "https://www.cathprocp.com/models/zinc-ribbon-16x22-plus-astm-b418.html"
+      }
+    ];
+
+    const PRESETS = {
+      mmo_shorted:   { sku: "MMO-FLEX-52MA", len: 650,  od: 323.9, fc: 4.0, j: 20, cu: 420, rho: 1800, ifSt: "shorted",  life: 25 },
+      mmo_isolated:  { sku: "MMO-FLEX-52MA", len: 1200, od: 406.4, fc: 3.0, j: 18, cu: 600, rho: 2600, ifSt: "isolated", life: 30 },
+      mg_headers:    { sku: "PKG-HP-32D5",   len: 380,  od: 273.1, fc: 5.0, j: 18, cu: 250, rho: 3200, ifSt: "partial",  life: 20 },
+      zr_substation: { sku: "ZR-STD-II",     len: 450,  od: 219.1, fc: 3.5, j: 16, cu: 180, rho: 950,  ifSt: "isolated", life: 25 }
+    };
+
+    let lastCalc = null;
+
+    function recalcFw() {
+      const sku = document.getElementById("fwSku").value;
+      const lenM = Math.max(20, Number(document.getElementById("fwLen").value) || 650);
+      const odMm = Math.max(50, Number(document.getElementById("fwOd").value) || 323.9);
+      const fcPct = Math.min(100, Math.max(0.5, Number(document.getElementById("fwFc").value) || 4));
+      const jSteel = Math.max(5, Number(document.getElementById("fwJ").value) || 20);
+      const cuArea = Math.max(0, Number(document.getElementById("fwCuArea").value) || 0);
+      const rhoCm = Math.max(100, Number(document.getElementById("fwRho").value) || 1800);
+      const ifSt = document.getElementById("fwIf").value;
+      const yr = Math.max(5, Number(document.getElementById("fwLife").value) || 25);
+      const port = document.getElementById("fwPort").value;
+
+      const m = MODELS.find(x => x.sku === sku) || MODELS[0];
+      const rhoM = rhoCm / 100;
+
+      // Carbon-steel firewater ring-main demand
+      const pipeArea = Math.PI * (odMm / 1000) * lenM;
+      const barePipeArea = pipeArea * (fcPct / 100);
+      const iPipe = (barePipeArea * jSteel) / 1000;
+
+      // Bare copper grounding grid galvanic drain (soil-resistivity adjusted)
+      const jCu = Math.min(115, Math.max(32, 56 * Math.pow(2000 / rhoCm, 0.32)));
+      const iCuFull = (cuArea * jCu) / 1000;
+      const coupFactor = ifSt === "isolated" ? 0 : (ifSt === "partial" ? 0.25 : 1.0);
+      const iCuDrain = iCuFull * coupFactor;
+      const iTotal = iPipe + iCuDrain;
+      const cuSharePct = iTotal > 0 ? Math.round((iCuDrain / iTotal) * 100) : 0;
+
+      // Isolated baseline vs current coupled potential diagnostic
+      const ePipeEstMv = ifSt === "isolated" ? -920 : (ifSt === "partial" ? -790 : -610);
+      const ifLabel = ifSt === "isolated" ? "ISOLATED (PASS)" : (ifSt === "partial" ? "BRIDGED (WARN)" : "SHORTED (ALERT)");
+
+      let primaryQty = 0;
+      let primaryDetail = "";
+      let mmoRuns = 1;
+      let unitDwightNote = "";
+
+      if (m.cat === "MMO_LIN") {
+        const linearDemandAm = iTotal / lenM;
+        mmoRuns = Math.max(1, Math.ceil(linearDemandAm / m.rate_am));
+        const activeLenM = mmoRuns * lenM;
+        primaryQty = Math.max(1, Math.ceil(activeLenM / 100)); // 100 m drums
+        primaryDetail = `${primaryQty} × 100 m reel(s) (${mmoRuns} parallel run${mmoRuns > 1 ? "s" : ""} · ${(linearDemandAm * 1000).toFixed(1)} mA/m)`;
+        unitDwightNote = `Close-coupled MMO linear array (${activeLenM.toFixed(0)} m active length) eliminates pipe-alley shielding; nominal continuous output ${(activeLenM * m.rate_am).toFixed(1)} A.`;
+      } else if (m.cat === "MG_PKG") {
+        const rDwight = (rhoM / (2 * Math.PI * m.l_bf)) * (Math.log((8 * m.l_bf) / m.d_bf) - 1);
+        const iUnitOut = 0.90 / Math.max(0.25, rDwight); // -1.75 V to -0.85 V driving voltage
+        const nMass = Math.ceil((iTotal * yr * 8.766) / (m.kah * 0.85));
+        const nOut = Math.ceil((iTotal * 1.15) / Math.max(0.02, iUnitOut));
+        primaryQty = Math.max(2, nMass, nOut);
+        primaryDetail = `${primaryQty} prepackaged units (spacing ~${(lenM / primaryQty).toFixed(1)} m)`;
+        unitDwightNote = `Single packaged Mg Dwight R = ${rDwight.toFixed(2)} Ω (${iUnitOut.toFixed(3)} A/unit @ ${rhoCm} Ω·cm); ${nOut > nMass ? "current-output" : "Faraday-mass"} governed.`;
+      } else {
+        // Zinc ribbon continuous trench
+        const rRibbon = (rhoM / (2 * Math.PI * lenM)) * (Math.log((4 * lenM) / m.d_eq) + Math.log(lenM / 1.2) - 2 + (2.4 / lenM));
+        const iRibbon1 = 0.25 / Math.max(0.05, rRibbon);
+        const nMassCoils = Math.ceil((iTotal * yr * 8.766 * 1000) / (m.ah_per_m * 0.85 * m.coil_m));
+        const nLenCoils = Math.ceil(lenM / m.coil_m);
+        const runsOut = Math.max(1, Math.ceil((iTotal * 1.15) / Math.max(0.2, iRibbon1)));
+        primaryQty = Math.max(nLenCoils * runsOut, nMassCoils);
+        primaryDetail = `${primaryQty} × ${m.coil_m} m coil(s) (${(primaryQty * m.coil_m).toFixed(0)} m total)`;
+        unitDwightNote = `Horizontal Dwight trench R = ${rRibbon.toFixed(2)} Ω (${iRibbon1.toFixed(2)} A per loop @ 0.25 V drive); dual-duty CP + substation AC drain.`;
+      }
+
+      // Supporting documented monitoring & junction package
+      const tsCount = Math.max(2, Math.ceil(lenM / 150));
+      const refCount = Math.max(2, Math.ceil(lenM / 300));
+      const coupCount = tsCount;
+      const jbCount = m.cat === "MMO_LIN" ? Math.max(1, Math.ceil(lenM / 250)) : Math.max(1, Math.ceil(primaryQty / 10));
+
+      const lineAnodeKg = primaryQty * m.gross_kg;
+      const lineTsKg = tsCount * 11.5;
+      const lineRefKg = refCount * 1.8;
+      const lineCoupKg = coupCount * 0.85;
+      const lineJbKg = jbCount * 27.0;
+
+      const totGross = lineAnodeKg + lineTsKg + lineRefKg + lineCoupKg + lineJbKg;
+      const crates = Math.max(1, Math.ceil(totGross / 1500));
+
+      // Update KPI Cards
+      const k1Box = document.getElementById("k1Box");
+      const k4Box = document.getElementById("k4Box");
+      k1Box.className = ifSt === "shorted" ? "kpi alert" : (ifSt === "partial" ? "kpi warn" : "kpi gov");
+      k4Box.className = ifSt === "shorted" ? "kpi alert" : (ifSt === "partial" ? "kpi warn" : "kpi gov");
+
+      document.getElementById("k1V").textContent = `${iTotal.toFixed(1)} A`;
+      document.getElementById("k1S").textContent = `Pipe: ${iPipe.toFixed(1)} A · Cu Drain: ${iCuDrain.toFixed(1)} A (${cuSharePct}%)`;
+      document.getElementById("k2V").textContent = m.cat === "MMO_LIN" ? `${primaryQty * 100} m` : (m.cat === "ZN_RIB" ? `${(primaryQty * m.coil_m).toFixed(0)} m` : `${primaryQty} pcs`);
+      document.getElementById("k2S").textContent = primaryDetail;
+      document.getElementById("k3V").textContent = `${totGross.toLocaleString("en-US", { maximumFractionDigits: 1 })} kg`;
+      document.getElementById("k3S").textContent = `Anodes: ${lineAnodeKg.toFixed(1)} kg + Monitoring · ${crates} crate(s)`;
+      document.getElementById("k4V").textContent = ifLabel;
+      document.getElementById("k4S").textContent = `Est. Pipe E_on ≈ ${ePipeEstMv} mV CSE`;
+
+      // Audit Note
+      const auditEl = document.getElementById("fwAudit");
+      auditEl.className = ifSt === "shorted" ? "audit-note alert" : (ifSt === "partial" ? "audit-note warn" : "audit-note");
+      const savingsNote = iCuDrain > 0
+        ? ` Isolating all pump-skid &amp; hydrant flanges cuts total CP current from <strong>${iTotal.toFixed(1)} A</strong> down to <strong>${iPipe.toFixed(1)} A</strong> (eliminating ${cuSharePct}% copper-grid waste).`
+        : ` All isolating flanges verified open; 100% of CP current polarizes the <strong>${barePipeArea.toFixed(1)} m²</strong> bare firewater pipe surface.`;
+      const znRhoWarn = (m.cat === "ZN_RIB" && rhoCm > 2500)
+        ? ` <strong>Resistivity Advisory:</strong> At ${rhoCm} Ω·cm, zinc ribbon driving voltage (0.25 V) limits output; consider <code>MMO-FLEX-52MA</code> or <code>PKG-HP-32D5</code>.`
+        : "";
+      auditEl.innerHTML = `<strong>Plant CP &amp; Copper-Grid Diagnostic:</strong> ${unitDwightNote}${savingsNote}${znRhoWarn}`;
+
+      // Render Interactive SVG
+      renderSvg({ iPipe, iCuDrain, iTotal, cuSharePct, ifSt, ePipeEstMv, m, primaryQty, lenM, rhoCm });
+
+      // Render MTO Table
+      const mtoRows = [
+        { sku: m.sku, role: m.role, desc: m.name, qty: `${primaryQty} ${m.unit_label}`, unit: m.gross_kg, line: lineAnodeKg, active: true },
+        { sku: "CP-JB-SHUNT-316L", role: "Supplier (Documented Project Package)", desc: "SS316L Non-Hazardous Anode Shunt & Bonding Junction Box (IP66; no hazardous-area cert)", qty: `${jbCount} pcs`, unit: 27.0, line: lineJbKg, active: false },
+        { sku: "CP-TS-NH", role: "Supplier (Documented Project Package)", desc: "Non-Hazardous CP Test Station w/ Shunt Terminal Board (wired manual check; no wireless telemetry)", qty: `${tsCount} pcs`, unit: 11.5, line: lineTsKg, active: false },
+        { sku: "REF-CU-DRY", role: "Supplier (Documented Project Package)", desc: "Permanent Cu/CuSO4 Reference Electrode (empty/dry-shipped for field hydration)", qty: `${refCount} pcs`, unit: 1.8, line: lineRefKg, active: false },
+        { sku: "CP-COUPON-POL", role: "Supplier (Documented Project Package)", desc: "1 cm² IR-Free Carbon-Steel Polarization Coupon w/ Test Lead", qty: `${coupCount} pcs`, unit: 0.85, line: lineCoupKg, active: false }
+      ];
+
+      document.getElementById("mtoBody").innerHTML = mtoRows.map(r => `
+        <tr class="${r.active ? "active-tr" : ""}">
+          <th scope="row">${r.sku}</th>
+          <td><strong>${r.role}</strong><br><span style="color:#475569;font-size:0.78rem">${r.desc}</span></td>
+          <td><strong>${r.qty}</strong></td>
+          <td>${r.unit.toFixed(2)} kg</td>
+          <td><strong>${r.line.toFixed(1)} kg</strong></td>
+        </tr>
+      `).join("");
+
+      document.getElementById("catBody").innerHTML = MODELS.map(x => `
+        <tr class="${x.sku === m.sku ? "active-tr" : ""}">
+          <th scope="row"><a href="${x.url}" target="_blank" rel="noopener">${x.sku}</a></th>
+          <td><strong>${x.role}</strong><br><span style="color:#475569;font-size:0.78rem">${x.name}</span></td>
+          <td>${x.dims}</td>
+          <td><strong>${x.gross_kg.toFixed(1)} kg</strong></td>
+          <td>${x.rating_txt}</td>
+        </tr>
+      `).join("");
+
+      // Update CTAs
+      const qtySummary = `${primaryQty} x ${m.unit_label} of ${m.sku} + ${jbCount} JB + ${tsCount} Test Stations + ${refCount} Dry Ref Electrodes + ${coupCount} Coupons`;
+      const msg = `Hello CathPro, please quote Refinery/LNG Firewater Ring-Main CP MTO (${lenM} m pipe, OD ${odMm} mm, Cu grid ${cuArea} m2 [${ifSt}], rho=${rhoCm} Ohm-cm, I_tot=${iTotal.toFixed(1)} A): ${qtySummary}. Total shipment gross weight: ${totGross.toFixed(1)} kg in ${crates} fumigation-free plywood crates <=1,500 kg. Delivery: ${port}.`;
+      document.getElementById("fwCtaTxt").textContent = msg;
+      const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+      document.getElementById("fwWaBtn").href = wa;
+      document.getElementById("waTopBtn").href = wa;
+      document.getElementById("fwSpecBtn").href = m.url;
+      document.getElementById("fwMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent("Firewater Ring-Main CP MTO RFQ - " + m.sku)}&body=${encodeURIComponent(msg)}`;
+
+      lastCalc = { m, lenM, odMm, cuArea, rhoCm, ifSt, iPipe, iCuDrain, iTotal, primaryQty, jbCount, tsCount, refCount, coupCount, totGross, crates, port, mtoRows };
+    }
+
+    function renderSvg(d) {
+      const svg = document.getElementById("plantSvg");
+      const pipeColor = d.ifSt === "isolated" ? "#22c55e" : (d.ifSt === "partial" ? "#f59e0b" : "#ef4444");
+      const ifBadgeColor = d.ifSt === "isolated" ? "#15803d" : (d.ifSt === "partial" ? "#b45309" : "#b91c1c");
+      const ifText = d.ifSt === "isolated" ? "ISOLATED (R >= 100 Ω)" : (d.ifSt === "partial" ? "BRIDGED CONDUIT" : "SHORTED TO CU GRID");
+      const anodeColor = d.m.cat === "MMO_LIN" ? "#38bdf8" : (d.m.cat === "MG_PKG" ? "#a7f3d0" : "#fde047");
+      const anodeLabel = d.m.cat === "MMO_LIN"
+        ? `Close-Coupled ${d.m.sku} (${d.primaryQty * 100} m)`
+        : (d.m.cat === "MG_PKG" ? `${d.primaryQty}× ${d.m.sku} Distributed Bags` : `${d.m.sku} Parallel Trench Ribbon`);
+
+      const drainShow = d.iCuDrain > 0.05;
+      svg.innerHTML = `
+        <rect x="8" y="8" width="664" height="209" rx="8" fill="#0b1526" stroke="#334155" stroke-width="1.2"/>
+        <line x1="20" y1="48" x2="660" y2="48" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <text x="26" y="38" fill="#94a3b8" font-size="11" font-weight="700">GRADE LEVEL — Congested Plant Pipe Alley (Soil ρ = ${d.rhoCm} Ω·cm)</text>
+
+        <!-- Concrete Pipe Sleeper / Shielding Obstacle -->
+        <rect x="240" y="54" width="110" height="26" rx="3" fill="#334155" stroke="#64748b"/>
+        <text x="295" y="71" fill="#cbd5e1" font-size="10" text-anchor="middle">Concrete Sleeper</text>
+
+        <!-- Firewater Ring Main Carbon Steel Pipe -->
+        <rect x="36" y="96" width="380" height="26" rx="6" fill="#1e293b" stroke="${pipeColor}" stroke-width="2.5"/>
+        <text x="226" y="113" fill="#f8fafc" font-size="11.5" font-weight="700" text-anchor="middle">CS Firewater Ring Main (${d.lenM} m) · E ≈ ${d.ePipeEstMv} mV CSE</text>
+
+        <!-- Isolating Flange / MIJ -->
+        <rect x="416" y="90" width="22" height="38" rx="3" fill="${ifBadgeColor}" stroke="#f8fafc" stroke-width="1.5"/>
+        <text x="427" y="84" fill="#fde68a" font-size="10" font-weight="700" text-anchor="middle">${ifText}</text>
+
+        <!-- Bare Copper Earthing Grid -->
+        <rect x="454" y="96" width="196" height="26" rx="4" fill="#7c2d12" stroke="#fb923c" stroke-width="2"/>
+        <text x="552" y="113" fill="#fed7aa" font-size="11" font-weight="700" text-anchor="middle">Bare Cu Ground Grid (E ≈ -180 mV)</text>
+
+        <!-- Galvanic Copper Drain Arrow if not isolated -->
+        ${drainShow ? `
+          <path d="M 454 109 L 438 109" stroke="#ef4444" stroke-width="3"/>
+          <path d="M 552 128 C 552 152, 410 152, 340 152" fill="none" stroke="#f87171" stroke-width="2.2" stroke-dasharray="4,3"/>
+          <rect x="434" y="138" width="204" height="22" rx="4" fill="#450a0a" stroke="#f87171"/>
+          <text x="536" y="153" fill="#fecaca" font-size="10.5" font-weight="700" text-anchor="middle">Galvanic Cu Drain: ${d.iCuDrain.toFixed(1)} A (${d.cuSharePct}%)</text>
+        ` : `
+          <rect x="458" y="138" width="186" height="22" rx="4" fill="#052e16" stroke="#4ade80"/>
+          <text x="551" y="153" fill="#bbf7d0" font-size="10.5" font-weight="700" text-anchor="middle">Cu Grid Drain Blocked: 0.0 A</text>
+        `}
+
+        <!-- Close-Coupled Anode in Trench -->
+        <rect x="36" y="166" width="380" height="20" rx="5" fill="#0f172a" stroke="${anodeColor}" stroke-width="2.2"/>
+        <text x="226" y="180" fill="${anodeColor}" font-size="11" font-weight="700" text-anchor="middle">${anodeLabel} · I_tot = ${d.iTotal.toFixed(1)} A</text>
+
+        <!-- Current Flow Arrows from Anode to Pipe -->
+        <line x1="95" y1="164" x2="95" y2="128" stroke="${anodeColor}" stroke-width="2"/>
+        <polygon points="95,124 91,132 99,132" fill="${anodeColor}"/>
+        <line x1="226" y1="164" x2="226" y2="128" stroke="${anodeColor}" stroke-width="2"/>
+        <polygon points="226,124 222,132 230,132" fill="${anodeColor}"/>
+        <line x1="355" y1="164" x2="355" y2="128" stroke="${anodeColor}" stroke-width="2"/>
+        <polygon points="355,124 351,132 359,132" fill="${anodeColor}"/>
+        <text x="340" y="205" fill="#94a3b8" font-size="10.5" text-anchor="middle">Pipe Demand: ${d.iPipe.toFixed(1)} A · Close-Coupled Trench Placement Avoids Concrete &amp; Pipe-Rack Shielding</text>
+      `;
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("fwSku").value = p.sku;
+        document.getElementById("fwLen").value = p.len;
+        document.getElementById("fwOd").value = p.od;
+        document.getElementById("fwFc").value = p.fc;
+        document.getElementById("fwJ").value = p.j;
+        document.getElementById("fwCuArea").value = p.cu;
+        document.getElementById("fwRho").value = p.rho;
+        document.getElementById("fwIf").value = p.ifSt;
+        document.getElementById("fwLife").value = p.life;
+        recalcFw();
+      });
+    });
+
+    document.getElementById("fwForm").addEventListener("input", recalcFw);
+    document.getElementById("fwForm").addEventListener("change", recalcFw);
+
+    document.getElementById("fwCsvBtn").addEventListener("click", () => {
+      if (!lastCalc) return;
+      const header = "SKU,Supply_Role,Description,Calculated_Qty,Unit_Gross_kg,Line_Gross_kg,Pipe_Current_A,Cu_Drain_A,Total_Current_A,Crates_Under_1500kg,Delivery";
+      const rows = lastCalc.mtoRows.map(r =>
+        `${r.sku},"${r.role}","${r.desc}","${r.qty}",${r.unit.toFixed(2)},${r.line.toFixed(1)},${lastCalc.iPipe.toFixed(2)},${lastCalc.iCuDrain.toFixed(2)},${lastCalc.iTotal.toFixed(2)},${lastCalc.crates},"${lastCalc.port}"`
+      );
+      const blob = new Blob(["\uFEFF" + [header, ...rows].join("\n")], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_Firewater_Plant_CP_MTO_${lastCalc.m.sku}.csv`;
+      a.click();
+    });
+
+    recalcFw();
+  </script>
+</body>
+</html>

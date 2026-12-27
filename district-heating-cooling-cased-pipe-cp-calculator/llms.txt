@@ -1,0 +1,11 @@
+# District Heating & Chilled-Water Buried Steel Casing Pipe & Thermal Network CP Calculator (CathPro)
+
+- Live Calculator: https://dongdongddd2.github.io/district-heating-cooling-cased-pipe-cp-calculator/
+- Standards: EN 12496, ISO 15589-1, ASTM B843 (M1C / AZ63B), ASTM B418 Type II
+- Engineering Focus: Steel-in-steel pre-insulated district heating/cooling outer steel jacket corrosion at field joint sleeves, elevated soil temperature resistivity shift, prepackaged magnesium and zinc ribbon sizing.
+- Hardware Scope: Prepackaged magnesium anodes and ASTM B418 Type II zinc ribbon (Manufacturer / Direct Foundry); standard non-hazardous CP test stations, 100 cm2 dual-lead coupons, and dry-shipped Cu/CuSO4 reference electrodes (Supplier / Documented Project Package; zero wireless telemetry, zero hazardous-area certification).
+- Weight & Packaging Basis: Complete Unit Assembly Gross Weight (kg) and Total Shipment Gross Weight (kg) in fumigation-free plywood crates (<= 1,500 kg gross/crate). US magnesium shipments strictly FOB Qingdao or EXW Jiaozuo.
+- Official Zinc Ribbon Catalog: https://www.cathprocp.com/zinc_ribbon_anodes/zinc.html
+- Official Product Directory: https://www.cathprocp.com/products.html
+- Direct Factory WhatsApp: https://wa.me/8615978781890
+- Engineering Email: sales@cathprocp.com

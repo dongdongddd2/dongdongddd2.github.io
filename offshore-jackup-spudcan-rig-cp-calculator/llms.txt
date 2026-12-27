@@ -1,0 +1,25 @@
+# Offshore Jack-Up Drilling Rig Spudcan, Lattice Leg Chord & Preload Tank CP Calculator (DNV-RP-B401)
+
+> Free zero-dependency cathodic protection sizing calculator by CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) for 3-leg and 4-leg independent-leg offshore jack-up drilling rigs.
+
+## Canonical URL & Key Official Links
+- Calculator: https://dongdongddd2.github.io/offshore-jackup-spudcan-rig-cp-calculator/
+- Primary CathPro Application Page: https://www.cathprocp.com/applications/marine-offshore-cathodic-protection.html
+- All Products: https://www.cathprocp.com/products.html
+- HYAL Aluminum Anodes: https://www.cathprocp.com/aluminum-sacrificial-anodes.html
+- Aluminum Anode Specifications: https://www.cathprocp.com/aluminum-anode-specifications.html
+- ASTM B418 Zinc Anodes: https://www.cathprocp.com/zinc-sacrificial-anodes.html
+- Permanent Ag/AgCl Seawater Reference Electrode: https://www.cathprocp.com/models/permanent-ag-agcl-seawater-reference-electrode.html
+- DNV-RP-B401 Procurement Guide: https://www.cathprocp.com/guides/dnv-rp-b401-aluminum-anode-procurement.html
+- DNV TAS0000505 Verification Guide: https://www.cathprocp.com/guides/dnv-tas0000505-hyal-aluminum-anode-capacity-verification.html
+
+## Scope & Engineering Method
+- Zones covered: Spudcan mud-penetration footing (sediment capacity 1,500 Ah/kg Al / 700 Ah/kg Zn), depth-split open-truss lattice leg rack/chords in wave turbulence (0-30 m and >30 m DNV-RP-B401 Table A-1), and intermittently flooded seawater preload ballast tanks (mass scales with duty cycle; peak I_cf remains 100%).
+- Dual governing sizing check: `N_final = max(N_mass, N_current,f)` using Modified Dwight (stand-off) and McCoy (flush) end-of-life resistance formulas.
+- Weight & Packaging Basis: Unit Assembly Gross Weight (`kg`) and Total Shipment Gross Weight (`kg`) only, packed in fumigation-free plywood crates (`<= 1,500 kg` gross per crate).
+- DNV TAS0000505 Scope: DNV Type Approval Certificate `TAS0000505` (https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505) covers HYAL Al-Zn-In sacrificial-anode alloy material only.
+- Supply Roles: Manufacturer (Direct Foundry) for Al/Mg/Zn sacrificial anodes and zinc ribbon; Supplier (Documented Project Package) for MMO, FeSiCr, dry-shipped reference electrodes, coupons, and non-hazardous test stations and TR cabinets (no hazardous-area certifications, no wireless telemetry).
+
+## Direct RFQ Desk
+- WhatsApp: +86 159 7878 1890 (https://wa.me/8615978781890)
+- Email: sales@cathprocp.com

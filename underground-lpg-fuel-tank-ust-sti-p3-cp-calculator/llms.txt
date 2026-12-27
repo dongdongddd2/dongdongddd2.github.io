@@ -1,0 +1,26 @@
+# Underground Fuel & LPG Bullet Storage Tank (UST / STI-P3 / AMPP SP0285) Magnesium Anode Calculator
+
+> Interactive browser-native STI-P3 and AMPP SP0285 cathodic protection calculator for underground fuel storage tanks (USTs) and mounded LPG bullets, sizing prepackaged ASTM B843 M1C vs AZ63B magnesium anodes.
+
+## Official CathPro Endpoints
+- Prepackaged Magnesium Anodes: https://www.cathprocp.com/prepackaged-magnesium-anodes.html
+- CathPro Products Catalog: https://www.cathprocp.com/products.html
+- Magnesium Anode Specifications: https://www.cathprocp.com/magnesium-anode-specifications.html
+- Storage Tank Cathodic Protection: https://www.cathprocp.com/applications/storage-tank-cathodic-protection.html
+- Permanent Cu/CuSO4 Reference Electrodes: https://www.cathprocp.com/cu-cuso4-reference-electrodes.html
+- Cathodic Protection Test Stations: https://www.cathprocp.com/cathodic-protection-test-stations.html
+- US Magnesium Trade Compliance Guide: https://www.cathprocp.com/guides/us-magnesium-anode-ad-cvd-tariff-compliance-and-alternatives.html
+
+## Engineering Scope
+- **Dished-Head Surface Area**: Cylindrical shell plus 2:1 semi-ellipsoidal (LPG bullets), hemispherical, ASME F&D torispherical (STI-P3 USTs), or flat end-caps.
+- **Coating & Dielectric Isolation**: Coating efficiency / breakdown current demand plus riser dielectric isolation check (verified isolated vs partial grounding vs metallic earthing short).
+- **ASTM B843 M1C vs AZ63B Sizing**: Compares `HP-17D3` (20.4 kg gross, 8.47 kAh), `HP-20D2` (23.5 kg gross, 9.98 kAh), `HP-32D3` (33.6 kg gross, 15.95 kAh), `HP-32D5` (33.6 kg gross, 15.95 kAh), `HP-48D5` (45.0 kg gross, 23.98 kAh), `AZ63B-17D3` (20.4 kg gross, 8.47 kAh), and `AZ63B-32D5` (33.6 kg gross, 15.95 kAh) prepackaged in 75/20/5 gypsum-bentonite bags.
+
+## Supply Boundaries & Logistics
+- **Manufacturer (Direct Foundry)**: Jiaozuo Huayu Magnesium Co., Ltd. (CathPro) casts and prepackages all Al/Mg/Zn sacrificial anodes and zinc ribbon. All MTO tables report Unit Assembly Gross Weight (kg) and Total Shipment Gross Weight (kg) in fumigation-free plywood crates (<= 1,500 kg gross/crate).
+- **Supplier (Documented Project Package)**: Non-hazardous standard-location test stations (shunt terminals, no wireless telemetry), dry-shipped permanent Cu/CuSO4 reference electrodes (shipped empty), and polarization coupons.
+- **United States Destination Rule**: Magnesium anodes to the United States are supplied strictly on FOB Qingdao or EXW Jiaozuo terms (US import AD/CVD duties for importer's account).
+
+## Foundry Contact
+- WhatsApp: +86 159 7878 1890 (https://wa.me/8615978781890)
+- Email: sales@cathprocp.com

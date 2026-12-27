@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Calculadora de Protección Catódica México &amp; Golfo de Campeche: Plataformas, Ductos y Tanques API 651</title>
+  <meta name="description" content="Calculadora técnica MTO en español para EPCs en México (Dos Bocas, Coatzacoalcos, Ciudad del Carmen, Altamira, Veracruz, Manzanillo): plataformas y ductos submarinos en agua cálida del Golfo de México (28–31 °C, DNV-RP-B401 / ISO 15589-2), ductos terrestres ASTM B843 (ánodos de magnesio) y fondos de tanques API RP 651 con malla MMO.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/calculadora-proteccion-catodica-mexico-pemex-epc/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Calculadora de Protección Catódica México & Golfo de Campeche: Plataformas, Ductos y Tanques API 651",
+    "inLanguage": "es",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --navy: #081b2f;
+      --navy-2: #12355b;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --warn-bg: #fffbeb;
+      --warn-line: #f59e0b;
+      --target-size: 32px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: clip; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.56;
+      overflow-wrap: break-word;
+    }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input, .btn) { min-block-size: var(--target-size); font-size: 1rem; font-family: inherit; max-inline-size: 100%; }
+    :where(a, button, input, select, [tabindex]):focus-visible {
+      outline: 3px solid #0284c7;
+      outline-offset: 2px;
+    }
+    .skip-link {
+      position: absolute;
+      inset-inline-start: -9999px;
+      background: #081b2f;
+      color: #ffffff;
+      padding: 0.6rem 1rem;
+      border-radius: 6px;
+      z-index: 100;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip-link:focus { inset-inline-start: 0.75rem; inset-block-start: 0.75rem; }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #f8fafc;
+      padding: 1.4rem 1rem 1.65rem;
+      border-bottom: 3px solid #06b6d4;
+    }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; width: 100%; min-inline-size: 0; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; margin-block-end: 1rem; max-inline-size: 100%; }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; max-inline-size: 100%; min-inline-size: 0; }
+    .chip {
+      font-size: 0.77rem;
+      font-weight: 600;
+      padding: 0.25rem 0.62rem;
+      border-radius: 12px;
+      background: rgba(6, 182, 212, 0.18);
+      border: 1px solid rgba(103, 232, 249, 0.4);
+      color: #cffafe;
+      max-inline-size: 100%;
+      white-space: normal;
+    }
+    .nav-links a {
+      color: #f1f5f9;
+      text-decoration: none;
+      font-size: 0.84rem;
+      padding: 0.36rem 0.72rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav-links a.wa-top { background: #15803d; border-color: #22c55e; color: #ffffff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.32rem, 2.4vw, 1.98rem); line-height: 1.25; margin-block-end: 0.55rem; }
+    .hero p { color: #dbeafe; max-inline-size: 1000px; margin-block: 0 0.85rem; font-size: 0.94rem; }
+    .scope-banner {
+      background: rgba(15, 23, 42, 0.76);
+      border: 1px solid rgba(103, 232, 249, 0.38);
+      border-inline-start: 4px solid #06b6d4;
+      padding: 0.8rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      color: #e2e8f0;
+    }
+    .scope-banner a { color: #67e8f9; font-weight: 700; }
+
+    main { padding: 1.2rem 1rem 2.5rem; }
+    .section-title { font-size: 0.86rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--navy-2); margin-block-end: 0.55rem; }
+    .preset-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.95rem; margin-block-end: 1rem; max-inline-size: 100%; }
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 0.55rem; }
+    @media (min-width: 900px) { .preset-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .preset-btn {
+      text-align: left;
+      background: #f8fafc;
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+      padding: 0.65rem 0.78rem;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .preset-btn strong { display: block; font-size: 0.86rem; color: var(--navy); margin-block-end: 0.18rem; }
+    .preset-btn span { display: block; font-size: 0.76rem; color: var(--muted); line-height: 1.38; }
+    .preset-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+
+    .mode-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 0.65rem; margin-block-end: 1.15rem; }
+    .mode-btn {
+      text-align: left;
+      background: var(--surface);
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0.78rem 0.95rem;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .mode-btn strong { display: block; font-size: 0.92rem; color: var(--navy); margin-block-end: 0.18rem; }
+    .mode-btn span { display: block; font-size: 0.78rem; color: var(--muted); }
+    .mode-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+    @media (min-width: 980px) { .grid-main { grid-template-columns: minmax(330px, 430px) minmax(0, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.05rem; min-inline-size: 0; max-width: 100%; }
+    .card h2 { font-size: 1.06rem; color: var(--navy); margin-block-end: 0.85rem; padding-block-end: 0.45rem; border-block-end: 1px solid #e2e8f0; }
+
+    fieldset { border: 1px solid #dbe4ef; border-radius: 8px; padding: 0.8rem; margin: 0 0 0.85rem; min-inline-size: 0; }
+    legend { font-size: 0.82rem; font-weight: 700; color: var(--navy-2); padding-inline: 0.35rem; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr)); gap: 0.7rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; }
+    .field-full { grid-column: 1 / -1; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select {
+      inline-size: 100%;
+      max-inline-size: 100%;
+      min-inline-size: 0;
+      padding: 0.48rem 0.6rem;
+      border: 1px solid #64748b;
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--ink);
+    }
+    .field select { text-overflow: ellipsis; }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr)); gap: 0.7rem; margin-block-end: 0.95rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 0.78rem; background: #f8fafc; min-inline-size: 0; }
+    .kpi.gov { background: var(--green-soft); border-color: #86efac; border-inline-start: 4px solid var(--green); }
+    .kpi-lbl { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 1.32rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; color: var(--navy); }
+    .kpi-sub { font-size: 0.77rem; color: #334155; }
+
+    .audit-note { background: #f8fafc; border: 1px solid #dbe4ef; border-inline-start: 4px solid var(--accent); border-radius: 8px; padding: 0.8rem 0.95rem; font-size: 0.84rem; margin-block-end: 0.95rem; }
+    .role-note { background: var(--warn-bg); border: 1px solid #fde68a; border-inline-start: 4px solid var(--warn-line); border-radius: 8px; padding: 0.72rem 0.9rem; font-size: 0.81rem; color: #451a03; margin-block-end: 0.95rem; }
+
+    .cta-panel { background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: var(--radius); padding: 0.95rem; margin-block-end: 1rem; }
+    .cta-panel h3 { font-size: 1rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.85rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.58rem 0.95rem;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.87rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-align: center;
+    }
+    .btn-wa { background: #15803d; color: #ffffff; flex: 1 1 240px; }
+    .btn-dark { background: var(--navy); color: #ffffff; flex: 1 1 180px; }
+    .btn-outline { background: #ffffff; color: var(--ink); border-color: #64748b; flex: 1 1 150px; }
+
+    .svg-box { background: #0a192e; border-radius: 8px; padding: 0.7rem; margin-block-end: 1rem; max-width: 100%; overflow: hidden; }
+    .svg-box svg { display: block; inline-size: 100%; block-size: auto; max-width: 100%; }
+
+    .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--line); border-radius: 8px; }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.83rem;
+      --label-2: "Rol de Suministro y Especificación";
+      --label-3: "Cantidad MTO";
+      --label-4: "Peso Bruto Unitario";
+      --label-5: "Peso Bruto Total";
+    }
+    caption { text-align: left; padding: 0.65rem 0.8rem; font-weight: 700; background: #f8fafc; border-block-end: 1px solid var(--line); color: var(--navy); }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #ffffff; }
+    th, td { padding: 0.58rem 0.72rem; text-align: left; border-block-end: 1px solid #e2e8f0; vertical-align: top; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #ffffff; font-weight: 700; }
+    tbody tr.active-tr th, tbody tr.active-tr td { background: #e0f2fe; }
+    .role-tag { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 0.12rem 0.45rem; border-radius: 4px; margin-block-end: 0.2rem; }
+    .role-mfg { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+    .role-sup { background: #e0f2fe; color: #0c4a6e; border: 1px solid #7dd3fc; }
+
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; background: #ffffff; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+    }
+
+    .footer-links {
+      margin-block-start: 1.5rem;
+      padding-block-start: 1rem;
+      border-block-start: 1px solid var(--line);
+      font-size: 0.83rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: space-between;
+    }
+    .footer-links a { color: #0369a1; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Ir al cálculo principal</a>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">Golfo de Campeche (28–31 °C) · Dos Bocas · Coatzacoalcos · Ciudad del Carmen</span>
+          <span class="chip">Altamira · Veracruz · Manzanillo · DNV-RP-B401 · ASTM B843 · API RP 651</span>
+        </div>
+        <nav class="nav-links" aria-label="Catálogo oficial CathPro en español">
+          <a href="https://www.cathprocp.com/es/aluminum-sacrificial-anodes.html">Ánodos HYAL ES</a>
+          <a href="https://www.cathprocp.com/products.html">Catálogo Global</a>
+          <a href="https://www.cathprocp.com/es/norma-nrf-047-pemex-materiales-proteccion-catodica.html">Guía NRF-047</a>
+          <a href="https://www.cathprocp.com/es/prepackaged-magnesium-anodes.html">Magnesio B843</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Hola%20CathPro%2C%20solicito%20cotizaci%C3%B3n%20de%20protecci%C3%B3n%20cat%C3%B3dica%20para%20proyecto%20en%20M%C3%A9xico.">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>Calculadora de Protección Catódica México &amp; Golfo de Campeche: Plataformas, Ductos y Tanques API 651</h1>
+      <p>Herramienta de dimensionamiento MTO para contratistas EPC en México: plataformas marinas y ductos submarinos en agua cálida del Golfo de México (<code>28–31 °C</code>, <code>&rho; = 18,5–21,0 &Omega;&middot;cm</code> según <code>DNV-RP-B401 / ISO 15589-2</code>), ductos terrestres enterrados con ánodos de magnesio <code>ASTM B843</code> y fondos externos de tanques de almacenamiento <code>API RP 651</code> con malla de cinta <code>MMO</code>.</p>
+      <div class="scope-banner">
+        <strong>Alcance DNV TAS0000505 y Base de Peso Bruto:</strong> El certificado de aprobación de tipo DNV <code>TAS0000505</code> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">verificar en DNV Approval Finder</a>) <strong>cubre solamente el material de la aleación de ánodo de sacrificio HYAL Al-Zn-In</strong>; la geometría final de colada, los insertos de acero y la ingeniería de instalación se revisan por proyecto. Todas las listas MTO reportan únicamente <strong>Peso Bruto Unitario de Ensamble (kg)</strong> y <strong>Peso Bruto Total de Embarque (kg)</strong> en <strong>cajas de madera contrachapada libres de fumigación (&le; 1.500 kg bruto/caja)</strong>.
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="wrap" tabindex="-1">
+    <section class="preset-box" aria-labelledby="presetTitle">
+      <div class="section-title" id="presetTitle">Escenarios EPC México Preconfigurados (Clic para cargar parámetros locales)</div>
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="campeche_jacket" aria-pressed="true">
+          <strong>1. Ciudad del Carmen / Sonda de Campeche</strong>
+          <span>Jacket plataforma marina · 29,5 °C · &rho; = 19,8 &Omega;&middot;cm · 25 años · CP-AS-311</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="dosbocas_bracelet" aria-pressed="false">
+          <strong>2. Dos Bocas / Coatzacoalcos (Costa Afuera)</strong>
+          <span>Ducto submarino 20" brazaletes HYAL · 29,0 °C · &rho; = 20,2 &Omega;&middot;cm · CP-AB-138</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="altamira_port" aria-pressed="false">
+          <strong>3. Altamira / Veracruz / Manzanillo</strong>
+          <span>Pilotes portuarios y muelle · 28,5 °C · &rho; = 20,5 &Omega;&middot;cm · 25 años · CP-AS-114</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="veracruz_pipe" aria-pressed="false">
+          <strong>4. Corredor Coatzacoalcos – Veracruz (Tierra)</strong>
+          <span>Ducto enterrado 24" ASTM B843 · suelo &rho; = 2.200 &Omega;&middot;cm · MG-32D5</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="altamira_pipe_high" aria-pressed="false">
+          <strong>5. Gasoducto Norte / Altamira Alta Resistividad</strong>
+          <span>Ducto enterrado 30" ASTM B843 M1C · suelo &rho; = 4.500 &Omega;&middot;cm · MG-48D5</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="dosbocas_tank" aria-pressed="false">
+          <strong>6. Terminal Dos Bocas / Manzanillo (API 651)</strong>
+          <span>Fondo tanque &Oslash;48 m · malla cinta MMO + barra Ti + Cu/CuSO4 · CP-MMO-RIB-0635</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="mode-tabs" role="group" aria-label="Seleccionar módulo de cálculo en México">
+      <button type="button" class="mode-btn" id="btnModeOffshore" aria-pressed="true">
+        <strong>Módulo A · Costa Afuera &amp; Puertos (DNV-RP-B401)</strong>
+        <span>Jackets Campeche, brazaletes submarinos y pilotes en agua cálida 28–31 °C</span>
+      </button>
+      <button type="button" class="mode-btn" id="btnModePipe" aria-pressed="false">
+        <strong>Módulo B · Ductos Terrestres (ASTM B843 Magnesio)</strong>
+        <span>Ánodos de magnesio M1C / AZ63B, postes SS316L y cupones de polarización</span>
+      </button>
+      <button type="button" class="mode-btn" id="btnModeTank" aria-pressed="false">
+        <strong>Módulo C · Fondos de Tanques (API RP 651 MMO)</strong>
+        <span>Malla circular de cinta MMO titanio, electrodos Cu/CuSO4 y cajas shunt</span>
+      </button>
+    </div>
+
+    <div class="grid-main">
+      <form id="mxForm" class="card" onsubmit="return false;">
+        <h2 id="formHeading">1. Parámetros Costa Afuera Golfo de Campeche (DNV-RP-B401)</h2>
+
+        <div id="offshoreFields">
+          <fieldset>
+            <legend>Estructura Marina, Agua Cálida (28–31 °C) y Ánodo HYAL</legend>
+            <div class="field-grid">
+              <div class="field field-full">
+                <label for="offSku">Modelo de Ánodo HYAL Al-Zn-In (Fundición Directa)</label>
+                <select id="offSku">
+                  <option value="CP-AS-311" selected>CP-AS-311 — Stand-off Plataforma Jacket (336,5 kg bruto · 622,0 kAh)</option>
+                  <option value="CP-AS-183">CP-AS-183 — Stand-off Jacket Mediano-Pesado (202,5 kg bruto · 365,2 kAh)</option>
+                  <option value="CP-AS-114">CP-AS-114 — Stand-off Muelle / Pilotes Portuarios (121,0 kg bruto · 228,0 kAh)</option>
+                  <option value="CP-AB-190">CP-AB-190 — Brazalete Submarino Pesado (200,5 kg bruto · 381,0 kAh)</option>
+                  <option value="CP-AB-138">CP-AB-138 — Brazalete Submarino 20" (147,5 kg bruto · 275,0 kAh)</option>
+                  <option value="CP-AB-88">CP-AB-88 — Brazalete Submarino 16"–20" Ligero (97,5 kg bruto · 175,2 kAh)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="offWaterArea">Área Sumergida en Agua (m²)</label>
+                <input id="offWaterArea" type="number" min="20" max="250000" step="50" value="4800">
+              </div>
+              <div class="field">
+                <label for="offMudArea">Área en Lodo Marino (m²)</label>
+                <input id="offMudArea" type="number" min="0" max="150000" step="20" value="950">
+              </div>
+              <div class="field">
+                <label for="offFc">Falla Recubrimiento f_cm (%)</label>
+                <input id="offFc" type="number" min="1" max="100" step="1" value="18">
+                <small>Acero desnudo: usar 100%</small>
+              </div>
+              <div class="field">
+                <label for="offTemp">Temperatura Agua de Mar (°C)</label>
+                <input id="offTemp" type="number" min="15" max="42" step="0.5" value="29.5">
+                <small>Golfo de Campeche: 28–31 °C</small>
+              </div>
+              <div class="field">
+                <label for="offRho">Resistividad Agua &rho; (&Omega;&middot;cm)</label>
+                <input id="offRho" type="number" min="14" max="60" step="0.2" value="19.8">
+              </div>
+              <div class="field">
+                <label for="offLife">Vida de Diseño (Años)</label>
+                <input id="offLife" type="number" min="5" max="40" step="1" value="25">
+              </div>
+              <div class="field">
+                <label for="offRefQty">Electrodos Ag/AgCl Marinos</label>
+                <input id="offRefQty" type="number" min="0" max="60" step="1" value="6">
+                <small>Enviados en seco (dry-shipped)</small>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div id="pipeFields" hidden>
+          <fieldset>
+            <legend>Ducto Enterrado y Suelo Terrestre (ASTM B843)</legend>
+            <div class="field-grid">
+              <div class="field field-full">
+                <label for="pipeSku">Ánodo de Magnesio ASTM B843 (Fundición Directa)</label>
+                <select id="pipeSku">
+                  <option value="MG-17D3">MG-17D3 — Lingote D3 Alto/Estándar Potencial (7,7 kg bruto · 8,47 kAh)</option>
+                  <option value="MG-32D5" selected>MG-32D5 — Lingote D5 Alto/Estándar Potencial (14,5 kg bruto · 15,95 kAh)</option>
+                  <option value="MG-48D5">MG-48D5 — Lingote D5 Larga Vida (21,8 kg bruto · 23,98 kAh)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="pipeAlloy">Aleación ASTM B843</label>
+                <select id="pipeAlloy">
+                  <option value="M1C" selected>M1C Alto Potencial (-1,70 V Cu/CuSO4)</option>
+                  <option value="AZ63B">AZ63B Estándar (-1,50 V Cu/CuSO4)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="pipeLenKm">Longitud del Ducto (km)</label>
+                <input id="pipeLenKm" type="number" min="0.2" max="500" step="0.5" value="18">
+              </div>
+              <div class="field">
+                <label for="pipeOdMm">Diámetro Exterior (mm)</label>
+                <input id="pipeOdMm" type="number" min="60" max="1420" step="10" value="610">
+                <small>24" = 610 mm · 30" = 762 mm</small>
+              </div>
+              <div class="field">
+                <label for="pipeFc">Falla Recubrimiento f_c (%)</label>
+                <input id="pipeFc" type="number" min="0.5" max="25" step="0.5" value="3.0">
+                <small>FBE/3LPE típico: 1,5–5,0%</small>
+              </div>
+              <div class="field">
+                <label for="pipeJ">Densidad Corriente j (mA/m²)</label>
+                <input id="pipeJ" type="number" min="5" max="40" step="1" value="18">
+              </div>
+              <div class="field">
+                <label for="pipeRho">Resistividad Suelo &rho; (&Omega;&middot;cm)</label>
+                <input id="pipeRho" type="number" min="300" max="15000" step="100" value="2200">
+              </div>
+              <div class="field">
+                <label for="pipeLife">Vida de Diseño (Años)</label>
+                <input id="pipeLife" type="number" min="5" max="35" step="1" value="20">
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div id="tankFields" hidden>
+          <fieldset>
+            <legend>Fondo Externo de Tanque API RP 651 (Malla Cinta MMO)</legend>
+            <div class="field-grid">
+              <div class="field field-full">
+                <label for="tankSku">Perfil Cinta de Titanio MMO (Rol: Supplier)</label>
+                <select id="tankSku">
+                  <option value="CP-MMO-RIB-0635" selected>CP-MMO-RIB-0635 — 6,35 × 0,635 mm (rollo 152 m · 3,08 kg bruto · 28 mA/m)</option>
+                  <option value="CP-MMO-RIB-1270">CP-MMO-RIB-1270 — 12,70 × 0,635 mm (rollo 76 m · 3,08 kg bruto · 56 mA/m)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="tankDiam">Diámetro del Tanque D (m)</label>
+                <input id="tankDiam" type="number" min="6" max="120" step="1" value="48">
+              </div>
+              <div class="field">
+                <label for="tankQty">Cantidad de Tanques</label>
+                <input id="tankQty" type="number" min="1" max="24" step="1" value="2">
+              </div>
+              <div class="field">
+                <label for="tankJ">Densidad Base j (mA/m²)</label>
+                <input id="tankJ" type="number" min="5" max="45" step="0.5" value="15">
+              </div>
+              <div class="field">
+                <label for="tankTemp">Temperatura Fondo (°C)</label>
+                <input id="tankTemp" type="number" min="15" max="90" step="1" value="36">
+                <small>Costa del Golfo / crudo tibio</small>
+              </div>
+              <div class="field">
+                <label for="tankSr">Paso Cinta MMO S_r (m)</label>
+                <input id="tankSr" type="number" min="0.6" max="2.4" step="0.1" value="1.2">
+              </div>
+              <div class="field">
+                <label for="tankSc">Paso Barra Ti S_c (m)</label>
+                <input id="tankSc" type="number" min="2.0" max="6.0" step="0.25" value="4.0">
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <fieldset>
+          <legend>Puerto de Entrega en México / Incoterm</legend>
+          <div class="field">
+            <label for="mxPort">Puerto de Destino</label>
+            <select id="mxPort">
+              <option value="CIF Dos Bocas / Coatzacoalcos / Ciudad del Carmen (Golfo de México)" selected>CIF Dos Bocas / Coatzacoalcos / Ciudad del Carmen (Golfo)</option>
+              <option value="CIF Altamira / Veracruz (Golfo de México)">CIF Altamira / Veracruz (Golfo de México)</option>
+              <option value="CIF Manzanillo / Lázaro Cárdenas (Pacífico)">CIF Manzanillo / Lázaro Cárdenas (Pacífico)</option>
+              <option value="FOB Puerto de Qingdao, China">FOB Puerto de Qingdao, China</option>
+            </select>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="resHeading">
+        <h2 id="resHeading">2. Resultados de Ingeniería y Resumen MTO</h2>
+
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl" id="k1Lbl">Ánodos / Rollos MTO</div>
+            <div class="kpi-val" id="k1Val">—</div>
+            <div class="kpi-sub" id="k1Sub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Peso Bruto Total Embarque</div>
+            <div class="kpi-val" id="k2Val">—</div>
+            <div class="kpi-sub" id="k2Sub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl" id="k3Lbl">Demanda Corriente DC</div>
+            <div class="kpi-val" id="k3Val">—</div>
+            <div class="kpi-sub" id="k3Sub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl" id="k4Lbl">Verificación Eléctrica</div>
+            <div class="kpi-val" id="k4Val">—</div>
+            <div class="kpi-sub" id="k4Sub">—</div>
+          </div>
+        </div>
+
+        <div class="audit-note" id="auditNote" aria-live="polite"></div>
+
+        <div class="role-note">
+          <strong>Distinción de Rol (Fabricante vs. Proveedor):</strong> CathPro actúa como <strong>Manufacturer (Direct Foundry · Fundición Directa)</strong> para ánodos de sacrificio de aluminio <code>HYAL</code>, magnesio <code>ASTM B843</code>, zinc y cinta de zinc; y como <strong>Supplier (Documented Project Package · Paquete Técnico Documentado)</strong> para cintas <code>MMO</code>, ánodos <code>FeSiCr</code>, electrodos de referencia enviados en seco (<em>dry-shipped</em>, sin reactivos sueltos), cupones, postes de medición y cajas shunt industriales para área general no clasificada (<code>ATEX excluded, IECEx excluded</code>, sin telemetría inalámbrica).
+        </div>
+
+        <div class="cta-panel">
+          <h3>3. Cotización Directa para Proyecto en México (WhatsApp 1-Clic)</h3>
+          <p id="ctaSummary"></p>
+          <div class="btn-row">
+            <a id="waBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hola%20CathPro" target="_blank" rel="noopener">Enviar MTO por WhatsApp (+86 159 7878 1890)</a>
+            <a id="specBtn" class="btn btn-dark" href="https://www.cathprocp.com/es/aluminum-sacrificial-anodes.html" target="_blank" rel="noopener">Ver Ficha Oficial</a>
+            <button type="button" id="csvBtn" class="btn btn-outline">Exportar MTO (.CSV)</button>
+            <a id="mailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Enviar por Correo</a>
+          </div>
+        </div>
+
+        <div class="svg-box">
+          <svg id="diagSvg" role="img" aria-label="Esquema técnico interactivo del sistema de protección catódica seleccionado" viewBox="0 0 800 230" xmlns="http://www.w3.org/2000/svg">
+            <title id="svgTitle">Esquema técnico interactivo de protección catódica México</title>
+          </svg>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="tblCap" class="table-wrapper">
+          <table>
+            <caption id="tblCap">4. Lista de Materiales MTO (Peso Bruto Unitario de Ensamble y Peso Bruto Total en Cajas &le; 1.500 kg)</caption>
+            <thead>
+              <tr>
+                <th scope="col">SKU</th>
+                <th scope="col">Rol de Suministro y Especificación</th>
+                <th scope="col">Cantidad MTO</th>
+                <th scope="col">Peso Bruto Unit.</th>
+                <th scope="col">Peso Bruto Total</th>
+              </tr>
+            </thead>
+            <tbody id="tblBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · Fundición Directa de Ánodos Al/Mg/Zn &amp; Paquetes Técnicos Documentados CP</div>
+      <div>
+        <a href="https://www.cathprocp.com/es/aluminum-sacrificial-anodes.html">Ánodos de Aluminio HYAL</a> ·
+        <a href="https://www.cathprocp.com/products.html">Productos CathPro</a> ·
+        <a href="https://www.cathprocp.com/es/norma-nrf-047-pemex-materiales-proteccion-catodica.html">Norma NRF-047 Pemex</a> ·
+        <a href="https://www.cathprocp.com/es/applications/marine-offshore-cathodic-protection.html">Costa Afuera</a> ·
+        <a href="https://www.cathprocp.com/es/applications/pipeline-cathodic-protection.html">Ductos</a> ·
+        <a href="https://www.cathprocp.com/es/applications/storage-tank-cathodic-protection.html">Tanques API 651</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const SKU_CATALOG = {
+      "CP-AS-311": {
+        sku: "CP-AS-311",
+        role: "Manufacturer (Direct Foundry)",
+        roleEs: "Fundición Directa",
+        desc: "Ánodo stand-off marino HYAL Al-Zn-In para jacket de plataforma (2300 × [220+240] × 230 mm · 622,0 kAh)",
+        gross_kg: 336.5,
+        kah: 622.0,
+        area_m2: 2.05,
+        type: "standoff",
+        url: "https://www.cathprocp.com/es/aluminum-sacrificial-anodes.html"
+      },
+      "CP-AS-183": {
+        sku: "CP-AS-183",
+        role: "Manufacturer (Direct Foundry)",
+        roleEs: "Fundición Directa",
+        desc: "Ánodo stand-off marino HYAL Al-Zn-In para pierna de jacket (1600 × [200+210] × 220 mm · 365,2 kAh)",
+        gross_kg: 202.5,
+        kah: 365.2,
+        area_m2: 1.32,
+        type: "standoff",
+        url: "https://www.cathprocp.com/aluminum-anode-specifications.html"
+      },
+      "CP-AS-114": {
+        sku: "CP-AS-114",
+        role: "Manufacturer (Direct Foundry)",
+        roleEs: "Fundición Directa",
+        desc: "Ánodo stand-off marino HYAL Al-Zn-In para pilotes portuarios y muelle (1500 × [148+178] × 170 mm · 228,0 kAh)",
+        gross_kg: 121.0,
+        kah: 228.0,
+        area_m2: 0.99,
+        type: "standoff",
+        url: "https://www.cathprocp.com/es/aluminum-sacrificial-anodes.html"
+      },
+      "CP-AB-190": {
+        sku: "CP-AB-190",
+        role: "Manufacturer (Direct Foundry)",
+        roleEs: "Fundición Directa",
+        desc: "Ánodo brazalete submarino HYAL Al-Zn-In de media caña (569 × 500 × 76 mm · 381,0 kAh)",
+        gross_kg: 200.5,
+        kah: 381.0,
+        area_m2: 0.89,
+        type: "bracelet",
+        url: "https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html"
+      },
+      "CP-AB-138": {
+        sku: "CP-AB-138",
+        role: "Manufacturer (Direct Foundry)",
+        roleEs: "Fundición Directa",
+        desc: "Ánodo brazalete submarino HYAL Al-Zn-In para ducto 20\" (569 × 500 × 57 mm · 275,0 kAh)",
+        gross_kg: 147.5,
+        kah: 275.0,
+        area_m2: 0.89,
+        type: "bracelet",
+        url: "https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html"
+      },
+      "CP-AB-88": {
+        sku: "CP-AB-88",
+        role: "Manufacturer (Direct Foundry)",
+        roleEs: "Fundición Directa",
+        desc: "Ánodo brazalete submarino HYAL Al-Zn-In perfil bajo (569 × 500 × 38 mm · 175,2 kAh)",
+        gross_kg: 97.5,
+        kah: 175.2,
+        area_m2: 0.89,
+        type: "bracelet",
+        url: "https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html"
+      },
+      "MG-17D3": {
+        sku: "MG-17D3",
+        role: "Manufacturer (Direct Foundry)",
+        roleEs: "Fundición Directa",
+        desc: "Ánodo de magnesio perfil D3 ASTM B843 para ducto enterrado (89 × 95 × 635 mm · 8,47 kAh)",
+        gross_kg: 7.7,
+        kah: 8.47,
+        len_m: 0.635,
+        dia_m: 0.105,
+        url: "https://www.cathprocp.com/magnesium-anode-specifications.html"
+      },
+      "MG-32D5": {
+        sku: "MG-32D5",
+        role: "Manufacturer (Direct Foundry)",
+        roleEs: "Fundición Directa",
+        desc: "Ánodo de magnesio perfil D5 ASTM B843 para ducto de transmisión (140 × 146 × 495 mm · 15,95 kAh)",
+        gross_kg: 14.5,
+        kah: 15.95,
+        len_m: 0.495,
+        dia_m: 0.162,
+        url: "https://www.cathprocp.com/es/prepackaged-magnesium-anodes.html"
+      },
+      "MG-48D5": {
+        sku: "MG-48D5",
+        role: "Manufacturer (Direct Foundry)",
+        roleEs: "Fundición Directa",
+        desc: "Ánodo de magnesio pesado perfil D5 ASTM B843 larga vida (140 × 146 × 735 mm · 23,98 kAh)",
+        gross_kg: 21.8,
+        kah: 23.98,
+        len_m: 0.735,
+        dia_m: 0.162,
+        url: "https://www.cathprocp.com/magnesium-anode-specifications.html"
+      },
+      "CP-MMO-RIB-0635": {
+        sku: "CP-MMO-RIB-0635",
+        role: "Supplier (Documented Project Package)",
+        roleEs: "Paquete Documentado",
+        desc: "Cinta anódica de titanio MMO 6,35 × 0,635 mm (rollo 152 m · 28 mA/m en cama de arena, 50 años)",
+        gross_kg: 3.08,
+        coil_m: 152,
+        r_per_m: 0.135,
+        ma_limit: 28,
+        url: "https://www.cathprocp.com/es/mmo-titanium-ribbon-anode.html"
+      },
+      "CP-MMO-RIB-1270": {
+        sku: "CP-MMO-RIB-1270",
+        role: "Supplier (Documented Project Package)",
+        roleEs: "Paquete Documentado",
+        desc: "Cinta anódica de titanio MMO 12,70 × 0,635 mm (rollo 76 m · 56 mA/m, emparejada con barra Ti 12,7 × 0,90 mm)",
+        gross_kg: 3.08,
+        coil_m: 76,
+        r_per_m: 0.068,
+        ma_limit: 56,
+        url: "https://www.cathprocp.com/mmo-ribbon-anode-titanium-conductor-bar.html"
+      },
+      "CP-REF-AGAGCL-SW": {
+        sku: "CP-REF-AGAGCL-SW",
+        role: "Supplier (Documented Project Package)",
+        roleEs: "Paquete Documentado",
+        desc: "Electrodo de referencia marino Ag/AgCl enviado en seco (dry-shipped · estabilidad ±5 mV)",
+        gross_kg: 2.13,
+        url: "https://www.cathprocp.com/models/permanent-ag-agcl-seawater-reference-electrode.html"
+      },
+      "CP-REF-CSE-PERM": {
+        sku: "CP-REF-CSE-PERM",
+        role: "Supplier (Documented Project Package)",
+        roleEs: "Paquete Documentado",
+        desc: "Electrodo permanente Cu/CuSO4 para suelo/tanque enviado en seco (dry-shipped, sin cristales sueltos)",
+        gross_kg: 3.14,
+        url: "https://www.cathprocp.com/es/cu-cuso4-reference-electrodes.html"
+      },
+      "CP-TS-SS316L": {
+        sku: "CP-TS-SS316L",
+        role: "Supplier (Documented Project Package)",
+        roleEs: "Paquete Documentado",
+        desc: "Poste de medición SS316L para área general no clasificada (ATEX excluded, IECEx excluded, sin telemetría)",
+        gross_kg: 7.28,
+        url: "https://www.cathprocp.com/es/cathodic-protection-test-stations.html"
+      },
+      "CP-JB-SHUNT-316L": {
+        sku: "CP-JB-SHUNT-316L",
+        role: "Supplier (Documented Project Package)",
+        roleEs: "Paquete Documentado",
+        desc: "Caja de derivación/shunt SS316L para área general no clasificada (ATEX excluded, IECEx excluded, sin telemetría)",
+        gross_kg: 12.88,
+        url: "https://www.cathprocp.com/es/junction-bonding-boxes.html"
+      },
+      "CP-COUPON-POL": {
+        sku: "CP-COUPON-POL",
+        role: "Supplier (Documented Project Package)",
+        roleEs: "Paquete Documentado",
+        desc: "Cupón de polarización con doble cable a estación de prueba para lectura de potencial instant-off",
+        gross_kg: 1.34,
+        url: "https://www.cathprocp.com/es/polarization-coupons-probes.html"
+      }
+    };
+
+    const PRESETS = {
+      campeche_jacket: {
+        mode: "OFFSHORE",
+        port: "CIF Dos Bocas / Coatzacoalcos / Ciudad del Carmen (Golfo de México)",
+        offSku: "CP-AS-311", offWaterArea: 4800, offMudArea: 950, offFc: 18, offTemp: 29.5, offRho: 19.8, offLife: 25, offRefQty: 6
+      },
+      dosbocas_bracelet: {
+        mode: "OFFSHORE",
+        port: "CIF Dos Bocas / Coatzacoalcos / Ciudad del Carmen (Golfo de México)",
+        offSku: "CP-AB-138", offWaterArea: 3200, offMudArea: 1100, offFc: 12, offTemp: 29.0, offRho: 20.2, offLife: 20, offRefQty: 4
+      },
+      altamira_port: {
+        mode: "OFFSHORE",
+        port: "CIF Altamira / Veracruz (Golfo de México)",
+        offSku: "CP-AS-114", offWaterArea: 2600, offMudArea: 800, offFc: 20, offTemp: 28.5, offRho: 20.5, offLife: 25, offRefQty: 4
+      },
+      veracruz_pipe: {
+        mode: "PIPE",
+        port: "CIF Altamira / Veracruz (Golfo de México)",
+        pipeSku: "MG-32D5", pipeAlloy: "M1C", pipeLenKm: 18, pipeOdMm: 610, pipeFc: 3.0, pipeJ: 18, pipeRho: 2200, pipeLife: 20
+      },
+      altamira_pipe_high: {
+        mode: "PIPE",
+        port: "CIF Altamira / Veracruz (Golfo de México)",
+        pipeSku: "MG-48D5", pipeAlloy: "M1C", pipeLenKm: 25, pipeOdMm: 762, pipeFc: 2.5, pipeJ: 16, pipeRho: 4500, pipeLife: 25
+      },
+      dosbocas_tank: {
+        mode: "TANK",
+        port: "CIF Dos Bocas / Coatzacoalcos / Ciudad del Carmen (Golfo de México)",
+        tankSku: "CP-MMO-RIB-0635", tankDiam: 48, tankQty: 2, tankJ: 15, tankTemp: 36, tankSr: 1.2, tankSc: 4.0
+      }
+    };
+
+    let activeMode = "OFFSHORE";
+    let lastMto = [];
+    let lastCsvName = "CathPro_Mexico_EPC_MTO.csv";
+
+    function setMode(mode) {
+      activeMode = mode;
+      document.getElementById("btnModeOffshore").setAttribute("aria-pressed", String(mode === "OFFSHORE"));
+      document.getElementById("btnModePipe").setAttribute("aria-pressed", String(mode === "PIPE"));
+      document.getElementById("btnModeTank").setAttribute("aria-pressed", String(mode === "TANK"));
+
+      document.getElementById("offshoreFields").hidden = mode !== "OFFSHORE";
+      document.getElementById("pipeFields").hidden = mode !== "PIPE";
+      document.getElementById("tankFields").hidden = mode !== "TANK";
+
+      const headings = {
+        OFFSHORE: "1. Parámetros Costa Afuera Golfo de Campeche (DNV-RP-B401)",
+        PIPE: "1. Parámetros Ducto Terrestre en México (ASTM B843)",
+        TANK: "1. Parámetros Fondo de Tanque API RP 651 (Malla MMO)"
+      };
+      document.getElementById("formHeading").textContent = headings[mode];
+      recalc();
+    }
+
+    function escHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function recalc() {
+      const port = document.getElementById("mxPort").value;
+      let specHref = "https://www.cathprocp.com/es/aluminum-sacrificial-anodes.html";
+      let msg = "";
+      let kpi = {};
+
+      if (activeMode === "OFFSHORE") {
+        const sku = document.getElementById("offSku").value;
+        const m = SKU_CATALOG[sku];
+        const wArea = Math.max(10, Number(document.getElementById("offWaterArea").value) || 4800);
+        const mArea = Math.max(0, Number(document.getElementById("offMudArea").value) || 0);
+        const fc = Math.min(1, Math.max(0.01, (Number(document.getElementById("offFc").value) || 18) / 100));
+        const temp = Math.max(10, Number(document.getElementById("offTemp").value) || 29.5);
+        const rho = Math.max(12, Number(document.getElementById("offRho").value) || 19.8);
+        const life = Math.max(1, Number(document.getElementById("offLife").value) || 25);
+        const refQty = Math.max(0, Math.round(Number(document.getElementById("offRefQty").value) || 0));
+
+        // DNV-RP-B401 tropical Gulf of Mexico (28-31 C): j_mean=70 mA/m2 water, 20 mA/m2 mud; j_final=90 mA/m2 water
+        const jWaterMean = temp >= 25 ? 70 : 80;
+        const jWaterFinal = temp >= 25 ? 90 : 105;
+        const jMud = 20;
+
+        const iMean = (wArea * fc * jWaterMean + mArea * fc * jMud) / 1000;
+        const iFinal = (wArea * fc * jWaterFinal + mArea * fc * jMud) / 1000;
+        const qKah = iMean * life * 8.766;
+
+        // HYAL Al-Zn-In slight thermal capacity adjustment above 25 C in warm Campeche water
+        const thermalFactor = temp > 25 ? Math.max(0.88, 1 - 0.004 * (temp - 25)) : 1.0;
+        const effKah = m.kah * thermalFactor;
+        const uf = m.type === "bracelet" ? 0.80 : 0.90;
+
+        const rhoM = rho / 100;
+        const rMcCoyEol = (0.315 * rhoM) / Math.sqrt(m.area_m2 * 0.60);
+        const iAnodeEol = 0.25 / Math.max(0.015, rMcCoyEol);
+
+        const nMass = Math.ceil(qKah / (effKah * uf));
+        const nCurr = Math.ceil(iFinal / Math.max(0.1, iAnodeEol));
+        const nAnodes = Math.max(2, nMass, nCurr);
+        const govBy = nCurr > nMass ? "Corriente final EOL (McCoy)" : "Masa anódica (vida útil)";
+
+        const refItem = SKU_CATALOG["CP-REF-AGAGCL-SW"];
+        lastMto = [
+          { sku: m.sku, role: m.role, roleEs: m.roleEs, desc: m.desc, qty: `${nAnodes} pzas`, uKg: m.gross_kg, tKg: nAnodes * m.gross_kg, url: m.url }
+        ];
+        if (refQty > 0) {
+          lastMto.push({
+            sku: refItem.sku, role: refItem.role, roleEs: refItem.roleEs, desc: refItem.desc,
+            qty: `${refQty} pzas`, uKg: refItem.gross_kg, tKg: refQty * refItem.gross_kg, url: refItem.url
+          });
+        }
+
+        const totGross = lastMto.reduce((s, r) => s + r.tKg, 0);
+        const crates = Math.max(1, Math.ceil(totGross / 1500));
+
+        kpi = {
+          k1Lbl: "Ánodos HYAL MTO", k1Val: `${nAnodes.toLocaleString("es-MX")} pzas`, k1Sub: `${m.sku} · Factor ${govBy}`,
+          k2Val: `${totGross.toLocaleString("es-MX", { maximumFractionDigits: 1 })} kg`, k2Sub: `${crates} caja(s) contrachapado (<=1.500 kg)`,
+          k3Lbl: "Corriente Media / Final", k3Val: `${iMean.toFixed(1)} A`, k3Sub: `Final EOL: ${iFinal.toFixed(1)} A (${life} años)`,
+          k4Lbl: "Resistencia McCoy EOL", k4Val: `${rMcCoyEol.toFixed(3)} Ω`, k4Sub: `${iAnodeEol.toFixed(2)} A/pza @ ${rho} Ω·cm`
+        };
+
+        document.getElementById("auditNote").innerHTML =
+          `<strong>Verificación Golfo de Campeche (DNV-RP-B401 · ${temp} °C, &rho; = ${rho} &Omega;&middot;cm):</strong> ` +
+          `Capacidad térmica HYAL = <strong>${(thermalFactor * 100).toFixed(1)}%</strong> (${effKah.toFixed(1)} kAh efectivos/pza · u=${uf}). ` +
+          `Requerimiento por masa = <strong>${nMass} pzas</strong> vs. por corriente final = <strong>${nCurr} pzas</strong> &rarr; gobierna <strong>${nAnodes} pzas</strong> de <strong>${m.sku}</strong> (${m.gross_kg} kg peso bruto unitario). ` +
+          `Nota: DNV <code>TAS0000505</code> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">ver registro</a>) cubre solamente el material de la aleación HYAL Al-Zn-In.`;
+
+        document.getElementById("diagSvg").innerHTML = `
+          <title>Esquema técnico Golfo de Campeche ${m.sku}</title>
+          <rect width="800" height="230" rx="6" fill="#0a192e"/>
+          <text x="24" y="28" fill="#a5f3fc" font-size="13" font-weight="700">GOLFO DE CAMPECHE · PROTECCIÓN CATÓDICA MARINA (${temp} °C · ρ = ${rho} Ω·cm · ${life} AÑOS)</text>
+          <rect x="24" y="64" width="350" height="96" fill="#0e4d7a" stroke="#38bdf8" stroke-width="1.5"/>
+          <rect x="24" y="160" width="350" height="44" fill="#3f2e21" stroke="#a16207" stroke-width="1.2"/>
+          <text x="32" y="80" fill="#bae6fd" font-size="11">Agua (${wArea} m² · f_cm=${(fc*100).toFixed(0)}%)</text>
+          <text x="32" y="186" fill="#fde68a" font-size="11">Lodo (${mArea} m²)</text>
+          ${m.type === "bracelet"
+            ? `<rect x="70" y="112" width="260" height="26" rx="4" fill="#64748b" stroke="#e2e8f0" stroke-width="2"/>
+               <rect x="165" y="106" width="70" height="38" rx="4" fill="#22c55e" stroke="#ffffff" stroke-width="2"/>
+               <text x="200" y="129" fill="#052e16" font-size="11" font-weight="700" text-anchor="middle">${m.sku}</text>`
+            : `<line x1="168" y1="54" x2="168" y2="204" stroke="#cbd5e1" stroke-width="10"/>
+               <line x1="302" y1="54" x2="302" y2="204" stroke="#cbd5e1" stroke-width="10"/>
+               <line x1="168" y1="124" x2="302" y2="100" stroke="#94a3b8" stroke-width="5"/>
+               <rect x="182" y="102" width="42" height="16" rx="3" fill="#22c55e" stroke="#fff"/>
+               <rect x="248" y="128" width="42" height="16" rx="3" fill="#22c55e" stroke="#fff"/>
+               <text x="235" y="148" fill="#86efac" font-size="11" font-weight="700" text-anchor="middle">${m.sku}</text>`}
+          <text x="404" y="84" fill="#86efac" font-size="13" font-weight="700">■ ${m.sku}: ${nAnodes} pzas (${m.gross_kg} kg bruto/pza)</text>
+          <text x="404" y="112" fill="#e2e8f0" font-size="12">Peso Bruto Total Embarque: ${totGross.toFixed(1)} kg</text>
+          <text x="404" y="138" fill="#e2e8f0" font-size="12">Embalaje: ${crates} caja(s) contrachapado libre de fumigación (<=1.500 kg)</text>
+          <text x="404" y="164" fill="#7dd3fc" font-size="12">Demanda: I_media = ${iMean.toFixed(1)} A · I_final = ${iFinal.toFixed(1)} A</text>
+          <text x="404" y="190" fill="#fde047" font-size="12">Monitoreo Ag/AgCl (dry-shipped): ${refQty} pzas · R_a = ${rMcCoyEol.toFixed(3)} Ω</text>
+        `;
+
+        msg = `Hola CathPro, solicito cotización directa de fundición para proyecto Costa Afuera México (${port}, ${temp} C, rho=${rho} Ohm-cm, ${life} años): ${m.sku} x ${nAnodes} pzas + ${refQty} electrodos Ag/AgCl (dry-shipped). Peso bruto total de embarque: ${totGross.toFixed(1)} kg en ${crates} caja(s) de madera contrachapada libres de fumigación (<=1.500 kg bruto/caja).`;
+        specHref = m.url;
+        lastCsvName = `CathPro_GolfoCampeche_MTO_${m.sku}.csv`;
+      } else if (activeMode === "PIPE") {
+        const sku = document.getElementById("pipeSku").value;
+        const m = SKU_CATALOG[sku];
+        const alloy = document.getElementById("pipeAlloy").value;
+        const lenKm = Math.max(0.2, Number(document.getElementById("pipeLenKm").value) || 18);
+        const odMm = Math.max(50, Number(document.getElementById("pipeOdMm").value) || 610);
+        const fc = Math.min(1, Math.max(0.002, (Number(document.getElementById("pipeFc").value) || 3) / 100));
+        const j = Math.max(2, Number(document.getElementById("pipeJ").value) || 18);
+        const rho = Math.max(200, Number(document.getElementById("pipeRho").value) || 2200);
+        const life = Math.max(2, Number(document.getElementById("pipeLife").value) || 20);
+
+        const areaM2 = Math.PI * (odMm / 1000) * (lenKm * 1000);
+        const iTot = (areaM2 * fc * j) / 1000;
+        const qKah = iTot * life * 8.766;
+
+        // Dwight single vertical anode resistance in backfill/soil
+        const rhoM = rho / 100;
+        const rSingle = (rhoM / (2 * Math.PI * m.len_m)) * (Math.log((8 * m.len_m) / m.dia_m) - 1);
+        const dV = alloy === "M1C" ? 0.85 : 0.65;
+        const iAnode = dV / Math.max(0.5, rSingle);
+
+        const nMass = Math.ceil(qKah / (m.kah * 0.85));
+        const nCurr = Math.ceil(iTot / Math.max(0.01, iAnode));
+        const nAnodes = Math.max(4, nMass, nCurr);
+        const tsQty = Math.max(2, Math.ceil(lenKm));
+        const coupQty = tsQty;
+        const refQty = Math.max(2, Math.ceil(lenKm / 3));
+
+        const ts = SKU_CATALOG["CP-TS-SS316L"];
+        const coup = SKU_CATALOG["CP-COUPON-POL"];
+        const ref = SKU_CATALOG["CP-REF-CSE-PERM"];
+
+        lastMto = [
+          { sku: m.sku, role: m.role, roleEs: m.roleEs, desc: `${m.desc} (Aleación ${alloy})`, qty: `${nAnodes} pzas`, uKg: m.gross_kg, tKg: nAnodes * m.gross_kg, url: m.url },
+          { sku: ts.sku, role: ts.role, roleEs: ts.roleEs, desc: ts.desc, qty: `${tsQty} pzas`, uKg: ts.gross_kg, tKg: tsQty * ts.gross_kg, url: ts.url },
+          { sku: coup.sku, role: coup.role, roleEs: coup.roleEs, desc: coup.desc, qty: `${coupQty} pzas`, uKg: coup.gross_kg, tKg: coupQty * coup.gross_kg, url: coup.url },
+          { sku: ref.sku, role: ref.role, roleEs: ref.roleEs, desc: ref.desc, qty: `${refQty} pzas`, uKg: ref.gross_kg, tKg: refQty * ref.gross_kg, url: ref.url }
+        ];
+
+        const totGross = lastMto.reduce((s, r) => s + r.tKg, 0);
+        const crates = Math.max(1, Math.ceil(totGross / 1500));
+
+        kpi = {
+          k1Lbl: "Ánodos Mg ASTM B843", k1Val: `${nAnodes.toLocaleString("es-MX")} pzas`, k1Sub: `${m.sku} (${alloy}) · ~${(lenKm * 1000 / nAnodes).toFixed(0)} m paso`,
+          k2Val: `${totGross.toLocaleString("es-MX", { maximumFractionDigits: 1 })} kg`, k2Sub: `${crates} caja(s) contrachapado (<=1.500 kg)`,
+          k3Lbl: "Corriente Total Ducto", k3Val: `${iTot.toFixed(1)} A`, k3Sub: `Área ${(areaM2 / 1000).toFixed(1)}k m² · f_c=${(fc * 100).toFixed(1)}%`,
+          k4Lbl: "Salida por Ánodo Mg", k4Val: `${(iAnode * 1000).toFixed(0)} mA`, k4Sub: `R_a = ${rSingle.toFixed(1)} Ω @ ${rho} Ω·cm`
+        };
+
+        document.getElementById("auditNote").innerHTML =
+          `<strong>Verificación Ducto Terrestre ASTM B843 (${lenKm} km &Oslash;${odMm} mm, suelo &rho; = ${rho} &Omega;&middot;cm):</strong> ` +
+          `Aleación <strong>${alloy}</strong> (&Delta;V = ${dV.toFixed(2)} V vs -0,85 V Cu/CuSO4) entrega <strong>${(iAnode * 1000).toFixed(0)} mA/ánodo</strong>. ` +
+          `Control por masa = ${nMass} pzas vs. control por resistencia del suelo = ${nCurr} pzas &rarr; MTO gobernante = <strong>${nAnodes} pzas ${m.sku}</strong> (${m.gross_kg} kg bruto unitario) + ${tsQty} estaciones de medición SS316L no antideflagrantes (<code>ATEX excluded, IECEx excluded</code>).`;
+
+        document.getElementById("diagSvg").innerHTML = `
+          <title>Esquema técnico ducto terrestre ASTM B843 ${m.sku}</title>
+          <rect width="800" height="230" rx="6" fill="#0a192e"/>
+          <text x="24" y="28" fill="#a5f3fc" font-size="13" font-weight="700">DUCTO TERRESTRE ASTM B843 (${lenKm} km · Ø${odMm} mm · ρ = ${rho} Ω·cm · ALEACIÓN ${alloy})</text>
+          <rect x="24" y="72" width="350" height="132" rx="4" fill="#33261b" stroke="#92400e" stroke-width="1.2"/>
+          <line x1="24" y1="72" x2="374" y2="72" stroke="#84cc16" stroke-width="4"/>
+          <rect x="74" y="40" width="22" height="32" rx="3" fill="#e2e8f0" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="104" y="58" fill="#bae6fd" font-size="11">Poste SS316L (ATEX excluded)</text>
+          <circle cx="155" cy="145" r="24" fill="#475569" stroke="#e2e8f0" stroke-width="2.5"/>
+          <text x="155" y="149" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">Ø${odMm}</text>
+          <rect x="265" y="118" width="28" height="58" rx="4" fill="#22c55e" stroke="#ffffff" stroke-width="1.5"/>
+          <text x="279" y="192" fill="#86efac" font-size="11" font-weight="700" text-anchor="middle">${m.sku}</text>
+          <polyline points="155,121 155,86 85,86 85,72" fill="none" stroke="#facc15" stroke-width="2"/>
+          <polyline points="279,118 279,86 85,86" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4,3"/>
+          <text x="404" y="84" fill="#86efac" font-size="13" font-weight="700">■ ${m.sku} (${alloy}): ${nAnodes} pzas (${m.gross_kg} kg bruto/pza)</text>
+          <text x="404" y="112" fill="#e2e8f0" font-size="12">Peso Bruto Total Embarque: ${totGross.toFixed(1)} kg</text>
+          <text x="404" y="138" fill="#e2e8f0" font-size="12">Embalaje: ${crates} caja(s) contrachapado libre de fumigación (<=1.500 kg)</text>
+          <text x="404" y="164" fill="#7dd3fc" font-size="12">Estaciones SS316L + Cupones: ${tsQty} sets · Celdas Cu/CuSO4: ${refQty} pzas</text>
+          <text x="404" y="190" fill="#fde047" font-size="12">I_total = ${iTot.toFixed(1)} A · Salida = ${(iAnode*1000).toFixed(0)} mA/ánodo</text>
+        `;
+
+        msg = `Hola CathPro, solicito cotización directa de fundición para Ducto Terrestre ASTM B843 en México (${port}, ${lenKm} km, OD ${odMm} mm, rho=${rho} Ohm-cm): ${m.sku} (${alloy}) x ${nAnodes} pzas + ${tsQty} postes SS316L + ${coupQty} cupones + ${refQty} celdas Cu/CuSO4 (dry-shipped). Peso bruto total de embarque: ${totGross.toFixed(1)} kg en ${crates} caja(s) contrachapado libres de fumigación (<=1.500 kg bruto/caja).`;
+        specHref = m.url;
+        lastCsvName = `CathPro_Ducto_B843_MTO_${m.sku}.csv`;
+      } else {
+        const sku = document.getElementById("tankSku").value;
+        const m = SKU_CATALOG[sku];
+        const D = Math.max(6, Number(document.getElementById("tankDiam").value) || 48);
+        const nTanks = Math.max(1, Math.round(Number(document.getElementById("tankQty").value) || 2));
+        const jBase = Math.max(4, Number(document.getElementById("tankJ").value) || 15);
+        const temp = Math.max(15, Number(document.getElementById("tankTemp").value) || 36);
+        const sr = Math.max(0.5, Number(document.getElementById("tankSr").value) || 1.2);
+        const sc = Math.max(1.5, Number(document.getElementById("tankSc").value) || 4.0);
+
+        const R = D / 2;
+        const Reff = Math.max(0.5, R - 0.30);
+        const areaOne = Math.PI * R * R;
+        const tFactor = 1 + Math.max(0, (temp - 30) / 10) * 0.25;
+        const jEff = jBase * tFactor;
+        const iOne = (areaOne * jEff) / 1000;
+
+        let sumMmo = 0;
+        const nHalf = Math.floor(Reff / sr);
+        for (let k = -nHalf; k <= nHalf; k++) {
+          const x = k * sr;
+          sumMmo += 2 * Math.sqrt(Math.max(0, Reff * Reff - x * x));
+        }
+        const mmoOneM = sumMmo * 1.05;
+
+        let sumBar = 0;
+        const nBarHalf = Math.floor(Reff / sc);
+        for (let k = -nBarHalf; k <= nBarHalf; k++) {
+          const y = k * sc;
+          sumBar += 2 * Math.sqrt(Math.max(0, Reff * Reff - y * y));
+        }
+        const barOneM = sumBar * 1.05;
+
+        const iPerM = iOne / Math.max(1, mmoOneM);
+        const halfSpan = sc / 2;
+        const dVmV = (iPerM * m.r_per_m * halfSpan * halfSpan / 2) * 1000;
+
+        const totMmoM = mmoOneM * nTanks;
+        const totBarM = barOneM * nTanks;
+        const mmoCoils = Math.ceil(totMmoM / m.coil_m);
+        const refQty = Math.max(3, Math.ceil(D / 15)) * nTanks;
+        const jbQty = nTanks * 2;
+        const trAmp = Math.ceil((iOne * 1.25) / 5) * 5;
+
+        const ref = SKU_CATALOG["CP-REF-CSE-PERM"];
+        const jb = SKU_CATALOG["CP-JB-SHUNT-316L"];
+
+        lastMto = [
+          { sku: m.sku, role: m.role, roleEs: m.roleEs, desc: `${m.desc} · ${Math.round(totMmoM)} m totales + ${Math.round(totBarM)} m barra conductora Ti`, qty: `${mmoCoils} rollos`, uKg: m.gross_kg, tKg: mmoCoils * m.gross_kg, url: m.url },
+          { sku: ref.sku, role: ref.role, roleEs: ref.roleEs, desc: ref.desc, qty: `${refQty} pzas`, uKg: ref.gross_kg, tKg: refQty * ref.gross_kg, url: ref.url },
+          { sku: jb.sku, role: jb.role, roleEs: jb.roleEs, desc: jb.desc, qty: `${jbQty} pzas`, uKg: jb.gross_kg, tKg: jbQty * jb.gross_kg, url: jb.url }
+        ];
+
+        const totGross = lastMto.reduce((s, r) => s + r.tKg, 0);
+        const crates = Math.max(1, Math.ceil(totGross / 1500));
+
+        kpi = {
+          k1Lbl: "Rollos Cinta MMO", k1Val: `${mmoCoils} rollos`, k1Sub: `${Math.round(totMmoM).toLocaleString("es-MX")} m cinta + ${Math.round(totBarM).toLocaleString("es-MX")} m barra Ti`,
+          k2Val: `${totGross.toLocaleString("es-MX", { maximumFractionDigits: 1 })} kg`, k2Sub: `${crates} caja(s) contrachapado (<=1.500 kg)`,
+          k3Lbl: "Corriente Total DC", k3Val: `${(iOne * nTanks).toFixed(1)} A`, k3Sub: `${nTanks} × Rectificador 24V/${trAmp}A (área no clasif.)`,
+          k4Lbl: "Caída en Cinta MMO", k4Val: `${dVmV.toFixed(1)} mV`, k4Sub: dVmV <= 200 ? "CUMPLE < 200 mV (API RP 651)" : "Reducir paso S_c de barra Ti"
+        };
+
+        document.getElementById("auditNote").innerHTML =
+          `<strong>Verificación API RP 651 (${nTanks} tanque(s) &Oslash;${D} m = ${(areaOne * nTanks).toFixed(0)} m², ${temp} °C):</strong> ` +
+          `Densidad corregida por temperatura = <strong>${jEff.toFixed(1)} mA/m²</strong>. ` +
+          `Carga lineal en cinta MMO = <strong>${(iPerM * 1000).toFixed(1)} mA/m</strong> (límite 50 años: ${m.ma_limit} mA/m). ` +
+          `Atenuación entre barras conductoras Ti = <strong>${dVmV.toFixed(1)} mV</strong> (&le; 200 mV). Cajas shunt SS316L para área general no clasificada (<code>ATEX excluded, IECEx excluded</code>).`;
+
+        document.getElementById("diagSvg").innerHTML = `
+          <title>Esquema técnico malla MMO tanque API RP 651</title>
+          <rect width="800" height="230" rx="6" fill="#0a192e"/>
+          <text x="24" y="28" fill="#a5f3fc" font-size="13" font-weight="700">MALLA CIRCULAR FONDO DE TANQUE API RP 651 (${nTanks} × Ø${D} m · S_r=${sr} m · S_c=${sc} m)</text>
+          <circle cx="176" cy="128" r="80" fill="#132c4c" stroke="#38bdf8" stroke-width="2.2"/>
+          <g stroke="#22c55e" stroke-width="1.6">
+            <line x1="110" y1="82" x2="242" y2="82"/><line x1="99" y1="105" x2="253" y2="105"/>
+            <line x1="96" y1="128" x2="256" y2="128"/><line x1="99" y1="151" x2="253" y2="151"/>
+            <line x1="110" y1="174" x2="242" y2="174"/>
+          </g>
+          <g stroke="#facc15" stroke-width="2.2">
+            <line x1="138" y1="56" x2="138" y2="200"/><line x1="176" y1="48" x2="176" y2="208"/><line x1="214" y1="56" x2="214" y2="200"/>
+          </g>
+          <circle cx="176" cy="128" r="5" fill="#f97316" stroke="#ffffff"/>
+          <text x="315" y="84" fill="#86efac" font-size="13" font-weight="700">■ ${m.sku}: ${mmoCoils} rollos (${Math.round(totMmoM)} m)</text>
+          <text x="315" y="112" fill="#fef08a" font-size="12">■ Barra Conductora Titanio Gr.1: ${Math.round(totBarM)} m totales</text>
+          <text x="315" y="138" fill="#fdba74" font-size="12">● Celdas Permanentes Cu/CuSO4 (dry-shipped): ${refQty} pzas</text>
+          <text x="315" y="164" fill="#e2e8f0" font-size="12">Cajas Shunt SS316L (ATEX excluded): ${jbQty} pzas</text>
+          <text x="315" y="190" fill="#7dd3fc" font-size="12">ΔV = ${dVmV.toFixed(1)} mV · Peso Bruto Total = ${totGross.toFixed(1)} kg (${crates} caja[s])</text>
+        `;
+
+        msg = `Hola CathPro, solicito cotización para Paquete API RP 651 Fondo de Tanque en México (${port}, ${nTanks} x OD ${D} m): ${m.sku} x ${mmoCoils} rollos (${Math.round(totMmoM)} m) + barra conductora Ti (${Math.round(totBarM)} m) + ${refQty} celdas Cu/CuSO4 (dry-shipped) + ${jbQty} cajas shunt SS316L (ATEX excluded, IECEx excluded). Peso bruto total de embarque: ${totGross.toFixed(1)} kg en ${crates} caja(s) contrachapado libres de fumigación (<=1.500 kg bruto/caja).`;
+        specHref = m.url;
+        lastCsvName = `CathPro_API651_Tanque_MTO_${m.sku}.csv`;
+      }
+
+      document.getElementById("k1Lbl").textContent = kpi.k1Lbl;
+      document.getElementById("k1Val").textContent = kpi.k1Val;
+      document.getElementById("k1Sub").textContent = kpi.k1Sub;
+      document.getElementById("k2Val").textContent = kpi.k2Val;
+      document.getElementById("k2Sub").textContent = kpi.k2Sub;
+      document.getElementById("k3Lbl").textContent = kpi.k3Lbl;
+      document.getElementById("k3Val").textContent = kpi.k3Val;
+      document.getElementById("k3Sub").textContent = kpi.k3Sub;
+      document.getElementById("k4Lbl").textContent = kpi.k4Lbl;
+      document.getElementById("k4Val").textContent = kpi.k4Val;
+      document.getElementById("k4Sub").textContent = kpi.k4Sub;
+
+      document.getElementById("tblBody").innerHTML = lastMto.map((r, idx) => `
+        <tr class="${idx === 0 ? "active-tr" : ""}">
+          <th scope="row"><a href="${escHtml(r.url)}" target="_blank" rel="noopener">${escHtml(r.sku)}</a></th>
+          <td><span class="role-tag ${r.role.startsWith("Manufacturer") ? "role-mfg" : "role-sup"}">${escHtml(r.role)}</span><br>${escHtml(r.desc)}</td>
+          <td><strong>${escHtml(r.qty)}</strong></td>
+          <td>${r.uKg.toFixed(2)} kg</td>
+          <td><strong>${r.tKg.toFixed(1)} kg</strong></td>
+        </tr>
+      `).join("");
+
+      document.getElementById("ctaSummary").textContent = msg;
+      const waHref = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+      document.getElementById("waBtn").href = waHref;
+      document.getElementById("waTopBtn").href = waHref;
+      document.getElementById("specBtn").href = specHref;
+      document.getElementById("mailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent("Cotización MTO Protección Catódica México - " + lastMto[0].sku)}&body=${encodeURIComponent(msg)}`;
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("mxPort").value = p.port;
+        Object.keys(p).forEach(k => {
+          if (k === "mode" || k === "port") return;
+          const el = document.getElementById(k);
+          if (el) el.value = p[k];
+        });
+        setMode(p.mode);
+      });
+    });
+
+    document.getElementById("btnModeOffshore").addEventListener("click", () => setMode("OFFSHORE"));
+    document.getElementById("btnModePipe").addEventListener("click", () => setMode("PIPE"));
+    document.getElementById("btnModeTank").addEventListener("click", () => setMode("TANK"));
+    document.getElementById("mxForm").addEventListener("input", recalc);
+    document.getElementById("mxForm").addEventListener("change", recalc);
+
+    document.getElementById("csvBtn").addEventListener("click", () => {
+      if (!lastMto.length) return;
+      const lines = ["SKU,Rol_Suministro,Descripcion,Cantidad_MTO,Peso_Bruto_Unitario_kg,Peso_Bruto_Total_kg"];
+      lastMto.forEach(r => lines.push(`${r.sku},"${r.role}","${r.desc.replace(/"/g, "'")}","${r.qty}",${r.uKg.toFixed(2)},${r.tKg.toFixed(1)}`));
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = lastCsvName;
+      a.click();
+    });
+
+    recalc();
+  </script>
+</body>
+</html>

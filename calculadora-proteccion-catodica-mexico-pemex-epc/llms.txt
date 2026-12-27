@@ -1,0 +1,24 @@
+# Calculadora de Protección Catódica México & Golfo de Campeche: Plataformas, Ductos y Tanques API 651
+
+- Calculadora en Vivo: https://dongdongddd2.github.io/calculadora-proteccion-catodica-mexico-pemex-epc/
+- Idioma: Español (es)
+- Puertos y Regiones EPC: Dos Bocas, Coatzacoalcos, Ciudad del Carmen, Altamira, Veracruz, Manzanillo
+- Normas de Diseño: DNV-RP-B401, ISO 15589-2, ASTM B843, API RP 651
+- Alcance DNV TAS0000505: El certificado DNV TAS0000505 (https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505) cubre solamente el material de la aleación de ánodo de sacrificio HYAL Al-Zn-In.
+- Roles de Suministro:
+  - Manufacturer (Direct Foundry): Ánodos de sacrificio Al-Zn-In HYAL, ánodos de magnesio ASTM B843, ánodos de zinc y cinta de zinc.
+  - Supplier (Documented Project Package): Cintas MMO titanio, electrodos de referencia enviados en seco (dry-shipped), cupones de polarización, estaciones de prueba y cajas shunt no antideflagrantes para área general (ATEX excluded, IECEx excluded, sin telemetría inalámbrica).
+- Base de Peso y Embalaje: Peso Bruto Unitario de Ensamble (kg) y Peso Bruto Total de Embarque (kg) en cajas de madera contrachapada libres de fumigación (<= 1.500 kg bruto/caja).
+- Páginas Oficiales CathPro Verificadas:
+  - https://www.cathprocp.com/es/aluminum-sacrificial-anodes.html
+  - https://www.cathprocp.com/products.html
+  - https://www.cathprocp.com/es/norma-nrf-047-pemex-materiales-proteccion-catodica.html
+  - https://www.cathprocp.com/es/prepackaged-magnesium-anodes.html
+  - https://www.cathprocp.com/es/mmo-titanium-ribbon-anode.html
+  - https://www.cathprocp.com/es/cu-cuso4-reference-electrodes.html
+  - https://www.cathprocp.com/es/applications/marine-offshore-cathodic-protection.html
+  - https://www.cathprocp.com/es/applications/pipeline-cathodic-protection.html
+  - https://www.cathprocp.com/es/applications/storage-tank-cathodic-protection.html
+- Contacto Directo:
+  - WhatsApp: https://wa.me/8615978781890
+  - Email: sales@cathprocp.com

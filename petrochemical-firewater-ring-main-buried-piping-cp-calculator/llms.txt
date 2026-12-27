@@ -1,0 +1,34 @@
+# Refinery, LNG & Petrochemical Buried Firewater Ring-Main & Complex Plant Piping CP Calculator
+
+> Zero-dependency cathodic protection engineering solver for buried carbon-steel firewater ring mains and complex plant yard piping coupled to bare copper earthing grids, published by CathPro (Jiaozuo Huayu Magnesium Co., Ltd.).
+
+## Canonical Links
+- Interactive Web Calculator: https://dongdongddd2.github.io/petrochemical-firewater-ring-main-buried-piping-cp-calculator/
+- Primary CathPro Product Page: https://www.cathprocp.com/mmo-flexible-linear-anode.html
+- CathPro Full Product Catalog: https://www.cathprocp.com/products.html
+
+## Engineering Models & Capabilities
+1. **Copper Grounding-Grid Galvanic Drain & Isolating Flange Check**:
+   - Computes coated carbon-steel ring-main current demand (`I_pipe = pi * D * L * f_c * j_steel`).
+   - Computes soil-resistivity-adjusted copper grounding-grid galvanic drain (`I_Cu`) across Isolated (`0%`), Partial Conduit Bridge (`25%`), and Shorted (`100%`) isolating flange states.
+   - Outputs total plant current `I_total`, copper drain share `%`, and estimated coupled potential diagnostic.
+2. **Close-Coupled Plant Anode MTO Sizing**:
+   - `MMO-FLEX-52MA` (Supplier - Documented Project Package): `52 mA/m` nominal continuous linear MMO anode in coke-breeze sleeve, `115.0 kg` complete gross weight per `100 m` reel.
+   - `PKG-HP-17D3`, `PKG-HP-32D5`, `PKG-HP-48D5` (Manufacturer - Direct Foundry): Prepackaged ASTM B843 M1C magnesium anodes (`19.5 kg`, `33.6 kg`, `45.8 kg` complete unit assembly gross weights).
+   - `ZR-STD-II`, `ZR-PLS-II` (Manufacturer - Direct Foundry): ASTM B418 Type II diamond zinc ribbon (`136.1 kg` per `152.4 m` coil, `108.9 kg` per `61.0 m` coil complete gross weight).
+3. **Supporting Monitoring & Logistics Scope**:
+   - Includes non-hazardous CP test stations (`CP-TS-NH`), non-hazardous SS316L shunt/bonding boxes (`CP-JB-SHUNT-316L`), IR-free polarization coupons (`CP-COUPON-POL`), and empty/dry-shipped `Cu/CuSO4` reference electrodes (`REF-CU-DRY`).
+   - Reports only Complete Unit Assembly Gross Weight (`kg`), Total Shipment Gross Weight (`kg`), and Fumigation-free plywood crates (`<= 1,500 kg` gross/crate).
+   - US magnesium anode shipments offered strictly FOB Qingdao / EXW Jiaozuo.
+
+## Verified CathPro Technical References
+- MMO Flexible Linear Anode: https://www.cathprocp.com/mmo-flexible-linear-anode.html
+- MMO Linear Datasheet PDF: https://www.cathprocp.com/downloads/mmo-flexible-linear-anode-datasheet.pdf
+- MMO vs Polymer Selection Guide: https://www.cathprocp.com/guides/flexible-linear-anode-mmo-vs-conductive-polymer-selection.html
+- Prepackaged Magnesium Anodes: https://www.cathprocp.com/prepackaged-magnesium-anodes.html
+- Zinc Ribbon Anodes: https://www.cathprocp.com/zinc_ribbon_anodes/zinc.html
+- CP Test Stations: https://www.cathprocp.com/cathodic-protection-test-stations.html
+- Cu/CuSO4 Reference Electrodes: https://www.cathprocp.com/cu-cuso4-reference-electrodes.html
+- Junction & Bonding Boxes: https://www.cathprocp.com/junction-bonding-boxes.html
+- WhatsApp Engineering Desk: +86 159 7878 1890 (https://wa.me/8615978781890)
+- Email: sales@cathprocp.com

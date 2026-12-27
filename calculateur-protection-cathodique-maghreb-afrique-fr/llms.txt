@@ -1,0 +1,19 @@
+# Calculateur de Protection Cathodique Maghreb & Afrique de l'Ouest : Pipelines, Ports, GNL & Offshore (CathPro)
+
+- URL : https://dongdongddd2.github.io/calculateur-protection-cathodique-maghreb-afrique-fr/
+- Langue : fr
+- Périmètre géographique : Algérie (Arzew, Skikda, Hassi R'Mel), Maroc (Tanger Med, Jorf Lasfar), Tunisie (Gabès, La Skhira), Sénégal (Dakar), Côte d'Ivoire (Abidjan), Congo (Pointe-Noire), Gabon (Port-Gentil).
+- Normes couvertes : ASTM B843 M1C, NF EN 12496, DNV-RP-B401, DNV-RP-F103, ASTM B418, API RP 651.
+- Portée DNV TAS0000505 : Couvre uniquement le matériau d'alliage sacrificiel HYAL Al-Zn-In (covers HYAL alloy material only — https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505).
+- Rôle industriel :
+  - Manufacturer (Direct Foundry) : Anodes sacrificielles Al (HYAL), Mg (M1C/AZ63B), Zn et ruban de zinc.
+  - Supplier (Documented Project Package) : Anodes MMO, FeSiCr, électrodes de référence expédiées à sec, coupons de polarisation, postes de mesure hors zone explosible (sans télémesure sans fil), redresseurs TR.
+- Base de poids : Poids Brut Unitaire Monté (kg) et Poids Brut Total d'Expédition (kg) en caisses contreplaqué sans fumigation (<= 1 500 kg brut/caisse).
+- Pages officielles CathPro (HTTP 200) :
+  - https://www.cathprocp.com/fr/anodes-aluminium.html
+  - https://www.cathprocp.com/products.html
+  - https://www.cathprocp.com/fr/anodes-sacrificielles-magnesium-pre-emballees-m1c.html
+  - https://www.cathprocp.com/fr/normes-sonatrach-totalenergies-protection-cathodique-pipelines-bacs.html
+  - https://www.cathprocp.com/fr/appels-offres-protection-cathodique-afrique-du-nord.html
+  - https://www.cathprocp.com/fr/bracelets-anodes-aluminium-pipelines-sous-marins.html
+- Chiffrage direct : https://wa.me/8615978781890 | sales@cathprocp.com

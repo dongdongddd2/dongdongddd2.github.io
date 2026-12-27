@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Offshore Steel Aquaculture Fish-Farm Pen, Feed Barge Hull &amp; Mooring Chain CP Calculator (NS 9415 / DNV-RP-B401) | CathPro</title>
+  <meta name="description" content="Size cadmium-free HYAL Al-Zn-In sacrificial anodes for submerged steel aquaculture fish-farm collars and truss pens, stationary 400-800T steel feed barges (5-10 yr zero-drydock immersion), sea chests, and NS 9415 mooring chain grids under DNV-RP-B401.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/aquaculture-offshore-fish-farm-mooring-cage-cp-calculator/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Offshore Steel Aquaculture Fish-Farm Pen, Feed Barge Hull & Mooring Chain CP Calculator (NS 9415 / DNV-RP-B401)",
+    "inLanguage": "en",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "creator": {
+      "@type": "Organization",
+      "name": "CathPro (Jiaozuo Huayu Magnesium Co., Ltd.)",
+      "url": "https://www.cathprocp.com/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --navy: #08182b;
+      --navy-2: #122d4c;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --teal: #0e7490;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --target-size: 28px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 1rem; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.56;
+      overflow-wrap: break-word;
+    }
+    img, video { max-inline-size: 100%; block-size: auto; display: block; }
+    svg { inline-size: 100%; max-inline-size: 100%; block-size: auto; display: block; }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input:not([type="checkbox"], [type="radio"]), .btn) {
+      min-block-size: var(--target-size);
+      font: inherit;
+      font-size: max(1rem, 1em);
+      max-inline-size: 100%;
+    }
+    :where(a, button, input, select, [tabindex]):focus-visible {
+      outline: 3px solid #0284c7;
+      outline-offset: 2px;
+    }
+    .skip-link {
+      position: absolute;
+      inset-inline-start: -9999px;
+      inset-block-start: 0.5rem;
+      background: #0284c7;
+      color: #fff;
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+      font-weight: 700;
+      z-index: 100;
+    }
+    .skip-link:focus { inset-inline-start: 0.5rem; }
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #f8fafc;
+      padding: 1.5rem 1rem 1.75rem;
+      border-block-end: 3px solid #06b6d4;
+    }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; inline-size: 100%; }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-block-end: 1rem;
+      max-inline-size: 100%;
+    }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; max-inline-size: 100%; }
+    .chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.18);
+      border: 1px solid rgba(103, 232, 249, 0.38);
+      color: #a5f3fc;
+      max-inline-size: 100%;
+    }
+    .nav-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.72rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.24);
+      display: inline-flex;
+      align-items: center;
+      min-block-size: var(--target-size);
+    }
+    .nav-links a.wa-top { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.36rem, 2.4vw, 2.04rem); line-height: 1.24; margin-block-end: 0.55rem; }
+    .hero p { color: #cbd5e1; max-inline-size: 980px; margin-block: 0 0.85rem; font-size: 0.95rem; }
+    .scope-banner {
+      background: rgba(15, 23, 42, 0.74);
+      border: 1px solid rgba(103, 232, 249, 0.35);
+      border-inline-start: 4px solid #06b6d4;
+      padding: 0.78rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+    }
+    .scope-banner a { color: #67e8f9; font-weight: 600; }
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .preset-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-block-end: 1.2rem;
+    }
+    .preset-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-block-end: 0.6rem;
+    }
+    .preset-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+    @media (min-width: 560px) { .preset-grid { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); } }
+    .preset-btn {
+      text-align: left;
+      background: #f8fafc;
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+      padding: 0.68rem 0.82rem;
+      cursor: pointer;
+      color: var(--ink);
+      inline-size: 100%;
+      min-inline-size: 0;
+    }
+    .preset-btn strong { display: block; font-size: 0.89rem; color: var(--ink); margin-block-end: 0.2rem; }
+    .preset-btn span { display: block; font-size: 0.78rem; color: var(--muted); }
+    .preset-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    @media (min-width: 980px) { .grid-main { grid-template-columns: minmax(340px, 435px) minmax(0, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; min-inline-size: 0; max-inline-size: 100%; }
+    .card h2 { font-size: 1.08rem; margin-block-end: 0.85rem; padding-block-end: 0.5rem; border-block-end: 1px solid #e2e8f0; }
+    fieldset { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.82rem; margin: 0 0 0.92rem; min-inline-size: 0; max-inline-size: 100%; }
+    legend { font-size: 0.82rem; font-weight: 700; color: var(--navy-2); padding-inline: 0.35rem; }
+    .field-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.72rem; }
+    @media (min-width: 480px) { .field-grid { grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); } }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; max-inline-size: 100%; }
+    .field-full { grid-column: 1 / -1; }
+    .field label { font-size: 0.83rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select {
+      inline-size: 100%;
+      max-inline-size: 100%;
+      min-inline-size: 0;
+      padding: 0.48rem 0.6rem;
+      border: 1px solid #64748b;
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; background: #f8fafc; min-inline-size: 0; }
+    .kpi.gov { background: var(--green-soft); border-color: #86efac; border-inline-start: 4px solid var(--green); }
+    .kpi-lbl { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 1.32rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; }
+    .kpi-sub { font-size: 0.78rem; color: #334155; }
+    .audit-note {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-inline-start: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.82rem 0.95rem;
+      font-size: 0.85rem;
+      margin-block-end: 1rem;
+    }
+    .audit-warn {
+      background: var(--amber-soft);
+      border: 1px solid #f59e0b;
+      border-inline-start: 4px solid var(--amber);
+      border-radius: 8px;
+      padding: 0.72rem 0.9rem;
+      font-size: 0.83rem;
+      color: #78350f;
+      margin-block-end: 1rem;
+      display: none;
+    }
+    .audit-warn.show { display: block; }
+    .svg-box {
+      background: #08182b;
+      border: 1px solid #1e3a5f;
+      border-radius: 8px;
+      padding: 0.75rem;
+      margin-block-end: 1rem;
+      max-inline-size: 100%;
+    }
+    .svg-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-block-end: 0.55rem;
+    }
+    .svg-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .zone-tab {
+      background: #122d4c;
+      color: #e2e8f0;
+      border: 1px solid #38bdf8;
+      border-radius: 6px;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .zone-tab[aria-pressed="true"] {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #7dd3fc;
+    }
+    .svg-caption { font-size: 0.78rem; color: #bae6fd; margin-block-start: 0.5rem; }
+    .svg-zone { cursor: pointer; transition: opacity 0.15s ease; }
+    .svg-zone:hover { opacity: 0.92; }
+    .cta-panel {
+      background: #f0fdf4;
+      border: 1.5px solid #22c55e;
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-block-end: 1.1rem;
+    }
+    .cta-panel h3 { font-size: 1.02rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.86rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 1rem;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 250px; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 190px; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #64748b; flex: 1 1 150px; }
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin-block-end: 1.1rem;
+    }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.83rem;
+      --label-2: "CathPro SKU & Role";
+      --label-3: "Nominal Dimensions";
+      --label-4: "Qty / Unit & Total";
+      --label-5: "Unit Gross (kg)";
+      --label-6: "Total Gross (kg)";
+    }
+    caption { text-align: left; padding: 0.68rem 0.82rem; font-weight: 700; background: #f8fafc; border-block-end: 1px solid var(--line); }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #fff; }
+    th, td { padding: 0.62rem 0.72rem; text-align: left; border-block-end: 1px solid #e2e8f0; vertical-align: top; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #fff; font-weight: 700; }
+    tbody tr.active-tr th, tbody tr.active-tr td { background: #e0f2fe; }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+      td:nth-child(6)::before { content: var(--label-6) ": "; }
+    }
+    .boundary-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.85rem;
+      margin-block-start: 0.8rem;
+    }
+    @media (min-width: 560px) { .boundary-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); } }
+    .boundary-card {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.85rem;
+      font-size: 0.83rem;
+    }
+    .boundary-card h3 { font-size: 0.94rem; margin-block-end: 0.45rem; color: var(--navy-2); }
+    .boundary-card ul { margin: 0; padding-inline-start: 1.1rem; }
+    .footer-links {
+      margin-block-start: 1.5rem;
+      padding-block-start: 1rem;
+      border-block-start: 1px solid var(--line);
+      font-size: 0.83rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: space-between;
+    }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to aquaculture CP calculator</a>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">NS 9415 · DNV-RP-B401 · Zero-Drydock 5–10 Yr Immersion</span>
+          <span class="chip">Cadmium-Free HYAL Al-Zn-In · Marine Cage, Feed Barge &amp; Mooring</span>
+        </div>
+        <nav class="nav-links" aria-label="CathPro Aquaculture CP Official Links">
+          <a href="https://www.cathprocp.com/aluminum-anode-specifications.html">HYAL Aluminum Specs</a>
+          <a href="https://www.cathprocp.com/products.html">All Products</a>
+          <a href="https://www.cathprocp.com/applications/marine-offshore-cathodic-protection.html">Marine &amp; Offshore CP</a>
+          <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">Sacrificial Anodes</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Hello%20CathPro%2C%20please%20quote%20offshore%20aquaculture%20fish-farm%20pen%2C%20feed%20barge%20and%20mooring%20chain%20CP%20anodes">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>Offshore Steel Aquaculture Fish-Farm Pen, Feed Barge Hull &amp; Mooring Chain CP Calculator (NS 9415 / DNV-RP-B401)</h1>
+      <p>Consolidated sacrificial anode MTO sizing for submerged steel fish-farm cage collars &amp; truss pens, stationary 400–800T steel feed barges operating 5–10 years without drydocking, sea-chest/thruster intakes, and NS 9415 mooring chain grids &amp; bridle plates using cadmium-free <code>HYAL Al-Zn-In</code> alloys.</p>
+      <div class="scope-banner">
+        <strong>DNV TAS0000505 Scope &amp; Unit Gross-Weight Basis:</strong> DNV Type Approval Certificate <code>TAS0000505</code> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">verify on DNV Approval Finder</a>) <strong>covers HYAL Al-Zn-In sacrificial-anode alloy material only</strong>; casting geometry, weld straps, clamp saddles, and mooring brackets are engineered to project drawings. All weights report <strong>Complete Unit Assembly Gross Weight (kg)</strong> and <strong>Total Shipment Gross Weight (kg)</strong> packed in <strong>fumigation-free plywood crates (&le; 1,500 kg gross/crate)</strong>.
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap" tabindex="-1">
+    <section class="preset-box" aria-label="Aquaculture asset presets">
+      <div class="preset-kicker">Select Aquaculture Engineering Scenario</div>
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="feed_barge" aria-pressed="true">
+          <strong>1. Stationary 400–800T Steel Feed Barge (10-Yr Zero-Drydock)</strong>
+          <span>1 × 650T barge · 720 m² hull + 18 m² sea chest + 160 m² bridle · AL16-003</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="offshore_pen" aria-pressed="false">
+          <strong>2. Offshore Semi-Submersible Steel Truss Pen Array (6 Pens)</strong>
+          <span>6 × steel cages · 1,450 m² submerged truss + 180 m² mooring/pen · 15 yrs · CP-AS-114</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="fjord_collar" aria-pressed="false">
+          <strong>3. Brackish Fjord Steel Collar &amp; Mooring Grid (8 Pens, &rho; = 65 &Omega;&middot;cm)</strong>
+          <span>8 × steel collars · Glacial meltwater lens · High driving resistance · AL6-015</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="deepwater_farm" aria-pressed="false">
+          <strong>4. Deepwater Open-Ocean Steel Spar Farm &amp; Anchors (20 Yrs)</strong>
+          <span>1 × exposed farm · 5,200 m² steel + 650 m² mooring chains · A1TD-1</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="aqForm" class="card" aria-labelledby="aqFormH" onsubmit="return false;">
+        <h2 id="aqFormH">1. Aquaculture Asset Geometry, Water &amp; Zero-Drydock Life</h2>
+
+        <fieldset>
+          <legend>A. Asset Type, Primary Anode &amp; Submerged Surface Areas</legend>
+          <div class="field-grid">
+            <div class="field field-full">
+              <label for="aqSku">Primary CathPro HYAL Anode Model</label>
+              <select id="aqSku" name="aqSku" aria-describedby="aqSkuHint">
+                <option value="AL16-003" selected>AL16-003 — 800×140×65 mm Flush Feed Barge Hull HYAL (17.80 kg gross · 32.0 kAh)</option>
+                <option value="AL6-015">AL6-015 — 500×125×50 mm Collar / Pontoon Weld-On HYAL (7.00 kg gross · 12.4 kAh)</option>
+                <option value="AL6-016">AL6-016 — 300×150×45 mm Compact Truss &amp; Bridle Flush HYAL (7.30 kg gross · 13.0 kAh)</option>
+                <option value="CP-AS-114">CP-AS-114 — 1500 mm Offshore Pen &amp; Mooring Grid Stand-Off HYAL (121.00 kg gross · 228.0 kAh)</option>
+                <option value="A1TD-1">A1TD-1 — 2500 mm Deepwater Farm &amp; Anchor Stand-Off HYAL (318.00 kg gross · 599.0 kAh)</option>
+              </select>
+              <small id="aqSkuHint">All HYAL Al-Zn-In anodes are Manufacturer (Direct Foundry) cadmium-free castings.</small>
+            </div>
+            <div class="field">
+              <label for="aqUnits">Pens / Barges Count</label>
+              <input id="aqUnits" name="aqUnits" type="number" min="1" max="60" step="1" value="1">
+            </div>
+            <div class="field">
+              <label for="aqLife">Zero-Drydock Life (Yrs)</label>
+              <input id="aqLife" name="aqLife" type="number" min="2" max="30" step="0.5" value="10" aria-describedby="aqLifeHint">
+              <small id="aqLifeHint">Feed barges 5–10 yrs; offshore pens 15–25 yrs</small>
+            </div>
+            <div class="field">
+              <label for="aqMainA">Hull / Pen Steel Area (m²/unit)</label>
+              <input id="aqMainA" name="aqMainA" type="number" min="10" max="20000" step="10" value="720" aria-describedby="aqMainHint">
+              <small id="aqMainHint">400–800T feed barge ~550–850 m² wetted</small>
+            </div>
+            <div class="field">
+              <label for="aqFc">Coating Breakdown f_c (%)</label>
+              <input id="aqFc" name="aqFc" type="number" min="5" max="100" step="1" value="28" aria-describedby="aqFcHint">
+              <small id="aqFcHint">Net-wash / 10-yr hull abrasion: 20–40%</small>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>B. NS 9415 Mooring Chain Grid &amp; Sea Chest Appendages</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="aqMoorA">Mooring Grid / Bridle Area (m²/unit)</label>
+              <input id="aqMoorA" name="aqMoorA" type="number" min="0" max="5000" step="5" value="160" aria-describedby="aqMoorHint">
+              <small id="aqMoorHint">Bare shackles, collector rings &amp; chain links</small>
+            </div>
+            <div class="field">
+              <label for="aqChestA">Sea Chest / Thruster Area (m²/unit)</label>
+              <input id="aqChestA" name="aqChestA" type="number" min="0" max="200" step="1" value="18" aria-describedby="aqChestHint">
+              <small id="aqChestHint">Feed barge raw-water cooling boxes (AL4-012)</small>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>C. Site Seawater Resistivity, Temperature &amp; Delivery Hub</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="aqRho">Water Resistivity &rho; (&Omega;&middot;cm)</label>
+              <input id="aqRho" name="aqRho" type="number" min="15" max="250" step="1" value="32" aria-describedby="aqRhoHint">
+              <small id="aqRhoHint">Open sea 22–28 · Cold fjord 30–40 · Brackish 50–120</small>
+            </div>
+            <div class="field">
+              <label for="aqTemp">Seawater Temp (&deg;C)</label>
+              <input id="aqTemp" name="aqTemp" type="number" min="1" max="35" step="1" value="7" aria-describedby="aqTempHint">
+              <small id="aqTempHint">Cold &lt;7 &deg;C increases dissolved O₂ demand</small>
+            </div>
+            <div class="field">
+              <label for="aqFlow">Exposure / Net-Wash Factor</label>
+              <select id="aqFlow" name="aqFlow">
+                <option value="1.00">1.00× — Sheltered Fjord / Low Current</option>
+                <option value="1.15" selected>1.15× — Moderate Tidal + Periodic Net Wash</option>
+                <option value="1.35">1.35× — Exposed Offshore Wave / High-Pressure Wash</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="aqMoorSku">Mooring Grid Anode Type</label>
+              <select id="aqMoorSku" name="aqMoorSku">
+                <option value="CP-AS-114" selected>CP-AS-114 — Mooring Stand-Off (121.00 kg gross)</option>
+                <option value="AL6-016">AL6-016 — Bridle Plate Flush (7.30 kg gross)</option>
+              </select>
+            </div>
+            <div class="field field-full">
+              <label for="aqPort">Aquaculture Shipyard / Port Delivery Terms</label>
+              <select id="aqPort" name="aqPort">
+                <option value="CIF Bergen / Trondheim / Tromso (Norway)" selected>CIF Bergen / Trondheim / Tromso (Norway)</option>
+                <option value="CIF Puerto Montt / Castro (Chile)">CIF Puerto Montt / Castro (Chile)</option>
+                <option value="CIF Aberdeen / Inverness / Torshavn (Scotland &amp; Faroe)">CIF Aberdeen / Inverness / Torshavn (Scotland &amp; Faroe)</option>
+                <option value="CIF Hobart / Vancouver / Campbell River">CIF Hobart / Vancouver / Campbell River</option>
+                <option value="FOB Qingdao Port, China">FOB Qingdao Port, China</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="aqResH">
+        <h2 id="aqResH">2. Multi-Zone Aquaculture Anode MTO &amp; Packing Summary</h2>
+
+        <div class="kpi-grid" aria-live="polite">
+          <div class="kpi gov">
+            <div class="kpi-lbl">Total Farm Anodes</div>
+            <div class="kpi-val" id="aqK1V">—</div>
+            <div class="kpi-sub" id="aqK1S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Total Shipment Gross</div>
+            <div class="kpi-val" id="aqK2V">—</div>
+            <div class="kpi-sub" id="aqK2S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Mean Current Load</div>
+            <div class="kpi-val" id="aqK3V">—</div>
+            <div class="kpi-sub" id="aqK3S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Primary McCoy R_a (EOL)</div>
+            <div class="kpi-val" id="aqK4V">—</div>
+            <div class="kpi-sub" id="aqK4S">—</div>
+          </div>
+        </div>
+
+        <div id="aqAudit" class="audit-note" role="status" aria-live="polite"></div>
+        <div id="aqWarn" class="audit-warn" role="status" aria-live="polite"></div>
+
+        <div class="svg-box" role="region" aria-label="Interactive offshore aquaculture fish-farm CP distribution schematic">
+          <div class="svg-toolbar">
+            <div class="svg-tabs" role="group" aria-label="Inspect CP zone on schematic">
+              <button type="button" class="zone-tab" data-zone="A" aria-pressed="true">Zone A: Pen / Barge Hull</button>
+              <button type="button" class="zone-tab" data-zone="B" aria-pressed="false">Zone B: Mooring Chain Grid</button>
+              <button type="button" class="zone-tab" data-zone="C" aria-pressed="false">Zone C: Sea Chests / Thruster</button>
+            </div>
+          </div>
+          <svg viewBox="0 0 840 280" role="img" aria-labelledby="svgTitle svgDesc">
+            <title id="svgTitle">Offshore Steel Aquaculture Pen, 400-800T Feed Barge Hull &amp; Mooring Chain CP Schematic</title>
+            <desc id="svgDesc">Interactive diagram showing sacrificial HYAL Al-Zn-In anode placement across Zone A steel pen collar/feed barge hull, Zone B NS 9415 mooring chain collector rings and bridle plates, and Zone C feed barge sea chests.</desc>
+            <rect width="840" height="280" rx="6" fill="#08182b"/>
+            <!-- Water surface wave line -->
+            <path d="M 15,52 Q 80,42 145,52 T 275,52 T 405,52 T 535,52 T 665,52 T 825,52" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 4"/>
+            <text x="24" y="28" fill="#bae6fd" font-size="12" font-weight="700" id="svgHeadTxt">AQUACULTURE HYAL AL-ZN-IN CP ARCHITECTURE · -1.05 V vs Ag/AgCl</text>
+            <text x="816" y="28" fill="#86efac" font-size="11" font-weight="700" text-anchor="end" id="svgEnvTxt">ρ = 32 Ω·cm · 7 °C</text>
+
+            <!-- Zone A1: Submerged Steel Cage Collar / Truss Pen -->
+            <g id="svgZoneA" class="svg-zone" tabindex="0" role="button" aria-label="Select Zone A: Steel Pen Collar and Feed Barge Hull">
+              <rect x="34" y="64" width="278" height="106" rx="8" fill="#102a46" stroke="#38bdf8" stroke-width="2.2" id="svgBoxA"/>
+              <text x="173" y="84" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">SUBMERGED STEEL CAGE COLLAR / TRUSS</text>
+              <!-- Steel pen truss frame -->
+              <rect x="52" y="96" width="242" height="58" rx="4" fill="#163a61" stroke="#7dd3fc" stroke-width="1.5"/>
+              <line x1="92" y1="96" x2="132" y2="154" stroke="#7dd3fc" stroke-width="1.2"/>
+              <line x1="172" y1="96" x2="212" y2="154" stroke="#7dd3fc" stroke-width="1.2"/>
+              <line x1="252" y1="96" x2="292" y2="154" stroke="#7dd3fc" stroke-width="1.2"/>
+              <!-- Stand-off / collar anodes -->
+              <g fill="#22c55e" stroke="#fff" stroke-width="1">
+                <rect x="64" y="102" width="22" height="9" rx="2"/>
+                <rect x="148" y="102" width="22" height="9" rx="2"/>
+                <rect x="232" y="102" width="22" height="9" rx="2"/>
+                <rect x="106" y="140" width="22" height="9" rx="2"/>
+                <rect x="198" y="140" width="22" height="9" rx="2"/>
+              </g>
+
+              <!-- Zone A2: 400-800T Feed Barge Hull -->
+              <path d="M 346,64 L 778,64 L 810,118 L 778,158 L 346,158 Z" fill="#15355a" stroke="#38bdf8" stroke-width="2.2" id="svgHullPath"/>
+              <rect x="372" y="40" width="110" height="24" rx="3" fill="#1e4976" stroke="#93c5fd" stroke-width="1.4"/>
+              <text x="427" y="56" fill="#e2e8f0" font-size="10" text-anchor="middle" font-weight="700">FEED SILO DECK</text>
+              <text x="615" y="88" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">400–800T FEED BARGE HULL (5–10 YR)</text>
+              <!-- Flush hull anodes -->
+              <g fill="#22c55e" stroke="#fff" stroke-width="1">
+                <rect x="462" y="138" width="26" height="9" rx="2"/>
+                <rect x="532" y="138" width="26" height="9" rx="2"/>
+                <rect x="602" y="138" width="26" height="9" rx="2"/>
+                <rect x="672" y="138" width="26" height="9" rx="2"/>
+                <rect x="738" y="138" width="26" height="9" rx="2"/>
+              </g>
+              <text x="615" y="116" fill="#bae6fd" font-size="10.5" font-weight="700" text-anchor="middle" id="svgZoneATxt">Zone A: AL16-003 × 34 pcs</text>
+            </g>
+
+            <!-- Zone C: Feed Barge Sea Chest & Thruster -->
+            <g id="svgZoneC" class="svg-zone" tabindex="0" role="button" aria-label="Select Zone C: Feed Barge Sea Chests and Thrusters">
+              <rect x="358" y="98" width="84" height="44" rx="4" fill="#0b192c" stroke="#f59e0b" stroke-width="2" id="svgBoxC"/>
+              <circle cx="384" cy="116" r="6" fill="#f59e0b"/>
+              <circle cx="416" cy="116" r="6" fill="#f59e0b"/>
+              <text x="400" y="90" fill="#fde68a" font-size="9.5" font-weight="700" text-anchor="middle" id="svgZoneCTxt">Sea Chest</text>
+              <text x="400" y="135" fill="#fde68a" font-size="8.5" font-weight="700" text-anchor="middle">AL4-012 DISC</text>
+            </g>
+
+            <!-- Zone B: NS 9415 Mooring Chain Grid & Bridle Plates -->
+            <g id="svgZoneB" class="svg-zone" tabindex="0" role="button" aria-label="Select Zone B: NS 9415 Mooring Chain Grid and Bridle Plates">
+              <line x1="175" y1="170" x2="215" y2="210" stroke="#94a3b8" stroke-width="3" stroke-dasharray="7 4"/>
+              <line x1="490" y1="158" x2="450" y2="210" stroke="#94a3b8" stroke-width="3" stroke-dasharray="7 4"/>
+              <line x1="690" y1="158" x2="725" y2="210" stroke="#94a3b8" stroke-width="3" stroke-dasharray="7 4"/>
+              <rect x="175" y="190" width="590" height="52" rx="6" fill="#0f253d" stroke="#22d3ee" stroke-width="1.8" id="svgBoxB"/>
+              <circle cx="215" cy="208" r="8" fill="#164e63" stroke="#67e8f9" stroke-width="2"/>
+              <circle cx="450" cy="208" r="8" fill="#164e63" stroke="#67e8f9" stroke-width="2"/>
+              <circle cx="725" cy="208" r="8" fill="#164e63" stroke="#67e8f9" stroke-width="2"/>
+              <rect x="265" y="203" width="24" height="9" rx="2" fill="#22c55e" stroke="#fff" stroke-width="1"/>
+              <rect x="520" y="203" width="24" height="9" rx="2" fill="#22c55e" stroke="#fff" stroke-width="1"/>
+              <rect x="640" y="203" width="24" height="9" rx="2" fill="#22c55e" stroke="#fff" stroke-width="1"/>
+              <text x="470" y="233" fill="#a5f3fc" font-size="11" font-weight="700" text-anchor="middle" id="svgZoneBTxt">Zone B: NS 9415 Mooring Chain Grid &amp; Bridle Plates</text>
+            </g>
+
+            <text x="420" y="264" fill="#cbd5e1" font-size="10.5" text-anchor="middle" id="svgFootTxt">Packing: Fumigation-Free Plywood Crates (&le; 1,500 kg gross/crate)</text>
+          </svg>
+          <div class="svg-caption" id="svgCaption">Click any zone in the diagram or tabs above to inspect its SKU, Unit Assembly Gross Weight (kg), and row highlight below.</div>
+        </div>
+
+        <div class="cta-panel">
+          <h3>3. Request Aquaculture CP Direct Foundry Quotation (1-Click WhatsApp)</h3>
+          <p id="aqCtaTxt"></p>
+          <div class="btn-row">
+            <a id="aqWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello" target="_blank" rel="noopener">WhatsApp Aquaculture MTO (+86 159 7878 1890)</a>
+            <a id="aqSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/aluminum-anode-specifications.html" target="_blank" rel="noopener">Official HYAL Specification</a>
+            <button type="button" id="aqCsvBtn" class="btn btn-outline">Export MTO (.CSV)</button>
+            <a id="aqMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Email Engineering</a>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="aqTableCap" class="table-wrapper">
+          <table>
+            <caption id="aqTableCap">4. Zone-by-Zone Aquaculture HYAL Al-Zn-In Anode Schedule (Unit Assembly Gross Weight Basis)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Aquaculture Zone</th>
+                <th scope="col">CathPro SKU &amp; Role</th>
+                <th scope="col">Nominal Dimensions</th>
+                <th scope="col">Qty / Unit &amp; Total</th>
+                <th scope="col">Unit Gross (kg)</th>
+                <th scope="col">Total Gross (kg)</th>
+              </tr>
+            </thead>
+            <tbody id="aqBody"></tbody>
+          </table>
+        </div>
+
+        <div class="boundary-grid">
+          <div class="boundary-card">
+            <h3>Manufacturer (Direct Foundry) Scope</h3>
+            <ul>
+              <li>Cadmium-free <strong>HYAL Al-Zn-In</strong> flush, disc, weld-on, and offshore stand-off sacrificial anodes (<a href="https://www.cathprocp.com/aluminum-anode-specifications.html">HYAL Specs</a>).</li>
+              <li>Magnesium &amp; zinc sacrificial anodes and zinc ribbon (<a href="https://www.cathprocp.com/products.html">Full Catalog</a>).</li>
+              <li>Delivered in fumigation-free plywood crates (&le; 1,500 kg gross/crate) reporting Unit Assembly Gross Weight (kg).</li>
+            </ul>
+          </div>
+          <div class="boundary-card">
+            <h3>Supplier (Documented Project Package) Scope</h3>
+            <ul>
+              <li>MMO &amp; FeSiCr anodes, <a href="https://www.cathprocp.com/models/permanent-ag-agcl-seawater-reference-electrode.html">dry-shipped permanent Ag/AgCl seawater reference electrodes</a>, <a href="https://www.cathprocp.com/polarization-coupons-probes.html">polarization coupons</a>, and <a href="https://www.cathprocp.com/cathodic-protection-test-stations.html">non-hazardous test stations</a> &amp; TR cabinets.</li>
+              <li>ATEX excluded, IECEx excluded; wireless telemetry not supplied.</li>
+              <li>DNV <code>TAS0000505</code> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">Approval Finder</a>) <strong>covers HYAL Al-Zn-In sacrificial-anode alloy material only</strong> (<a href="https://www.cathprocp.com/guides/dnv-tas0000505-hyal-aluminum-anode-capacity-verification.html">verification guide</a>).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · Manufacturer (Direct Foundry) of HYAL Al-Zn-In Sacrificial Anodes · Supplier of Documented Monitoring Packages</div>
+      <div>
+        <a href="https://www.cathprocp.com/aluminum-anode-specifications.html">Aluminum Anode Specifications</a> ·
+        <a href="https://www.cathprocp.com/products.html">All Products</a> ·
+        <a href="https://www.cathprocp.com/applications/marine-offshore-cathodic-protection.html">Marine &amp; Offshore CP</a> ·
+        <a href="https://www.cathprocp.com/guides/dnv-rp-b401-aluminum-anode-procurement.html">DNV-RP-B401 Guide</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const MODELS = {
+      "AL16-003": {
+        sku: "AL16-003",
+        role: "Manufacturer (Direct Foundry)",
+        name: "Low-Profile Flush Weld-On HYAL Hull Anode (5–10 Yr Zero-Drydock Feed Barge)",
+        dims: "800 × 140 × 65 mm (weld-on tabs)",
+        gross_kg: 17.80,
+        kah: 32.00,
+        area_m2: 0.235,
+        uf: 0.85,
+        dv: 0.25,
+        url: "https://www.cathprocp.com/models/al16-003-hull-flush-aluminum-anode.html"
+      },
+      "AL6-015": {
+        sku: "AL6-015",
+        role: "Manufacturer (Direct Foundry)",
+        name: "Weld-On Steel Collar & Pontoon HYAL Aluminum Anode",
+        dims: "500 × 125 × 50 mm (strap 600 × 40 × 6)",
+        gross_kg: 7.00,
+        kah: 12.40,
+        area_m2: 0.125,
+        uf: 0.85,
+        dv: 0.25,
+        url: "https://www.cathprocp.com/models/al6-015-weld-on-hull-aluminum-anode.html"
+      },
+      "AL6-016": {
+        sku: "AL6-016",
+        role: "Manufacturer (Direct Foundry)",
+        name: "Compact Flush Weld-On Truss & Mooring Bridle HYAL Anode",
+        dims: "300 × 150 × 45 mm (weld-on steel tabs)",
+        gross_kg: 7.30,
+        kah: 13.00,
+        area_m2: 0.132,
+        uf: 0.85,
+        dv: 0.25,
+        url: "https://www.cathprocp.com/models/al6-016-fpso-flush-hull-aluminum-anode.html"
+      },
+      "CP-AS-114": {
+        sku: "CP-AS-114",
+        role: "Manufacturer (Direct Foundry)",
+        name: "Stand-Off HYAL Anode for Steel Truss Pens & NS 9415 Mooring Grid",
+        dims: "1500 × (148+178) × 170 mm",
+        gross_kg: 121.00,
+        kah: 228.00,
+        area_m2: 1.180,
+        uf: 0.90,
+        dv: 0.25,
+        url: "https://www.cathprocp.com/aluminum-anode-specifications.html"
+      },
+      "A1TD-1": {
+        sku: "A1TD-1",
+        role: "Manufacturer (Direct Foundry)",
+        name: "Heavy Offshore Stand-Off HYAL Anode for Deepwater Pens & Anchors",
+        dims: "2500 × (225+265) × 235 mm",
+        gross_kg: 318.00,
+        kah: 599.00,
+        area_m2: 2.320,
+        uf: 0.90,
+        dv: 0.25,
+        url: "https://www.cathprocp.com/models/a1td-1-standoff-offshore-aluminum-anode.html"
+      },
+      "AL4-012": {
+        sku: "AL4-012",
+        role: "Manufacturer (Direct Foundry)",
+        name: "Circular Disc Sea-Chest & Thruster Tunnel HYAL Aluminum Anode",
+        dims: "Ø230 × 45 mm (center bolt/weld insert)",
+        gross_kg: 4.40,
+        kah: 8.00,
+        area_m2: 0.074,
+        uf: 0.80,
+        dv: 0.25,
+        url: "https://www.cathprocp.com/models/al4-012-disc-heat-exchanger-aluminum-anode.html"
+      }
+    };
+
+    const PRESETS = {
+      feed_barge:    { sku: "AL16-003",  units: 1, life: 10, mainA: 720,  fc: 28, moorA: 160, chestA: 18, rho: 32, temp: 7,  flow: "1.15", moorSku: "AL6-016",   port: "CIF Bergen / Trondheim / Tromso (Norway)" },
+      offshore_pen:  { sku: "CP-AS-114", units: 6, life: 15, mainA: 1450, fc: 32, moorA: 180, chestA: 0,  rho: 28, temp: 8,  flow: "1.35", moorSku: "CP-AS-114", port: "CIF Bergen / Trondheim / Tromso (Norway)" },
+      fjord_collar:  { sku: "AL6-015",   units: 8, life: 8,  mainA: 340,  fc: 25, moorA: 95,  chestA: 0,  rho: 65, temp: 5,  flow: "1.00", moorSku: "AL6-016",   port: "CIF Puerto Montt / Castro (Chile)" },
+      deepwater_farm:{ sku: "A1TD-1",    units: 1, life: 20, mainA: 5200, fc: 35, moorA: 650, chestA: 24, rho: 24, temp: 12, flow: "1.35", moorSku: "CP-AS-114", port: "CIF Aberdeen / Inverness / Torshavn (Scotland & Faroe)" }
+    };
+
+    let activeZone = "A";
+    let lastCalc = null;
+
+    function sizeZone(model, bareAreaM2, jMeanMa, jPeakMa, rho, lifeYrs, units) {
+      if (bareAreaM2 <= 0) {
+        return { qtyPerUnit: 0, qtyTot: 0, totGross: 0, rEol: 0, iOut: 0, iMean: 0 };
+      }
+      const iMean = (bareAreaM2 * jMeanMa) / 1000;
+      const iPeak = (bareAreaM2 * jPeakMa) / 1000;
+      const qReqKah = iMean * lifeYrs * 8.766;
+      const rhoM = rho / 100;
+      const rEol = (0.315 * rhoM) / Math.sqrt(model.area_m2 * 0.60);
+      const iOut = model.dv / Math.max(0.015, rEol);
+      const nMass = Math.ceil(qReqKah / (model.kah * model.uf));
+      const nCurrent = Math.ceil(iPeak / Math.max(0.05, iOut));
+      const qtyPerUnit = Math.max(2, nMass, nCurrent);
+      const qtyTot = qtyPerUnit * units;
+      return {
+        qtyPerUnit,
+        qtyTot,
+        totGross: qtyTot * model.gross_kg,
+        rEol,
+        iOut,
+        iMean,
+        governedBy: nCurrent > nMass ? "Output Current (Ohm's Law)" : "Electrochemical Mass"
+      };
+    }
+
+    function updateZoneHighlight() {
+      document.querySelectorAll(".zone-tab").forEach(btn => {
+        btn.setAttribute("aria-pressed", btn.dataset.zone === activeZone ? "true" : "false");
+      });
+      const boxA = document.getElementById("svgBoxA");
+      const hullPath = document.getElementById("svgHullPath");
+      const boxB = document.getElementById("svgBoxB");
+      const boxC = document.getElementById("svgBoxC");
+      if (boxA && hullPath && boxB && boxC) {
+        boxA.setAttribute("stroke", activeZone === "A" ? "#22c55e" : "#38bdf8");
+        boxA.setAttribute("stroke-width", activeZone === "A" ? "3" : "1.8");
+        hullPath.setAttribute("stroke", activeZone === "A" ? "#22c55e" : "#38bdf8");
+        hullPath.setAttribute("stroke-width", activeZone === "A" ? "3" : "1.8");
+        boxB.setAttribute("stroke", activeZone === "B" ? "#22c55e" : "#22d3ee");
+        boxB.setAttribute("stroke-width", activeZone === "B" ? "3" : "1.8");
+        boxC.setAttribute("stroke", activeZone === "C" ? "#22c55e" : "#f59e0b");
+        boxC.setAttribute("stroke-width", activeZone === "C" ? "3" : "1.8");
+      }
+      if (lastCalc) {
+        const z = lastCalc.rows.find(r => r.zoneId === activeZone) || lastCalc.rows[0];
+        document.getElementById("svgCaption").textContent = z.qtyTot > 0
+          ? `Zone ${z.zoneId} (${z.zoneLabel}): ${z.model.sku} × ${z.qtyTot.toLocaleString("en-US")} pcs (${z.qtyPerUnit}/unit) · Unit Assembly Gross Weight: ${z.model.gross_kg.toFixed(2)} kg · Zone Total Gross: ${z.totGross.toFixed(1)} kg.`
+          : `Zone ${z.zoneId} (${z.zoneLabel}): 0 m² entered — enter an area > 0 m² in Section 1 to size this zone.`;
+      }
+      document.querySelectorAll("#aqBody tr").forEach(tr => {
+        tr.classList.toggle("active-tr", tr.dataset.zone === activeZone);
+      });
+    }
+
+    function recalcAq() {
+      const sku = document.getElementById("aqSku").value;
+      const units = Math.max(1, Math.round(Number(document.getElementById("aqUnits").value) || 1));
+      const life = Math.max(1, Number(document.getElementById("aqLife").value) || 10);
+      const mainA = Math.max(5, Number(document.getElementById("aqMainA").value) || 720);
+      const fc = Math.min(1, Math.max(0.05, (Number(document.getElementById("aqFc").value) || 28) / 100));
+      const moorA = Math.max(0, Number(document.getElementById("aqMoorA").value) || 0);
+      const chestA = Math.max(0, Number(document.getElementById("aqChestA").value) || 0);
+      const rho = Math.max(15, Number(document.getElementById("aqRho").value) || 32);
+      const temp = Math.max(0, Number(document.getElementById("aqTemp").value) || 7);
+      const flowMult = Number(document.getElementById("aqFlow").value) || 1.15;
+      const moorSku = document.getElementById("aqMoorSku").value;
+      const port = document.getElementById("aqPort").value;
+
+      const mMain = MODELS[sku] || MODELS["AL16-003"];
+      const mMoor = MODELS[moorSku] || MODELS["CP-AS-114"];
+      const mChest = MODELS["AL4-012"];
+
+      // Cold seawater (<10 C) elevates O2 solubility & DNV-RP-B401 mean current demand
+      const coldBoost = temp < 12 ? (1 + (12 - temp) * 0.018) : 1.0;
+      const jMeanMain = 95 * coldBoost * flowMult;
+      const jPeakMain = 155 * coldBoost * flowMult;
+      const jMeanMoor = 60 * coldBoost * flowMult;
+      const jPeakMoor = 95 * coldBoost * flowMult;
+
+      const zA = sizeZone(mMain, mainA * fc, jMeanMain, jPeakMain, rho, life, units);
+      const zB = sizeZone(mMoor, moorA, jMeanMoor, jPeakMoor, rho, life, units);
+      const zC = sizeZone(mChest, chestA, 190 * flowMult, 240 * flowMult, rho, life, units);
+
+      const rows = [
+        { zoneId: "A", zoneLabel: "Zone A · Steel Pen Collar / Feed Barge Hull", model: mMain, ...zA },
+        { zoneId: "B", zoneLabel: "Zone B · NS 9415 Mooring Chain Grid & Bridles", model: mMoor, ...zB },
+        { zoneId: "C", zoneLabel: "Zone C · Feed Barge Sea Chests & Thrusters", model: mChest, ...zC }
+      ];
+
+      const totQty = rows.reduce((s, r) => s + r.qtyTot, 0);
+      const totGross = rows.reduce((s, r) => s + r.totGross, 0);
+      const totCurrent = rows.reduce((s, r) => s + r.iMean * units, 0);
+      const crates = Math.max(1, Math.ceil(totGross / 1500));
+
+      document.getElementById("aqK1V").textContent = `${totQty.toLocaleString("en-US")} pcs`;
+      document.getElementById("aqK1S").textContent = `${zA.qtyTot} hull/pen · ${zB.qtyTot} mooring · ${zC.qtyTot} chest`;
+      document.getElementById("aqK2V").textContent = `${totGross.toLocaleString("en-US", { maximumFractionDigits: 1 })} kg`;
+      document.getElementById("aqK2S").textContent = `${crates} fumigation-free crate(s) (<= 1,500 kg)`;
+      document.getElementById("aqK3V").textContent = `${totCurrent.toFixed(1)} A`;
+      document.getElementById("aqK3S").textContent = `${jMeanMain.toFixed(0)} mA/m² hull/pen @ ${temp} °C`;
+      document.getElementById("aqK4V").textContent = `${zA.rEol.toFixed(3)} Ω`;
+      document.getElementById("aqK4S").textContent = `${zA.iOut.toFixed(2)} A/pc EOL @ ${rho} Ω·cm`;
+
+      document.getElementById("aqAudit").innerHTML =
+        `<strong>Cadmium-Free Aquaculture Verification (${life}-Yr Zero-Drydock):</strong> Primary Zone A requires <strong>${zA.qtyTot} pcs</strong> of <strong>${mMain.sku}</strong> (${mMain.gross_kg.toFixed(2)} kg unit assembly gross weight, governed by ${zA.governedBy}). ` +
+        `Combined shipment across all active zones equals <strong>${totQty} pcs</strong> and <strong>${totGross.toFixed(1)} kg Total Shipment Gross Weight</strong> in <strong>${crates} fumigation-free plywood crates (&le; 1,500 kg gross/crate)</strong>. ` +
+        `DNV <code>TAS0000505</code> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">Approval Finder</a>) <strong>covers HYAL Al-Zn-In sacrificial-anode alloy material only</strong>.`;
+
+      const warnEl = document.getElementById("aqWarn");
+      if (rho >= 50) {
+        warnEl.className = "audit-warn show";
+        warnEl.innerHTML = `<strong>Brackish Meltwater Resistivity Advisory (&rho; = ${rho} &Omega;&middot;cm):</strong> Elevated surface meltwater resistivity increases McCoy anode-to-electrolyte resistance (R_a = ${zA.rEol.toFixed(3)} &Omega;). Verify stand-off clearance on collar/mooring anodes and inspect potentials with a dry-shipped Ag/AgCl seawater reference probe.`;
+      } else {
+        warnEl.className = "audit-warn";
+        warnEl.textContent = "";
+      }
+
+      document.getElementById("svgEnvTxt").textContent = `ρ = ${rho} Ω·cm · ${temp} °C · ${life} yrs`;
+      document.getElementById("svgZoneATxt").textContent = `Zone A: ${mMain.sku} × ${zA.qtyTot} pcs (${mMain.gross_kg.toFixed(2)} kg/pc)`;
+      document.getElementById("svgZoneBTxt").textContent = zB.qtyTot > 0
+        ? `Zone B Mooring Grid: ${mMoor.sku} × ${zB.qtyTot} pcs (${zB.totGross.toFixed(1)} kg gross)`
+        : `Zone B Mooring Grid: 0 m² entered`;
+      document.getElementById("svgZoneCTxt").textContent = zC.qtyTot > 0
+        ? `AL4-012 × ${zC.qtyTot} pcs`
+        : `Sea Chest: 0 m²`;
+      document.getElementById("svgFootTxt").textContent =
+        `Total Shipment Gross Weight: ${totGross.toFixed(1)} kg in ${crates} Fumigation-Free Plywood Crate(s) (<= 1,500 kg gross/crate) · ${port}`;
+
+      document.getElementById("aqBody").innerHTML = rows.map(r => `
+        <tr data-zone="${r.zoneId}" class="${r.zoneId === activeZone ? "active-tr" : ""}">
+          <th scope="row">${r.zoneLabel}</th>
+          <td><a href="${r.model.url}" target="_blank" rel="noopener"><strong>${r.model.sku}</strong></a><br><span style="color:#475569;font-size:0.78rem">${r.model.role}</span></td>
+          <td>${r.model.dims}</td>
+          <td><strong>${r.qtyTot.toLocaleString("en-US")} pcs</strong><br><span style="color:#475569;font-size:0.78rem">${r.qtyPerUnit} pcs/unit × ${units}</span></td>
+          <td><strong>${r.model.gross_kg.toFixed(2)} kg</strong></td>
+          <td><strong>${r.totGross.toFixed(1)} kg</strong></td>
+        </tr>
+      `).join("");
+
+      const activeLines = rows.filter(r => r.qtyTot > 0).map(r => `${r.model.sku} x ${r.qtyTot} pcs (${r.totGross.toFixed(1)} kg gross)`).join(" + ");
+      const msg = `Hello CathPro, please quote Offshore Aquaculture CP Anode MTO (${units} unit(s), ${life}-yr zero-drydock, rho=${rho} Ohm-cm, ${temp} C): Primary ${mMain.sku} x ${zA.qtyTot} pcs [${activeLines}]. Total Qty: ${totQty} pcs; Total Shipment Gross Weight: ${totGross.toFixed(1)} kg in ${crates} fumigation-free plywood crates (<=1,500 kg gross/crate). Delivery: ${port}.`;
+      document.getElementById("aqCtaTxt").textContent = msg;
+      const waHref = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+      document.getElementById("aqWaBtn").href = waHref;
+      document.getElementById("waTopBtn").href = waHref;
+      document.getElementById("aqSpecBtn").href = mMain.url;
+      document.getElementById("aqMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent("Aquaculture Steel Pen / Feed Barge / Mooring CP MTO - " + mMain.sku)}&body=${encodeURIComponent(msg)}`;
+
+      lastCalc = { units, life, rho, temp, port, totQty, totGross, crates, rows, mMain };
+      updateZoneHighlight();
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("aqSku").value = p.sku;
+        document.getElementById("aqUnits").value = p.units;
+        document.getElementById("aqLife").value = p.life;
+        document.getElementById("aqMainA").value = p.mainA;
+        document.getElementById("aqFc").value = p.fc;
+        document.getElementById("aqMoorA").value = p.moorA;
+        document.getElementById("aqChestA").value = p.chestA;
+        document.getElementById("aqRho").value = p.rho;
+        document.getElementById("aqTemp").value = p.temp;
+        document.getElementById("aqFlow").value = p.flow;
+        document.getElementById("aqMoorSku").value = p.moorSku;
+        document.getElementById("aqPort").value = p.port;
+        recalcAq();
+      });
+    });
+
+    document.querySelectorAll(".zone-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeZone = btn.dataset.zone;
+        updateZoneHighlight();
+      });
+    });
+
+    [["svgZoneA", "A"], ["svgZoneB", "B"], ["svgZoneC", "C"]].forEach(([id, z]) => {
+      const el = document.getElementById(id);
+      el.addEventListener("click", () => { activeZone = z; updateZoneHighlight(); });
+      el.addEventListener("keydown", e => {
+        if (e.key === "Enter") { activeZone = z; updateZoneHighlight(); }
+        if (e.key === " ") { e.preventDefault(); }
+      });
+      el.addEventListener("keyup", e => {
+        if (e.key === " ") { activeZone = z; updateZoneHighlight(); }
+      });
+    });
+
+    const aqForm = document.getElementById("aqForm");
+    aqForm.addEventListener("input", recalcAq);
+    aqForm.addEventListener("change", recalcAq);
+
+    document.getElementById("aqCsvBtn").addEventListener("click", () => {
+      if (!lastCalc) return;
+      const lines = [
+        "Zone,SKU,Supply_Role,Dimensions,Units,Qty_Per_Unit,Total_Qty,Unit_Assembly_Gross_kg,Total_Shipment_Gross_kg,Crates_Max_1500kg,Delivery"
+      ];
+      lastCalc.rows.forEach(r => {
+        lines.push(`"${r.zoneLabel}",${r.model.sku},"${r.model.role}","${r.model.dims}",${lastCalc.units},${r.qtyPerUnit},${r.qtyTot},${r.model.gross_kg.toFixed(2)},${r.totGross.toFixed(1)},${lastCalc.crates},"${lastCalc.port}"`);
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_Aquaculture_CP_MTO_${lastCalc.mMain.sku}.csv`;
+      a.click();
+    });
+
+    recalcAq();
+  </script>
+</body>
+</html>

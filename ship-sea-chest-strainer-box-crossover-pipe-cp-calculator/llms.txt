@@ -1,0 +1,12 @@
+# Ship Sea-Chest Grating, Box Cooler Recess & Seawater Crossover Header Flush Anode Calculator (IMPA 67)
+> Marine cathodic protection MTO calculator by CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) for high-turbulence sea chests, Cu-Ni/Ti box cooler recesses, and seawater crossover headers.
+
+- Live Tool: https://dongdongddd2.github.io/ship-sea-chest-strainer-box-crossover-pipe-cp-calculator/
+- Primary Product Link (AL4-012 Bolt-On Disc): https://www.cathprocp.com/models/al4-012-disc-heat-exchanger-aluminum-anode.html
+- Flush Block Link (AL6-016): https://www.cathprocp.com/models/al6-016-fpso-flush-hull-aluminum-anode.html
+- Product Catalog: https://www.cathprocp.com/products.html
+- Marine Aluminum & Zinc Specs: https://www.cathprocp.com/aluminum-anode-specifications.html | https://www.cathprocp.com/zinc-anode-specifications.html
+- Direct Drydock RFQ: WhatsApp +86 159 7878 1890 | sales@cathprocp.com
+- Supply Role: Manufacturer (Direct Foundry) for Al/Mg/Zn sacrificial anodes & zinc ribbon; Supplier (Documented Project Package) for dry-shipped Ag/AgCl seawater reference probes, coupons, non-hazardous test stations, MMO anodes & TR cabinets.
+- Weight & Packaging: Reports Unit Assembly Gross Weight (kg) and Total Shipment Gross Weight (kg) in fumigation-free plywood crates (<= 1,500 kg gross/crate).
+- Certificate Scope: DNV Type Approval Certificate TAS0000505 (https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505) covers HYAL Al-Zn-In sacrificial-anode alloy material only.

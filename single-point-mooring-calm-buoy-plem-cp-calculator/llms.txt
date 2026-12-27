@@ -1,0 +1,16 @@
+# Single Point Mooring (SPM / CALM Buoy), Turntable Skirt, Mooring Chain & PLEM Sacrificial Anode Calculator (CathPro)
+
+- Live Calculator: https://dongdongddd2.github.io/single-point-mooring-calm-buoy-plem-cp-calculator/
+- Primary Official Page: https://www.cathprocp.com/aluminum-sacrificial-anodes.html
+- Official Product Directory: https://www.cathprocp.com/products.html
+- Anode Specifications: https://www.cathprocp.com/aluminum-anode-specifications.html
+- Subsea Pipeline Bracelets: https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html
+- Marine & Offshore CP: https://www.cathprocp.com/applications/marine-offshore-cathodic-protection.html
+- DNV-RP-B401 Guide: https://www.cathprocp.com/guides/dnv-rp-b401-aluminum-anode-procurement.html
+- Standards: DNV-RP-B401 (2021), ISO 15589-2, AMPP SP0387
+- DNV TAS0000505 Scope: Covers HYAL Al-Zn-In sacrificial-anode alloy material only (https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505).
+- Weight & Packing Basis: Reports complete Unit Assembly Gross Weight (kg) and Total Shipment Gross Weight (kg) in fumigation-free plywood crates (<= 1,500 kg gross/crate).
+- Manufacturer (Direct Foundry): HYAL Al-Zn-In and ASTM B418 Zn/Mg sacrificial anodes and zinc ribbon.
+- Supplier (Documented Project Package): Dry-shipped permanent Ag/AgCl seawater reference electrodes and non-hazardous test/bonding boxes (no hazardous-area certification, no wireless telemetry).
+- Direct Factory WhatsApp: https://wa.me/8615978781890
+- Engineering Email: sales@cathprocp.com

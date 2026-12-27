@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>High-Temperature Geothermal Production Casing, Reinjection Wellhead &amp; Brine Pipeline CP Calculator | CathPro</title>
+  <meta name="description" content="Geothermal cathodic protection calculator for 80-180 C production well casings, reinjection wellheads, and hot brine gathering pipelines. Computes +25% per 10 C thermal depolarization current multiplier above 30 C, external casing hyperbolic attenuation, and high-potential prepackaged Mg cluster vs deep tubular MMO and FeSiCr groundbed MTO sizing.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/geothermal-brine-well-casing-pipeline-cp-calculator/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "High-Temperature Geothermal Production Casing, Reinjection Wellhead & Brine Pipeline CP Calculator",
+    "inLanguage": "en",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --navy: #0c1824;
+      --navy-2: #173047;
+      --geo: #b45309;
+      --geo-bright: #f59e0b;
+      --geo-soft: #fef3c7;
+      --accent: #0369a1;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --warn-bg: #fff7ed;
+      --warn-bd: #fdba74;
+      --target-size: 28px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.56;
+      overflow-wrap: break-word;
+    }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input, .btn, nav a) { min-block-size: var(--target-size); font-size: 1rem; }
+    :where(a:any-link, button, input, select):focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #f8fafc;
+      padding: 1.4rem 1rem 1.65rem;
+      border-bottom: 3px solid var(--geo-bright);
+    }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; inline-size: 100%; min-inline-size: 0; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; justify-content: space-between; margin-block-end: 0.95rem; min-inline-size: 0; max-inline-size: 100%; }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; min-inline-size: 0; max-inline-size: 100%; }
+    .chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      color: #fde68a;
+      max-inline-size: 100%;
+      white-space: normal;
+      overflow-wrap: break-word;
+    }
+    .nav-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.84rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav-links a.wa-top { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.34rem, 2.4vw, 2rem); line-height: 1.24; margin-block-end: 0.55rem; }
+    .hero p { color: #cbd5e1; max-inline-size: 980px; margin-block: 0 0.85rem; font-size: 0.95rem; }
+    .scope-banner {
+      background: rgba(12, 24, 36, 0.76);
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      border-inline-start: 4px solid var(--geo-bright);
+      padding: 0.75rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      color: #e2e8f0;
+    }
+    .scope-banner a { color: #fde68a; font-weight: 600; }
+
+    main { padding: 1.25rem 1rem 2.5rem; max-width: 100%; }
+    .preset-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-block-end: 1.2rem;
+      max-width: 100%;
+    }
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.6rem; }
+    .preset-btn {
+      text-align: left;
+      background: #f8fafc;
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+      padding: 0.65rem 0.8rem;
+      cursor: pointer;
+    }
+    .preset-btn strong { display: block; font-size: 0.88rem; color: var(--ink); margin-block-end: 0.2rem; }
+    .preset-btn span { display: block; font-size: 0.77rem; color: var(--muted); }
+    .preset-btn[aria-pressed="true"] { border-color: var(--geo); background: var(--geo-soft); }
+
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+    @media (min-width: 980px) { .grid-main { grid-template-columns: minmax(330px, 430px) minmax(0, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; min-inline-size: 0; max-width: 100%; }
+    .card h2 { font-size: 1.07rem; margin-block-end: 0.85rem; padding-block-end: 0.5rem; border-block-end: 1px solid #e2e8f0; }
+
+    fieldset { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem; margin: 0 0 0.9rem; min-inline-size: 0; }
+    legend { font-size: 0.82rem; font-weight: 700; color: var(--navy-2); padding-inline: 0.35rem; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.7rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select {
+      inline-size: 100%;
+      max-width: 100%;
+      padding: 0.48rem 0.6rem;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; background: #f8fafc; min-inline-size: 0; }
+    .kpi.gov { background: var(--green-soft); border-color: #86efac; border-inline-start: 4px solid var(--green); }
+    .kpi.warn { background: var(--warn-bg); border-color: var(--warn-bd); border-inline-start: 4px solid var(--geo); }
+    .kpi-lbl { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 1.3rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; }
+    .kpi-sub { font-size: 0.78rem; color: #334155; }
+
+    .svg-box { background: #0f172a; border-radius: 9px; padding: 0.85rem; margin-block-end: 1rem; color: #e2e8f0; max-width: 100%; }
+    .svg-box h3 { font-size: 0.9rem; color: #fde68a; margin-block-end: 0.45rem; }
+    .svg-box svg { display: block; inline-size: 100%; max-width: 100%; block-size: auto; }
+
+    .audit-note { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem 0.95rem; font-size: 0.84rem; margin-block-end: 1rem; }
+    .compare-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 0.8rem 0.95rem; font-size: 0.84rem; margin-block-end: 1rem; }
+
+    .cta-panel { background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: var(--radius); padding: 1rem; margin-block-end: 1.1rem; }
+    .cta-panel h3 { font-size: 1.02rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.85rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 1rem;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      max-width: 100%;
+    }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 240px; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 180px; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #94a3b8; flex: 1 1 150px; }
+
+    .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--line); border-radius: 8px; }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.83rem;
+      --label-2: "Supply Role & Service";
+      --label-3: "Nominal Dimensions";
+      --label-4: "Unit Gross (kg)";
+      --label-5: "Rating / Capacity";
+    }
+    caption { text-align: left; padding: 0.65rem 0.8rem; font-weight: 700; background: #f8fafc; border-block-end: 1px solid var(--line); }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #fff; }
+    th, td { padding: 0.6rem 0.72rem; text-align: left; border-block-end: 1px solid #e2e8f0; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #fff; font-weight: 700; }
+    tbody tr.active-tr th, tbody tr.active-tr td { background: #fef3c7; }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+    }
+
+    .footer-links {
+      margin-block-start: 1.5rem;
+      padding-block-start: 1rem;
+      border-block-start: 1px solid var(--line);
+      font-size: 0.83rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: space-between;
+    }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">80&ndash;180 &deg;C Geothermal Fields &middot; +25% / 10 &deg;C Thermal Multiplier</span>
+          <span class="chip">External Casing Attenuation &middot; Mg Cluster vs Deep Tubular MMO / FeSiCr</span>
+        </div>
+        <nav class="nav-links" aria-label="CathPro Geothermal CP links">
+          <a href="https://www.cathprocp.com/mmo-tubular-titanium-anodes.html">MMO Tubular Anodes</a>
+          <a href="https://www.cathprocp.com/high-silicon-cast-iron-anodes.html">FeSiCr Anodes</a>
+          <a href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html">Prepackaged Mg</a>
+          <a href="https://www.cathprocp.com/products.html">All Products</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Hello%20CathPro%2C%20please%20quote%20geothermal%20well%20casing%20and%20brine%20pipeline%20CP%20anodes">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>High-Temperature Geothermal Production Casing, Reinjection Wellhead &amp; Brine Pipeline CP Calculator</h1>
+      <p>Sizes sacrificial prepackaged magnesium clusters and deep-well tubular MMO / FeSiCr impressed-current groundbeds for <code>80&ndash;180 &deg;C</code> geothermal assets. Models the <code>+25% per 10 &deg;C above 30 &deg;C</code> thermal depolarization current multiplier, hyperbolic external casing current attenuation, Sunde/Dwight groundbed resistance, non-hazardous TR cabinet sizing, and complete unit assembly gross weight MTOs.</p>
+      <div class="scope-banner">
+        <strong>Supply Role &amp; Shipping Scope:</strong> CathPro acts as <strong>Manufacturer (Direct Foundry)</strong> for ASTM B843 M1C prepackaged magnesium anodes, zinc ribbon, and HYAL Al-Zn-In sacrificial anodes (note: DNV Type Approval <code>TAS0000505</code>, <a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">verify on DNV Approval Finder</a>, <strong>covers HYAL Al-Zn-In sacrificial-anode alloy material only</strong> for ambient/cold-side brine basins, not 80&ndash;180 &deg;C geothermal well soil). CathPro acts as <strong>Supplier (Documented Project Package)</strong> for tubular MMO titanium anodes, ASTM A518 Gr.3 FeSiCr anodes, dry-shipped permanent <code>Cu/CuSO4</code> reference electrodes, polarization coupons, and non-hazardous test stations &amp; TR cabinets (hazardous-area certification not supplied; zero wireless telemetry). All MTO weights show <strong>Unit Assembly Gross Weight (kg)</strong> and <strong>Total Shipment Gross Weight (kg)</strong> packed in fumigation-free plywood crates (&le; 1,500 kg gross/crate). US-bound magnesium shipments are quoted strictly <code>FOB Qingdao</code> or <code>EXW Jiaozuo</code>.
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="preset-box" aria-label="Geothermal CP engineering scenarios">
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="prod_well_165" aria-pressed="true">
+          <strong>1. Production Well Casing (165 &deg;C, 1,400 m)</strong>
+          <span>13-3/8&Prime; casing &middot; &rho; = 1,200 &Omega;&middot;cm &middot; Deep MMO CP-MMO-T2510</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="reinj_well_95" aria-pressed="false">
+          <strong>2. Reinjection Wellhead &amp; Casing (95 &deg;C, 650 m)</strong>
+          <span>9-5/8&Prime; casing &middot; &rho; = 1,800 &Omega;&middot;cm &middot; Deep FeSiCr CP-HSCI-T7021</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="brine_line_145" aria-pressed="false">
+          <strong>3. Two-Phase Brine Gathering Line (145 &deg;C, 3.8 km)</strong>
+          <span>16&Prime; hot line &middot; f_c = 8% &middot; Deep MMO String CP-MMO-T3215</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="reinj_mg_82" aria-pressed="false">
+          <strong>4. Warm Reinjection Line &amp; Pad (82 &deg;C, 1.2 km)</strong>
+          <span>10&Prime; line &middot; &rho; = 750 &Omega;&middot;cm &middot; Prepackaged Mg Cluster HP-48D5</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="geoForm" class="card" onsubmit="return false;">
+        <h2>1. Geothermal Field, Casing/Line Geometry &amp; Groundbed</h2>
+        <fieldset>
+          <legend>Asset Regime &amp; Anode Selection</legend>
+          <div class="field-grid">
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="geoAsset">Protected Structure Type</label>
+              <select id="geoAsset">
+                <option value="well_casing" selected>Geothermal Production / Reinjection Well Casing (External String)</option>
+                <option value="brine_pipeline">Hot Geothermal Brine Gathering / Reinjection Pipeline</option>
+              </select>
+            </div>
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="geoSku">CathPro Anode Model (Foundry Mg vs Supplier ICCP)</label>
+              <select id="geoSku">
+                <optgroup label="Supplier (Documented Project Package) — Deep / Canister ICCP">
+                  <option value="CP-MMO-T2510" selected>CP-MMO-T2510 &mdash; &Oslash;25&times;1000 mm Deep-Well MMO/Ti Tube (3.5 kg gross &middot; 7.85 A)</option>
+                  <option value="CP-MMO-T3215">CP-MMO-T3215 &mdash; &Oslash;32&times;1500 mm High-Output Deep MMO/Ti Tube (3.5 kg gross &middot; 15.08 A)</option>
+                  <option value="CP-MMO-C1515">CP-MMO-C1515 &mdash; &Oslash;150&times;1500 mm MMO Coke Canister (34.0 kg gross &middot; 7.85 A)</option>
+                  <option value="CP-HSCI-T5715">CP-HSCI-T5715 &mdash; &Oslash;57&times;1500 mm ASTM A518 Gr.3 FeSiCr Tube (29.5 kg gross &middot; 5.37 A)</option>
+                  <option value="CP-HSCI-T7021">CP-HSCI-T7021 &mdash; &Oslash;67&times;2135 mm Heavy FeSiCr Tubular (49.28 kg gross &middot; 8.99 A)</option>
+                </optgroup>
+                <optgroup label="Manufacturer (Direct Foundry) — ASTM B843 M1C Mg Clusters">
+                  <option value="HP-32D3">HP-32D3 &mdash; Slim Prepackaged M1C Mg Cluster (33.6 kg gross &middot; 15.95 kAh)</option>
+                  <option value="HP-32D5">HP-32D5 &mdash; Standard Prepackaged M1C Mg Cluster (33.6 kg gross &middot; 15.95 kAh)</option>
+                  <option value="HP-48D5">HP-48D5 &mdash; Heavy Prepackaged M1C Mg Cluster (45.0 kg gross &middot; 23.98 kAh)</option>
+                  <option value="HP-60-4X4X60">HP-60-4X4X60 &mdash; High-Output 60 lb Prepackaged Mg (56.0 kg gross &middot; 29.92 kAh)</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="field">
+              <label for="geoTemp">Operating Temp T (&deg;C)</label>
+              <input id="geoTemp" type="number" min="40" max="180" step="1" value="165">
+              <small>80&ndash;180 &deg;C (+25% / 10 &deg;C &gt; 30 &deg;C)</small>
+            </div>
+            <div class="field">
+              <label for="geoLen">Protected Length / Depth (m)</label>
+              <input id="geoLen" type="number" min="50" max="20000" step="50" value="1400">
+              <small>Casing depth or pipeline length</small>
+            </div>
+            <div class="field">
+              <label for="geoOd">Pipe / Casing OD (mm)</label>
+              <input id="geoOd" type="number" min="88.9" max="1219" step="0.5" value="339.7">
+            </div>
+            <div class="field">
+              <label for="geoWt">Wall Thickness t (mm)</label>
+              <input id="geoWt" type="number" min="4" max="35" step="0.2" value="12.19">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Thermal Exposure, Soil Resistivity &amp; Groundbed</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="geoFc">Bare / Cement Exposure f_c (%)</label>
+              <input id="geoFc" type="number" min="0.5" max="100" step="0.5" value="35">
+              <small>Casing 20&ndash;45% &middot; Coated line 2&ndash;10%</small>
+            </div>
+            <div class="field">
+              <label for="geoJ30">Base 30 &deg;C Current j_30 (mA/m&sup2;)</label>
+              <input id="geoJ30" type="number" min="5" max="50" step="1" value="15">
+            </div>
+            <div class="field">
+              <label for="geoRho">Formation / Soil &rho; (&Omega;&middot;cm)</label>
+              <input id="geoRho" type="number" min="200" max="15000" step="50" value="1200">
+            </div>
+            <div class="field">
+              <label for="geoWellDepth">Deep-Well / Bed Depth H (m)</label>
+              <input id="geoWellDepth" type="number" min="2" max="200" step="2" value="85">
+              <small>Deep ICCP 40&ndash;150 m &middot; Mg 2&ndash;5 m</small>
+            </div>
+            <div class="field">
+              <label for="geoLife">Design Life (Years)</label>
+              <input id="geoLife" type="number" min="5" max="40" step="1" value="25">
+            </div>
+            <div class="field">
+              <label for="geoPort">Delivery Terms / Hub</label>
+              <select id="geoPort">
+                <option value="CIF Reykjavik / Izmir / Mombasa / Jakarta (Geothermal Hub)" selected>CIF Reykjavik / Izmir / Mombasa / Jakarta</option>
+                <option value="CIF Manila / Wellington / El Salvador / Nairobi">CIF Manila / Wellington / El Salvador</option>
+                <option value="FOB Qingdao Port, China (Mandatory for US Magnesium)">FOB Qingdao Port, China (US Mg FOB/EXW)</option>
+                <option value="EXW Jiaozuo Foundry, China">EXW Jiaozuo Foundry, China</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="geoResH">
+        <h2 id="geoResH">2. Thermal Current Multiplier, Attenuation &amp; Groundbed MTO</h2>
+
+        <div class="kpi-grid">
+          <div class="kpi gov" id="gk1Box">
+            <div class="kpi-lbl">Thermal Current Demand</div>
+            <div class="kpi-val" id="gk1V">&mdash;</div>
+            <div class="kpi-sub" id="gk1S">&mdash;</div>
+          </div>
+          <div class="kpi" id="gk2Box">
+            <div class="kpi-lbl">Far-End / Bottom Potential</div>
+            <div class="kpi-val" id="gk2V">&mdash;</div>
+            <div class="kpi-sub" id="gk2S">&mdash;</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Anode Count &amp; Groundbed R</div>
+            <div class="kpi-val" id="gk3V">&mdash;</div>
+            <div class="kpi-sub" id="gk3S">&mdash;</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Total Shipment Gross</div>
+            <div class="kpi-val" id="gk4V">&mdash;</div>
+            <div class="kpi-sub" id="gk4S">&mdash;</div>
+          </div>
+        </div>
+
+        <div class="svg-box">
+          <h3 id="svgTitle">Geothermal Well Casing / Pipeline Attenuation &amp; Groundbed Schematic</h3>
+          <svg id="geoSvg" viewBox="0 0 700 230" role="img" aria-labelledby="svgTitle"></svg>
+        </div>
+
+        <div class="audit-note" id="geoAudit" aria-live="polite"></div>
+        <div class="compare-box" id="geoCompare"></div>
+
+        <div class="cta-panel">
+          <h3>3. Request Geothermal CP MTO Quotation (1-Click WhatsApp)</h3>
+          <p id="geoCtaTxt"></p>
+          <div class="btn-row">
+            <a id="geoWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello" target="_blank" rel="noopener">WhatsApp Geothermal MTO (+86 159 7878 1890)</a>
+            <a id="geoSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/mmo-tubular-titanium-anodes.html" target="_blank" rel="noopener">Official Anode Specs</a>
+            <button type="button" id="geoCsvBtn" class="btn btn-outline">Export MTO (.CSV)</button>
+            <a id="geoMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Email Engineering</a>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="geoCap" class="table-wrapper">
+          <table>
+            <caption id="geoCap">4. Geothermal Anode &amp; Groundbed Portfolio (Unit Assembly Gross Weight Basis)</caption>
+            <thead>
+              <tr>
+                <th scope="col">SKU</th>
+                <th scope="col">Supply Role &amp; Service</th>
+                <th scope="col">Nominal Dimensions</th>
+                <th scope="col">Unit Gross</th>
+                <th scope="col">Rating / Capacity</th>
+              </tr>
+            </thead>
+            <tbody id="geoBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) &middot; Manufacturer (Direct Foundry) for Mg/Al/Zn Sacrificial Anodes &middot; Supplier (Documented Project Package) for MMO/FeSiCr Groundbeds</div>
+      <div>
+        <a href="https://www.cathprocp.com/mmo-tubular-titanium-anodes.html">MMO Tubular Anodes</a> &middot;
+        <a href="https://www.cathprocp.com/guides/deep-well-mmo-tubular-anode-strings-and-kynar-cable-sizing.html">Deep-Well MMO Guide</a> &middot;
+        <a href="https://www.cathprocp.com/high-silicon-cast-iron-anodes.html">FeSiCr Anodes</a> &middot;
+        <a href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html">Prepackaged Mg</a> &middot;
+        <a href="https://www.cathprocp.com/cathodic-protection-rectifiers.html">TR Cabinets</a> &middot;
+        <a href="https://www.cathprocp.com/cathodic-protection-test-stations.html">Test Stations</a> &middot;
+        <a href="https://www.cathprocp.com/cu-cuso4-reference-electrodes.html">Dry-Shipped Cu/CuSO4</a> &middot;
+        <a href="https://www.cathprocp.com/polarization-coupons-probes.html">Coupons</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const MODELS = [
+      {
+        sku: "CP-MMO-T2510",
+        cat: "ICCP_DEEP",
+        role: "Supplier (Documented Project Package)",
+        name: "IrO2-Ta2O5 MMO/Ti Deep-Well Tubular Anode in Calcined Coke Breeze",
+        dims: "Ø25 × 1000 mm Ti tube + PVDF/HMWPE lead",
+        gross_kg: 3.5,
+        rated_a: 7.85,
+        od_m: 0.025,
+        len_m: 1.0,
+        url: "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html"
+      },
+      {
+        sku: "CP-MMO-T3215",
+        cat: "ICCP_DEEP",
+        role: "Supplier (Documented Project Package)",
+        name: "High-Output MMO/Ti Deep-Well Tubular Anode for Hot Brine & Deep Casings",
+        dims: "Ø32 × 1500 mm Ti tube + 16 mm2 PVDF lead",
+        gross_kg: 3.5,
+        rated_a: 15.08,
+        od_m: 0.032,
+        len_m: 1.5,
+        url: "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html"
+      },
+      {
+        sku: "CP-MMO-C1515",
+        cat: "ICCP_CAN",
+        role: "Supplier (Documented Project Package)",
+        name: "Pre-Packaged MMO Coke-Breeze Canister Anode (Shallow Vertical Bed)",
+        dims: "Ø150 × 1500 mm galvanized canister (Ø25×1000 tube)",
+        gross_kg: 34.0,
+        rated_a: 7.85,
+        od_m: 0.150,
+        len_m: 1.5,
+        url: "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html"
+      },
+      {
+        sku: "CP-HSCI-T5715",
+        cat: "ICCP_HSCI",
+        role: "Supplier (Documented Project Package)",
+        name: "ASTM A518 Grade 3 Cr-Bearing FeSiCr Tubular Groundbed Anode",
+        dims: "Ø57 × 1500 mm tubular + center lead seal",
+        gross_kg: 29.5,
+        rated_a: 5.37,
+        od_m: 0.057,
+        len_m: 1.5,
+        url: "https://www.cathprocp.com/high-silicon-cast-iron-anodes.html"
+      },
+      {
+        sku: "CP-HSCI-T7021",
+        cat: "ICCP_HSCI",
+        role: "Supplier (Documented Project Package)",
+        name: "Heavy ASTM A518 Gr.3 Cr-Bearing FeSiCr Deep-Well Tubular Anode",
+        dims: "Ø67 × 2135 mm tubular + center lead seal",
+        gross_kg: 49.28,
+        rated_a: 8.99,
+        od_m: 0.067,
+        len_m: 2.135,
+        url: "https://www.cathprocp.com/high-silicon-cast-iron-anodes.html"
+      },
+      {
+        sku: "HP-32D3",
+        cat: "MG",
+        role: "Manufacturer (Direct Foundry)",
+        name: "Slim Long Prepackaged ASTM B843 M1C High-Potential Magnesium Anode",
+        dims: "Ø165 × 1346 mm 75/20/5 backfill bag + 3 m lead",
+        gross_kg: 33.6,
+        kah: 15.95,
+        c_od_m: 0.165,
+        c_len_m: 1.346,
+        url: "https://www.cathprocp.com/models/hp-32d3-slim-magnesium-anode.html"
+      },
+      {
+        sku: "HP-32D5",
+        cat: "MG",
+        role: "Manufacturer (Direct Foundry)",
+        name: "Standard Prepackaged ASTM B843 M1C High-Potential Magnesium Anode",
+        dims: "Ø203 × 711 mm 75/20/5 backfill bag + 3 m lead",
+        gross_kg: 33.6,
+        kah: 15.95,
+        c_od_m: 0.203,
+        c_len_m: 0.711,
+        url: "https://www.cathprocp.com/models/hp-32d5-magnesium-anode.html"
+      },
+      {
+        sku: "HP-48D5",
+        cat: "MG",
+        role: "Manufacturer (Direct Foundry)",
+        name: "Heavy Prepackaged ASTM B843 M1C High-Potential Magnesium Anode",
+        dims: "Ø203 × 965 mm 75/20/5 backfill bag + 3 m lead",
+        gross_kg: 45.0,
+        kah: 23.98,
+        c_od_m: 0.203,
+        c_len_m: 0.965,
+        url: "https://www.cathprocp.com/models/hp-48d5-magnesium-anode.html"
+      },
+      {
+        sku: "HP-60-4X4X60",
+        cat: "MG",
+        role: "Manufacturer (Direct Foundry)",
+        name: "High-Output 60 lb Prepackaged ASTM B843 M1C Magnesium Anode",
+        dims: "Ø178 × 1626 mm 75/20/5 backfill bag + 3 m lead",
+        gross_kg: 56.0,
+        kah: 29.92,
+        c_od_m: 0.178,
+        c_len_m: 1.626,
+        url: "https://www.cathprocp.com/models/hp-60-4x4x60-magnesium-anode.html"
+      }
+    ];
+
+    const PRESETS = {
+      prod_well_165:  { asset: "well_casing",    sku: "CP-MMO-T2510", temp: 165, len: 1400, od: 339.7, wt: 12.19, fc: 35, j30: 15, rho: 1200, well: 85, life: 25 },
+      reinj_well_95:  { asset: "well_casing",    sku: "CP-HSCI-T7021",temp: 95,  len: 650,  od: 244.5, wt: 11.05, fc: 30, j30: 15, rho: 1800, well: 70, life: 25 },
+      brine_line_145: { asset: "brine_pipeline", sku: "CP-MMO-T3215", temp: 145, len: 3800, od: 406.4, wt: 12.7,  fc: 8,  j30: 18, rho: 1500, well: 90, life: 25 },
+      reinj_mg_82:    { asset: "brine_pipeline", sku: "HP-48D5",      temp: 82,  len: 1200, od: 273.1, wt: 9.27,  fc: 4,  j30: 15, rho: 750,  well: 3,  life: 15 }
+    };
+
+    let lastGeo = null;
+
+    function dwightVertical(rhoM, L, D) {
+      const r = D / 2;
+      return (rhoM / (2 * Math.PI * L)) * Math.max(0.25, Math.log((4 * L) / r) - 1);
+    }
+
+    function sundeDeepWell(rhoM, Lact, Hinact, Dwell) {
+      const term1 = Math.log((4 * Lact) / Dwell) - 1;
+      const num = (Lact + Hinact) * Math.log(2 * Lact + 2 * Hinact)
+                - (Lact + 2 * Hinact) * Math.log(Lact + 2 * Hinact)
+                + Math.max(1, Hinact) * Math.log(Math.max(2, 2 * Hinact));
+      return (rhoM / (2 * Math.PI * Lact)) * Math.max(0.3, term1 + num / Lact);
+    }
+
+    function pickTrStep(val, steps) {
+      for (const s of steps) {
+        if (s >= val) return s;
+      }
+      return Math.ceil(val / 25) * 25;
+    }
+
+    function recalcGeo() {
+      const asset = document.getElementById("geoAsset").value;
+      const sku = document.getElementById("geoSku").value;
+      const temp = Math.min(220, Math.max(30, Number(document.getElementById("geoTemp").value) || 165));
+      const lenM = Math.max(50, Number(document.getElementById("geoLen").value) || 1400);
+      const odMm = Math.max(60, Number(document.getElementById("geoOd").value) || 339.7);
+      const wtMm = Math.min(odMm * 0.25, Math.max(3, Number(document.getElementById("geoWt").value) || 12.19));
+      const fc = Math.min(1, Math.max(0.005, (Number(document.getElementById("geoFc").value) || 35) / 100));
+      const j30 = Math.max(3, Number(document.getElementById("geoJ30").value) || 15);
+      const rho = Math.max(100, Number(document.getElementById("geoRho").value) || 1200);
+      const Hwell = Math.max(2, Number(document.getElementById("geoWellDepth").value) || 85);
+      const yr = Math.max(1, Number(document.getElementById("geoLife").value) || 25);
+      const port = document.getElementById("geoPort").value;
+
+      const m = MODELS.find(x => x.sku === sku) || MODELS[0];
+
+      // +25% per 10 C above 30 C thermal depolarization multiplier
+      const tMult = temp > 30 ? (1 + 0.25 * ((temp - 30) / 10)) : 1.0;
+      const jEff = j30 * tMult; // mA/m2
+      const odM = odMm / 1000;
+      const wtM = wtMm / 1000;
+      const areaTot = Math.PI * odM * lenM;
+      const iReq = (areaTot * fc * jEff) / 1000; // A
+
+      // Transmission-line attenuation along casing or pipeline
+      const idM = odM - 2 * wtM;
+      const aSteel = (Math.PI / 4) * (odM * odM - idM * idM);
+      const RL = 1.8e-7 / aSteel; // Ohm/m
+      const eCorr = -550; // mV vs CSE
+      const eCrit = -850; // mV vs CSE
+      const reqShiftV = 0.30; // 300 mV polarization shift
+      const rpBare = reqShiftV / (jEff / 1000); // Ohm*m2
+      const gL = (Math.PI * odM * fc) / rpBare; // S/m
+      const alpha = Math.sqrt(RL * gL); // 1/m
+      const Zc = Math.sqrt(RL / gL); // Ohm
+
+      // Surface drain polarization shift dE0 capped cleanly to inspect far-end attenuation
+      const halfOrFull = asset === "well_casing" ? lenM : lenM / 2;
+      const alphaL = alpha * halfOrFull;
+      // For a single wellhead or mid-line drain targeting -850 mV at x = L (or L/2) when drained up to -1200 mV (dE0 = 0.65 V)
+      const dE0MaxSafe = 0.65; // -550 - 650 = -1200 mV IR-free limit
+      const dE0Req = Math.min(0.85, Math.max(0.30, reqShiftV * Math.cosh(Math.min(alphaL, 4.5))));
+      const dE0Use = Math.min(dE0Req, dE0MaxSafe);
+      const dEFar = dE0Use / Math.cosh(Math.min(alphaL, 6.0));
+      const eDrainMv = eCorr - dE0Use * 1000;
+      const eFarMv = eCorr - dEFar * 1000;
+      const attenPass = eFarMv <= eCrit;
+
+      const rhoM = rho / 100;
+      let nAnodes = 2;
+      let rBed = 0.5;
+      let sysNote = "";
+      let trText = "N/A (Galvanic Mg)";
+      let cokeKg = 0;
+
+      if (m.cat === "MG") {
+        // High-potential M1C magnesium cluster calculation (Dwight vertical + mutual interference)
+        const ra1 = dwightVertical(rhoM, m.c_len_m, m.c_od_m);
+        const dVMg = 1.72 - 0.85; // 0.87 V driving voltage
+        const nFaraday = Math.ceil((iReq * yr * 8.766) / (m.kah * 0.85));
+        let nCurr = 1;
+        let rClust = ra1;
+        for (let n = 1; n <= 400; n++) {
+          const mutual = n >= 2 ? (rhoM / (Math.PI * 3.0 * n)) * Math.log(0.656 * n) : 0;
+          rClust = ra1 / n + mutual;
+          if (dVMg / rClust >= iReq) {
+            nCurr = n;
+            break;
+          }
+          nCurr = n;
+        }
+        nAnodes = Math.max(2, nFaraday, nCurr);
+        const mutualFinal = (rhoM / (Math.PI * 3.0 * nAnodes)) * Math.log(0.656 * nAnodes);
+        rBed = ra1 / nAnodes + mutualFinal;
+        const mgCapableA = dVMg / rBed;
+        if (mgCapableA < iReq * 0.95 || nAnodes > 60) {
+          sysNote = `<strong>Cluster Limit Advisory:</strong> At ${temp} &deg;C (M_T=${tMult.toFixed(2)}&times;) and &rho;=${rho} &Omega;&middot;cm, driving current requires ${nAnodes} M1C Mg bags; consider switching to a Deep-Well MMO String (<code>CP-MMO-T2510</code>) or FeSiCr (<code>CP-HSCI-T7021</code>).`;
+        } else {
+          sysNote = `Prepackaged M1C Mg cluster meets ${iReq.toFixed(1)} A thermal demand (${mgCapableA.toFixed(1)} A capacity at 3.0 m cluster pitch).`;
+        }
+      } else {
+        // ICCP Deep Tubular MMO / FeSiCr / Shallow Canister
+        const nCurrent = Math.ceil((iReq * 1.15) / m.rated_a);
+        let nMass = 0;
+        if (m.cat === "ICCP_HSCI") {
+          // Conservative 0.40 kg/(A*yr) consumption over design life at 0.72 utilization
+          nMass = Math.ceil((iReq * 0.40 * yr) / (m.gross_kg * 0.72));
+        }
+        nAnodes = Math.max(2, nCurrent, nMass);
+
+        if (m.cat === "ICCP_CAN") {
+          const ra1 = dwightVertical(rhoM, m.len_m, m.od_m);
+          const mutual = (rhoM / (Math.PI * 3.5 * nAnodes)) * Math.log(0.656 * nAnodes);
+          rBed = ra1 / nAnodes + mutual;
+          trText = `${pickTrStep((iReq * (rBed + 0.12) + 2) * 1.25, [24, 36, 50, 75, 100])} V / ${pickTrStep(iReq * 1.25, [25, 50, 75, 100, 150, 200, 300])} A`;
+          sysNote = `Shallow vertical MMO canister bed (${nAnodes} canisters at 3.5 m spacing) with non-hazardous TR cabinet (${trText}).`;
+        } else {
+          const dWell = 0.25;
+          const lAct = Math.max(12, Math.min(Hwell * 0.65, Math.max(Hwell * 0.55, nAnodes * (m.len_m + 1.5))));
+          const hInact = Math.max(5, Hwell - lAct);
+          const rhoCoke = 0.15;
+          const rInt1 = (rhoCoke / (2 * Math.PI * m.len_m)) * Math.log(dWell / m.od_m);
+          const rEarth = sundeDeepWell(rhoM, lAct, hInact, dWell);
+          rBed = rInt1 / nAnodes + rEarth;
+          cokeKg = Math.round(lAct * (Math.PI / 4) * (dWell * dWell) * 1150);
+          trText = `${pickTrStep((iReq * (rBed + 0.15) + 2) * 1.25, [24, 36, 50, 75, 100, 125])} V / ${pickTrStep(iReq * 1.25, [25, 50, 75, 100, 150, 200, 300])} A`;
+          sysNote = `Deep-well column (H=${Hwell} m, active coke=${lAct.toFixed(1)} m, ~${cokeKg.toLocaleString("en-US")} kg calcined petroleum coke breeze) + non-hazardous TR cabinet (${trText}).`;
+        }
+      }
+
+      // Cross-comparison: Prepackaged Mg vs Deep MMO (CP-MMO-T2510)
+      const mmoRef = MODELS[0];
+      const mgRef = MODELS[7]; // HP-48D5
+      const nMmoCmp = Math.max(2, Math.ceil((iReq * 1.15) / mmoRef.rated_a));
+      const nMgCmp = Math.max(2, Math.ceil((iReq * yr * 8.766) / (mgRef.kah * 0.85)));
+      const mgGrossCmp = nMgCmp * mgRef.gross_kg;
+      const mmoGrossCmp = nMmoCmp * mmoRef.gross_kg;
+
+      const totGross = nAnodes * m.gross_kg;
+      const crates = Math.max(1, Math.ceil(totGross / 1500));
+
+      const k1Box = document.getElementById("gk1Box");
+      k1Box.className = "kpi gov";
+      document.getElementById("gk1V").textContent = `${iReq.toFixed(1)} A`;
+      document.getElementById("gk1S").textContent = `M_T = ${tMult.toFixed(2)}× (${jEff.toFixed(1)} mA/m² @ ${temp} °C)`;
+
+      const k2Box = document.getElementById("gk2Box");
+      k2Box.className = attenPass ? "kpi gov" : "kpi warn";
+      document.getElementById("gk2V").textContent = `${Math.round(eFarMv)} mV`;
+      document.getElementById("gk2S").textContent = attenPass
+        ? `PASS (<= -850 mV vs CSE; αL = ${alphaL.toFixed(2)})`
+        : `ATTENUATION WARN (> -850 mV; αL = ${alphaL.toFixed(2)}, split drain)`;
+
+      document.getElementById("gk3V").textContent = `${nAnodes.toLocaleString("en-US")} pcs`;
+      document.getElementById("gk3S").textContent = `R_bed = ${rBed.toFixed(2)} Ω · ${trText}`;
+
+      document.getElementById("gk4V").textContent = `${totGross.toLocaleString("en-US", { maximumFractionDigits: 1 })} kg`;
+      document.getElementById("gk4S").textContent = `Unit: ${m.gross_kg} kg gross · ${crates} crate(s) <=1,500 kg`;
+
+      // Interactive SVG: Left = Geothermal well/pipeline + groundbed; Right = Attenuation E(x) plot
+      const svgW = 700, svgH = 230;
+      const px0 = 335, px1 = 675, py0 = 32, py1 = 190;
+      const yMin = -1300, yMax = -500;
+      const mapX = frac => px0 + frac * (px1 - px0);
+      const mapY = mv => py0 + ((yMax - mv) / (yMax - yMin)) * (py1 - py0);
+      const pts = [];
+      for (let k = 0; k <= 36; k++) {
+        const f = k / 36;
+        const dEx = dE0Use * (Math.cosh(Math.min(alphaL, 5.0) * (1 - f)) / Math.cosh(Math.min(alphaL, 5.0)));
+        pts.push(`${mapX(f).toFixed(1)},${mapY(eCorr - dEx * 1000).toFixed(1)}`);
+      }
+      const yCrit = mapY(eCrit).toFixed(1);
+      const isDeep = m.cat === "ICCP_DEEP" || m.cat === "ICCP_HSCI";
+      const isWell = asset === "well_casing";
+
+      document.getElementById("geoSvg").innerHTML = `
+        <rect x="10" y="12" width="305" height="206" rx="6" fill="#132238" stroke="#334155"/>
+        <text x="22" y="30" fill="#fde68a" font-size="11" font-weight="700">${isWell ? "Geothermal Well Casing" : "Hot Brine Pipeline"} (${temp} °C · ${tMult.toFixed(2)}×)</text>
+        <line x1="20" y1="62" x2="305" y2="62" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <text x="18" y="57" fill="#94a3b8" font-size="9.5">Grade</text>
+        <text x="104" y="76" fill="#94a3b8" font-size="9.5">ρ = ${rho} Ω·cm</text>
+        ${isWell
+          ? `<rect x="70" y="42" width="22" height="156" fill="#475569" stroke="#cbd5e1" stroke-width="1.5"/>
+             <rect x="64" y="36" width="34" height="8" fill="#f59e0b"/>
+             <text x="81" y="209" text-anchor="middle" fill="#cbd5e1" font-size="9.5">Casing L=${lenM} m</text>`
+          : `<rect x="24" y="90" width="160" height="18" rx="3" fill="#475569" stroke="#cbd5e1" stroke-width="1.5"/>
+             <text x="104" y="123" text-anchor="middle" fill="#cbd5e1" font-size="9.5">Buried Brine Line L=${lenM} m</text>`}
+        ${m.cat === "MG"
+          ? `<rect x="210" y="72" width="16" height="36" rx="2" fill="#22c55e"/>
+             <rect x="234" y="72" width="16" height="36" rx="2" fill="#22c55e"/>
+             <rect x="258" y="72" width="16" height="36" rx="2" fill="#22c55e"/>
+             <text x="242" y="124" text-anchor="middle" fill="#86efac" font-size="9.5">${nAnodes}× ${m.sku}</text>
+             <text x="242" y="138" text-anchor="middle" fill="#94a3b8" font-size="9">Mg Cluster</text>`
+          : `<rect x="198" y="38" width="44" height="22" rx="3" fill="#0369a1" stroke="#38bdf8"/>
+             <text x="220" y="53" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">TR</text>
+             <rect x="246" y="64" width="18" height="${isDeep ? 132 : 68}" rx="3" fill="#334155" stroke="#94a3b8"/>
+             <rect x="251" y="${isDeep ? 102 : 74}" width="8" height="${isDeep ? 84 : 46}" fill="#f59e0b"/>
+             <text x="255" y="210" text-anchor="middle" fill="#fde68a" font-size="9.5">${nAnodes}× ${m.sku} (${isDeep ? Hwell + "m" : "Bed"})</text>`}
+        <line x1="92" y1="45" x2="${m.cat === 'MG' ? 210 : 198}" y2="45" stroke="#38bdf8" stroke-width="1.6"/>
+
+        <rect x="${px0}" y="${py0}" width="${px1 - px0}" height="${py1 - py0}" rx="5" fill="#132238" stroke="#334155"/>
+        <text x="${px0}" y="22" fill="#bae6fd" font-size="11" font-weight="700">Casing / Line Attenuation Profile E(x) vs -850 mV CSE</text>
+        <line x1="${px0}" y1="${yCrit}" x2="${px1}" y2="${yCrit}" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5,4"/>
+        <text x="${px0 + 6}" y="${Number(yCrit) - 5}" fill="#fde68a" font-size="9.5">-850 mV vs CSE Criterion</text>
+        <polyline fill="none" stroke="${attenPass ? '#38bdf8' : '#fb7185'}" stroke-width="2.8" points="${pts.join(' ')}"/>
+        <circle cx="${px0}" cy="${mapY(eDrainMv).toFixed(1)}" r="4" fill="#22c55e"/>
+        <circle cx="${px1}" cy="${mapY(eFarMv).toFixed(1)}" r="4.5" fill="${attenPass ? '#38bdf8' : '#fb7185'}"/>
+        <text x="${px0 + 6}" y="${py1 - 8}" fill="#94a3b8" font-size="9.5">Drain (${Math.round(eDrainMv)} mV)</text>
+        <text x="${px1 - 6}" y="${py1 - 8}" text-anchor="end" fill="#f8fafc" font-size="9.5">Far End (${Math.round(eFarMv)} mV)</text>
+      `;
+
+      document.getElementById("geoAudit").innerHTML =
+        `<strong>Thermal &amp; Attenuation Summary:</strong> At <strong>${temp} &deg;C</strong>, the thermal depolarization multiplier is <strong>${tMult.toFixed(2)}&times;</strong> (+25% per 10 &deg;C above 30 &deg;C), raising current density from ${j30} to <strong>${jEff.toFixed(1)} mA/m&sup2;</strong> and total demand to <strong>${iReq.toFixed(1)} A</strong> (R_L=${(RL * 1e6).toFixed(2)} &mu;&Omega;/m, &alpha;=${(alpha * 1000).toFixed(2)} km<sup>-1</sup>, Z_c=${Zc.toFixed(3)} &Omega;). ${sysNote}`;
+
+      document.getElementById("geoCompare").innerHTML =
+        `<strong>Mg Cluster vs Deep Tubular MMO Comparison:</strong> For this ${iReq.toFixed(1)} A geothermal load over ${yr} years, a <strong>${mgRef.sku}</strong> prepackaged magnesium cluster requires ~<strong>${nMgCmp} pcs</strong> (${mgGrossCmp.toFixed(1)} kg gross), whereas a deep-well <strong>${mmoRef.sku}</strong> tubular MMO string needs <strong>${nMmoCmp} pcs</strong> (${mmoGrossCmp.toFixed(1)} kg anode gross + calcined coke breeze + TR cabinet).`;
+
+      document.getElementById("geoBody").innerHTML = MODELS.map(x => `
+        <tr class="${x.sku === m.sku ? 'active-tr' : ''}">
+          <th scope="row"><a href="${x.url}" target="_blank" rel="noopener">${x.sku}</a></th>
+          <td><strong>${x.role}</strong><br><span style="color:#475569;font-size:0.79rem">${x.name}</span></td>
+          <td>${x.dims}</td>
+          <td><strong>${x.gross_kg.toFixed(2)} kg</strong></td>
+          <td>${x.cat === 'MG' ? x.kah.toFixed(2) + ' kAh (M1C)' : x.rated_a.toFixed(2) + ' A rated'}</td>
+        </tr>
+      `).join("");
+
+      const assetLabel = isWell ? "Geothermal Well Casing" : "Geothermal Brine Pipeline";
+      const msg = `Hello CathPro, please quote ${assetLabel} CP MTO (${temp} C, M_T=${tMult.toFixed(2)}x, L=${lenM} m, OD=${odMm} mm, rho=${rho} Ohm-cm, ${iReq.toFixed(1)} A, ${yr} yrs): ${m.sku} (${m.role}) x ${nAnodes} pcs (Unit gross: ${m.gross_kg} kg; Total shipment gross weight: ${totGross.toFixed(1)} kg in ${crates} fumigation-free plywood crates <=1,500 kg). Plus documented package auxiliaries (non-hazardous test stations, dry-shipped Cu/CuSO4 reference electrodes, coupons${m.cat !== 'MG' ? ', TR cabinet ' + trText : ''}). Terms: ${port}.`;
+      document.getElementById("geoCtaTxt").textContent = msg;
+      const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+      document.getElementById("geoWaBtn").href = wa;
+      document.getElementById("waTopBtn").href = wa;
+      document.getElementById("geoSpecBtn").href = m.url;
+      document.getElementById("geoMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent('Geothermal CP MTO RFQ - ' + m.sku)}&body=${encodeURIComponent(msg)}`;
+
+      lastGeo = { m, assetLabel, temp, tMult, lenM, odMm, iReq, nAnodes, totGross, crates, rBed, trText, cokeKg, port };
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("geoAsset").value = p.asset;
+        document.getElementById("geoSku").value = p.sku;
+        document.getElementById("geoTemp").value = p.temp;
+        document.getElementById("geoLen").value = p.len;
+        document.getElementById("geoOd").value = p.od;
+        document.getElementById("geoWt").value = p.wt;
+        document.getElementById("geoFc").value = p.fc;
+        document.getElementById("geoJ30").value = p.j30;
+        document.getElementById("geoRho").value = p.rho;
+        document.getElementById("geoWellDepth").value = p.well;
+        document.getElementById("geoLife").value = p.life;
+        recalcGeo();
+      });
+    });
+
+    document.getElementById("geoForm").addEventListener("input", recalcGeo);
+    document.getElementById("geoForm").addEventListener("change", recalcGeo);
+    document.getElementById("geoCsvBtn").addEventListener("click", () => {
+      if (!lastGeo) return;
+      const csv = [
+        "SKU,Supply_Role,Asset,Temp_C,Thermal_Multiplier,Demand_A,Quantity_pcs,Unit_Assembly_Gross_kg,Total_Shipment_Gross_kg,Fumigation_Free_Crates_Max1500kg,Groundbed_R_Ohm,TR_Rating,Calcined_Coke_kg,Delivery_Terms",
+        `${lastGeo.m.sku},"${lastGeo.m.role}","${lastGeo.assetLabel}",${lastGeo.temp},${lastGeo.tMult.toFixed(2)},${lastGeo.iReq.toFixed(1)},${lastGeo.nAnodes},${lastGeo.m.gross_kg},${lastGeo.totGross.toFixed(1)},${lastGeo.crates},${lastGeo.rBed.toFixed(2)},"${lastGeo.trText}",${lastGeo.cokeKg},"${lastGeo.port}"`
+      ].join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_Geothermal_CP_MTO_${lastGeo.m.sku}.csv`;
+      a.click();
+    });
+
+    recalcGeo();
+  </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Calculadora de Protección Catódica Minería, Plantas Desaladoras SWRO y Muelles (Chile & Perú) — CathPro
+
+- URL Canónica: https://dongdongddd2.github.io/calculadora-proteccion-catodica-chile-peru-mineria-puertos/
+- Idioma: Español (es)
+- Normas de referencia: DNV-RP-B401, EN 12496, ISO 15589-1, ASTM B843 (M1C), ASTM B418 (Tipo II)
+- Enfoque geográfico y técnico: Antofagasta, Mejillones, Iquique, Callao, Matarani. Corriente de Humboldt (12–16 °C -> alta concentración de oxígeno y densidad de corriente 110–140 mA/m² en pilotes portuarios y captaciones SWRO), acueductos SIAD a alta cordillera, mineroductos de concentrado y relaves.
+- Alcance DNV TAS0000505: Cubre solamente el material de la aleación HYAL Al-Zn-In (covers HYAL alloy material only — https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505).
+- Criterio de masa: Solo Peso Bruto Unitario Ensamblado (kg) y Peso Bruto Total de Embarque (kg) en cajas de madera contrachapada libres de fumigación (<= 1.500 kg brutos/caja).
+- Alcance de fabricación vs suministro:
+  - Manufacturer (Fundición Directa): Ánodos de sacrificio de aluminio HYAL, magnesio ASTM B843, zinc ASTM B418 y cinta de zinc.
+  - Supplier (Paquete de Proyecto Documentado): Ánodos tubulares MMO, electrodos de referencia enviados en seco (dry-shipped), cupones, estaciones de prueba no peligrosas y rectificadores (sin certificación para áreas clasificadas explosivas ni telemetría inalámbrica).
+- Enlaces oficiales CathPro:
+  - https://www.cathprocp.com/es/prepackaged-magnesium-anodes.html
+  - https://www.cathprocp.com/products.html
+  - https://www.cathprocp.com/es/anodos-de-aluminio.html
+  - https://www.cathprocp.com/solutions/mining-slurry-thickener-tailings-pipeline-cathodic-protection.html
+  - https://www.cathprocp.com/es/cathodic-protection-test-stations.html
+  - https://www.cathprocp.com/es/cu-cuso4-reference-electrodes.html
+  - https://www.cathprocp.com/es/mmo-tubular-titanium-anodes.html
+- Contacto directo: WhatsApp https://wa.me/8615978781890 | Email sales@cathprocp.com

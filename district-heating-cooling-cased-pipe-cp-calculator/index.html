@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>District Heating &amp; Chilled-Water Buried Steel Casing Pipe &amp; Thermal Network CP Calculator (EN 12496 / ISO 15589-1) | CathPro</title>
+  <meta name="description" content="Cathodic protection MTO calculator for steel-in-steel pre-insulated district heating and chilled-water buried steel casing pipes: field joint sleeve coating breakdown, elevated soil temperature resistivity shift, ASTM B843 prepackaged magnesium anodes, and ASTM B418 Type II zinc ribbon sizing (EN 12496 / ISO 15589-1).">
+  <link rel="canonical" href="https://dongdongddd2.github.io/district-heating-cooling-cased-pipe-cp-calculator/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "District Heating & Chilled-Water Buried Steel Casing Pipe & Thermal Network CP Calculator (EN 12496 / ISO 15589-1)",
+    "inLanguage": "en",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --navy: #0b192c;
+      --navy-2: #162e4d;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --line-strong: #94a3b8;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --accent-soft: #e0f2fe;
+      --thermal: #b45309;
+      --thermal-soft: #fef3c7;
+      --green: #15803d;
+      --green-dark: #166534;
+      --green-soft: #dcfce7;
+      --focus-ring: #0284c7;
+      --target-size: 32px;
+      --radius: 10px;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (pointer: coarse) {
+      :root { --target-size: 44px; }
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      max-inline-size: 100%;
+      overflow-x: clip;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-wrap: break-word;
+    }
+    :where(a, code) {
+      overflow-wrap: anywhere;
+    }
+    h1, h2, h3 {
+      text-wrap: balance;
+      margin-block-start: 0;
+    }
+    p, li {
+      text-wrap: pretty;
+    }
+    img, svg {
+      max-inline-size: 100%;
+      block-size: auto;
+      display: block;
+    }
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+    :where(button, select, input, .btn) {
+      min-block-size: var(--target-size);
+      font-size: max(1rem, 1em);
+      font-family: inherit;
+    }
+
+    .wrap {
+      max-inline-size: 1320px;
+      inline-size: 100%;
+      margin-inline: auto;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #f8fafc;
+      padding-block: 1.4rem 1.65rem;
+      padding-inline: max(1rem, env(safe-area-inset-left, 0px)) max(1rem, env(safe-area-inset-right, 0px));
+      border-block-end: 3px solid #f59e0b;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-block-end: 0.95rem;
+      padding-block-end: 0.85rem;
+      border-block-end: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .badge-row, .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+      min-inline-size: 0;
+    }
+    .chip {
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 0.25rem 0.62rem;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      color: #fde68a;
+      max-inline-size: 100%;
+    }
+    .chip.cool {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(125, 211, 252, 0.36);
+      color: #bae6fd;
+    }
+    .nav-links a {
+      color: #f1f5f9;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.42rem 0.75rem;
+      min-block-size: 40px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.08);
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .nav-links a.wa-top {
+      background: var(--green);
+      border-color: #22c55e;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .nav-links a.wa-top:hover {
+      background: var(--green-dark);
+    }
+    .hero h1 {
+      font-size: clamp(1.32rem, 2.5vw, 2rem);
+      line-height: 1.24;
+      margin-block-end: 0.55rem;
+      color: #ffffff;
+    }
+    .hero p {
+      color: #cbd5e1;
+      max-inline-size: 980px;
+      margin-block: 0 0.85rem;
+      font-size: 0.94rem;
+    }
+    .scope-banner {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-inline-start: 4px solid #f59e0b;
+      padding: 0.78rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      color: #e2e8f0;
+    }
+    .scope-banner a {
+      color: #7dd3fc;
+      font-weight: 600;
+    }
+
+    main {
+      padding-block: 1.25rem 2.5rem;
+      padding-inline: max(0.85rem, env(safe-area-inset-left, 0px)) max(0.85rem, env(safe-area-inset-right, 0px));
+    }
+
+    .preset-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-block-end: 1.2rem;
+    }
+    .preset-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-block-end: 0.65rem;
+    }
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: 0.65rem;
+    }
+    .preset-btn {
+      text-align: left;
+      background: var(--surface-subtle);
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+      padding: 0.7rem 0.85rem;
+      cursor: pointer;
+      min-block-size: 48px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .preset-btn:hover {
+      border-color: var(--accent);
+    }
+    .preset-btn strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--ink);
+      margin-block-end: 0.22rem;
+    }
+    .preset-btn span {
+      display: block;
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+    .preset-btn[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+    @media (min-width: 980px) {
+      .grid-main {
+        grid-template-columns: minmax(340px, 430px) minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.1rem;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+    }
+    .card h2 {
+      font-size: 1.08rem;
+      margin-block-end: 0.85rem;
+      padding-block-end: 0.5rem;
+      border-block-end: 1px solid #e2e8f0;
+      color: var(--navy);
+    }
+    .stack-results {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      min-inline-size: 0;
+    }
+
+    fieldset {
+      border: 1px solid #dbe3ec;
+      border-radius: 8px;
+      padding: 0.85rem;
+      margin: 0 0 0.95rem;
+      min-inline-size: 0;
+    }
+    fieldset:last-of-type {
+      margin-block-end: 0;
+    }
+    legend {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy-2);
+      padding-inline: 0.4rem;
+    }
+    .field-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+    @media (min-width: 520px) {
+      .field-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+    }
+    .field.span-all {
+      grid-column: 1 / -1;
+    }
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+    .field input,
+    .field select {
+      inline-size: 100%;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid #768496;
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--ink);
+    }
+    .field select {
+      text-overflow: ellipsis;
+    }
+    .field small {
+      font-size: 0.74rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-block-size: 44px;
+      padding-block: 0.25rem;
+    }
+    .check-row input[type="checkbox"] {
+      inline-size: 20px;
+      block-size: 20px;
+      min-block-size: 20px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .check-row label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+      gap: 0.75rem;
+      margin-block-end: 1rem;
+    }
+    .kpi {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.8rem;
+      background: var(--surface-subtle);
+      min-inline-size: 0;
+    }
+    .kpi.gov {
+      background: var(--green-soft);
+      border-color: #86efac;
+      border-inline-start: 4px solid var(--green);
+    }
+    .kpi.warm {
+      background: var(--thermal-soft);
+      border-color: #fcd34d;
+      border-inline-start: 4px solid var(--thermal);
+    }
+    .kpi-lbl {
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+    .kpi-val {
+      font-size: 1.32rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      margin-block: 0.2rem;
+      color: var(--ink);
+    }
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: #334155;
+    }
+
+    .audit-note {
+      background: var(--surface-subtle);
+      border: 1px solid #dbe3ec;
+      border-inline-start: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.85rem 0.95rem;
+      font-size: 0.84rem;
+      margin-block-end: 0.95rem;
+    }
+    .audit-note.warn {
+      background: var(--thermal-soft);
+      border-color: #f59e0b;
+      border-inline-start-color: var(--thermal);
+      color: #78350f;
+    }
+
+    .svg-figure {
+      margin: 0;
+      background: #0f172a;
+      border-radius: 10px;
+      padding: 0.75rem;
+      border: 1px solid #334155;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+    }
+    .svg-figure svg {
+      inline-size: 100%;
+      block-size: auto;
+    }
+    .svg-figure figcaption {
+      font-size: 0.79rem;
+      color: #cbd5e1;
+      margin-block-start: 0.55rem;
+      line-height: 1.45;
+    }
+
+    .cta-panel {
+      background: #f0fdf4;
+      border: 1.5px solid #22c55e;
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+    .cta-panel h3 {
+      font-size: 1.02rem;
+      color: #14532d;
+      margin-block-end: 0.4rem;
+    }
+    .cta-summary {
+      font-family: var(--font-mono);
+      font-size: 0.81rem;
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 7px;
+      padding: 0.65rem 0.8rem;
+      color: #14532d;
+      margin-block: 0 0.8rem;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.62rem 1rem;
+      min-block-size: 44px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      text-align: center;
+    }
+    .btn-wa {
+      background: var(--green);
+      color: #ffffff;
+      flex: 1 1 260px;
+    }
+    .btn-wa:hover {
+      background: var(--green-dark);
+    }
+    .btn-dark {
+      background: var(--navy);
+      color: #ffffff;
+      flex: 1 1 190px;
+    }
+    .btn-dark:hover {
+      background: var(--navy-2);
+    }
+    .btn-outline {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: var(--line-strong);
+      flex: 1 1 160px;
+    }
+    .btn-outline:hover {
+      background: #f1f5f9;
+    }
+
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+    }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.83rem;
+      font-variant-numeric: tabular-nums;
+    }
+    caption {
+      text-align: left;
+      padding: 0.7rem 0.85rem;
+      font-weight: 700;
+      background: var(--surface-subtle);
+      border-block-end: 1px solid var(--line);
+      color: var(--ink);
+    }
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+      background: var(--navy);
+      color: #ffffff;
+    }
+    th, td {
+      padding: 0.62rem 0.72rem;
+      text-align: left;
+      border-block-end: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      background: #ffffff;
+      font-weight: 700;
+    }
+    tbody tr.active-tr th,
+    tbody tr.active-tr td {
+      background: #e0f2fe;
+    }
+    .role-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.14rem 0.45rem;
+      border-radius: 4px;
+      margin-block-end: 0.25rem;
+    }
+    .role-mfg {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .role-sup {
+      background: #e0f2fe;
+      color: #075985;
+    }
+
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td {
+        display: block;
+      }
+      thead {
+        display: none;
+      }
+      tbody tr {
+        margin: 0.65rem;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow: hidden;
+        background: #ffffff;
+      }
+      tbody th {
+        position: static;
+        background: #f1f5f9;
+        border-block-end: 1px solid var(--line);
+      }
+      tbody td::before {
+        content: attr(data-label) ": ";
+        font-weight: 700;
+        color: var(--muted);
+      }
+    }
+
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 0.6rem;
+      margin-block-start: 0.75rem;
+    }
+    .deep-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-block-size: 44px;
+      padding: 0.5rem 0.75rem;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--surface-subtle);
+      color: var(--accent-dark);
+      font-size: 0.83rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .deep-link:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .footer-links {
+      margin-block-start: 1.5rem;
+      padding-block-start: 1rem;
+      border-block-start: 1px solid var(--line);
+      font-size: 0.83rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: space-between;
+    }
+    .footer-links a {
+      color: var(--accent-dark);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">EN 12496 · ISO 15589-1 · Thermal Halo Soil Shift</span>
+          <span class="chip cool">ASTM B843 Prepackaged Mg · ASTM B418 Type II Zinc Ribbon</span>
+        </div>
+        <nav class="nav-links" aria-label="CathPro Official Portal &amp; Thermal CP Links">
+          <a href="https://www.cathprocp.com/zinc_ribbon_anodes/zinc.html">Zinc Ribbon Anodes</a>
+          <a href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html">Prepackaged Magnesium</a>
+          <a href="https://www.cathprocp.com/products.html">All Products</a>
+          <a href="https://www.cathprocp.com/cathodic-protection-test-stations.html">CP Test Stations</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Hello%20CathPro%2C%20please%20quote%20district%20heating%20buried%20steel%20casing%20CP%20anodes">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>District Heating &amp; Chilled-Water Buried Steel Casing Pipe &amp; Thermal Network CP Calculator (EN 12496 / ISO 15589-1)</h1>
+      <p>Sizes galvanic cathodic protection for buried steel-in-steel pre-insulated district heating and district cooling mains. Models outer steel jacket corrosion at field joint sleeves, thermal halo soil resistivity shift from casing surface temperature (<code>T_cas</code>), and anode sizing with <code>ASTM B843</code> prepackaged magnesium or <code>ASTM B418 Type II</code> diamond zinc ribbon.</p>
+      <div class="scope-banner">
+        <strong>Supply Role &amp; Export Packaging Basis:</strong> Prepackaged magnesium anodes and extruded ASTM B418 Type II zinc ribbon are direct <strong>Manufacturer (Direct Foundry)</strong> products; non-hazardous CP test stations, dual-lead polarization coupons, and <strong>dry-shipped</strong> Cu/CuSO<sub>4</sub> reference electrodes (no loose crystals or liquid electrolyte, no hazardous-area certification, no wireless telemetry) are supplied under <strong>Supplier (Documented Project Package)</strong>. All weights report <strong>Unit Assembly Gross Weight (kg)</strong> and <strong>Total Shipment Gross Weight (kg)</strong> in fumigation-free plywood crates (&le; 1,500 kg gross/crate). US magnesium shipments are strictly <code>FOB Qingdao</code> or <code>EXW Jiaozuo</code>.
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="preset-box" aria-label="District heating and cooling thermal network presets">
+      <div class="preset-title">Quick Thermal Network Presets (Steel-in-Steel Casing &amp; Field Joint Sleeve Scenarios)</div>
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="dh_supply" aria-pressed="true">
+          <strong>1. District Heating Supply Steel-in-Steel Main (52 &deg;C Jacket)</strong>
+          <span>1,800 m · OD 508 mm · 150 field joint sleeves (18% f_s) · PKG-HP-32D5</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="chilled_water" aria-pressed="false">
+          <strong>2. District Cooling / Chilled-Water Casing Loop (12 &deg;C)</strong>
+          <span>2,400 m · OD 610 mm · 200 joints (12% f_s) · ZR-STD-12.7x14.2 Ribbon</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="urban_crossing" aria-pressed="false">
+          <strong>3. Urban Tramway / Road Cased Conduit (38 &deg;C, High Sleeve Wear)</strong>
+          <span>650 m · OD 406 mm · 25% sleeve wear · ZR-PLS-15.9x22.2 Plus Ribbon</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="arid_steam" aria-pressed="false">
+          <strong>4. High-Resistivity Soil Steam / High-Temp DH Line (65 &deg;C)</strong>
+          <span>1,200 m · OD 324 mm · &rho;_amb 5,500 &Omega;&middot;cm &rarr; 2,321 &Omega;&middot;cm · PKG-HP-17D3</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="dhForm" class="card" aria-labelledby="dhInputHeading" onsubmit="return false;">
+        <h2 id="dhInputHeading">1. Thermal Casing Geometry, Sleeve Exposure &amp; Soil Shift</h2>
+
+        <fieldset>
+          <legend>CathPro Anode Model &amp; Steel Casing Route</legend>
+          <div class="field-grid">
+            <div class="field span-all">
+              <label for="dhSku">Selected Anode SKU</label>
+              <select id="dhSku">
+                <option value="PKG-HP-32D5" selected>PKG-HP-32D5 · 32 lb High-Potential Mg (33.6 kg · 15.95 kAh)</option>
+                <option value="PKG-HP-17D3">PKG-HP-17D3 · 17 lb High-Potential Mg (20.4 kg · 8.47 kAh)</option>
+                <option value="AZ63B-32D5">AZ63B-32D5 · 32 lb Standard-Pot. Mg (33.6 kg · 15.95 kAh)</option>
+                <option value="ZR-STD-12.7x14.2">ZR-STD-12.7x14.2 · Std Zn Ribbon (136.1 kg / 152.4 m coil)</option>
+                <option value="ZR-PLS-15.9x22.2">ZR-PLS-15.9x22.2 · Plus Zn Ribbon (108.9 kg / 61.0 m coil)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="dhLen">Trench Route Length (m)</label>
+              <input id="dhLen" type="number" min="50" max="50000" step="50" value="1800">
+            </div>
+            <div class="field">
+              <label for="dhOd">Outer Steel Casing OD (mm)</label>
+              <input id="dhOd" type="number" min="114" max="1600" step="10" value="508">
+              <small>Pre-insulated steel jacket OD</small>
+            </div>
+            <div class="field">
+              <label for="dhJointPitch">Field Joint Spacing (m)</label>
+              <input id="dhJointPitch" type="number" min="6" max="24" step="1" value="12">
+              <small>Pipe stick length (6–18 m)</small>
+            </div>
+            <div class="field">
+              <label for="dhLife">Design Life (Years)</label>
+              <input id="dhLife" type="number" min="5" max="40" step="1" value="25">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Field Joint Sleeve Breakdown &amp; Thermal Soil Resistivity</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="dhFcBarrel">Barrel Coating f_c (%)</label>
+              <input id="dhFcBarrel" type="number" min="0.5" max="25" step="0.5" value="2.0">
+              <small>Factory 3LPE / PU jacket (1–5%)</small>
+            </div>
+            <div class="field">
+              <label for="dhFsSleeve">Field Sleeve Breakdown f_s (%)</label>
+              <input id="dhFsSleeve" type="number" min="2" max="100" step="1" value="18">
+              <small>450 mm weld sleeve zone (10–30%)</small>
+            </div>
+            <div class="field">
+              <label for="dhRhoAmb">Ambient Soil &rho;_amb (&Omega;&middot;cm)</label>
+              <input id="dhRhoAmb" type="number" min="300" max="20000" step="100" value="2800">
+            </div>
+            <div class="field">
+              <label for="dhTempAmb">Ambient Ground Temp (&deg;C)</label>
+              <input id="dhTempAmb" type="number" min="2" max="30" step="1" value="12">
+            </div>
+            <div class="field">
+              <label for="dhTempCas">Casing Outer Temp T_cas (&deg;C)</label>
+              <input id="dhTempCas" type="number" min="4" max="85" step="1" value="52">
+              <small>DH jacket 35–65 &deg;C · Chilled 8–16 &deg;C</small>
+            </div>
+            <div class="field">
+              <label for="dhJ0">Base Steel Current J_0 (mA/m&sup2;)</label>
+              <input id="dhJ0" type="number" min="10" max="45" step="1" value="20">
+              <small>EN 12496 bare steel @ 25 &deg;C</small>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Monitoring Package &amp; Delivery Terms</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="dhTsPitch">Test Station Spacing (m)</label>
+              <input id="dhTsPitch" type="number" min="100" max="1000" step="50" value="250">
+            </div>
+            <div class="field">
+              <label for="dhDepth">Burial Cover Depth h (m)</label>
+              <input id="dhDepth" type="number" min="0.6" max="3.5" step="0.1" value="1.2">
+            </div>
+            <div class="field span-all">
+              <div class="check-row">
+                <input id="dhIncMon" type="checkbox" checked>
+                <label for="dhIncMon">Include Non-Hazardous CP Test Stations, 100 cm&sup2; Coupons &amp; Dry-Shipped Cu/CuSO<sub>4</sub> Cells (Supplier)</label>
+              </div>
+            </div>
+            <div class="field span-all">
+              <label for="dhPort">Delivery Basis / Destination Region</label>
+              <select id="dhPort">
+                <option value="CIF Hamburg / Rotterdam / Gdansk (European DH Network)" selected>CIF Hamburg / Rotterdam / Gdansk (Europe DH)</option>
+                <option value="CIF Jebel Ali / Doha / Riyadh (MENA District Cooling)">CIF Jebel Ali / Doha / Riyadh (MENA Cooling)</option>
+                <option value="CIF Vancouver / Montreal / Halifax (North America Non-US)">CIF Vancouver / Montreal (Non-US N. America)</option>
+                <option value="FOB Qingdao Port, China (Mandatory for US Magnesium Shipments)">FOB Qingdao Port, China (US Mg Mandatory)</option>
+                <option value="EXW Jiaozuo Foundry, China">EXW Jiaozuo Foundry, China</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <div class="stack-results">
+        <section class="card" aria-labelledby="dhResH">
+          <h2 id="dhResH">2. Thermal Soil Shift &amp; Casing Anode MTO Summary</h2>
+
+          <div class="kpi-grid" aria-live="polite">
+            <div class="kpi gov" id="k1Box">
+              <div class="kpi-lbl">Required Anode Supply</div>
+              <div class="kpi-val" id="k1V">—</div>
+              <div class="kpi-sub" id="k1S">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-lbl">Total Shipment Gross</div>
+              <div class="kpi-val" id="k2V">—</div>
+              <div class="kpi-sub" id="k2S">—</div>
+            </div>
+            <div class="kpi warm">
+              <div class="kpi-lbl">Thermal Halo <span style="text-transform:none">&rho;_eff</span></div>
+              <div class="kpi-val" id="k3V">—</div>
+              <div class="kpi-sub" id="k3S">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-lbl">Casing Current &amp; Sleeve Share</div>
+              <div class="kpi-val" id="k4V">—</div>
+              <div class="kpi-sub" id="k4S">—</div>
+            </div>
+          </div>
+
+          <div class="audit-note" id="dhAudit"></div>
+
+          <figure class="svg-figure">
+            <svg id="dhSvg" viewBox="0 0 860 390" role="img" aria-labelledby="svgTitle svgDesc">
+              <title id="svgTitle">Buried Steel-in-Steel District Heating / Chilled-Water Casing Pipe Cathodic Protection Cross-Section</title>
+              <desc id="svgDesc">Dynamic engineering schematic showing buried pre-insulated steel casing pipe, field joint sleeve hotspot, thermal halo soil resistivity zone, selected ASTM B843 prepackaged magnesium or ASTM B418 Type II zinc ribbon anode, and non-hazardous CP test station with coupon and dry-shipped reference electrode.</desc>
+              <defs>
+                <radialGradient id="thermalHalo" cx="50%" cy="50%" r="50%">
+                  <stop id="haloStop1" offset="0%" stop-color="#f97316" stop-opacity="0.48"/>
+                  <stop id="haloStop2" offset="65%" stop-color="#f59e0b" stop-opacity="0.18"/>
+                  <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+                </radialGradient>
+                <pattern id="bfHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="#34d399" stroke-width="1.4" stroke-opacity="0.45"/>
+                </pattern>
+              </defs>
+
+              <!-- Sky & Grade -->
+              <rect x="0" y="0" width="860" height="84" fill="#1e293b"/>
+              <rect x="0" y="84" width="860" height="270" fill="#141e2e"/>
+              <line x1="0" y1="84" x2="860" y2="84" stroke="#64748b" stroke-width="2.5"/>
+              <text x="18" y="75" fill="#94a3b8" font-size="11" font-family="monospace">GRADE LEVEL (0.0 m)</text>
+
+              <!-- Thermal Halo around Buried Steel-in-Steel Casing -->
+              <circle cx="320" cy="232" r="118" fill="url(#thermalHalo)"/>
+
+              <!-- Steel-in-Steel Concentric Cross-Section (X=320, Y=232) -->
+              <!-- Field Joint Sleeve Outer Ring -->
+              <circle cx="320" cy="232" r="57" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="10,4"/>
+              <!-- Outer Steel Casing Jacket -->
+              <circle cx="320" cy="232" r="50" fill="#475569" stroke="#e2e8f0" stroke-width="3"/>
+              <!-- PUR Foam Thermal Insulation -->
+              <circle cx="320" cy="232" r="42" fill="#eab308" fill-opacity="0.28" stroke="#fde047" stroke-width="1.5"/>
+              <!-- Inner Carrier Pipe -->
+              <circle cx="320" cy="232" r="24" fill="#1e293b" stroke="#cbd5e1" stroke-width="2.5"/>
+              <circle id="svgFluidCore" cx="320" cy="232" r="16" fill="#dc2626" fill-opacity="0.55"/>
+              <text id="svgPipeLabel" x="320" y="236" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="bold" font-family="monospace">OD 508</text>
+
+              <!-- Casing & Sleeve Callouts -->
+              <text id="svgTempLabel" x="260" y="108" text-anchor="middle" fill="#fde68a" font-size="10.8" font-weight="bold" font-family="monospace">T_cas = 52 C | rho_eff = 1,276 Ohm-cm</text>
+              <text id="svgSleeveLabel" x="320" y="308" text-anchor="middle" fill="#fdba74" font-size="10.2" font-family="monospace">Field Joint Sleeve Breakdown f_s = 18%</text>
+
+              <!-- Burial Depth Callout -->
+              <line x1="186" y1="84" x2="186" y2="232" stroke="#94a3b8" stroke-width="1.3"/>
+              <line x1="179" y1="84" x2="193" y2="84" stroke="#94a3b8" stroke-width="1.3"/>
+              <line x1="179" y1="232" x2="193" y2="232" stroke="#94a3b8" stroke-width="1.3"/>
+              <text id="svgDepthTxt" x="174" y="162" text-anchor="end" fill="#e2e8f0" font-size="10.5" font-family="monospace">h = 1.2 m</text>
+
+              <!-- Anode Group A: Prepackaged Mg Anode Bag (X=115, Y=236) -->
+              <g id="svgMgAnode">
+                <rect x="85" y="178" width="58" height="106" rx="10" fill="url(#bfHatch)" stroke="#34d399" stroke-width="1.8" stroke-dasharray="5,3"/>
+                <rect x="98" y="193" width="32" height="76" rx="4" fill="#cbd5e1" stroke="#38bdf8" stroke-width="2"/>
+                <text x="114" y="235" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="bold" font-family="monospace">Mg</text>
+                <text id="svgMgLabel" x="114" y="304" text-anchor="middle" fill="#86efac" font-size="10" font-weight="bold" font-family="monospace">PKG-HP-32D5</text>
+                <path d="M 114 193 L 114 128 L 430 128 L 430 84" fill="none" stroke="#22c55e" stroke-width="2.2"/>
+              </g>
+
+              <!-- Anode Group B: Parallel ASTM B418 Type II Zinc Ribbon (X=115, Y=245) -->
+              <g id="svgZnRibbon" visibility="hidden">
+                <rect x="84" y="216" width="60" height="58" rx="12" fill="url(#bfHatch)" stroke="#34d399" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <polygon points="114,227 132,245 114,263 96,245" fill="#e2e8f0" stroke="#38bdf8" stroke-width="2.2"/>
+                <circle cx="114" cy="245" r="4" fill="#f59e0b" stroke="#0f172a" stroke-width="1.2"/>
+                <text id="svgZnLabel" x="114" y="294" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="bold" font-family="monospace">ZR-STD-12.7x14.2</text>
+                <path d="M 114 227 L 114 128 L 430 128 L 430 84" fill="none" stroke="#22c55e" stroke-width="2.2"/>
+              </g>
+
+              <!-- Non-Hazardous CP Test Station above Grade (X=445, Y=22..84) -->
+              <g id="svgTestPost">
+                <rect x="415" y="22" width="64" height="62" rx="4" fill="#334155" stroke="#38bdf8" stroke-width="2"/>
+                <text x="447" y="42" text-anchor="middle" fill="#f8fafc" font-size="9.5" font-weight="bold" font-family="monospace">CP-TS-08</text>
+                <text x="447" y="55" text-anchor="middle" fill="#7dd3fc" font-size="8.2" font-family="monospace">SHUNT + LINK</text>
+                <text x="447" y="68" text-anchor="middle" fill="#cbd5e1" font-size="7.8" font-family="monospace">NON-HAZ</text>
+              </g>
+
+              <!-- Casing Drain Cable + Dual-Lead Coupon + Dry-Shipped CSE -->
+              <path d="M 320 182 L 320 142 L 444 142 L 444 84" fill="none" stroke="#f97316" stroke-width="2.2"/>
+              <g id="svgMonitoring">
+                <rect x="406" y="214" width="18" height="22" rx="3" fill="#a78bfa" stroke="#f8fafc" stroke-width="1.5"/>
+                <text x="415" y="252" text-anchor="middle" fill="#ddd6fe" font-size="8.8" font-family="monospace">100 cm2 Coupon</text>
+                <circle cx="502" cy="225" r="9" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5"/>
+                <text x="502" y="252" text-anchor="middle" fill="#bae6fd" font-size="8.8" font-family="monospace">Dry CSE</text>
+                <path d="M 415 214 L 415 156 L 456 156 L 456 84" fill="none" stroke="#c4b5fd" stroke-width="1.7"/>
+                <path d="M 502 216 L 502 150 L 468 150 L 468 84" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="4,2"/>
+              </g>
+
+              <!-- Right Telemetry Summary Card inside SVG -->
+              <g transform="translate(565, 22)">
+                <rect x="0" y="0" width="275" height="205" rx="8" fill="#0f172a" stroke="#475569" stroke-width="1.6"/>
+                <text x="14" y="24" fill="#94a3b8" font-size="10" font-weight="bold" font-family="monospace">THERMAL NETWORK SUMMARY</text>
+                <text id="svgSumSku" x="14" y="48" fill="#38bdf8" font-size="11" font-weight="bold" font-family="monospace">SKU: PKG-HP-32D5</text>
+                <text id="svgSumQty" x="14" y="70" fill="#86efac" font-size="11" font-weight="bold" font-family="monospace">Anodes: 18 pcs (25 yrs)</text>
+                <text id="svgSumWeight" x="14" y="92" fill="#f8fafc" font-size="10.5" font-family="monospace">Total Gross: 744.8 kg (1 crate)</text>
+                <text id="svgSumShift" x="14" y="114" fill="#fde68a" font-size="10" font-family="monospace">Soil Shift: 2,800 -&gt; 1,278 Ohm-cm</text>
+                <text id="svgSumIreq" x="14" y="136" fill="#cbd5e1" font-size="10" font-family="monospace">Required Current: 1.82 A</text>
+                <text id="svgSumMon" x="14" y="158" fill="#ddd6fe" font-size="10" font-family="monospace">Test Posts / Coupons: 8 sets</text>
+                <text x="14" y="185" fill="#94a3b8" font-size="9" font-family="monospace">EN 12496 / ISO 15589-1 Basis</text>
+              </g>
+
+              <!-- Bottom Legend -->
+              <rect x="0" y="354" width="860" height="36" fill="#090d16"/>
+              <circle cx="22" cy="372" r="5" fill="#22c55e"/>
+              <text x="33" y="376" fill="#cbd5e1" font-size="10" font-family="sans-serif">Anode Lead</text>
+              <circle cx="122" cy="372" r="5" fill="#f97316"/>
+              <text x="133" y="376" fill="#cbd5e1" font-size="10" font-family="sans-serif">Casing Drain</text>
+              <circle cx="232" cy="372" r="5" fill="#f59e0b"/>
+              <text x="243" y="376" fill="#cbd5e1" font-size="10" font-family="sans-serif">Field Joint Sleeve</text>
+              <circle cx="368" cy="372" r="5" fill="#a78bfa"/>
+              <text x="379" y="376" fill="#cbd5e1" font-size="10" font-family="sans-serif">100 cm&sup2; IR-Free Coupon</text>
+              <circle cx="536" cy="372" r="5" fill="#38bdf8"/>
+              <text x="547" y="376" fill="#cbd5e1" font-size="10" font-family="sans-serif">Dry-Shipped Cu/CuSO4 Cell</text>
+            </svg>
+            <figcaption>Interactive cross-section updates live with steel casing OD, field joint sleeve breakdown, thermal halo temperature shift (warm amber for district heating vs cool blue for chilled water), and selected anode chemistry (ASTM B843 prepackaged Mg vs ASTM B418 Type II zinc ribbon).</figcaption>
+          </figure>
+        </section>
+
+        <section class="cta-panel" aria-labelledby="ctaHeading">
+          <h3 id="ctaHeading">3. Request Thermal Network Anode &amp; Monitoring Quote (1-Click WhatsApp)</h3>
+          <div class="cta-summary" id="dhCtaTxt"></div>
+          <div class="btn-row">
+            <a id="dhWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello" target="_blank" rel="noopener">WhatsApp Factory MTO (+86 159 7878 1890)</a>
+            <a id="dhSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/zinc_ribbon_anodes/zinc.html" target="_blank" rel="noopener">View Official Datasheet</a>
+            <button type="button" id="dhCsvBtn" class="btn btn-outline">Export MTO (.CSV)</button>
+            <a id="dhMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Email Engineering</a>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="mtoTableH">
+          <h2 id="mtoTableH">4. Calculated Bill of Materials &amp; Packaging Schedule</h2>
+          <div tabindex="0" role="region" aria-labelledby="mtoCap" class="table-wrapper">
+            <table>
+              <caption id="mtoCap">Project MTO Breakdown (Complete Unit Assembly Gross Weight &amp; Fumigation-Free Plywood Crates &le; 1,500 kg/crate)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Model SKU</th>
+                  <th scope="col">Supply Role &amp; Description</th>
+                  <th scope="col">Quantity</th>
+                  <th scope="col">Unit Gross (kg)</th>
+                  <th scope="col">Line Gross (kg)</th>
+                </tr>
+              </thead>
+              <tbody id="dhMtoBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="catalogTableH">
+          <h2 id="catalogTableH">5. CathPro Thermal Network Anode &amp; Monitoring Schedule</h2>
+          <div tabindex="0" role="region" aria-labelledby="catCap" class="table-wrapper">
+            <table>
+              <caption id="catCap">Standard Foundry Anodes &amp; Companion Monitoring Hardware (Unit Assembly Gross Weight Basis)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">SKU</th>
+                  <th scope="col">Supply Role &amp; Scope</th>
+                  <th scope="col">Nominal Dimensions / Spec</th>
+                  <th scope="col">Unit Gross (kg)</th>
+                  <th scope="col">Nominal Capacity</th>
+                </tr>
+              </thead>
+              <tbody id="dhCatBody"></tbody>
+            </table>
+          </div>
+
+          <div class="links-grid" aria-label="Verified CathPro Datasheets and Technical Guides">
+            <a class="deep-link" href="https://www.cathprocp.com/zinc_ribbon_anodes/zinc.html" target="_blank" rel="noopener">Zinc Ribbon Anodes Catalog</a>
+            <a class="deep-link" href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html" target="_blank" rel="noopener">Prepackaged Magnesium Anodes</a>
+            <a class="deep-link" href="https://www.cathprocp.com/applications/pipeline-cathodic-protection.html" target="_blank" rel="noopener">Buried Pipeline CP Solutions</a>
+            <a class="deep-link" href="https://www.cathprocp.com/guides/magnesium-anode-backfill-and-installation.html" target="_blank" rel="noopener">75/20/5 Backfill &amp; Installation Guide</a>
+            <a class="deep-link" href="https://www.cathprocp.com/cathodic-protection-test-stations.html" target="_blank" rel="noopener">Non-Hazardous CP Test Stations</a>
+            <a class="deep-link" href="https://www.cathprocp.com/products.html" target="_blank" rel="noopener">Full CathPro Product Directory</a>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · Direct Foundry for ASTM B843 Magnesium &amp; ASTM B418 Type II Zinc Ribbon · Supplier of Test Stations, Coupons &amp; Dry-Shipped Reference Cells</div>
+      <div>
+        <a href="https://www.cathprocp.com/zinc_ribbon_anodes/zinc.html">Zinc Ribbon</a> ·
+        <a href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html">Prepackaged Magnesium</a> ·
+        <a href="https://www.cathprocp.com/products.html">Products</a> ·
+        <a href="mailto:sales@cathprocp.com">sales@cathprocp.com</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var ANODES = [
+        {
+          sku: 'PKG-HP-32D5',
+          type: 'MG',
+          role: 'Manufacturer (Direct Foundry)',
+          name: '32 lb Pre-Packaged High-Potential Magnesium Anode (ASTM B843 M1C, 75/20/5 Gypsum-Bentonite Bag + 3 m #12 AWG Lead)',
+          dims: 'Bag Dia 203 x 711 mm',
+          gross_kg: 33.6,
+          kah: 15.95,
+          e_ocv: -1.72,
+          dwight_l: 0.711,
+          dwight_r: 0.1015,
+          coil_m: 0,
+          url: 'https://www.cathprocp.com/models/hp-32d5-magnesium-anode.html'
+        },
+        {
+          sku: 'PKG-HP-17D3',
+          type: 'MG',
+          role: 'Manufacturer (Direct Foundry)',
+          name: '17 lb Pre-Packaged High-Potential Magnesium Anode (ASTM B843 M1C, 75/20/5 Gypsum-Bentonite Bag + 3 m #12 AWG Lead)',
+          dims: 'Bag Dia 191 x 864 mm',
+          gross_kg: 20.4,
+          kah: 8.47,
+          e_ocv: -1.72,
+          dwight_l: 0.864,
+          dwight_r: 0.0955,
+          coil_m: 0,
+          url: 'https://www.cathprocp.com/models/hp-17d3-magnesium-anode.html'
+        },
+        {
+          sku: 'AZ63B-32D5',
+          type: 'MG',
+          role: 'Manufacturer (Direct Foundry)',
+          name: '32 lb Pre-Packaged Standard-Potential Magnesium Anode (ASTM B843 AZ63B, 75/20/5 Bag — Low/Medium Soil & Coating Protection)',
+          dims: 'Bag Dia 203 x 711 mm',
+          gross_kg: 33.6,
+          kah: 15.95,
+          e_ocv: -1.52,
+          dwight_l: 0.711,
+          dwight_r: 0.1015,
+          coil_m: 0,
+          url: 'https://www.cathprocp.com/models/az63b-32d5-standard-magnesium-anode.html'
+        },
+        {
+          sku: 'ZR-STD-12.7x14.2',
+          type: 'ZN_RIBBON',
+          role: 'Manufacturer (Direct Foundry)',
+          name: 'ASTM B418 Type II Standard Diamond Zinc Ribbon (152.4 m Export Coil, 0.893 kg/m Gross)',
+          dims: '12.70 x 14.28 mm (152.4 m coil)',
+          gross_kg: 136.1,
+          gross_kg_m: 0.893,
+          kah: 100.58,
+          ah_m: 660.0,
+          e_ocv: -1.05,
+          d_eq_m: 0.0135,
+          coil_m: 152.4,
+          url: 'https://www.cathprocp.com/models/zinc-ribbon-12x14-standard-astm-b418.html'
+        },
+        {
+          sku: 'ZR-PLS-15.9x22.2',
+          type: 'ZN_RIBBON',
+          role: 'Manufacturer (Direct Foundry)',
+          name: 'ASTM B418 Type II Plus Diamond Zinc Ribbon (61.0 m Export Coil, 1.785 kg/m Gross)',
+          dims: '15.88 x 22.23 mm (61.0 m coil)',
+          gross_kg: 108.9,
+          gross_kg_m: 1.785,
+          kah: 80.52,
+          ah_m: 1320.0,
+          e_ocv: -1.05,
+          d_eq_m: 0.0190,
+          coil_m: 61.0,
+          url: 'https://www.cathprocp.com/models/zinc-ribbon-16x22-plus-astm-b418.html'
+        }
+      ];
+
+      var MONITORING = [
+        {
+          sku: 'CP-TS-08-CS',
+          role: 'Supplier (Documented Project Package)',
+          name: '8-Terminal Non-Hazardous CP Test Station (Terminal Board, Removable Link Bars & Calibrated Shunt; Zero Wireless Telemetry)',
+          dims: 'Standard Industrial Post',
+          gross_kg: 14.2,
+          cap_label: 'Non-hazardous zones',
+          url: 'https://www.cathprocp.com/cathodic-protection-test-stations.html'
+        },
+        {
+          sku: 'CP-COUP-100',
+          role: 'Supplier (Documented Project Package)',
+          name: '100 cm2 Dual-Lead Steel Polarization Coupon (EN 12496 / ISO 15589-1 IR-Free Instant-Off at Field Joint Sleeves)',
+          dims: '100 cm2 Carbon Steel',
+          gross_kg: 1.8,
+          cap_label: 'IR-free instant-off',
+          url: 'https://www.cathprocp.com/polarization-coupons-probes.html'
+        },
+        {
+          sku: 'CP-REF-CSE-DRY',
+          role: 'Supplier (Documented Project Package)',
+          name: 'Permanent Buried Cu/CuSO4 Reference Electrode (Dry-Shipped Assembly for Air/Sea Freight)',
+          dims: 'Dry-Shipped Body + Lead',
+          gross_kg: 1.5,
+          cap_label: 'Dry-shipped freight',
+          url: 'https://www.cathprocp.com/cu-cuso4-reference-electrodes.html'
+        }
+      ];
+
+      var PRESETS = {
+        dh_supply: {
+          sku: 'PKG-HP-32D5', len: 1800, od: 508, jointPitch: 12, life: 25,
+          fcBarrel: 2.0, fsSleeve: 18, rhoAmb: 2800, tempAmb: 12, tempCas: 52,
+          j0: 20, tsPitch: 250, depth: 1.2, incMon: true
+        },
+        chilled_water: {
+          sku: 'ZR-STD-12.7x14.2', len: 2400, od: 610, jointPitch: 12, life: 30,
+          fcBarrel: 1.5, fsSleeve: 12, rhoAmb: 1600, tempAmb: 15, tempCas: 12,
+          j0: 18, tsPitch: 250, depth: 1.2, incMon: true
+        },
+        urban_crossing: {
+          sku: 'ZR-PLS-15.9x22.2', len: 650, od: 406, jointPitch: 12, life: 25,
+          fcBarrel: 3.0, fsSleeve: 25, rhoAmb: 2200, tempAmb: 14, tempCas: 38,
+          j0: 22, tsPitch: 200, depth: 1.4, incMon: true
+        },
+        arid_steam: {
+          sku: 'PKG-HP-17D3', len: 1200, od: 324, jointPitch: 12, life: 20,
+          fcBarrel: 2.0, fsSleeve: 15, rhoAmb: 5500, tempAmb: 15, tempCas: 65,
+          j0: 22, tsPitch: 250, depth: 1.5, incMon: true
+        }
+      };
+
+      var lastCalc = null;
+
+      function clampNum(id, min, max, fallback) {
+        var el = document.getElementById(id);
+        var val = Number(el.value);
+        if (!Number.isFinite(val)) return fallback;
+        return Math.min(max, Math.max(min, val));
+      }
+
+      function recalc() {
+        var sku = document.getElementById('dhSku').value;
+        var len = clampNum('dhLen', 50, 50000, 1800);
+        var od = clampNum('dhOd', 114, 1600, 508);
+        var jointPitch = clampNum('dhJointPitch', 6, 24, 12);
+        var life = clampNum('dhLife', 5, 40, 25);
+        var fcBarrel = clampNum('dhFcBarrel', 0.5, 25, 2.0) / 100;
+        var fsSleeve = clampNum('dhFsSleeve', 2, 100, 18) / 100;
+        var rhoAmb = clampNum('dhRhoAmb', 300, 20000, 2800);
+        var tempAmb = clampNum('dhTempAmb', 2, 30, 12);
+        var tempCas = clampNum('dhTempCas', 4, 85, 52);
+        var j0 = clampNum('dhJ0', 10, 45, 20);
+        var tsPitch = clampNum('dhTsPitch', 100, 1000, 250);
+        var depth = clampNum('dhDepth', 0.6, 3.5, 1.2);
+        var incMon = document.getElementById('dhIncMon').checked;
+        var port = document.getElementById('dhPort').value;
+
+        var m = ANODES.find(function (x) { return x.sku === sku; }) || ANODES[0];
+
+        // 1. Steel-in-steel casing outer surface & field joint sleeve breakdown
+        var circM = Math.PI * (od / 1000);
+        var totalArea = circM * len;
+        var nJoints = Math.max(1, Math.floor(len / jointPitch));
+        var sleeveAreaZone = Math.min(totalArea * 0.4, nJoints * circM * 0.45);
+        var barrelArea = Math.max(0, totalArea - sleeveAreaZone);
+
+        var bareBarrel = barrelArea * fcBarrel;
+        var bareSleeve = sleeveAreaZone * fsSleeve;
+        var bareTotal = bareBarrel + bareSleeve;
+        var sleeveSharePct = bareTotal > 0 ? Math.round((bareSleeve / bareTotal) * 100) : 0;
+
+        // 2. Elevated soil temperature resistivity shift (Arps thermal correction)
+        var rhoEff = rhoAmb * ((21.5 + tempAmb) / (21.5 + tempCas));
+        var shiftPct = ((rhoEff - rhoAmb) / rhoAmb) * 100;
+        var rhoEffM = rhoEff / 100;
+
+        // 3. Temperature-adjusted current density (EN 12496 / ISO 15589-1)
+        var tempK = 1 + 0.02 * Math.max(0, tempCas - 25);
+        var jEff = j0 * tempK;
+        var iReq = (bareTotal * jEff) / 1000;
+
+        // Protection threshold shifts slightly negative above 40 C
+        var eProt = tempCas > 40 ? -0.95 : -0.85;
+        var driveV = Math.max(0.10, Math.abs(m.e_ocv - eProt));
+
+        var anodeQty = 0;
+        var anodeUnitLabel = '';
+        var anodeSubLabel = '';
+        var anodeGross = 0;
+        var spacingTxt = '';
+        var rSingle = 0;
+        var iUnitOut = 0;
+        var mtoLines = [];
+
+        if (m.type === 'MG') {
+          // Vertical Dwight anode-to-earth resistance in thermally shifted soil
+          rSingle = (rhoEffM / (2 * Math.PI * m.dwight_l)) * (Math.log((4 * m.dwight_l) / m.dwight_r) - 1);
+          iUnitOut = driveV / Math.max(0.5, rSingle);
+          var reqKah = iReq * life * 8.766;
+          var nMass = Math.ceil(reqKah / (m.kah * 0.85));
+          var nOut = Math.ceil((iReq * 1.15) / Math.max(0.01, iUnitOut));
+          anodeQty = Math.max(2, nMass, nOut);
+          anodeGross = anodeQty * m.gross_kg;
+          var avgSp = Math.round(len / anodeQty);
+          anodeUnitLabel = anodeQty.toLocaleString('en-US') + ' pcs';
+          anodeSubLabel = 'Avg spacing ~' + avgSp + ' m · Output ' + (iUnitOut * 1000).toFixed(0) + ' mA/pc';
+          spacingTxt = avgSp + ' m pitch';
+          mtoLines.push({
+            sku: m.sku,
+            role: m.role,
+            desc: m.name,
+            qtyTxt: anodeQty + ' pcs',
+            unitGross: m.gross_kg,
+            lineGross: anodeGross,
+            url: m.url
+          });
+        } else {
+          // ASTM B418 Type II Zinc Ribbon continuous parallel / multi-ribbon trench
+          var bondSegM = Math.min(len, 300);
+          rSingle = (rhoEffM / (2 * Math.PI * bondSegM)) * (Math.log((2 * bondSegM * bondSegM) / (m.d_eq_m * depth)) - 2);
+          var iSegOut = driveV / Math.max(0.05, rSingle);
+          var reqAh = iReq * life * 8766;
+          var lenCap = Math.ceil(reqAh / (m.ah_m * 0.85));
+          var runsNeeded = Math.max(1, Math.ceil(lenCap / len));
+          var reqRibbonM = Math.max(len, lenCap);
+          var coils = Math.ceil(reqRibbonM / m.coil_m);
+          var orderedM = coils * m.coil_m;
+          anodeQty = coils;
+          anodeGross = coils * m.gross_kg;
+          iUnitOut = iSegOut;
+          anodeUnitLabel = coils.toLocaleString('en-US') + ' coils';
+          anodeSubLabel = orderedM.toFixed(0) + ' m supplied (' + runsNeeded + 'x trench run' + (runsNeeded > 1 ? 's' : '') + ')';
+          spacingTxt = runsNeeded + 'x parallel run';
+          mtoLines.push({
+            sku: m.sku,
+            role: m.role,
+            desc: m.name + ' [' + Math.round(reqRibbonM) + ' m req -> ' + orderedM.toFixed(1) + ' m]',
+            qtyTxt: coils + ' coils (' + orderedM.toFixed(0) + ' m)',
+            unitGross: m.gross_kg,
+            lineGross: anodeGross,
+            url: m.url
+          });
+        }
+
+        // Monitoring hardware (Supplier)
+        var nTs = incMon ? (Math.ceil(len / tsPitch) + 1) : 0;
+        var monGross = 0;
+        if (incMon) {
+          MONITORING.forEach(function (item) {
+            var lineG = nTs * item.gross_kg;
+            monGross += lineG;
+            mtoLines.push({
+              sku: item.sku,
+              role: item.role,
+              desc: item.name,
+              qtyTxt: nTs + ' pcs',
+              unitGross: item.gross_kg,
+              lineGross: lineG,
+              url: item.url
+            });
+          });
+        }
+
+        var totGross = anodeGross + monGross;
+        var crates = Math.max(1, Math.ceil(totGross / 1500));
+
+        // Update KPIs
+        document.getElementById('k1V').textContent = anodeUnitLabel;
+        document.getElementById('k1S').textContent = anodeSubLabel;
+        document.getElementById('k2V').textContent = totGross.toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' kg';
+        document.getElementById('k2S').textContent = crates + ' fumigation-free plywood crate' + (crates > 1 ? 's' : '') + ' (<=1,500 kg)';
+        document.getElementById('k3V').textContent = Math.round(rhoEff).toLocaleString('en-US') + ' \u03a9\u00b7cm';
+        document.getElementById('k3S').textContent = (shiftPct >= 0 ? '+' : '') + shiftPct.toFixed(0) + '% vs ' + rhoAmb + ' \u03a9\u00b7cm @ ' + tempAmb + ' \u00b0C';
+        document.getElementById('k4V').textContent = iReq.toFixed(2) + ' A';
+        document.getElementById('k4S').textContent = 'Field sleeves draw ' + sleeveSharePct + '% of load (' + nJoints + ' joints)';
+
+        // Engineering & Thermal Reversal Audit Note
+        var znHotWarn = (m.type === 'ZN_RIBBON' && tempCas > 45);
+        var auditBox = document.getElementById('dhAudit');
+        auditBox.className = znHotWarn ? 'audit-note warn' : 'audit-note';
+        var auditHtml = '<strong>Thermal Halo &amp; Sleeve Audit (EN 12496 / ISO 15589-1):</strong> ' +
+          nJoints + ' field joint sleeves contribute <strong>' + sleeveSharePct + '%</strong> of bare steel area (' +
+          bareTotal.toFixed(1) + ' m&sup2; total exposed). Elevated casing temperature (' + tempCas + ' &deg;C) shifts soil resistivity from ' +
+          rhoAmb.toLocaleString('en-US') + ' &Omega;&middot;cm to <strong>' + Math.round(rhoEff).toLocaleString('en-US') + ' &Omega;&middot;cm</strong> and sets design demand to <strong>' +
+          iReq.toFixed(2) + ' A</strong> (' + jEff.toFixed(1) + ' mA/m&sup2;).';
+        if (znHotWarn) {
+          auditHtml += ' <strong>Thermal Potential-Reversal Advisory:</strong> Casing temperature (' + tempCas + ' &deg;C &gt; 45 &deg;C) exceeds safe direct-contact limits for zinc; install zinc ribbon in cooler remote trench soil (&ge; 1.5 m offset where soil &lt; 40 &deg;C) or switch to <code>PKG-HP-32D5 / AZ63B-32D5</code> magnesium anodes.';
+        } else if (port.indexOf('FOB Qingdao') !== -1 && m.type === 'MG') {
+          auditHtml += ' <strong>US Trade Basis:</strong> Magnesium anodes destined for the United States are supplied strictly <code>FOB Qingdao</code> or <code>EXW Jiaozuo</code> (US import AD/CVD duties for buyer\'s account).';
+        }
+        auditBox.innerHTML = auditHtml;
+
+        // Update Interactive SVG Diagram
+        var halo1 = document.getElementById('haloStop1');
+        var halo2 = document.getElementById('haloStop2');
+        var fluidCore = document.getElementById('svgFluidCore');
+        if (tempCas <= 20) {
+          halo1.setAttribute('stop-color', '#0ea5e9');
+          halo2.setAttribute('stop-color', '#38bdf8');
+          fluidCore.setAttribute('fill', '#0284c7');
+        } else if (tempCas <= 38) {
+          halo1.setAttribute('stop-color', '#f59e0b');
+          halo2.setAttribute('stop-color', '#fbbf24');
+          fluidCore.setAttribute('fill', '#ea580c');
+        } else {
+          halo1.setAttribute('stop-color', '#ef4444');
+          halo2.setAttribute('stop-color', '#f97316');
+          fluidCore.setAttribute('fill', '#dc2626');
+        }
+
+        document.getElementById('svgPipeLabel').textContent = 'OD ' + od;
+        document.getElementById('svgTempLabel').textContent = 'T_cas = ' + tempCas + ' C | rho_eff = ' + Math.round(rhoEff).toLocaleString('en-US') + ' Ohm-cm';
+        document.getElementById('svgSleeveLabel').textContent = 'Field Joint Sleeve Breakdown f_s = ' + Math.round(fsSleeve * 100) + '% (' + sleeveSharePct + '% load)';
+        document.getElementById('svgDepthTxt').textContent = 'h = ' + depth.toFixed(1) + ' m';
+
+        var isMg = m.type === 'MG';
+        document.getElementById('svgMgAnode').setAttribute('visibility', isMg ? 'visible' : 'hidden');
+        document.getElementById('svgZnRibbon').setAttribute('visibility', isMg ? 'hidden' : 'visible');
+        document.getElementById('svgMgLabel').textContent = m.sku;
+        document.getElementById('svgZnLabel').textContent = m.sku;
+        document.getElementById('svgMonitoring').setAttribute('visibility', incMon ? 'visible' : 'hidden');
+        document.getElementById('svgTestPost').setAttribute('visibility', incMon ? 'visible' : 'hidden');
+
+        document.getElementById('svgSumSku').textContent = 'SKU: ' + m.sku;
+        document.getElementById('svgSumQty').textContent = 'Anodes: ' + anodeUnitLabel + ' (' + life + ' yrs)';
+        document.getElementById('svgSumWeight').textContent = 'Total Gross: ' + totGross.toFixed(1) + ' kg (' + crates + ' crate' + (crates > 1 ? 's' : '') + ')';
+        document.getElementById('svgSumShift').textContent = 'Soil Shift: ' + rhoAmb + ' -> ' + Math.round(rhoEff) + ' Ohm-cm';
+        document.getElementById('svgSumIreq').textContent = 'Required Current: ' + iReq.toFixed(2) + ' A (' + spacingTxt + ')';
+        document.getElementById('svgSumMon').textContent = incMon ? ('Monitoring: ' + nTs + ' TS + Coupons + Dry CSE') : 'Monitoring: Excluded';
+
+        // MTO Table
+        document.getElementById('dhMtoBody').innerHTML = mtoLines.map(function (row) {
+          var badgeClass = row.role.indexOf('Manufacturer') !== -1 ? 'role-mfg' : 'role-sup';
+          return '<tr>' +
+            '<th scope="row"><a href="' + row.url + '" target="_blank" rel="noopener">' + row.sku + '</a></th>' +
+            '<td data-label="Supply Role &amp; Description"><span class="role-pill ' + badgeClass + '">' + row.role + '</span><br>' + row.desc + '</td>' +
+            '<td data-label="Quantity"><strong>' + row.qtyTxt + '</strong></td>' +
+            '<td data-label="Unit Gross (kg)">' + row.unitGross.toFixed(1) + ' kg</td>' +
+            '<td data-label="Line Gross (kg)"><strong>' + row.lineGross.toFixed(1) + ' kg</strong></td>' +
+            '</tr>';
+        }).join('');
+
+        // Full Catalog Reference Table
+        var allCatalog = ANODES.map(function (a) {
+          return {
+            sku: a.sku,
+            role: a.role,
+            name: a.name,
+            dims: a.dims,
+            gross_kg: a.gross_kg,
+            cap: a.kah.toFixed(2) + ' kAh',
+            url: a.url,
+            active: a.sku === m.sku
+          };
+        }).concat(MONITORING.map(function (s) {
+          return {
+            sku: s.sku,
+            role: s.role,
+            name: s.name,
+            dims: s.dims,
+            gross_kg: s.gross_kg,
+            cap: s.cap_label,
+            url: s.url,
+            active: false
+          };
+        }));
+
+        document.getElementById('dhCatBody').innerHTML = allCatalog.map(function (item) {
+          var badgeClass = item.role.indexOf('Manufacturer') !== -1 ? 'role-mfg' : 'role-sup';
+          return '<tr class="' + (item.active ? 'active-tr' : '') + '">' +
+            '<th scope="row"><a href="' + item.url + '" target="_blank" rel="noopener">' + item.sku + '</a></th>' +
+            '<td data-label="Supply Role &amp; Scope"><span class="role-pill ' + badgeClass + '">' + item.role + '</span><br>' + item.name + '</td>' +
+            '<td data-label="Nominal Dimensions / Spec">' + item.dims + '</td>' +
+            '<td data-label="Unit Gross (kg)"><strong>' + item.gross_kg.toFixed(1) + ' kg</strong></td>' +
+            '<td data-label="Nominal Capacity">' + item.cap + '</td>' +
+            '</tr>';
+        }).join('');
+
+        // Dynamic WhatsApp, Email & CTA Summary
+        var monTxt = incMon ? (' + ' + nTs + ' sets CP-TS-08-CS / CP-COUP-100 / CP-REF-CSE-DRY') : '';
+        var msg = 'Hello CathPro, please quote District Heating/Cooling Buried Steel Casing CP MTO (' +
+          len + ' m, OD ' + od + ' mm, T_cas=' + tempCas + ' C, rho_eff=' + Math.round(rhoEff) + ' Ohm-cm, ' + life + ' yrs): ' +
+          m.sku + ' x ' + anodeUnitLabel + monTxt + ' (Total shipment gross weight: ' + totGross.toFixed(1) + ' kg in ' + crates +
+          ' fumigation-free plywood crates <=1,500 kg). Delivery: ' + port + '.';
+
+        document.getElementById('dhCtaTxt').textContent = msg;
+        var waUrl = 'https://wa.me/8615978781890?text=' + encodeURIComponent(msg);
+        document.getElementById('dhWaBtn').href = waUrl;
+        document.getElementById('waTopBtn').href = waUrl;
+        document.getElementById('dhSpecBtn').href = m.url;
+        document.getElementById('dhMailBtn').href = 'mailto:sales@cathprocp.com?subject=' +
+          encodeURIComponent('District Heating/Cooling Cased Pipe CP MTO RFQ - ' + m.sku) +
+          '&body=' + encodeURIComponent(msg);
+
+        lastCalc = {
+          sku: m.sku,
+          len: len,
+          od: od,
+          tempCas: tempCas,
+          rhoEff: Math.round(rhoEff),
+          totGross: totGross,
+          crates: crates,
+          port: port,
+          mtoLines: mtoLines
+        };
+      }
+
+      document.querySelectorAll('.preset-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.preset-btn').forEach(function (b) {
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          var p = PRESETS[btn.dataset.preset];
+          if (!p) return;
+          document.getElementById('dhSku').value = p.sku;
+          document.getElementById('dhLen').value = p.len;
+          document.getElementById('dhOd').value = p.od;
+          document.getElementById('dhJointPitch').value = p.jointPitch;
+          document.getElementById('dhLife').value = p.life;
+          document.getElementById('dhFcBarrel').value = p.fcBarrel;
+          document.getElementById('dhFsSleeve').value = p.fsSleeve;
+          document.getElementById('dhRhoAmb').value = p.rhoAmb;
+          document.getElementById('dhTempAmb').value = p.tempAmb;
+          document.getElementById('dhTempCas').value = p.tempCas;
+          document.getElementById('dhJ0').value = p.j0;
+          document.getElementById('dhTsPitch').value = p.tsPitch;
+          document.getElementById('dhDepth').value = p.depth;
+          document.getElementById('dhIncMon').checked = p.incMon;
+          recalc();
+        });
+      });
+
+      document.getElementById('dhForm').addEventListener('input', recalc);
+      document.getElementById('dhForm').addEventListener('change', recalc);
+
+      document.getElementById('dhCsvBtn').addEventListener('click', function () {
+        if (!lastCalc) return;
+        var rows = ['SKU,Supply_Role,Description,Quantity,Unit_Gross_kg,Line_Gross_kg,Total_Shipment_Gross_kg,Crates_Max_1500kg,Delivery'];
+        lastCalc.mtoLines.forEach(function (line) {
+          rows.push([
+            line.sku,
+            '"' + line.role + '"',
+            '"' + line.desc.replace(/"/g, '""') + '"',
+            '"' + line.qtyTxt + '"',
+            line.unitGross.toFixed(1),
+            line.lineGross.toFixed(1),
+            lastCalc.totGross.toFixed(1),
+            lastCalc.crates,
+            '"' + lastCalc.port + '"'
+          ].join(','));
+        });
+        var blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'CathPro_District_Heating_Cooling_CP_MTO_' + lastCalc.sku + '.csv';
+        a.click();
+      });
+
+      recalc();
+    }());
+  </script>
+</body>
+</html>

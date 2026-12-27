@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>GCC &amp; Arabian Gulf EPC Cathodic Protection MTO Workbench (Sabkha Pipelines, Seawater Cooling, AST Tank MMO &amp; Offshore Jackets) | CathPro</title>
+  <meta name="description" content="Interactive cathodic protection MTO workbench for Saudi, UAE, Qatar, Kuwait, and Oman EPC tenders (Jebel Ali, Dammam, Jubail, Ras Laffan, Sohar, Duqm): coastal sabkha water-table fluctuations, 35 C Gulf seawater HYAL thermal derating, API RP 651 tank bottom MMO chord calculator, offshore jackets, and dry-shipped Cu/CuSO4 test stations.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/cathodic-protection-calculator-gcc-aramco-adnoc-epc/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "GCC & Arabian Gulf EPC Cathodic Protection MTO Workbench",
+    "inLanguage": "en",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-alt: #faf8f4;
+      --slate-900: #10202b;
+      --slate-800: #1b3444;
+      --ink: #131c24;
+      --muted: #4b5a68;
+      --line: #d4cfc4;
+      --line-soft: #e7e3da;
+      --bronze: #a14a09;
+      --bronze-strong: #8a3d06;
+      --bronze-soft: #fef3c7;
+      --teal: #0f766e;
+      --teal-soft: #ccfbf1;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --warn-bg: #fff7ed;
+      --warn-line: #ea580c;
+      --radius: 10px;
+      --target-size: 32px;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (pointer: coarse) {
+      :root { --target-size: 44px; }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 1rem; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.54;
+      overflow-wrap: break-word;
+    }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; color: var(--slate-900); }
+    p, li { text-wrap: pretty; }
+    img, svg { max-inline-size: 100%; block-size: auto; display: block; }
+    :where(button, select, input, .btn, nav a) {
+      min-block-size: var(--target-size);
+      font-family: inherit;
+      font-size: 0.96rem;
+    }
+    :where(a:any-link, button, input, select, [tabindex="0"]):focus-visible {
+      outline: 3px solid var(--bronze);
+      outline-offset: 2px;
+    }
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      inline-size: 1px !important;
+      block-size: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+    .skip-link:focus-visible {
+      position: fixed;
+      inset-block-start: 0.75rem;
+      inset-inline-start: 0.75rem;
+      z-index: 100;
+      background: var(--surface);
+      color: var(--slate-900);
+      padding: 0.65rem 1rem;
+      border-radius: 6px;
+      border: 2px solid var(--bronze);
+      font-weight: 700;
+    }
+
+    .wrap {
+      max-inline-size: 1280px;
+      margin-inline: auto;
+      inline-size: 100%;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--slate-900) 0%, var(--slate-800) 68%, #224449 100%);
+      color: #f8fafc;
+      padding: max(1.15rem, env(safe-area-inset-top, 0px)) max(1rem, env(safe-area-inset-right, 0px)) 1.5rem max(1rem, env(safe-area-inset-left, 0px));
+      border-block-end: 3px solid #d97706;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-block-end: 1rem;
+    }
+    .chip-row, .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+    .chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.24rem 0.62rem;
+      border-radius: 999px;
+      background: rgba(217, 119, 6, 0.2);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+    }
+    .chip.teal {
+      background: rgba(20, 184, 166, 0.18);
+      border-color: rgba(94, 234, 212, 0.42);
+      color: #ccfbf1;
+    }
+    .nav-links a {
+      color: #f1f5f9;
+      text-decoration: none;
+      font-size: 0.84rem;
+      padding: 0.34rem 0.68rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav-links a:hover { background: rgba(255, 255, 255, 0.1); }
+    .nav-links a.wa-top {
+      background: #15803d;
+      border-color: #22c55e;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .hero h1 {
+      color: #ffffff;
+      font-size: clamp(1.32rem, 2.35vw, 1.98rem);
+      line-height: 1.24;
+      margin-block-end: 0.55rem;
+    }
+    .hero p {
+      color: #e2e8f0;
+      max-inline-size: 980px;
+      margin: 0 0 0.9rem;
+      font-size: 0.94rem;
+    }
+    .hero code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 0.1em 0.35em;
+      border-radius: 4px;
+      color: #fde68a;
+      white-space: nowrap;
+    }
+    .scope-banner {
+      background: rgba(16, 32, 43, 0.78);
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      border-inline-start: 4px solid #d97706;
+      padding: 0.75rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      color: #f1f5f9;
+    }
+    .scope-banner a { color: #fcd34d; font-weight: 600; }
+
+    main {
+      padding: 1.15rem max(1rem, env(safe-area-inset-right, 0px)) 2.5rem max(1rem, env(safe-area-inset-left, 0px));
+    }
+
+    /* Hub Preset Strip */
+    .hub-bar {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0.9rem;
+      margin-block-end: 1rem;
+    }
+    .hub-bar-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-block-end: 0.65rem;
+    }
+    .hub-bar-head h2 {
+      font-size: 0.96rem;
+      margin: 0;
+      color: var(--slate-800);
+    }
+    .hub-bar-head span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.55rem;
+    }
+    .hub-btn {
+      text-align: left;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+      padding: 0.55rem 0.75rem;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .hub-btn strong {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--slate-900);
+    }
+    .hub-btn small {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-family: var(--font-mono);
+    }
+    .hub-btn[aria-pressed="true"] {
+      border-color: var(--bronze);
+      background: var(--bronze-soft);
+    }
+
+    /* Single-row Accessible Tablist */
+    .tablist-shell {
+      position: relative;
+      margin-block-end: 1rem;
+      border-block-end: 2px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      border-inline: 1px solid var(--line);
+      border-block-start: 1px solid var(--line);
+    }
+    .tablist {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scroll-snap-type: inline proximity;
+      gap: 0.25rem;
+      padding: 0.25rem 0.4rem 0;
+      scrollbar-width: thin;
+    }
+    .tablist button[role="tab"], .tablist button {
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+      position: relative;
+      background: transparent;
+      border: 0;
+      padding: 0.72rem 1rem 0.8rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      border-radius: 6px 6px 0 0;
+    }
+    .tablist button:hover { color: var(--slate-900); background: var(--surface-alt); }
+    .tablist button[aria-selected="true"] {
+      color: var(--bronze-strong);
+      background: var(--surface-alt);
+    }
+    .tablist button[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--bronze);
+    }
+
+    /* Panel contents live inside child wrappers (per hidden=until-found guidance) */
+    .panel-stack {
+      display: block;
+    }
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 0 0 var(--radius) var(--radius);
+      padding: 1.05rem;
+      margin-block-end: 1.2rem;
+    }
+    .grid-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.2rem;
+      align-items: start;
+    }
+    @media (min-width: 980px) {
+      .grid-main {
+        grid-template-columns: minmax(320px, 415px) minmax(0, 1fr);
+      }
+    }
+    .form-pane, .result-pane {
+      min-inline-size: 0;
+    }
+    .form-pane h2, .result-pane h2, .section-card h2 {
+      font-size: 1.06rem;
+      margin-block-end: 0.75rem;
+      padding-block-end: 0.45rem;
+      border-block-end: 1px solid var(--line-soft);
+    }
+    fieldset {
+      border: 1px solid var(--line-soft);
+      border-radius: 8px;
+      padding: 0.78rem;
+      margin: 0 0 0.85rem;
+      background: var(--surface-alt);
+      min-inline-size: 0;
+    }
+    legend {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--slate-800);
+      padding-inline: 0.35rem;
+    }
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.68rem;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+      min-inline-size: 0;
+    }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--slate-900);
+    }
+    .field input, .field select {
+      inline-size: 100%;
+      max-inline-size: 100%;
+      padding: 0.46rem 0.56rem;
+      border: 1px solid #9ca3af;
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .hint {
+      font-size: 0.73rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* KPI cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.68rem;
+      margin-block-end: 0.9rem;
+    }
+    .kpi {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.75rem;
+      background: var(--surface-alt);
+      min-inline-size: 0;
+    }
+    .kpi.primary {
+      background: var(--green-soft);
+      border-color: #86efac;
+      border-inline-start: 4px solid var(--green);
+    }
+    .kpi.accent {
+      background: var(--bronze-soft);
+      border-color: #fcd34d;
+      border-inline-start: 4px solid var(--bronze);
+    }
+    .kpi-lbl {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+    }
+    .kpi-val {
+      font-size: 1.32rem;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--slate-900);
+      margin-block: 0.16rem;
+      overflow-wrap: anywhere;
+    }
+    .kpi-sub {
+      font-size: 0.77rem;
+      color: #334155;
+      line-height: 1.32;
+    }
+
+    .note-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-inline-start: 4px solid var(--teal);
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.84rem;
+      margin-block-end: 0.95rem;
+    }
+    .note-box.warn {
+      background: var(--warn-bg);
+      border-color: #fdba74;
+      border-inline-start-color: var(--warn-line);
+    }
+    .note-box code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: rgba(16, 32, 43, 0.07);
+      padding: 0.05em 0.28em;
+      border-radius: 3px;
+    }
+
+    /* Interactive SVG Diagram Figure */
+    .diagram-box {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fcfbf8;
+      padding: 0.65rem;
+      margin: 0 0 0.95rem;
+    }
+    .diagram-box svg {
+      inline-size: 100%;
+      block-size: auto;
+      max-inline-size: 100%;
+    }
+    .diagram-box figcaption {
+      font-size: 0.77rem;
+      color: var(--muted);
+      margin-block-start: 0.45rem;
+    }
+
+    /* CTA conversion box */
+    .cta-panel {
+      background: #f0fdf4;
+      border: 1.5px solid #22c55e;
+      border-radius: var(--radius);
+      padding: 0.95rem;
+      margin-block-end: 0.95rem;
+    }
+    .cta-panel h3 {
+      font-size: 0.98rem;
+      color: #14532d;
+      margin-block-end: 0.3rem;
+    }
+    .cta-panel p {
+      font-size: 0.82rem;
+      color: #166534;
+      margin: 0 0 0.7rem;
+      font-family: var(--font-mono);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 0.5rem 0.65rem;
+      overflow-wrap: anywhere;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.58rem 0.92rem;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-align: center;
+    }
+    .btn-wa { background: #15803d; color: #ffffff; flex: 1 1 220px; }
+    .btn-wa:hover { background: #166534; }
+    .btn-dark { background: var(--slate-900); color: #ffffff; flex: 1 1 170px; }
+    .btn-outline { background: #ffffff; color: var(--ink); border-color: #9ca3af; flex: 1 1 140px; }
+    .btn-outline:hover { background: var(--surface-alt); }
+
+    /* Monitoring & Accessories Add-on Section */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.05rem;
+      margin-block-end: 1.2rem;
+    }
+    .mon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.68rem;
+      margin-block-end: 0.8rem;
+    }
+    .role-pill {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.14rem 0.45rem;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .role-mfg {
+      background: var(--green-soft);
+      color: #14532d;
+      border: 1px solid #86efac;
+    }
+    .role-sup {
+      background: var(--bronze-soft);
+      color: #78350f;
+      border: 1px solid #fcd34d;
+    }
+
+    /* Responsive container-query table */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.82rem;
+      --label-2: "Supply Role & Description";
+      --label-3: "Nominal Dimensions / Rating";
+      --label-4: "Unit Gross (kg)";
+      --label-5: "Line Qty / Total Gross";
+    }
+    caption {
+      text-align: left;
+      padding: 0.65rem 0.8rem;
+      font-weight: 700;
+      background: var(--surface-alt);
+      border-block-end: 1px solid var(--line);
+      color: var(--slate-900);
+    }
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+      background: var(--slate-900);
+      color: #ffffff;
+    }
+    th, td {
+      padding: 0.58rem 0.7rem;
+      text-align: left;
+      border-block-end: 1px solid var(--line-soft);
+      vertical-align: top;
+    }
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      background: #ffffff;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      z-index: 0;
+    }
+    tbody tr.active-row th, tbody tr.active-row td {
+      background: #fef9e7;
+    }
+    .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    @container (width < 620px) {
+      table, caption, thead, tbody, tr, th, td { display: block; }
+      table, caption, thead, tbody, th, td { inline-size: 100%; }
+      thead { display: none; }
+      tbody tr {
+        inline-size: auto;
+        margin: 0.6rem;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #ffffff;
+      }
+      tbody th {
+        position: static;
+        background: var(--surface-alt);
+        border-radius: 8px 8px 0 0;
+      }
+      td { border-block-end: 1px solid var(--line-soft); }
+      td:last-child { border-block-end: 0; }
+      td::before {
+        font-weight: 700;
+        color: var(--muted);
+        display: inline-block;
+        margin-inline-end: 0.35rem;
+      }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+    }
+
+    /* Reference Links Grid */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.7rem;
+    }
+    .ref-link-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.72rem 0.85rem;
+      background: var(--surface-alt);
+      text-decoration: none;
+      color: var(--ink);
+      display: block;
+    }
+    .ref-link-card:hover { border-color: var(--bronze); background: #fffdf8; }
+    .ref-link-card strong { display: block; font-size: 0.86rem; color: var(--slate-900); margin-block-end: 0.2rem; }
+    .ref-link-card span { display: block; font-size: 0.76rem; color: var(--muted); }
+
+    footer {
+      border-block-start: 1px solid var(--line);
+      padding-block-start: 1rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: space-between;
+    }
+    footer a { color: var(--teal); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <a href="#workbench-title" class="skip-link visually-hidden">Skip to calculator workbench</a>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="chip-row">
+          <span class="chip">Saudi · UAE · Qatar · Kuwait · Oman EPC Tenders</span>
+          <span class="chip teal">DNV-RP-B401 · API RP 651 · ISO 15589-1 / -2 · ASTM B843</span>
+        </div>
+        <nav class="nav-links" aria-label="Primary CathPro links">
+          <a href="https://www.cathprocp.com/cathodic-protection-materials-packages.html" target="_blank" rel="noopener">Materials Packages</a>
+          <a href="https://www.cathprocp.com/products.html" target="_blank" rel="noopener">Product Catalog</a>
+          <a href="https://www.cathprocp.com/cross-ref/saudi-aramco-saes-x-400-x-500-x-600-17-samss-cp-materials.html" target="_blank" rel="noopener">SAES-X Cross-Ref</a>
+          <a href="https://www.cathprocp.com/ar/saudi-aramco-saes-x-400-x-600-cathodic-protection-materials.html" target="_blank" rel="noopener">Arabic Reference</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Hello%20CathPro%2C%20please%20quote%20GCC%20EPC%20cathodic%20protection%20MTO" target="_blank" rel="noopener">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1 id="workbench-title" tabindex="-1">GCC &amp; Arabian Gulf EPC Cathodic Protection MTO Workbench</h1>
+      <p>Size tender-ready bills of material for Jebel Ali, Dammam, Jubail, Ras Laffan, Sohar, Duqm, and Shuaiba projects across four Gulf corrosion regimes: coastal sabkha water-table swings, <code>35 &deg;C+</code> Gulf seawater cooling with HYAL thermal derating, circular API RP 651 tank-bottom MMO chord grids, and offshore jackets paired with dry-shipped <code>Cu/CuSO4</code> test stations.</p>
+      <div class="scope-banner">
+        <strong>DNV TAS0000505 Scope, Supply Roles &amp; Gross-Weight Basis:</strong> DNV Type Approval Certificate <code>TAS0000505</code> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">verify on DNV Approval Finder</a>) <strong>covers HYAL Al-Zn-In sacrificial-anode alloy material only</strong>. CathPro acts as <strong>Manufacturer (Direct Foundry)</strong> for Al/Mg/Zn sacrificial anodes and zinc ribbon, and as <strong>Supplier (Documented Project Package)</strong> for MMO, FeSiCr/HSCI, dry-shipped reference electrodes, polarization coupons, non-hazardous IP66 test stations/junction boxes (ATEX not supplied, IECEx not supplied; no wireless telemetry), and project-specific TR cabinets. All MTO weights report <strong>Unit Assembly Gross Weight (kg)</strong> and <strong>Total Shipment Gross Weight (kg)</strong> packed in <strong>fumigation-free plywood crates (&le; 1,500 kg gross/crate)</strong>.
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hub-bar" aria-label="GCC regional port and soil hub selector">
+      <div class="hub-bar-head">
+        <h2>Select Regional EPC Hub &amp; Gulf Ambient Conditions</h2>
+        <span>Updates seawater temperature, resistivity, sabkha swing defaults, and delivery destination across all four modules</span>
+      </div>
+      <div class="hub-grid">
+        <button type="button" class="hub-btn" data-hub="jubail" aria-pressed="true">
+          <strong>Jubail / Dammam / Ras Tanura (KSA)</strong>
+          <small>33–35 &deg;C · 17.5 &Omega;&middot;cm SW · 20/1,400 &Omega;&middot;cm Sabkha</small>
+        </button>
+        <button type="button" class="hub-btn" data-hub="jebel_ali" aria-pressed="false">
+          <strong>Jebel Ali / Ruwais / Fujairah (UAE)</strong>
+          <small>32–35 &deg;C · 18.0 &Omega;&middot;cm SW · 25/1,100 &Omega;&middot;cm Sabkha</small>
+        </button>
+        <button type="button" class="hub-btn" data-hub="ras_laffan" aria-pressed="false">
+          <strong>Ras Laffan / Mesaieed (Qatar)</strong>
+          <small>32.5–35 &deg;C · 17.8 &Omega;&middot;cm SW · 18/1,500 &Omega;&middot;cm Sabkha</small>
+        </button>
+        <button type="button" class="hub-btn" data-hub="sohar_duqm" aria-pressed="false">
+          <strong>Sohar / Duqm / Salalah (Oman)</strong>
+          <small>26–30 &deg;C · 20.0 &Omega;&middot;cm SW · 45/1,800 &Omega;&middot;cm Sabkha</small>
+        </button>
+      </div>
+    </section>
+
+    <div class="tablist-shell">
+      <div class="tablist" role="tablist" focusgroup="tablist nomemory" aria-label="GCC Cathodic Protection calculation modules">
+        <button type="button" role="tab" id="tab-sabkha" aria-selected="true" focusgroupstart>1. Sabkha Pipelines</button>
+        <button type="button" role="tab" id="tab-cooling" aria-selected="false">2. Seawater Cooling (35 &deg;C)</button>
+        <button type="button" role="tab" id="tab-tank" aria-selected="false">3. AST Tank MMO Grid</button>
+        <button type="button" role="tab" id="tab-jacket" aria-selected="false">4. Offshore Jackets</button>
+      </div>
+    </div>
+
+    <div id="liveAnnounce" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+    <div class="panel-stack">
+      <!-- PANEL 1: SABKHA PIPELINES -->
+      <div role="tabpanel" id="panel-sabkha" aria-labelledby="tab-sabkha" tabindex="0">
+        <div class="panel-card">
+          <div class="grid-main">
+            <form id="formSabkha" class="form-pane" onsubmit="return false;">
+              <h2>Sabkha Pipeline Inputs (Dual Water-Table Model)</h2>
+              <fieldset>
+                <legend>Pipeline &amp; Coating Parameters</legend>
+                <div class="field-grid">
+                  <div class="field full">
+                    <label for="skSku">Anode / Ribbon Selection</label>
+                    <select id="skSku">
+                      <option value="PKG-HP-32D5" selected>PKG-HP-32D5 — Prepackaged HP Mg (33.6 kg gross · 15.95 kAh · Direct Foundry)</option>
+                      <option value="PKG-HP-17D3">PKG-HP-17D3 — Prepackaged HP Mg (20.4 kg gross · 8.47 kAh · Direct Foundry)</option>
+                      <option value="PKG-HP-48D5">PKG-HP-48D5 — Prepackaged HP Mg (45.0 kg gross · 23.98 kAh · Direct Foundry)</option>
+                      <option value="ZR-02">ZR-02 — 15.9×22.2 mm Zinc Ribbon (1.78 kg/m gross · 61 m coil · Direct Foundry)</option>
+                      <option value="CP-HSCI-TUBULAR">CP-HSCI-TUBULAR — FeSiCr/HSCI ICCP Groundbed (49.28 kg gross · Supplier)</option>
+                      <option value="CP-MMO-T2515">CP-MMO-T2515 — Ø25×1500 mm MMO Deep-Well (3.50 kg gross · Supplier)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="skOd">Pipe OD (in)</label>
+                    <input id="skOd" type="number" min="4" max="72" step="1" value="24">
+                  </div>
+                  <div class="field">
+                    <label for="skLen">Section Length (km)</label>
+                    <input id="skLen" type="number" min="0.1" max="100" step="0.1" value="4.0">
+                  </div>
+                  <div class="field">
+                    <label for="skFc">Coating Breakdown (%)</label>
+                    <input id="skFc" type="number" min="0.5" max="100" step="0.5" value="3.5">
+                    <span class="hint">3LPE 1–3% · FBE 2–5% · Aged 8–20%</span>
+                  </div>
+                  <div class="field">
+                    <label for="skLife">Design Life (yrs)</label>
+                    <input id="skLife" type="number" min="5" max="40" step="1" value="20">
+                  </div>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Seasonal Sabkha Water-Table Swing</legend>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="skRhoWet">Wet Brine &rho; (&Omega;&middot;cm)</label>
+                    <input id="skRhoWet" type="number" min="10" max="500" step="5" value="20">
+                    <span class="hint">High tide / saline water table</span>
+                  </div>
+                  <div class="field">
+                    <label for="skRhoDry">Dry Crust &rho; (&Omega;&middot;cm)</label>
+                    <input id="skRhoDry" type="number" min="100" max="10000" step="50" value="1400">
+                    <span class="hint">Summer desiccated salt crust</span>
+                  </div>
+                  <div class="field">
+                    <label for="skWetPct">Wet Season Share (%)</label>
+                    <input id="skWetPct" type="number" min="10" max="100" step="5" value="55">
+                    <span class="hint">Annual duration submerged</span>
+                  </div>
+                  <div class="field">
+                    <label for="skJWet">Wet j_bare (mA/m&sup2;)</label>
+                    <input id="skJWet" type="number" min="5" max="120" step="5" value="35">
+                  </div>
+                  <div class="field">
+                    <label for="skJDry">Dry j_bare (mA/m&sup2;)</label>
+                    <input id="skJDry" type="number" min="5" max="60" step="1" value="12">
+                  </div>
+                  <div class="field">
+                    <label for="skEff">Bed Spacing Factor</label>
+                    <input id="skEff" type="number" min="0.55" max="1.0" step="0.05" value="0.85">
+                  </div>
+                </div>
+              </fieldset>
+            </form>
+
+            <div class="result-pane">
+              <h2>Sabkha Pipeline MTO &amp; Dual-Regime Results</h2>
+              <div class="kpi-grid">
+                <div class="kpi primary">
+                  <div class="kpi-lbl">Primary Quantity</div>
+                  <div class="kpi-val" id="skQtyV">0</div>
+                  <div class="kpi-sub" id="skQtyS">Loading</div>
+                </div>
+                <div class="kpi accent">
+                  <div class="kpi-lbl">Total Shipment Gross</div>
+                  <div class="kpi-val" id="skGrossV">0 kg</div>
+                  <div class="kpi-sub" id="skGrossS">Incl. selected monitoring items</div>
+                </div>
+                <div class="kpi">
+                  <div class="kpi-lbl">Governing Limit</div>
+                  <div class="kpi-val" id="skGovV">Output</div>
+                  <div class="kpi-sub" id="skGovS">Dry vs wet check</div>
+                </div>
+                <div class="kpi">
+                  <div class="kpi-lbl">Dwight R_a (Dry / Wet)</div>
+                  <div class="kpi-val" id="skRaV">0 &Omega;</div>
+                  <div class="kpi-sub" id="skRaS">Per vertical unit</div>
+                </div>
+              </div>
+
+              <div class="note-box" id="skNote"></div>
+
+              <figure class="diagram-box">
+                <svg id="svgSabkha" role="img" viewBox="0 0 640 215" aria-labelledby="svgSabkhaTitle">
+                  <title id="svgSabkhaTitle">Cross-section diagram showing coastal sabkha dry crust, fluctuating brine water table, buried pipeline, anode spacing, and dry-shipped Cu/CuSO4 test station</title>
+                </svg>
+                <figcaption>Schematic cross-section of dual-regime sabkha burial (not to scale). Anodes are sized for worst-case dry-crust output resistance and wet-season brine current demand simultaneously.</figcaption>
+              </figure>
+
+              <div class="cta-panel">
+                <h3>Request Sabkha Pipeline Package Quote</h3>
+                <p id="skCtaTxt"></p>
+                <div class="btn-row">
+                  <a id="skWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890" target="_blank" rel="noopener">WhatsApp MTO (+86 159 7878 1890)</a>
+                  <a id="skSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html" target="_blank" rel="noopener">Official Datasheet</a>
+                  <button type="button" class="btn btn-outline csv-btn" data-module="sabkha">Export MTO (.CSV)</button>
+                  <a id="skMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Email Sales</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 2: SEAWATER COOLING (35 C+) -->
+      <div role="tabpanel" id="panel-cooling" aria-labelledby="tab-cooling" hidden="until-found">
+        <div class="panel-card">
+          <div class="grid-main">
+            <form id="formCooling" class="form-pane" onsubmit="return false;">
+              <h2>Gulf Seawater Cooling &amp; HYAL Thermal Derating</h2>
+              <fieldset>
+                <legend>Waterbox / Intake Header Configuration</legend>
+                <div class="field-grid">
+                  <div class="field full">
+                    <label for="cwSku">Anode Model</label>
+                    <select id="cwSku">
+                      <option value="CP-AF-21" selected>CP-AF-21 — Flush HYAL Al-Zn-In (23.0 kg gross · 41.0 kAh · Direct Foundry)</option>
+                      <option value="CP-AF-12">CP-AF-12 — Compact Flush HYAL (13.2 kg gross · 24.0 kAh · Direct Foundry)</option>
+                      <option value="CP-AS-114">CP-AS-114 — Stand-Off HYAL Intake Riser (121.0 kg gross · 228.0 kAh · Direct Foundry)</option>
+                      <option value="CP-MMO-T2515">CP-MMO-T2515 — Ø25×1500 mm MMO Basin Anode (3.50 kg gross · Supplier)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="cwUnits">Parallel Boxes / Headers</label>
+                    <input id="cwUnits" type="number" min="1" max="80" step="1" value="6">
+                  </div>
+                  <div class="field">
+                    <label for="cwCsA">Coated CS Area / Unit (m&sup2;)</label>
+                    <input id="cwCsA" type="number" min="5" max="15000" step="5" value="95">
+                  </div>
+                  <div class="field">
+                    <label for="cwFc">Lining Breakdown (%)</label>
+                    <input id="cwFc" type="number" min="1" max="100" step="1" value="15">
+                  </div>
+                  <div class="field">
+                    <label for="cwNobleA">Noble Alloy Area / Unit (m&sup2;)</label>
+                    <input id="cwNobleA" type="number" min="0" max="2000" step="1" value="16">
+                    <span class="hint">90/10 Cu-Ni, 2507, or Ti tube sheets</span>
+                  </div>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Arabian Gulf Hypersaline &amp; Thermal Conditions</legend>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="cwTemp">Operating Temp (&deg;C)</label>
+                    <input id="cwTemp" type="number" min="10" max="70" step="1" value="35">
+                    <span class="hint">Gulf summer 33–35 &deg;C · return 42–50 &deg;C</span>
+                  </div>
+                  <div class="field">
+                    <label for="cwRho">Water &rho; (&Omega;&middot;cm)</label>
+                    <input id="cwRho" type="number" min="10" max="80" step="0.5" value="17.5">
+                  </div>
+                  <div class="field">
+                    <label for="cwCl">Flow / Chlorination</label>
+                    <select id="cwCl">
+                      <option value="1.00">1.00&times; — Dechlorinated / Low Velocity</option>
+                      <option value="1.20" selected>1.20&times; — Flowing CW + Continuous NaOCl</option>
+                      <option value="1.35">1.35&times; — Turbulent Intake + Shock NaOCl</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="cwLife">Overhaul Cycle (yrs)</label>
+                    <input id="cwLife" type="number" min="1" max="25" step="0.5" value="5">
+                  </div>
+                </div>
+              </fieldset>
+            </form>
+
+            <div class="result-pane">
+              <h2>Seawater Cooling MTO &amp; Thermal Check</h2>
+              <div class="kpi-grid">
+                <div class="kpi primary">
+                  <div class="kpi-lbl">Plant Total Anodes</div>
+                  <div class="kpi-val" id="cwQtyV">0 pcs</div>
+                  <div class="kpi-sub" id="cwQtyS">Loading</div>
+                </div>
+                <div class="kpi accent">
+                  <div class="kpi-lbl">Total Shipment Gross</div>
+                  <div class="kpi-val" id="cwGrossV">0 kg</div>
+                  <div class="kpi-sub" id="cwGrossS">Incl. selected monitoring items</div>
+                </div>
+                <div class="kpi">
+                  <div class="kpi-lbl">HYAL Thermal Factor k_T</div>
+                  <div class="kpi-val" id="cwKtV">0.965</div>
+                  <div class="kpi-sub" id="cwKtS">Design cap vs 2,000 Ah/kg</div>
+                </div>
+                <div class="kpi">
+                  <div class="kpi-lbl">McCoy EOL R_a / Output</div>
+                  <div class="kpi-val" id="cwRaV">0 &Omega;</div>
+                  <div class="kpi-sub" id="cwRaS">Per unit</div>
+                </div>
+              </div>
+
+              <div class="note-box" id="cwNote"></div>
+
+              <figure class="diagram-box">
+                <svg id="svgCooling" role="img" viewBox="0 0 640 215" aria-labelledby="svgCoolingTitle">
+                  <title id="svgCoolingTitle">Chart of HYAL Al-Zn-In thermal capacity derating factor versus seawater temperature from 15 to 65 degrees Celsius with current operating point highlighted</title>
+                </svg>
+                <figcaption>Conservative HYAL capacity derating curve above 30 &deg;C (<code>k_T = max(0.65, 1 - 0.007 &times; (T - 30))</code>). DNV TAS0000505 (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">verify</a>) covers HYAL alloy material only.</figcaption>
+              </figure>
+
+              <div class="cta-panel">
+                <h3>Request Seawater Cooling Anode Quote</h3>
+                <p id="cwCtaTxt"></p>
+                <div class="btn-row">
+                  <a id="cwWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890" target="_blank" rel="noopener">WhatsApp MTO (+86 159 7878 1890)</a>
+                  <a id="cwSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/aluminum-anode-specifications.html" target="_blank" rel="noopener">Official Datasheet</a>
+                  <button type="button" class="btn btn-outline csv-btn" data-module="cooling">Export MTO (.CSV)</button>
+                  <a id="cwMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Email Sales</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 3: AST TANK MMO CHORD GRID -->
+      <div role="tabpanel" id="panel-tank" aria-labelledby="tab-tank" hidden="until-found">
+        <div class="panel-card">
+          <div class="grid-main">
+            <form id="formTank" class="form-pane" onsubmit="return false;">
+              <h2>API RP 651 AST Tank Bottom MMO Chord Inputs</h2>
+              <fieldset>
+                <legend>Tank Geometry &amp; Ribbon Specification</legend>
+                <div class="field-grid">
+                  <div class="field full">
+                    <label for="tkSku">MMO Titanium Ribbon SKU</label>
+                    <select id="tkSku">
+                      <option value="CP-MMO-RIB-0635" selected>CP-MMO-RIB-0635 — 6.35&times;0.635 mm (152 m coil · 3.08 kg gross · Supplier)</option>
+                      <option value="CP-MMO-RIB-1270">CP-MMO-RIB-1270 — 12.70&times;0.635 mm (76 m coil · 3.08 kg gross · Supplier)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="tkDia">Tank Diameter D (m)</label>
+                    <input id="tkDia" type="number" min="10" max="120" step="1" value="60">
+                  </div>
+                  <div class="field">
+                    <label for="tkSetback">Annular Setback (m)</label>
+                    <input id="tkSetback" type="number" min="0.2" max="2.5" step="0.1" value="0.5">
+                  </div>
+                  <div class="field">
+                    <label for="tkRibSp">Ribbon Spacing (m)</label>
+                    <input id="tkRibSp" type="number" min="0.8" max="3.0" step="0.1" value="1.5">
+                    <span class="hint">Typical 1.0–1.5 m Gulf sand pad</span>
+                  </div>
+                  <div class="field">
+                    <label for="tkCbSp">Bar Pitch (m)</label>
+                    <input id="tkCbSp" type="number" min="4" max="20" step="0.5" value="10.0">
+                    <span class="hint">Orthogonal Ti bar 12.7&times;0.90 mm</span>
+                  </div>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Current Density &amp; Layout Details</legend>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="tkJ">Design j (mA/m&sup2;)</label>
+                    <input id="tkJ" type="number" min="5" max="40" step="1" value="15">
+                    <span class="hint">API RP 651 clean sand: 10–25 mA/m&sup2;</span>
+                  </div>
+                  <div class="field">
+                    <label for="tkTail">Bar Exit Tail / Run (m)</label>
+                    <input id="tkTail" type="number" min="1" max="15" step="0.5" value="3.0">
+                  </div>
+                  <div class="field">
+                    <label for="tkRefQty">Under-Tank Ref Slots</label>
+                    <input id="tkRefQty" type="number" min="2" max="16" step="1" value="4">
+                    <span class="hint">Syncs dry-shipped Cu/CuSO4 cells</span>
+                  </div>
+                  <div class="field">
+                    <label for="tkCount">Identical Tanks</label>
+                    <input id="tkCount" type="number" min="1" max="24" step="1" value="1">
+                  </div>
+                </div>
+              </fieldset>
+            </form>
+
+            <div class="result-pane">
+              <h2>Tank Bottom MMO Chord Grid MTO</h2>
+              <div class="kpi-grid">
+                <div class="kpi primary">
+                  <div class="kpi-lbl">MMO Ribbon Coils</div>
+                  <div class="kpi-val" id="tkCoilsV">0 coils</div>
+                  <div class="kpi-sub" id="tkCoilsS">Exact chord sum</div>
+                </div>
+                <div class="kpi accent">
+                  <div class="kpi-lbl">Total Shipment Gross</div>
+                  <div class="kpi-val" id="tkGrossV">0 kg</div>
+                  <div class="kpi-sub" id="tkGrossS">Ribbon coils + selected monitoring</div>
+                </div>
+                <div class="kpi">
+                  <div class="kpi-lbl">Conductor Bar Length</div>
+                  <div class="kpi-val" id="tkCbV">0 m</div>
+                  <div class="kpi-sub" id="tkCbS">Resistance welds</div>
+                </div>
+                <div class="kpi">
+                  <div class="kpi-lbl">Total DC / Linear Load</div>
+                  <div class="kpi-val" id="tkAmpV">0 A</div>
+                  <div class="kpi-sub" id="tkAmpS">mA/m vs coil rating</div>
+                </div>
+              </div>
+
+              <div class="note-box" id="tkNote"></div>
+
+              <figure class="diagram-box">
+                <svg id="svgTank" role="img" viewBox="0 0 640 270" aria-labelledby="svgTankTitle">
+                  <title id="svgTankTitle">Top-down tank bottom plan showing circular tank wall, parallel MMO titanium ribbon chords, orthogonal titanium conductor bars, and under-tank reference electrode positions</title>
+                </svg>
+                <figcaption>Live scaled chord-grid geometry calculated from <code>L_i = 2 &times; sqrt(R_eff&sup2; - y_i&sup2;)</code>. Conductor bar reels (<code>12.7 &times; 0.90 mm</code> Ti) and non-hazardous TR cabinets are quoted separately in the consolidated package.</figcaption>
+              </figure>
+
+              <div class="cta-panel">
+                <h3>Request AST Tank MMO Grid Package Quote</h3>
+                <p id="tkCtaTxt"></p>
+                <div class="btn-row">
+                  <a id="tkWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890" target="_blank" rel="noopener">WhatsApp MTO (+86 159 7878 1890)</a>
+                  <a id="tkSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/mmo-ribbon-anode-titanium-conductor-bar.html" target="_blank" rel="noopener">Official Datasheet</a>
+                  <button type="button" class="btn btn-outline csv-btn" data-module="tank">Export MTO (.CSV)</button>
+                  <a id="tkMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Email Sales</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 4: OFFSHORE JACKETS -->
+      <div role="tabpanel" id="panel-jacket" aria-labelledby="tab-jacket" hidden="until-found">
+        <div class="panel-card">
+          <div class="grid-main">
+            <form id="formJacket" class="form-pane" onsubmit="return false;">
+              <h2>Offshore Jacket 3-Zone DNV-RP-B401 Inputs</h2>
+              <fieldset>
+                <legend>Platform Structure &amp; Anode Selection</legend>
+                <div class="field-grid">
+                  <div class="field full">
+                    <label for="jkSku">Stand-Off HYAL Anode Model</label>
+                    <select id="jkSku">
+                      <option value="CP-AS-311" selected>CP-AS-311 — Heavy Jacket Stand-Off (336.5 kg gross · 622.0 kAh · Direct Foundry)</option>
+                      <option value="CP-AS-183">CP-AS-183 — Mid-Heavy Stand-Off (202.5 kg gross · 365.2 kAh · Direct Foundry)</option>
+                      <option value="CP-AS-114">CP-AS-114 — Medium Jacket / Jetty Stand-Off (121.0 kg gross · 228.0 kAh · Direct Foundry)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="jkSwArea">Submerged Steel (m&sup2;)</label>
+                    <input id="jkSwArea" type="number" min="100" max="60000" step="100" value="6500">
+                  </div>
+                  <div class="field">
+                    <label for="jkMudArea">Buried Pile Mud Area (m&sup2;)</label>
+                    <input id="jkMudArea" type="number" min="0" max="30000" step="50" value="1400">
+                  </div>
+                  <div class="field">
+                    <label for="jkFcMean">Mean Coating f_c (%)</label>
+                    <input id="jkFcMean" type="number" min="1" max="100" step="1" value="100">
+                    <span class="hint">100% = bare steel (typical jacket)</span>
+                  </div>
+                  <div class="field">
+                    <label for="jkDepth">Water Depth (m)</label>
+                    <input id="jkDepth" type="number" min="6" max="150" step="1" value="35">
+                  </div>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Gulf Metocean &amp; Design Life</legend>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="jkTemp">Seawater Temp (&deg;C)</label>
+                    <input id="jkTemp" type="number" min="10" max="45" step="0.5" value="33">
+                  </div>
+                  <div class="field">
+                    <label for="jkRho">Seawater &rho; (&Omega;&middot;cm)</label>
+                    <input id="jkRho" type="number" min="14" max="40" step="0.2" value="17.5">
+                  </div>
+                  <div class="field">
+                    <label for="jkLife">Design Life (yrs)</label>
+                    <input id="jkLife" type="number" min="10" max="40" step="1" value="25">
+                  </div>
+                  <div class="field">
+                    <label for="jkUf">Utilization Factor u_f</label>
+                    <input id="jkUf" type="number" min="0.80" max="0.92" step="0.01" value="0.90">
+                  </div>
+                </div>
+              </fieldset>
+            </form>
+
+            <div class="result-pane">
+              <h2>Offshore Jacket Anode MTO Summary</h2>
+              <div class="kpi-grid">
+                <div class="kpi primary">
+                  <div class="kpi-lbl">Required Stand-Offs</div>
+                  <div class="kpi-val" id="jkQtyV">0 pcs</div>
+                  <div class="kpi-sub" id="jkQtyS">Loading</div>
+                </div>
+                <div class="kpi accent">
+                  <div class="kpi-lbl">Total Shipment Gross</div>
+                  <div class="kpi-val" id="jkGrossV">0 kg</div>
+                  <div class="kpi-sub" id="jkGrossS">Incl. selected Ag/AgCl cells</div>
+                </div>
+                <div class="kpi">
+                  <div class="kpi-lbl">Current (Init / Mean / Final)</div>
+                  <div class="kpi-val" id="jkCurV">0 A</div>
+                  <div class="kpi-sub" id="jkCurS">DNV-RP-B401 3-zone</div>
+                </div>
+                <div class="kpi">
+                  <div class="kpi-lbl">EOL Output / Crate Plan</div>
+                  <div class="kpi-val" id="jkOutV">0 A/pc</div>
+                  <div class="kpi-sub" id="jkOutS">McCoy EOL resistance</div>
+                </div>
+              </div>
+
+              <div class="note-box" id="jkNote"></div>
+
+              <figure class="diagram-box">
+                <svg id="svgJacket" role="img" viewBox="0 0 640 230" aria-labelledby="svgJacketTitle">
+                  <title id="svgJacketTitle">Elevation schematic of a Gulf offshore steel jacket showing sea surface, submerged bracing with stand-off HYAL aluminum anodes, seabed mudline, driven piles, and permanent Ag/AgCl reference cells</title>
+                </svg>
+                <figcaption>Schematic elevation showing Gulf splash zone, submerged bracing stand-off anodes, buried pile zone, and seawater <code>Ag/AgCl</code> reference points. DNV TAS0000505 (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">verify</a>) covers HYAL alloy material only.</figcaption>
+              </figure>
+
+              <div class="cta-panel">
+                <h3>Request Offshore Jacket Anode Package Quote</h3>
+                <p id="jkCtaTxt"></p>
+                <div class="btn-row">
+                  <a id="jkWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890" target="_blank" rel="noopener">WhatsApp MTO (+86 159 7878 1890)</a>
+                  <a id="jkSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/aluminum-anode-specifications.html" target="_blank" rel="noopener">Official Datasheet</a>
+                  <button type="button" class="btn btn-outline csv-btn" data-module="jacket">Export MTO (.CSV)</button>
+                  <a id="jkMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Email Sales</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DRY-SHIPPED MONITORING & NON-HAZARDOUS TEST STATIONS -->
+    <section class="section-card" aria-labelledby="monTitle">
+      <h2 id="monTitle">Consolidated Monitoring Package (Dry-Shipped Reference Cells &amp; Non-Hazardous Test Stations)</h2>
+      <p style="font-size:0.86rem;color:var(--muted);margin-block:0 0.85rem;">Add quantities below to fold dry-shipped <code>Cu/CuSO4</code> / <code>Ag/AgCl</code> reference electrodes, polarization coupons, and wired non-hazardous IP66 test stations / junction boxes into the active module's <strong>Total Shipment Gross Weight (kg)</strong>, crate count, WhatsApp RFQ, and CSV export. All items in this section are supplied as <strong>Supplier (Documented Project Package)</strong> — ATEX not supplied, IECEx not supplied, no wireless telemetry.</p>
+      <div class="mon-grid">
+        <div class="field">
+          <label for="monCse">CP-REF-CSE-PERM (3.14 kg)</label>
+          <input id="monCse" type="number" min="0" max="200" step="1" value="4">
+          <span class="hint">Dry-shipped sealed Cu/CuSO4 cell</span>
+        </div>
+        <div class="field">
+          <label for="monAg">CP-REF-AGAGCL-SW (2.13 kg)</label>
+          <input id="monAg" type="number" min="0" max="100" step="1" value="0">
+          <span class="hint">Seawater permanent Ag/AgCl cell</span>
+        </div>
+        <div class="field">
+          <label for="monTs">CP-TS-SS316L (7.28 kg)</label>
+          <input id="monTs" type="number" min="0" max="200" step="1" value="4">
+          <span class="hint">Wired SS316L test station (non-haz)</span>
+        </div>
+        <div class="field">
+          <label for="monJb">CP-JB-SHUNT-316L (12.88 kg)</label>
+          <input id="monJb" type="number" min="0" max="100" step="1" value="1">
+          <span class="hint">IP66 copper-busbar shunt box</span>
+        </div>
+        <div class="field">
+          <label for="monCoupon">CP-COUPON-POL (1.34 kg)</label>
+          <input id="monCoupon" type="number" min="0" max="200" step="1" value="4">
+          <span class="hint">IR-free polarization coupon</span>
+        </div>
+        <div class="field">
+          <label for="monPort">Delivery Port / Term</label>
+          <select id="monPort">
+            <option value="CIF Dammam / Jubail, Saudi Arabia">CIF Dammam / Jubail, Saudi Arabia</option>
+            <option value="CIF Jebel Ali / Fujairah, UAE">CIF Jebel Ali / Fujairah, UAE</option>
+            <option value="CIF Ras Laffan / Hamad, Qatar">CIF Ras Laffan / Hamad, Qatar</option>
+            <option value="CIF Sohar / Duqm, Oman">CIF Sohar / Duqm, Oman</option>
+            <option value="CIF Shuaiba / Shuwaikh, Kuwait">CIF Shuaiba / Shuwaikh, Kuwait</option>
+            <option value="FOB Qingdao Port, China">FOB Qingdao Port, China</option>
+          </select>
+        </div>
+      </div>
+
+      <div tabindex="0" role="region" aria-labelledby="schedCap" class="table-wrapper">
+        <table>
+          <caption id="schedCap">Verified CathPro GCC Tender SKU Schedule (Complete Unit Assembly Gross Weight Only)</caption>
+          <thead>
+            <tr>
+              <th scope="col">SKU</th>
+              <th scope="col">Supply Role &amp; Description</th>
+              <th scope="col">Nominal Dimensions / Rating</th>
+              <th scope="col">Unit Gross (kg)</th>
+              <th scope="col">Active MTO Qty / Gross</th>
+            </tr>
+          </thead>
+          <tbody id="skuTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VERIFIED CATHPRO REFERENCES -->
+    <section class="section-card" aria-labelledby="refsTitle">
+      <h2 id="refsTitle">Official CathPro Technical Documentation &amp; GCC Cross-References</h2>
+      <div class="ref-grid">
+        <a class="ref-link-card" href="https://www.cathprocp.com/cathodic-protection-materials-packages.html" target="_blank" rel="noopener">
+          <strong>Consolidated CP Materials Packages</strong>
+          <span>Single-PO export consolidation across foundry anodes and documented ICCP/monitoring packages</span>
+        </a>
+        <a class="ref-link-card" href="https://www.cathprocp.com/cross-ref/saudi-aramco-saes-x-400-x-500-x-600-17-samss-cp-materials.html" target="_blank" rel="noopener">
+          <strong>SAES-X-400 / X-500 / X-600 &amp; 17-SAMSS Cross-Ref</strong>
+          <span>Material alignment reference for onshore pipeline, tank, and marine CP tenders</span>
+        </a>
+        <a class="ref-link-card" href="https://www.cathprocp.com/solutions/iraq-gulf-tank-bottom-mmo-ribbon-grid-cp.html" target="_blank" rel="noopener">
+          <strong>Gulf Tank Bottom MMO Ribbon Grid Solution</strong>
+          <span>API RP 651 sand-cushion ribbon, conductor bar, and under-tank reference cell layouts</span>
+        </a>
+        <a class="ref-link-card" href="https://www.cathprocp.com/solutions/saudi-deep-well-tubular-mmo-anode-string.html" target="_blank" rel="noopener">
+          <strong>Saudi Deep-Well Tubular MMO Strings</strong>
+          <span>High-resistivity desert and fluctuating sabkha ICCP groundbed packaging</span>
+        </a>
+        <a class="ref-link-card" href="https://www.cathprocp.com/guides/dnv-tas0000505-hyal-aluminum-anode-capacity-verification.html" target="_blank" rel="noopener">
+          <strong>HYAL Alloy Verification (DNV TAS0000505)</strong>
+          <span>TAS0000505 covers HYAL Al-Zn-In sacrificial-anode alloy material only</span>
+        </a>
+        <a class="ref-link-card" href="https://www.cathprocp.com/cathodic-protection-rectifiers.html" target="_blank" rel="noopener">
+          <strong>Non-Hazardous CP Transformer-Rectifiers</strong>
+          <span>Project-specific DC output sizing (ATEX not supplied, IECEx not supplied)</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · Manufacturer (Direct Foundry) for Al/Mg/Zn Anodes &amp; Zinc Ribbon · Supplier (Documented Project Package) for ICCP &amp; Monitoring</div>
+      <div>
+        <a href="https://www.cathprocp.com/products.html" target="_blank" rel="noopener">All Products</a> ·
+        <a href="https://www.cathprocp.com/cu-cuso4-reference-electrodes.html" target="_blank" rel="noopener">Dry-Shipped Cu/CuSO4</a> ·
+        <a href="https://www.cathprocp.com/cathodic-protection-test-stations.html" target="_blank" rel="noopener">Test Stations</a> ·
+        <a href="mailto:sales@cathprocp.com">sales@cathprocp.com</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const SKU_DB = [
+        { sku: "PKG-HP-17D3", role: "Manufacturer (Direct Foundry)", cat: "MFG", desc: "Prepackaged High-Potential Magnesium Anode (cotton bag assembly)", dims: "Bag 191 × 864 mm · 8.47 kAh nominal", gross_kg: 20.4, kah: 8.47, len_m: 0.86, rad_m: 0.095, dv: 0.70, uf: 0.85, unit: "pcs", url: "https://www.cathprocp.com/prepackaged-magnesium-anodes.html" },
+        { sku: "PKG-HP-32D5", role: "Manufacturer (Direct Foundry)", cat: "MFG", desc: "Prepackaged High-Potential Magnesium Anode (cotton bag assembly)", dims: "Bag 203 × 711 mm · 15.95 kAh nominal", gross_kg: 33.6, kah: 15.95, len_m: 0.71, rad_m: 0.102, dv: 0.70, uf: 0.85, unit: "pcs", url: "https://www.cathprocp.com/prepackaged-magnesium-anodes.html" },
+        { sku: "PKG-HP-48D5", role: "Manufacturer (Direct Foundry)", cat: "MFG", desc: "Prepackaged High-Potential Magnesium Anode (cotton bag assembly)", dims: "Bag 203 × 965 mm · 23.98 kAh nominal", gross_kg: 45.0, kah: 23.98, len_m: 0.96, rad_m: 0.102, dv: 0.70, uf: 0.85, unit: "pcs", url: "https://www.cathprocp.com/prepackaged-magnesium-anodes.html" },
+        { sku: "ZR-02", role: "Manufacturer (Direct Foundry)", cat: "MFG", desc: "ASTM B418 Diamond-Section Zinc Ribbon (61 m coil basis)", dims: "15.88 × 22.22 mm · 1.32 kAh/m nominal", gross_kg: 1.78, kah: 1.32, len_m: 61.0, rad_m: 0.011, dv: 0.25, uf: 0.85, unit: "m", url: "https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html" },
+        { sku: "CP-AF-21", role: "Manufacturer (Direct Foundry)", cat: "MFG", desc: "Flush-Mounted HYAL Al-Zn-In Anode (TAS0000505 covers HYAL alloy material only)", dims: "500 × (115+135) × 130 mm · 41.0 kAh @ 20 °C", gross_kg: 23.0, kah: 41.0, area_m2: 0.255, dv: 0.25, uf: 0.85, unit: "pcs", url: "https://www.cathprocp.com/aluminum-anode-specifications.html" },
+        { sku: "CP-AF-12", role: "Manufacturer (Direct Foundry)", cat: "MFG", desc: "Compact Flush HYAL Al-Zn-In Anode (TAS0000505 covers HYAL alloy material only)", dims: "1000 × (58.5+78.5) × 68 mm · 24.0 kAh @ 20 °C", gross_kg: 13.2, kah: 24.0, area_m2: 0.215, dv: 0.25, uf: 0.85, unit: "pcs", url: "https://www.cathprocp.com/aluminum-anode-specifications.html" },
+        { sku: "CP-AS-114", role: "Manufacturer (Direct Foundry)", cat: "MFG", desc: "Stand-Off HYAL Al-Zn-In Medium Anode (TAS0000505 covers HYAL alloy material only)", dims: "1500 × (148+178) × 170 mm · 228.0 kAh @ 20 °C", gross_kg: 121.0, kah: 228.0, area_m2: 1.05, dv: 0.25, uf: 0.90, unit: "pcs", url: "https://www.cathprocp.com/aluminum-anode-specifications.html" },
+        { sku: "CP-AS-183", role: "Manufacturer (Direct Foundry)", cat: "MFG", desc: "Stand-Off HYAL Al-Zn-In Mid-Heavy Anode (TAS0000505 covers HYAL alloy material only)", dims: "1600 × (200+210) × 220 mm · 365.2 kAh @ 20 °C", gross_kg: 202.5, kah: 365.2, area_m2: 1.44, dv: 0.25, uf: 0.90, unit: "pcs", url: "https://www.cathprocp.com/aluminum-anode-specifications.html" },
+        { sku: "CP-AS-311", role: "Manufacturer (Direct Foundry)", cat: "MFG", desc: "Stand-Off HYAL Al-Zn-In Heavy Jacket Anode (TAS0000505 covers HYAL alloy material only)", dims: "2300 × (220+240) × 230 mm · 622.0 kAh @ 20 °C", gross_kg: 336.5, kah: 622.0, area_m2: 2.18, dv: 0.25, uf: 0.90, unit: "pcs", url: "https://www.cathprocp.com/aluminum-anode-specifications.html" },
+        { sku: "CP-MMO-RIB-0635", role: "Supplier (Documented Project Package)", cat: "SUP", desc: "MMO Coated Titanium Ribbon Anode (152 m coil)", dims: "6.35 × 0.635 mm · 28 mA/m @ 50 yr sand pad", gross_kg: 3.08, coil_m: 152, rated_ma_m: 28, unit: "coils", url: "https://www.cathprocp.com/mmo-titanium-ribbon-anode.html" },
+        { sku: "CP-MMO-RIB-1270", role: "Supplier (Documented Project Package)", cat: "SUP", desc: "MMO Coated Titanium Ribbon Anode (76 m coil)", dims: "12.70 × 0.635 mm · 55 mA/m @ 50 yr sand pad", gross_kg: 3.08, coil_m: 76, rated_ma_m: 55, unit: "coils", url: "https://www.cathprocp.com/mmo-ribbon-anode-titanium-conductor-bar.html" },
+        { sku: "CP-MMO-T2515", role: "Supplier (Documented Project Package)", cat: "SUP", desc: "MMO Coated Titanium Tubular ICCP Anode", dims: "Ø25 × 1.0 × 1500 mm · 11.78 A @ 100 A/m²", gross_kg: 3.50, len_m: 1.50, rad_m: 0.0125, rated_a: 11.78, unit: "pcs", url: "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html" },
+        { sku: "CP-HSCI-TUBULAR", role: "Supplier (Documented Project Package)", cat: "SUP", desc: "FeSiCr / High-Silicon Cast Iron Tubular Groundbed Anode", dims: "Tubular casting + HMWPE/PVDF lead · ~2.5 A/pc", gross_kg: 49.28, len_m: 1.52, rad_m: 0.038, rated_a: 2.5, unit: "pcs", url: "https://www.cathprocp.com/high-silicon-cast-iron-anodes.html" },
+        { sku: "CP-REF-CSE-PERM", role: "Supplier (Documented Project Package)", cat: "SUP", desc: "Dry-Shipped Sealed-Cavity Permanent Cu/CuSO4 Reference Electrode (hydrate on site)", dims: "30-yr soil cell · dry-shipped cavity + cable lead", gross_kg: 3.14, unit: "pcs", url: "https://www.cathprocp.com/cu-cuso4-reference-electrodes.html" },
+        { sku: "CP-REF-AGAGCL-SW", role: "Supplier (Documented Project Package)", cat: "SUP", desc: "Permanent Seawater Ag/AgCl Reference Electrode", dims: "Marine housing · ±5 mV stability", gross_kg: 2.13, unit: "pcs", url: "https://www.cathprocp.com/models/permanent-ag-agcl-seawater-reference-electrode.html" },
+        { sku: "CP-TS-SS316L", role: "Supplier (Documented Project Package)", cat: "SUP", desc: "Non-Hazardous Wired SS316L CP Test Station (ATEX not supplied, IECEx not supplied)", dims: "4–12 terminals · copper links / calibrated shunt", gross_kg: 7.28, unit: "pcs", url: "https://www.cathprocp.com/cathodic-protection-test-stations.html" },
+        { sku: "CP-JB-SHUNT-316L", role: "Supplier (Documented Project Package)", cat: "SUP", desc: "Non-Hazardous IP66 Junction & Bonding Box per approved drawing (ATEX not supplied, IECEx not supplied)", dims: "Copper busbar + 0.01 Ω shunts · no wireless telemetry", gross_kg: 12.88, unit: "pcs", url: "https://www.cathprocp.com/junction-bonding-boxes.html" },
+        { sku: "CP-COUPON-POL", role: "Supplier (Documented Project Package)", cat: "SUP", desc: "IR-Free Polarization Coupon & Soil Probe", dims: "10 cm² / 100 cm² CS coupon · dual lead wires", gross_kg: 1.34, unit: "pcs", url: "https://www.cathprocp.com/polarization-coupons-probes.html" }
+      ];
+
+      const HUBS = {
+        jubail:     { name: "Jubail / Dammam / Ras Tanura (KSA)", port: "CIF Dammam / Jubail, Saudi Arabia", swTemp: 35, swRho: 17.5, wetRho: 20, dryRho: 1400, jBare: 65 },
+        jebel_ali:  { name: "Jebel Ali / Ruwais / Fujairah (UAE)", port: "CIF Jebel Ali / Fujairah, UAE", swTemp: 34, swRho: 18.0, wetRho: 25, dryRho: 1100, jBare: 65 },
+        ras_laffan: { name: "Ras Laffan / Mesaieed (Qatar)", port: "CIF Ras Laffan / Hamad, Qatar", swTemp: 34, swRho: 17.8, wetRho: 18, dryRho: 1500, jBare: 65 },
+        sohar_duqm: { name: "Sohar / Duqm / Salalah (Oman)", port: "CIF Sohar / Duqm, Oman", swTemp: 28, swRho: 20.0, wetRho: 45, dryRho: 1800, jBare: 70 }
+      };
+
+      let activeTab = "sabkha";
+      let activeHub = "jubail";
+      const state = { sabkha: null, cooling: null, tank: null, jacket: null };
+      let liveTimer = null;
+
+      const bySku = s => SKU_DB.find(x => x.sku === s) || SKU_DB[0];
+      const num = (id, min, max, fallback) => {
+        const v = Number(document.getElementById(id).value);
+        if (!Number.isFinite(v)) return fallback;
+        return Math.min(max, Math.max(min, v));
+      };
+      const fmt = (n, d = 1) => Number(n).toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d });
+      const fmt0 = n => Math.round(n).toLocaleString("en-US");
+      const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+
+      function announce(msg) {
+        clearTimeout(liveTimer);
+        liveTimer = setTimeout(() => {
+          document.getElementById("liveAnnounce").textContent = msg;
+        }, 120);
+      }
+
+      function getMonitoringItems() {
+        const entries = [
+          { sku: "CP-REF-CSE-PERM", qty: Math.max(0, Math.round(num("monCse", 0, 200, 0))) },
+          { sku: "CP-REF-AGAGCL-SW", qty: Math.max(0, Math.round(num("monAg", 0, 100, 0))) },
+          { sku: "CP-TS-SS316L", qty: Math.max(0, Math.round(num("monTs", 0, 200, 0))) },
+          { sku: "CP-JB-SHUNT-316L", qty: Math.max(0, Math.round(num("monJb", 0, 100, 0))) },
+          { sku: "CP-COUPON-POL", qty: Math.max(0, Math.round(num("monCoupon", 0, 200, 0))) }
+        ];
+        const rows = entries.filter(e => e.qty > 0).map(e => {
+          const item = bySku(e.sku);
+          return { item, qty: e.qty, gross: e.qty * item.gross_kg };
+        });
+        const totalGross = rows.reduce((a, b) => a + b.gross, 0);
+        return { rows, totalGross };
+      }
+
+      function hyalKt(tempC) {
+        return tempC > 30 ? Math.max(0.65, 1 - 0.007 * (tempC - 30)) : 1.0;
+      }
+
+      function drawSabkhaSvg(rhoWet, rhoDry, wetPct, qty, sku) {
+        const waterY = 128 - (wetPct - 50) * 0.45;
+        const svg = document.getElementById("svgSabkha");
+        svg.innerHTML = `
+          <title id="svgSabkhaTitle">Cross-section diagram showing coastal sabkha dry crust, fluctuating brine water table, buried pipeline, anode spacing, and dry-shipped Cu/CuSO4 test station</title>
+          <rect x="0" y="0" width="640" height="58" fill="#efe9dc"/>
+          <rect x="0" y="58" width="640" height="${Math.max(20, waterY - 58)}" fill="#e5d3b3"/>
+          <rect x="0" y="${waterY}" width="640" height="${215 - waterY}" fill="#9fd2d0"/>
+          <line x1="0" y1="58" x2="640" y2="58" stroke="#8a3d06" stroke-width="2"/>
+          <line x1="0" y1="${waterY}" x2="640" y2="${waterY}" stroke="#0f766e" stroke-width="2" stroke-dasharray="6,4"/>
+          <text x="14" y="24" font-size="11" font-weight="700" fill="#10202b">Coastal Sabkha Profile (Not to Scale)</text>
+          <text x="14" y="42" font-size="10" fill="#4b5a68">Dry Salt Crust: ${rhoDry} Ohm-cm</text>
+          <text x="14" y="${waterY + 16}" font-size="9.5" font-weight="700" fill="#0d4f4a">Wet Brine Water Table</text>
+          <text x="14" y="${waterY + 30}" font-size="9.5" fill="#0d4f4a">${rhoWet} Ohm-cm (${wetPct}%/yr)</text>
+          <!-- Pipeline -->
+          <circle cx="195" cy="126" r="24" fill="#334155" stroke="#10202b" stroke-width="3"/>
+          <circle cx="195" cy="126" r="17" fill="#64748b"/>
+          <text x="195" y="168" font-size="10" font-weight="700" text-anchor="middle" fill="#10202b">Protected Pipe</text>
+          <!-- Anode -->
+          <rect x="368" y="102" width="28" height="72" rx="6" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+          <rect x="377" y="114" width="10" height="48" rx="2" fill="#fde68a"/>
+          <text x="382" y="191" font-size="10" font-weight="700" text-anchor="middle" fill="#78350f">${esc(sku)} (${fmt0(qty)})</text>
+          <!-- Test station -->
+          <rect x="492" y="18" width="16" height="42" rx="2" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
+          <rect x="486" y="14" width="28" height="8" rx="1" fill="#15803d"/>
+          <text x="500" y="75" font-size="9.5" font-weight="700" text-anchor="middle" fill="#14532d">Wired Test Post</text>
+          <text x="500" y="88" font-size="9" text-anchor="middle" fill="#4b5a68">(No Wireless)</text>
+          <!-- Dry-shipped ref cell -->
+          <rect x="268" y="138" width="16" height="26" rx="3" fill="#0f766e" stroke="#10202b" stroke-width="1.5"/>
+          <text x="276" y="182" font-size="9" text-anchor="middle" fill="#10202b">Cu/CuSO4 Cell</text>
+          <text x="276" y="194" font-size="8.5" text-anchor="middle" fill="#4b5a68">(Dry-Shipped)</text>
+          <!-- Cable paths -->
+          <polyline points="212,110 212,50 492,50" fill="none" stroke="#10202b" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <polyline points="382,102 382,42 492,42" fill="none" stroke="#b45309" stroke-width="1.8"/>
+          <polyline points="276,138 276,46 492,46" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+        `;
+      }
+
+      function drawCoolingSvg(curTemp, curKt) {
+        const pts = [];
+        const x0 = 58, x1 = 602, y0 = 26, y1 = 172;
+        const mapX = t => x0 + ((t - 15) / 50) * (x1 - x0);
+        const mapY = k => y1 - ((k - 0.60) / 0.45) * (y1 - y0);
+        for (let t = 15; t <= 65; t += 1) {
+          pts.push(`${mapX(t).toFixed(1)},${mapY(hyalKt(t)).toFixed(1)}`);
+        }
+        const tClamp = Math.min(65, Math.max(15, curTemp));
+        const px = mapX(tClamp), py = mapY(curKt);
+        const svg = document.getElementById("svgCooling");
+        svg.innerHTML = `
+          <title id="svgCoolingTitle">Chart of HYAL Al-Zn-In thermal capacity derating factor versus seawater temperature from 15 to 65 degrees Celsius with current operating point highlighted</title>
+          <rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#f8f6f1" stroke="#d4cfc4"/>
+          ${[0.65, 0.75, 0.85, 0.95, 1.0].map(k => `
+            <line x1="${x0}" y1="${mapY(k).toFixed(1)}" x2="${x1}" y2="${mapY(k).toFixed(1)}" stroke="#e5e0d5" stroke-dasharray="3,3"/>
+            <text x="${x0 - 8}" y="${(mapY(k) + 4).toFixed(1)}" font-size="10" text-anchor="end" fill="#4b5a68">${k.toFixed(2)}</text>
+          `).join("")}
+          ${[15, 25, 30, 35, 45, 55, 65].map(t => `
+            <line x1="${mapX(t).toFixed(1)}" y1="${y0}" x2="${mapX(t).toFixed(1)}" y2="${y1}" stroke="#ece7dd"/>
+            <text x="${mapX(t).toFixed(1)}" y="${y1 + 16}" font-size="10" text-anchor="middle" fill="#4b5a68">${t}°C</text>
+          `).join("")}
+          <line x1="${mapX(35).toFixed(1)}" y1="${y0}" x2="${mapX(35).toFixed(1)}" y2="${y1}" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <text x="${(mapX(35) + 5).toFixed(1)}" y="${y1 - 8}" font-size="9.5" font-weight="700" fill="#0f766e">Gulf 35°C Peak</text>
+          <polyline points="${pts.join(" ")}" fill="none" stroke="#a14a09" stroke-width="3"/>
+          <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="6" fill="#15803d" stroke="#ffffff" stroke-width="2"/>
+          <text x="${px > x1 - 165 ? px - 10 : px + 10}" y="${curTemp <= 42 ? (py + 18).toFixed(1) : Math.max(y0 + 18, py - 10).toFixed(1)}" text-anchor="${px > x1 - 165 ? "end" : "start"}" font-size="10.5" font-weight="700" fill="#14532d">Op: ${curTemp}°C (k_T=${curKt.toFixed(3)})</text>
+          <text x="330" y="206" font-size="10.5" font-weight="700" text-anchor="middle" fill="#10202b">Cooling Seawater / Brine Temperature (°C) · HYAL Alloy Factor k_T</text>
+        `;
+      }
+
+      function drawTankSvg(dia, rEff, ribOffsets, cbOffsets, refQty) {
+        const cx = 165, cy = 135, drawR = 104;
+        const sc = drawR / (dia / 2);
+        const ribLines = ribOffsets.map(y => {
+          const half = Math.sqrt(Math.max(0, rEff * rEff - y * y));
+          return `<line x1="${(cx - half * sc).toFixed(1)}" y1="${(cy + y * sc).toFixed(1)}" x2="${(cx + half * sc).toFixed(1)}" y2="${(cy + y * sc).toFixed(1)}" stroke="#b45309" stroke-width="1.4" opacity="0.9"/>`;
+        }).join("");
+        const cbLines = cbOffsets.map(x => {
+          const half = Math.sqrt(Math.max(0, rEff * rEff - x * x));
+          return `<line x1="${(cx + x * sc).toFixed(1)}" y1="${(cy - half * sc).toFixed(1)}" x2="${(cx + x * sc).toFixed(1)}" y2="${(cy + half * sc).toFixed(1)}" stroke="#0f766e" stroke-width="2.1"/>`;
+        }).join("");
+        const refDots = [];
+        for (let i = 0; i < Math.min(refQty, 12); i++) {
+          const ang = (i / Math.min(refQty, 12)) * Math.PI * 2 + 0.35;
+          const rr = rEff * 0.68 * sc;
+          refDots.push(`<circle cx="${(cx + Math.cos(ang) * rr).toFixed(1)}" cy="${(cy + Math.sin(ang) * rr).toFixed(1)}" r="4.2" fill="#15803d" stroke="#fff" stroke-width="1.3"/>`);
+        }
+        document.getElementById("svgTank").innerHTML = `
+          <title id="svgTankTitle">Top-down tank bottom plan showing circular tank wall, parallel MMO titanium ribbon chords, orthogonal titanium conductor bars, and under-tank reference electrode positions</title>
+          <circle cx="${cx}" cy="${cy}" r="${drawR + 7}" fill="#e7e3da" stroke="#334155" stroke-width="2.5"/>
+          <circle cx="${cx}" cy="${cy}" r="${(rEff * sc).toFixed(1)}" fill="#fcf8ef" stroke="#9ca3af" stroke-dasharray="4,3"/>
+          ${ribLines}
+          ${cbLines}
+          ${refDots.join("")}
+          <text x="${cx}" y="257" font-size="10.5" font-weight="700" text-anchor="middle" fill="#10202b">Tank Ø ${dia} m Plan (Setback ${(dia/2 - rEff).toFixed(1)} m)</text>
+          <!-- Legend -->
+          <rect x="318" y="34" width="298" height="196" rx="8" fill="#ffffff" stroke="#d4cfc4"/>
+          <text x="336" y="60" font-size="11.5" font-weight="700" fill="#10202b">API RP 651 Grid Geometry Summary</text>
+          <line x1="336" y1="84" x2="372" y2="84" stroke="#b45309" stroke-width="2.5"/>
+          <text x="382" y="88" font-size="10.5" fill="#131c24">MMO Ti Ribbon Chords (${ribOffsets.length} runs)</text>
+          <line x1="336" y1="112" x2="372" y2="112" stroke="#0f766e" stroke-width="3"/>
+          <text x="382" y="116" font-size="10.5" fill="#131c24">Ti Conductor Bars (${cbOffsets.length} runs)</text>
+          <circle cx="354" cy="140" r="5" fill="#15803d" stroke="#fff" stroke-width="1.2"/>
+          <text x="382" y="144" font-size="10.5" fill="#131c24">Dry-Shipped Cu/CuSO4 Slots (${refQty} pcs)</text>
+          <text x="336" y="176" font-size="9.5" fill="#4b5a68">Exact chord sum: L_i = 2 × sqrt(R_eff² − y_i²)</text>
+          <text x="336" y="196" font-size="9.5" fill="#4b5a68">Non-hazardous IP66 shunt box &amp; TR cabinet</text>
+          <text x="336" y="211" font-size="9.5" fill="#4b5a68">per approved drawing (ATEX not supplied).</text>
+        `;
+      }
+
+      function drawJacketSvg(depth, qty, sku) {
+        const seaY = 64, mudY = 178;
+        document.getElementById("svgJacket").innerHTML = `
+          <title id="svgJacketTitle">Elevation schematic of a Gulf offshore steel jacket showing sea surface, submerged bracing with stand-off HYAL aluminum anodes, seabed mudline, driven piles, and permanent Ag/AgCl reference cells</title>
+          <rect x="0" y="0" width="640" height="${seaY}" fill="#f1ece1"/>
+          <rect x="0" y="${seaY}" width="640" height="${mudY - seaY}" fill="#bfe1e3"/>
+          <rect x="0" y="${mudY}" width="640" height="${230 - mudY}" fill="#cbb896"/>
+          <line x1="0" y1="${seaY}" x2="640" y2="${seaY}" stroke="#0f766e" stroke-width="2.5"/>
+          <line x1="0" y1="${mudY}" x2="640" y2="${mudY}" stroke="#78350f" stroke-width="2.5"/>
+          <!-- Jacket Topsides & Legs -->
+          <rect x="200" y="14" width="130" height="24" rx="3" fill="#334155"/>
+          <text x="265" y="30" font-size="10" font-weight="700" text-anchor="middle" fill="#ffffff">Topsides Deck</text>
+          <line x1="220" y1="38" x2="190" y2="218" stroke="#1e293b" stroke-width="8"/>
+          <line x1="310" y1="38" x2="340" y2="218" stroke="#1e293b" stroke-width="8"/>
+          <!-- Bracing -->
+          <line x1="210" y1="92" x2="320" y2="92" stroke="#1e293b" stroke-width="5"/>
+          <line x1="202" y1="138" x2="328" y2="138" stroke="#1e293b" stroke-width="5"/>
+          <line x1="210" y1="92" x2="328" y2="138" stroke="#334155" stroke-width="3.5"/>
+          <line x1="320" y1="92" x2="202" y2="138" stroke="#334155" stroke-width="3.5"/>
+          <!-- Stand-Off Anodes -->
+          <rect x="178" y="88" width="14" height="26" rx="2" fill="#d97706" stroke="#78350f" stroke-width="1.2"/>
+          <rect x="336" y="88" width="14" height="26" rx="2" fill="#d97706" stroke="#78350f" stroke-width="1.2"/>
+          <rect x="170" y="136" width="14" height="26" rx="2" fill="#d97706" stroke="#78350f" stroke-width="1.2"/>
+          <rect x="344" y="136" width="14" height="26" rx="2" fill="#d97706" stroke="#78350f" stroke-width="1.2"/>
+          <rect x="255" y="128" width="22" height="10" rx="2" fill="#d97706" stroke="#78350f" stroke-width="1.2"/>
+          <!-- Ag/AgCl cell -->
+          <circle cx="292" cy="116" r="5" fill="#15803d" stroke="#fff" stroke-width="1.5"/>
+          <!-- Callouts -->
+          <text x="14" y="84" font-size="10.5" font-weight="700" fill="#0d4f4a">Arabian Gulf Seawater</text>
+          <text x="14" y="100" font-size="10" fill="#0d4f4a">Water Depth: ${depth} m</text>
+          <text x="14" y="200" font-size="10" font-weight="700" fill="#5c3614">Marine Mud / Piles</text>
+          <rect x="394" y="76" width="226" height="88" rx="6" fill="rgba(255,255,255,0.92)" stroke="#d4cfc4"/>
+          <text x="408" y="96" font-size="10.5" font-weight="700" fill="#10202b">${esc(sku)} Stand-Off Array</text>
+          <text x="408" y="114" font-size="10" fill="#131c24">Qty: ${fmt0(qty)} pcs (DNV-RP-B401 3-zone)</text>
+          <text x="408" y="131" font-size="9.5" fill="#4b5a68">HYAL alloy only: DNV TAS0000505</text>
+          <text x="408" y="148" font-size="9.5" fill="#14532d">Green dot: Permanent Ag/AgCl cell</text>
+        `;
+      }
+
+      function renderScheduleTable(activeItemsMap) {
+        const tbody = document.getElementById("skuTableBody");
+        tbody.innerHTML = SKU_DB.map(item => {
+          const hit = activeItemsMap.get(item.sku);
+          const pill = item.cat === "MFG"
+            ? `<span class="role-pill role-mfg">Direct Foundry</span>`
+            : `<span class="role-pill role-sup">Project Package Supplier</span>`;
+          return `
+            <tr class="${hit ? "active-row" : ""}">
+              <th scope="row"><a href="${item.url}" target="_blank" rel="noopener">${item.sku}</a></th>
+              <td>${pill}<br><span style="font-size:0.79rem;color:#334155">${esc(item.desc)}</span></td>
+              <td>${esc(item.dims)}</td>
+              <td class="num"><strong>${fmt(item.gross_kg, 2)} kg</strong>${item.sku === "ZR-02" ? "/m" : ""}</td>
+              <td class="num">${hit ? `<strong>${fmt0(hit.qty)} ${item.unit}</strong><br>${fmt(hit.gross, 1)} kg gross` : "&mdash;"}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      function buildCtaAndLinks(prefix, payload) {
+        const { sku, qty, unit, primaryGross, monGross, crates, port, summaryText, specUrl, subject } = payload;
+        const totGross = primaryGross + monGross;
+        const msg = `Hello CathPro, please quote GCC EPC CP MTO (${HUBS[activeHub].name}): ${summaryText}. Primary: ${sku} x ${fmt0(qty)} ${unit} (${fmt(primaryGross, 1)} kg gross). Monitoring add-ons: ${fmt(monGross, 1)} kg gross. Total shipment gross weight: ${fmt(totGross, 1)} kg in ${crates} fumigation-free plywood crate(s) <=1,500 kg gross/crate. Delivery: ${port}.`;
+        document.getElementById(prefix + "CtaTxt").textContent = msg;
+        const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+        document.getElementById(prefix + "WaBtn").href = wa;
+        document.getElementById(prefix + "SpecBtn").href = specUrl;
+        document.getElementById(prefix + "MailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
+        if (prefix === activeTab.slice(0, 2) || (prefix === "sk" && activeTab === "sabkha") || (prefix === "cw" && activeTab === "cooling") || (prefix === "tk" && activeTab === "tank") || (prefix === "jk" && activeTab === "jacket")) {
+          document.getElementById("waTopBtn").href = wa;
+        }
+      }
+
+      function recalcSabkha() {
+        const m = bySku(document.getElementById("skSku").value);
+        const odIn = num("skOd", 4, 72, 24);
+        const lenKm = num("skLen", 0.1, 100, 4.0);
+        const fc = num("skFc", 0.5, 100, 3.5) / 100;
+        const yr = num("skLife", 5, 40, 20);
+        const rhoWet = num("skRhoWet", 10, 500, 20);
+        const rhoDry = num("skRhoDry", 100, 10000, 1400);
+        const wetPct = num("skWetPct", 10, 100, 55);
+        const jWet = num("skJWet", 5, 120, 35);
+        const jDry = num("skJDry", 5, 60, 12);
+        const eff = num("skEff", 0.55, 1.0, 0.85);
+        const mon = getMonitoringItems();
+        const port = document.getElementById("monPort").value;
+
+        const area = Math.PI * (odIn * 0.0254) * (lenKm * 1000);
+        const iWet = (area * fc * jWet) / 1000;
+        const iDry = (area * fc * jDry) / 1000;
+        const wFrac = wetPct / 100;
+        const iMean = iWet * wFrac + iDry * (1 - wFrac);
+        const qKah = iMean * yr * 8.766;
+
+        const raDry = ((rhoDry / 100) / (2 * Math.PI * m.len_m)) * (Math.log((4 * m.len_m) / m.rad_m) - 1);
+        const raWet = ((rhoWet / 100) / (2 * Math.PI * m.len_m)) * (Math.log((4 * m.len_m) / m.rad_m) - 1);
+
+        let qty = 0, gov = "Mass / Life", iOutDry = 0, iOutWet = 0, primaryGross = 0;
+        if (m.cat === "SUP") {
+          const ratedA = m.rated_a || 2.5;
+          const nCur = Math.ceil((Math.max(iWet, iDry) * 1.25) / ratedA);
+          qty = Math.max(4, nCur);
+          gov = "ICCP Rectifier Output";
+          primaryGross = qty * m.gross_kg;
+        } else if (m.sku === "ZR-02") {
+          const mMass = Math.ceil(qKah / (m.kah * m.uf));
+          iOutDry = m.dv / Math.max(0.05, raDry);
+          iOutWet = m.dv / Math.max(0.02, raWet);
+          const coilsDry = Math.ceil(iDry / Math.max(0.05, iOutDry * eff));
+          const coilsMass = Math.ceil(mMass / 61);
+          const coils = Math.max(1, coilsMass, coilsDry);
+          qty = coils * 61;
+          gov = coilsDry > coilsMass ? "Dry-Crust Output" : "Wet-Season Life";
+          primaryGross = qty * m.gross_kg;
+        } else {
+          iOutDry = m.dv / Math.max(0.05, raDry);
+          iOutWet = m.dv / Math.max(0.02, raWet);
+          const nMass = Math.ceil(qKah / (m.kah * m.uf));
+          const nDry = Math.ceil(iDry / Math.max(0.01, iOutDry * eff));
+          const nWet = Math.ceil(iWet / Math.max(0.05, iOutWet * eff));
+          qty = Math.max(2, nMass, nDry, nWet);
+          gov = (nDry >= nMass && nDry >= nWet) ? "Dry-Crust Output" : (nWet >= nMass ? "Wet-Season Output" : "Sabkha Life Mass");
+          primaryGross = qty * m.gross_kg;
+        }
+
+        const totGross = primaryGross + mon.totalGross;
+        const crates = Math.max(1, Math.ceil(totGross / 1500));
+        const spacing = (lenKm * 1000) / (m.sku === "ZR-02" ? Math.max(1, qty / 61) : Math.max(1, qty));
+
+        document.getElementById("skQtyV").textContent = `${fmt0(qty)} ${m.unit}`;
+        document.getElementById("skQtyS").textContent = m.sku === "ZR-02" ? `${Math.round(qty / 61)} coils (61 m each)` : `~${fmt(spacing, 1)} m avg spacing`;
+        document.getElementById("skGrossV").textContent = `${fmt(totGross, 1)} kg`;
+        document.getElementById("skGrossS").textContent = `${crates} crate(s) ≤1,500 kg · Unit ${m.gross_kg} kg`;
+        document.getElementById("skGovV").textContent = gov;
+        document.getElementById("skGovS").textContent = `I_wet ${fmt(iWet, 1)} A · I_dry ${fmt(iDry, 1)} A`;
+        document.getElementById("skRaV").textContent = `${fmt(raDry, 1)} / ${fmt(raWet, 2)} Ω`;
+        document.getElementById("skRaS").textContent = m.cat === "SUP" ? `Rated ${m.rated_a} A/pc` : `Dry ${fmt(iOutDry, 2)} A/pc`;
+
+        const noteEl = document.getElementById("skNote");
+        const isHighMg = m.cat === "MFG" && qty > 80 && m.sku.startsWith("PKG-");
+        noteEl.className = isHighMg ? "note-box warn" : "note-box";
+        const reasonMsg = gov === "Dry-Crust Output"
+          ? `Dry crust resistivity (${rhoDry} &Omega;&middot;cm) governs <strong>${fmt0(qty)}</strong> sacrificial bags`
+          : (gov === "Wet-Season Output"
+            ? `Wet brine peak current (${fmt(iWet, 1)} A) governs <strong>${fmt0(qty)}</strong> sacrificial bags`
+            : `${yr}-year sabkha life demand (${fmt(qKah, 0)} kAh) governs <strong>${fmt0(qty)}</strong> sacrificial bags`);
+        noteEl.innerHTML = `<strong>Sabkha Check (${esc(m.role)}):</strong> Weighted life demand is <code>${fmt(qKah, 0)} kAh</code> (${fmt(iMean, 2)} A mean over ${yr} yrs). ` +
+          (isHighMg ? `${reasonMsg} &mdash; consider switching to <code>CP-HSCI-TUBULAR</code> or <code>CP-MMO-T2515</code> ICCP groundbed.` :
+           `Fumigation-free plywood crating covers ${crates} crate(s).`) +
+          ` Note: DNV TAS0000505 (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">verify</a>) covers HYAL Al-Zn-In alloy material only and does not apply to Mg/Zn/ICCP hardware.`;
+
+        drawSabkhaSvg(rhoWet, rhoDry, wetPct, qty, m.sku);
+
+        const summaryText = `${odIn} in × ${lenKm} km Sabkha Pipeline (${rhoWet}/${rhoDry} Ohm-cm, ${yr} yrs)`;
+        buildCtaAndLinks("sk", { sku: m.sku, qty, unit: m.unit, primaryGross, monGross: mon.totalGross, crates, port, summaryText, specUrl: m.url, subject: `GCC Sabkha Pipeline CP MTO - ${m.sku}` });
+        state.sabkha = { sku: m.sku, qty, unit: m.unit, gross: primaryGross, mon, crates, port, summaryText, item: m };
+      }
+
+      function recalcCooling() {
+        const m = bySku(document.getElementById("cwSku").value);
+        const units = Math.max(1, Math.round(num("cwUnits", 1, 80, 6)));
+        const csA = num("cwCsA", 5, 15000, 95);
+        const fc = num("cwFc", 1, 100, 15) / 100;
+        const nobleA = num("cwNobleA", 0, 2000, 16);
+        const temp = num("cwTemp", 10, 70, 35);
+        const rho = num("cwRho", 10, 80, 17.5);
+        const cl = Number(document.getElementById("cwCl").value) || 1.2;
+        const yr = num("cwLife", 1, 25, 5);
+        const mon = getMonitoringItems();
+        const port = document.getElementById("monPort").value;
+
+        const kt = hyalKt(temp);
+        const tempJMult = temp > 25 ? (1 + 0.012 * (temp - 25)) : 1.0;
+        const iCs = (csA * fc * 120 * cl * tempJMult) / 1000;
+        const iNoble = (nobleA * 185 * cl * tempJMult) / 1000;
+        const iPerUnit = iCs + iNoble;
+        const noblePct = iPerUnit > 0 ? Math.round((iNoble / iPerUnit) * 100) : 0;
+
+        let nPerUnit = 2, rEol = 0, iOut = 0;
+        if (m.cat === "SUP") {
+          rEol = (0.315 * (rho / 100)) / Math.sqrt(0.118);
+          iOut = m.rated_a;
+          nPerUnit = Math.max(1, Math.ceil((iPerUnit * 1.25) / iOut));
+        } else {
+          rEol = (0.315 * (rho / 100)) / Math.sqrt(m.area_m2 * 0.60);
+          iOut = m.dv / Math.max(0.012, rEol);
+          const nMass = Math.ceil((iPerUnit * yr * 8.766) / (m.kah * kt * m.uf));
+          const nOut = Math.ceil((iPerUnit * 1.25) / Math.max(0.05, iOut));
+          nPerUnit = Math.max(2, nMass, nOut);
+        }
+
+        const qty = nPerUnit * units;
+        const primaryGross = qty * m.gross_kg;
+        const totGross = primaryGross + mon.totalGross;
+        const crates = Math.max(1, Math.ceil(totGross / 1500));
+
+        document.getElementById("cwQtyV").textContent = `${fmt0(qty)} pcs`;
+        document.getElementById("cwQtyS").textContent = `${nPerUnit} pcs/unit × ${units} units`;
+        document.getElementById("cwGrossV").textContent = `${fmt(totGross, 1)} kg`;
+        document.getElementById("cwGrossS").textContent = `${crates} crate(s) ≤1,500 kg · Unit ${m.gross_kg} kg`;
+        document.getElementById("cwKtV").textContent = m.cat === "SUP" ? "N/A (MMO)" : kt.toFixed(3);
+        document.getElementById("cwKtS").textContent = m.cat === "SUP" ? `Ti MMO @ ${temp} °C` : `${fmt(2000 * kt, 0)} Ah/kg @ ${temp} °C`;
+        document.getElementById("cwRaV").textContent = `${rEol.toFixed(3)} Ω`;
+        document.getElementById("cwRaS").textContent = `${fmt(iOut, 2)} A/pc @ ${rho} Ω·cm`;
+
+        const noteEl = document.getElementById("cwNote");
+        const hotWarn = temp > 45;
+        noteEl.className = hotWarn ? "note-box warn" : "note-box";
+        noteEl.innerHTML = `<strong>Gulf Thermal &amp; Noble-Couple Audit (${esc(m.role)}):</strong> Coupled noble alloys (${nobleA} m&sup2;/unit) drive <strong>${noblePct}%</strong> of load (${fmt(iPerUnit * units, 1)} A total plant current). ` +
+          (hotWarn ? `Operating temperature exceeds 45 &deg;C: verify electrochemical closed-circuit behavior at service temperature or evaluate <code>CP-MMO-T2515</code> ICCP. ` : "") +
+          `DNV TAS0000505 (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">verify</a>) covers HYAL Al-Zn-In sacrificial-anode alloy material only.`;
+
+        drawCoolingSvg(temp, kt);
+
+        const summaryText = `Gulf Seawater Cooling (${units} boxes, ${temp} C, ${rho} Ohm-cm, ${yr} yrs)`;
+        buildCtaAndLinks("cw", { sku: m.sku, qty, unit: "pcs", primaryGross, monGross: mon.totalGross, crates, port, summaryText, specUrl: m.url, subject: `GCC Seawater Cooling CP MTO - ${m.sku}` });
+        state.cooling = { sku: m.sku, qty, unit: "pcs", gross: primaryGross, mon, crates, port, summaryText, item: m };
+      }
+
+      function recalcTank() {
+        const m = bySku(document.getElementById("tkSku").value);
+        const dia = num("tkDia", 10, 120, 60);
+        const setback = num("tkSetback", 0.2, 2.5, 0.5);
+        const ribSp = num("tkRibSp", 0.8, 3.0, 1.5);
+        const cbSp = num("tkCbSp", 4, 20, 10.0);
+        const jMa = num("tkJ", 5, 40, 15);
+        const tail = num("tkTail", 1, 15, 3.0);
+        const refQty = Math.max(2, Math.round(num("tkRefQty", 2, 16, 4)));
+        const tanks = Math.max(1, Math.round(num("tkCount", 1, 24, 1)));
+        const mon = getMonitoringItems();
+        const port = document.getElementById("monPort").value;
+
+        const rEff = Math.max(2, dia / 2 - setback);
+        const ribOffsets = [];
+        for (let y = ribSp / 2; y < rEff; y += ribSp) {
+          ribOffsets.push(y, -y);
+        }
+        ribOffsets.sort((a, b) => a - b);
+        const ribLenOne = ribOffsets.reduce((s, y) => s + 2 * Math.sqrt(Math.max(0, rEff * rEff - y * y)), 0);
+
+        const cbOffsets = [];
+        for (let x = cbSp / 2; x < rEff; x += cbSp) {
+          cbOffsets.push(x, -x);
+        }
+        cbOffsets.sort((a, b) => a - b);
+        const cbLenOne = cbOffsets.reduce((s, x) => s + 2 * Math.sqrt(Math.max(0, rEff * rEff - x * x)), 0) + cbOffsets.length * tail;
+
+        let weldsOne = 0;
+        for (const y of ribOffsets) {
+          for (const x of cbOffsets) {
+            if (x * x + y * y <= rEff * rEff) weldsOne++;
+          }
+        }
+
+        const areaOne = Math.PI * (dia / 2) * (dia / 2);
+        const iOne = (areaOne * jMa) / 1000;
+        const linMaM = (iOne * 1000) / Math.max(1, ribLenOne);
+        const coilsOne = Math.ceil(ribLenOne / m.coil_m);
+        const totalCoils = coilsOne * tanks;
+        const primaryGross = totalCoils * m.gross_kg;
+        const totGross = primaryGross + mon.totalGross;
+        const crates = Math.max(1, Math.ceil(totGross / 1500));
+
+        document.getElementById("tkCoilsV").textContent = `${fmt0(totalCoils)} coils`;
+        document.getElementById("tkCoilsS").textContent = `${fmt(ribLenOne * tanks, 0)} m total · ${m.coil_m} m/coil`;
+        document.getElementById("tkGrossV").textContent = `${fmt(totGross, 1)} kg`;
+        document.getElementById("tkGrossS").textContent = `${crates} crate(s) ≤1,500 kg · ${m.gross_kg} kg/coil`;
+        document.getElementById("tkCbV").textContent = `${fmt(cbLenOne * tanks, 0)} m`;
+        document.getElementById("tkCbS").textContent = `${fmt0(weldsOne * tanks)} resistance welds`;
+        document.getElementById("tkAmpV").textContent = `${fmt(iOne * tanks, 1)} A`;
+        document.getElementById("tkAmpS").textContent = `${fmt(linMaM, 1)} mA/m vs ${m.rated_ma_m} rated`;
+
+        const over = linMaM > m.rated_ma_m;
+        const noteEl = document.getElementById("tkNote");
+        noteEl.className = over ? "note-box warn" : "note-box";
+        noteEl.innerHTML = `<strong>API RP 651 Grid Check (${esc(m.role)}):</strong> ${tanks} &times; &Oslash;${dia} m tank(s) require <strong>${fmt(ribLenOne, 0)} m</strong> MMO ribbon/tank (${coilsOne} coils) + <strong>${fmt(cbLenOne, 0)} m</strong> Ti conductor bar/tank (${weldsOne} welds). ` +
+          (over ? `Linear load <strong>${fmt(linMaM, 1)} mA/m</strong> exceeds <code>${m.sku}</code> rating (${m.rated_ma_m} mA/m): tighten ribbon spacing or switch to <code>CP-MMO-RIB-1270</code>. ` : `Linear load is within the 50-year sand-pad rating. `) +
+          `Syncs <code>${refQty}</code> dry-shipped <code>CP-REF-CSE-PERM</code> slot(s) below (zero loose reagents or liquid bottles).`;
+
+        drawTankSvg(dia, rEff, ribOffsets, cbOffsets, refQty);
+
+        const summaryText = `API RP 651 AST Tank Bottom MMO (${tanks} x ${dia} m dia, ${ribSp} m spacing, ${fmt(iOne*tanks,1)} A)`;
+        buildCtaAndLinks("tk", { sku: m.sku, qty: totalCoils, unit: "coils", primaryGross, monGross: mon.totalGross, crates, port, summaryText, specUrl: m.url, subject: `GCC AST Tank MMO Grid MTO - ${m.sku}` });
+        state.tank = { sku: m.sku, qty: totalCoils, unit: "coils", gross: primaryGross, mon, crates, port, summaryText, item: m };
+      }
+
+      function recalcJacket() {
+        const m = bySku(document.getElementById("jkSku").value);
+        const swA = num("jkSwArea", 100, 60000, 6500);
+        const mudA = num("jkMudArea", 0, 30000, 1400);
+        const fcMean = num("jkFcMean", 1, 100, 100) / 100;
+        const depth = num("jkDepth", 6, 150, 35);
+        const temp = num("jkTemp", 10, 45, 33);
+        const rho = num("jkRho", 14, 40, 17.5);
+        const yr = num("jkLife", 10, 40, 25);
+        const uf = num("jkUf", 0.80, 0.92, 0.90);
+        const mon = getMonitoringItems();
+        const port = document.getElementById("monPort").value;
+
+        const kt = hyalKt(temp);
+        const jInit = temp >= 25 ? 130 : 140;
+        const jMean = temp >= 25 ? 65 : 70;
+        const jFinal = temp >= 25 ? 85 : 90;
+
+        const iInit = (swA * fcMean * jInit + mudA * 25) / 1000;
+        const iMean = (swA * fcMean * jMean + mudA * 20) / 1000;
+        const iFinal = (swA * fcMean * jFinal + mudA * 20) / 1000;
+
+        const qKah = iMean * yr * 8.766;
+        const rEol = (0.315 * (rho / 100)) / Math.sqrt(m.area_m2 * 0.60);
+        const iOutEol = m.dv / Math.max(0.01, rEol);
+        const nMass = Math.ceil(qKah / (m.kah * kt * uf));
+        const nInit = Math.ceil(iInit / Math.max(0.1, iOutEol * 1.15));
+        const nFinal = Math.ceil(iFinal / Math.max(0.1, iOutEol));
+        const qty = Math.max(4, nMass, nInit, nFinal);
+        const gov = nMass >= nFinal && nMass >= nInit ? "25-Yr Mass Capacity" : (nFinal >= nInit ? "Final Output" : "Initial Polarization");
+
+        const primaryGross = qty * m.gross_kg;
+        const totGross = primaryGross + mon.totalGross;
+        const crates = Math.max(1, Math.ceil(totGross / 1500));
+
+        document.getElementById("jkQtyV").textContent = `${fmt0(qty)} pcs`;
+        document.getElementById("jkQtyS").textContent = `Governing: ${gov}`;
+        document.getElementById("jkGrossV").textContent = `${fmt(totGross, 1)} kg`;
+        document.getElementById("jkGrossS").textContent = `${crates} crate(s) ≤1,500 kg · Unit ${m.gross_kg} kg`;
+        document.getElementById("jkCurV").textContent = `${fmt(iInit, 0)} / ${fmt(iMean, 0)} / ${fmt(iFinal, 0)} A`;
+        document.getElementById("jkCurS").textContent = `k_T = ${kt.toFixed(3)} @ ${temp} °C`;
+        document.getElementById("jkOutV").textContent = `${fmt(iOutEol, 2)} A/pc`;
+        document.getElementById("jkOutS").textContent = `R_a EOL ${rEol.toFixed(3)} Ω`;
+
+        document.getElementById("jkNote").innerHTML =
+          `<strong>DNV-RP-B401 3-Zone Check (${esc(m.role)}):</strong> Mass count <code>${nMass}</code> vs Initial <code>${nInit}</code> vs Final <code>${nFinal}</code> pcs. ` +
+          `DNV Type Approval Certificate <code>TAS0000505</code> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">verify on DNV Approval Finder</a>) <strong>covers HYAL Al-Zn-In sacrificial-anode alloy material only</strong>; jacket core insert geometry and weld-on brackets are fabricated per approved project drawings.`;
+
+        drawJacketSvg(depth, qty, m.sku);
+
+        const summaryText = `Offshore Jacket (${swA} m2 SW + ${mudA} m2 mud, ${depth} m depth, ${yr} yrs, ${temp} C)`;
+        buildCtaAndLinks("jk", { sku: m.sku, qty, unit: "pcs", primaryGross, monGross: mon.totalGross, crates, port, summaryText, specUrl: m.url, subject: `GCC Offshore Jacket CP MTO - ${m.sku}` });
+        state.jacket = { sku: m.sku, qty, unit: "pcs", gross: primaryGross, mon, crates, port, summaryText, item: m };
+      }
+
+      function recalcAll() {
+        recalcSabkha();
+        recalcCooling();
+        recalcTank();
+        recalcJacket();
+        const cur = state[activeTab];
+        const map = new Map();
+        if (cur) {
+          map.set(cur.sku, { qty: cur.qty, gross: cur.gross });
+          cur.mon.rows.forEach(r => map.set(r.item.sku, { qty: r.qty, gross: r.gross }));
+        }
+        renderScheduleTable(map);
+      }
+
+      // Tabs with accessible focus & keyboard support + hidden="until-found"
+      const tabs = Array.from(document.querySelectorAll(".tablist button"));
+      const panels = [
+        document.getElementById("panel-sabkha"),
+        document.getElementById("panel-cooling"),
+        document.getElementById("panel-tank"),
+        document.getElementById("panel-jacket")
+      ];
+      const tabKeys = ["sabkha", "cooling", "tank", "jacket"];
+
+      function selectTab(index, focusTab) {
+        tabs.forEach((t, i) => {
+          const sel = i === index;
+          t.setAttribute("aria-selected", sel ? "true" : "false");
+          t.toggleAttribute("focusgroupstart", sel);
+          if (sel) {
+            panels[i].hidden = false;
+            panels[i].setAttribute("tabindex", "0");
+            t.scrollIntoView({ block: "nearest", inline: "nearest" });
+          } else {
+            panels[i].hidden = "until-found";
+            panels[i].removeAttribute("tabindex");
+          }
+        });
+        activeTab = tabKeys[index];
+        recalcAll();
+        if (focusTab) tabs[index].focus();
+        announce(`Active module: ${tabs[index].textContent}`);
+      }
+
+      tabs.forEach((t, i) => {
+        t.addEventListener("click", () => selectTab(i, false));
+        t.addEventListener("keydown", e => {
+          let next = i;
+          if (e.key === "ArrowRight") next = (i + 1) % tabs.length;
+          else if (e.key === "ArrowLeft") next = (i - 1 + tabs.length) % tabs.length;
+          else if (e.key === "Home") next = 0;
+          else if (e.key === "End") next = tabs.length - 1;
+          else return;
+          e.preventDefault();
+          selectTab(next, true);
+        });
+      });
+      panels.forEach((p, i) => {
+        p.addEventListener("beforematch", () => selectTab(i, false));
+      });
+
+      // Regional Hub Presets
+      document.querySelectorAll(".hub-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".hub-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+          btn.setAttribute("aria-pressed", "true");
+          activeHub = btn.dataset.hub;
+          const h = HUBS[activeHub];
+          document.getElementById("monPort").value = h.port;
+          document.getElementById("cwTemp").value = h.swTemp;
+          document.getElementById("cwRho").value = h.swRho;
+          document.getElementById("jkTemp").value = h.swTemp;
+          document.getElementById("jkRho").value = h.swRho;
+          document.getElementById("skRhoWet").value = h.wetRho;
+          document.getElementById("skRhoDry").value = h.dryRho;
+          recalcAll();
+          announce(`Applied ${h.name} regional parameters`);
+        });
+      });
+
+      // Sync tank under-tank Cu/CuSO4 slot input to consolidated monitoring package
+      document.getElementById("tkRefQty").addEventListener("input", () => {
+        const val = Math.max(2, Math.min(16, Math.round(num("tkRefQty", 2, 16, 4))));
+        document.getElementById("monCse").value = val;
+        recalcAll();
+      });
+
+      // Form listeners
+      ["formSabkha", "formCooling", "formTank", "formJacket", "monCse", "monAg", "monTs", "monJb", "monCoupon", "monPort"].forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener("input", recalcAll);
+        el.addEventListener("change", recalcAll);
+      });
+
+      // CSV MTO Export
+      document.querySelectorAll(".csv-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const mod = btn.dataset.module;
+          const data = state[mod];
+          if (!data) return;
+          const lines = [
+            "Category,SKU,Supply_Role,Description,Quantity,Unit,Unit_Gross_kg,Line_Total_Gross_kg,Crate_Plan,Delivery_Term,Compliance_Note",
+            `"Primary","${data.sku}","${data.item.role}","${data.item.desc.replace(/"/g, '""')}",${data.qty},"${data.unit}",${data.item.gross_kg.toFixed(2)},${data.gross.toFixed(1)},"${data.crates} fumigation-free plywood crate(s) <=1500 kg","${data.port}","DNV TAS0000505 covers HYAL Al-Zn-In sacrificial-anode alloy material only; ATEX not supplied; IECEx not supplied"`
+          ];
+          data.mon.rows.forEach(r => {
+            lines.push(`"Monitoring","${r.item.sku}","${r.item.role}","${r.item.desc.replace(/"/g, '""')}",${r.qty},"${r.item.unit}",${r.item.gross_kg.toFixed(2)},${r.gross.toFixed(1)},"Co-packed","${data.port}","Dry-shipped Cu/CuSO4 cavity where applicable"`);
+          });
+          const tot = data.gross + data.mon.totalGross;
+          lines.push(`"TOTAL","","","","","","",${tot.toFixed(1)},"${data.crates} crate(s) <=1500 kg","${data.port}","Total Shipment Gross Weight (kg) only"`);
+          const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = `CathPro_GCC_EPC_${mod}_MTO_${data.sku}.csv`;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+          announce(`Exported CSV MTO for ${mod}`);
+        });
+      });
+
+      recalcAll();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Navigation Canal Lock Miter Gate, Drydock Caisson Gate & Tidal Flood Barrier CP Calculator (CathPro)
+
+- Live Calculator: https://dongdongddd2.github.io/coastal-lock-gate-caisson-flood-barrier-cp-calculator/
+- Governing Standards: BS EN 12496, DNV-RP-B401, ASTM B418 Type I, ASTM B843 M1C
+- Engineering Scope: Estuarine 25 to 2,500 Ohm-cm resistivity mixer where Dwight resistance governs single-anode current output, bare stainless steel seal sill and quoin galvanic drain, and low-profile flush anode selection (ZHS-42, ZHS-23, AL16-003, CP-AF-21, MG-48D5, MMO-TUB-25x1000)
+- DNV TAS0000505 Scope: Covers HYAL Al-Zn-In sacrificial-anode alloy material only (https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505)
+- Supply Scope: Manufacturer (Direct Foundry) for Al/Mg/Zn sacrificial anodes and zinc ribbon; Supplier (Documented Project Package) for MMO anodes, dry-shipped Ag/AgCl and Cu/CuSO4 reference electrodes, coupons, and non-hazardous test stations and TR cabinets (explosion-proof certification excluded; zero wireless telemetry)
+- Weight & Packing Basis: Unit Assembly Gross Weight (kg) and Total Shipment Gross Weight (kg) in fumigation-free plywood crates (<= 1,500 kg gross/crate)
+- Official Zinc Sacrificial Anodes: https://www.cathprocp.com/zinc-sacrificial-anodes.html
+- Official CathPro Catalog: https://www.cathprocp.com/products.html
+- Official Aluminum Sacrificial Anodes: https://www.cathprocp.com/aluminum-sacrificial-anodes.html
+- Official Magnesium Specifications: https://www.cathprocp.com/magnesium-anode-specifications.html
+- Official MMO Tubular Anodes: https://www.cathprocp.com/mmo-tubular-titanium-anodes.html
+- Direct Factory WhatsApp: https://wa.me/8615978781890
+- Engineering Email: mailto:sales@cathprocp.com

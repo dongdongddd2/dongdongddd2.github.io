@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ship Sea-Chest Grating, Box Cooler Recess &amp; Seawater Crossover Header Flush Anode Calculator (IMPA 67) | CathPro</title>
+  <meta name="description" content="Marine cathodic protection MTO calculator for high-turbulence ship sea-chest gratings, Cu-Ni/Titanium box cooler recesses, and seawater crossover headers using compact bolt-on/weld-on flush HYAL Al-Zn-In (AL4-012, AL6-016) and ASTM B418 Type I zinc disc/slab anodes (IMPA 67).">
+  <link rel="canonical" href="https://dongdongddd2.github.io/ship-sea-chest-strainer-box-crossover-pipe-cp-calculator/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Ship Sea-Chest Grating, Box Cooler Recess & Seawater Crossover Header Flush Anode Calculator (IMPA 67)",
+        "inLanguage": "en",
+        "applicationCategory": "EngineeringApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Jiaozuo Huayu Magnesium Co., Ltd. (CathPro)",
+          "url": "https://www.cathprocp.com",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+86-159-7878-1890",
+            "email": "sales@cathprocp.com",
+            "contactType": "sales"
+          }
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why do ship sea chests and box cooler pockets experience rapid anode depletion?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "High seawater suction velocity (1.5-4.5 m/s) accelerates coating breakdown while bare 90/10 Cu-Ni or Titanium box cooler tube bundles and bronze strainer baskets create an intense galvanic drain current. Compact flush disc and slotted-tab anodes must satisfy both ampere-hour mass demand and McCoy resistance output."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does DNV Type Approval Certificate TAS0000505 cover?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "DNV Type Approval Certificate TAS0000505 covers the HYAL Al-Zn-In sacrificial-anode alloy material only; finished casting geometry, steel insert fixing, and shipboard installation are engineered and verified separately."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --navy: #091a2f;
+      --navy-2: #143258;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --warn-bg: #fef9c3;
+      --warn-bdr: #ca8a04;
+      --target-size: 36px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 48px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: clip; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.56;
+      overflow-wrap: break-word;
+    }
+    img, svg, video, canvas, input, select, textarea, button { max-width: 100%; }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; line-height: 1.25; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input, .btn) { min-block-size: var(--target-size); font-size: max(1rem, 16px); }
+    :focus-visible { outline: 3px solid #0284c7; outline-offset: 2px; }
+
+    .skip-link {
+      position: absolute;
+      inset-block-start: -100px;
+      inset-inline-start: 1rem;
+      background: #0284c7;
+      color: #fff;
+      padding: 0.55rem 0.9rem;
+      border-radius: 6px;
+      font-weight: 700;
+      z-index: 100;
+      text-decoration: none;
+    }
+    .skip-link:focus { inset-block-start: 0.75rem; }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #f8fafc;
+      padding: 1.35rem 1rem 1.65rem;
+      border-block-end: 3px solid #06b6d4;
+    }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; inline-size: 100%; }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-block-end: 0.95rem;
+    }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.16);
+      border: 1px solid rgba(103, 232, 249, 0.36);
+      color: #bae6fd;
+    }
+    .nav-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 36px;
+    }
+    .nav-links a:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+    .nav-links a.wa-top { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.32rem, 2.4vw, 1.98rem); margin-block-end: 0.5rem; color: #fff; }
+    .hero p { color: #cbd5e1; max-inline-size: 980px; margin-block: 0 0.85rem; font-size: 0.94rem; }
+
+    .scope-banner {
+      background: rgba(15, 23, 42, 0.74);
+      border: 1px solid rgba(103, 232, 249, 0.34);
+      border-inline-start: 4px solid #06b6d4;
+      padding: 0.78rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      color: #e2e8f0;
+    }
+    .scope-banner a { color: #67e8f9; font-weight: 600; }
+
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .preset-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-block-end: 1.2rem;
+    }
+    .preset-title { font-size: 0.95rem; font-weight: 700; color: var(--navy-2); margin-block-end: 0.65rem; }
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); gap: 0.6rem; }
+    .preset-btn {
+      text-align: start;
+      background: #f8fafc;
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+      padding: 0.65rem 0.8rem;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .preset-btn strong { display: block; font-size: 0.88rem; color: var(--ink); margin-block-end: 0.2rem; }
+    .preset-btn span { display: block; font-size: 0.77rem; color: var(--muted); }
+    .preset-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    @media (min-width: 980px) { .grid-main { grid-template-columns: minmax(340px, 440px) minmax(0, 1fr); } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.1rem;
+      min-inline-size: 0;
+    }
+    .card h2 {
+      font-size: 1.08rem;
+      margin-block-end: 0.85rem;
+      padding-block-end: 0.5rem;
+      border-block-end: 1px solid #e2e8f0;
+    }
+    fieldset {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 0.85rem;
+      margin: 0 0 0.9rem;
+      min-inline-size: 0;
+    }
+    legend { font-size: 0.84rem; font-weight: 700; color: var(--navy-2); padding-inline: 0.35rem; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap: 0.72rem; }
+    @media (max-width: 460px) { .field-grid { grid-template-columns: minmax(0, 1fr); } }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; }
+    .field label { font-size: 0.83rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select {
+      inline-size: 100%;
+      max-inline-size: 100%;
+      min-inline-size: 0;
+      padding: 0.48rem 0.6rem;
+      border: 1px solid #767676;
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: max(1rem, 16px);
+      text-overflow: ellipsis;
+    }
+    .field small { font-size: 0.75rem; color: var(--muted); }
+    .field input:user-invalid { border-color: #dc2626; background: #fef2f2; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; background: #f8fafc; min-inline-size: 0; }
+    .kpi.gov { background: var(--green-soft); border-color: #86efac; border-inline-start: 4px solid var(--green); }
+    .kpi-lbl { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 1.32rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; color: var(--ink); }
+    .kpi-sub { font-size: 0.78rem; color: #334155; }
+
+    .svg-box {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.75rem;
+      margin-block-end: 1rem;
+    }
+    .svg-box svg { inline-size: 100%; block-size: auto; display: block; }
+
+    .audit-note {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-inline-start: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.8rem 0.95rem;
+      font-size: 0.84rem;
+      margin-block-end: 1rem;
+    }
+    .warn-note {
+      background: var(--warn-bg);
+      border: 1px solid #fde047;
+      border-inline-start: 4px solid var(--warn-bdr);
+      color: #713f12;
+      border-radius: 8px;
+      padding: 0.75rem 0.95rem;
+      font-size: 0.83rem;
+      margin-block-end: 1rem;
+    }
+
+    .cta-panel {
+      background: #f0fdf4;
+      border: 1.5px solid #22c55e;
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-block-end: 1.1rem;
+    }
+    .cta-panel h3 { font-size: 1.02rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.86rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 1rem;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-align: center;
+    }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 250px; }
+    .btn-wa:hover { background: #166534; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 190px; }
+    .btn-dark:hover { background: var(--navy-2); }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #64748b; flex: 1 1 155px; }
+    .btn-outline:hover { background: #f1f5f9; }
+
+    .search-row { margin-block: 0.85rem 0.75rem; }
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.83rem;
+      --label-2: "Supply Role & Marine Service";
+      --label-3: "Nominal Body & Fixing";
+      --label-4: "Unit Assembly Gross (kg)";
+      --label-5: "Design Capacity (20 °C)";
+    }
+    caption { text-align: start; padding: 0.65rem 0.8rem; font-weight: 700; background: #f8fafc; border-block-end: 1px solid var(--line); }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #fff; }
+    th, td { padding: 0.6rem 0.72rem; text-align: start; border-block-end: 1px solid #e2e8f0; vertical-align: top; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #fff; font-weight: 700; }
+    tbody tr.active-tr th, tbody tr.active-tr td { background: #e0f2fe; }
+    .use-btn {
+      margin-block-start: 0.35rem;
+      padding: 0.25rem 0.55rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      min-block-size: 32px;
+    }
+    @container (width < 600px) {
+      table, caption, thead, tbody, tr, th, td { display: block; inline-size: 100%; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+    }
+
+    .footer-links {
+      margin-block-start: 1.5rem;
+      padding-block-start: 1rem;
+      border-block-start: 1px solid var(--line);
+      font-size: 0.83rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: space-between;
+    }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to calculator</a>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">IMPA 67 · Sea-Chest Grating &amp; Box Cooler Recess CP</span>
+          <span class="chip">DNV-RP-B401 · ISO 15589-2 · Cu-Ni / Ti Galvanic Drain</span>
+        </div>
+        <nav class="nav-links" aria-label="CathPro official marine links">
+          <a href="https://www.cathprocp.com/products.html" target="_blank" rel="noopener">All CathPro Products</a>
+          <a href="https://www.cathprocp.com/models/al4-012-disc-heat-exchanger-aluminum-anode.html" target="_blank" rel="noopener">AL4-012 Bolt-On Disc</a>
+          <a href="https://www.cathprocp.com/models/al6-016-fpso-flush-hull-aluminum-anode.html" target="_blank" rel="noopener">AL6-016 Flush Block</a>
+          <a href="https://www.cathprocp.com/zinc-anode-specifications.html" target="_blank" rel="noopener">ZEP &amp; ZHS/ZHC Zinc</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Hello%20CathPro%2C%20please%20quote%20ship%20sea-chest%20and%20box%20cooler%20flush%20anodes">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>Ship Sea-Chest Grating, Box Cooler Recess &amp; Seawater Crossover Header Flush Anode Calculator (IMPA 67)</h1>
+      <p>Engineered for high-turbulence ship sea chests (high &amp; low suction), Cu-Ni / Titanium box cooler pockets, and seawater crossover main headers. Sizes compact bolt-on disc and low-profile slotted/weld-on flush anodes in cadmium-free HYAL Al-Zn-In or ASTM B418 Type I marine zinc, verifying both ampere-hour life and McCoy resistance output.</p>
+      <div class="scope-banner">
+        <strong>DNV TAS0000505 &amp; Supply Boundary Notice:</strong> DNV Type Approval Certificate <code>TAS0000505</code> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">verify on DNV Approval Finder</a>) <strong>covers HYAL Al-Zn-In sacrificial-anode alloy material only</strong>; finished disc/block dimensions, bolt slots, and shipyard fixing details follow the approved project drawing. CathPro is the <strong>Manufacturer (Direct Foundry)</strong> for cast Al/Mg/Zn sacrificial anodes and zinc ribbon, and <strong>Supplier (Documented Project Package)</strong> for dry-shipped Ag/AgCl reference probes, test stations, and MMO anodes (non-hazardous enclosures only; no wireless telemetry). All weights report <strong>Unit Assembly Gross Weight (kg)</strong> and <strong>Total Shipment Gross Weight (kg)</strong> packed in fumigation-free plywood crates (&le; 1,500 kg gross/crate).
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap" tabindex="-1">
+    <section class="preset-box" aria-labelledby="preset-heading">
+      <div id="preset-heading" class="preset-title">Quick Shipboard Compartment Presets (Select to Populate)</div>
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="sea_chest" aria-pressed="true">
+          <strong>1. High &amp; Low Sea Chests + Grating Bays (4 Chests)</strong>
+          <span>14 m² steel cavity/bay · 6 m² Cu-Ni strainer · 2.8 m/s flow · 5.0 yr · AL4-012 Disc</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="box_cooler" aria-pressed="false">
+          <strong>2. Cu-Ni / Ti Box Cooler Recess Pocket (2 Bays)</strong>
+          <span>22 m² lined pocket · 28 m² bare tube bundle · 38 °C warm pocket · 2.5 yr · CP-AD-11</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="crossover_pipe" aria-pressed="false">
+          <strong>3. Seawater Crossover Main Header &amp; Strainers (DN700)</strong>
+          <span>18 m² lined spool/chamber · 5 m² bronze valve · 5.0 yr · AL6-016 Slotted Flush</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="tug_zinc" aria-pressed="false">
+          <strong>4. Coastal Tug / OSV Brackish Sea Chests (Zinc Spec)</strong>
+          <span>8 m² cavity · 4 m² bronze strainer · 45 &Omega;&middot;cm estuary · 3.0 yr · ZEP Style B (Ø152)</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="scForm" class="card" onsubmit="return false;">
+        <h2>1. Sea-Chest, Box Cooler &amp; Header Inputs</h2>
+        <fieldset>
+          <legend>Anode Model &amp; Bay Count</legend>
+          <div class="field-grid">
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="scSku">CathPro Flush / Disc Anode Model</label>
+              <select id="scSku" name="sku">
+                <option value="AL4-012" selected>AL4-012 (CP-AD-3) — Ø180×50 mm Bolt-On HYAL Disc (3.50 kg gross · 6.40 kAh)</option>
+                <option value="CP-AD-4">CP-AD-4 — Ø200×50 mm Bolt-On HYAL Disc (4.00 kg gross · 7.40 kAh)</option>
+                <option value="CP-AD-11">CP-AD-11 — Ø300×60 mm Heavy Box Cooler HYAL Disc (11.50 kg gross · 21.60 kAh)</option>
+                <option value="AL6-016">AL6-016 — 6 kg Class Slotted-Tab Bolt-On HYAL Flush (6.50 kg gross · 11.60 kAh)</option>
+                <option value="CP-AH-6">CP-AH-6 — 400×120×50 mm Weld-On Flush HYAL Block (6.50 kg gross · 11.60 kAh)</option>
+                <option value="CP-AH-3">CP-AH-3 — 300×100×40 mm Compact Sea-Chest HYAL Block (3.50 kg gross · 6.10 kAh)</option>
+                <option value="ZEP-152">ZEP Style B (Ø152) — IMPA 673515 Ø152×25 mm Marine Zinc Disc (3.30 kg gross · 2.45 kAh)</option>
+                <option value="ZEP-229">ZEP Style B (Ø229) — Ø229×25 mm Heavy Waterbox Zinc Disc (7.30 kg gross · 5.45 kAh)</option>
+                <option value="ZHC-23">ZHC-23 — IMPA 673421 305×152×32 mm Bolt-On Core-Strap Zinc (9.30 kg gross · 6.85 kAh)</option>
+                <option value="ZHS-23">ZHS-23 — IMPA 673411 305×152×32 mm Weld-On Strap Zinc (9.70 kg gross · 7.15 kAh)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="scBays">Sea Chests / Bays (Qty)</label>
+              <input id="scBays" name="bays" type="number" min="1" max="40" step="1" value="4" required aria-describedby="scBaysHint">
+              <small id="scBaysHint">e.g., 2 High + 2 Low chests</small>
+            </div>
+            <div class="field">
+              <label for="scSteelA">Steel Cavity Area / Bay (m²)</label>
+              <input id="scSteelA" name="steelA" type="number" min="1" max="500" step="0.5" value="14" required aria-describedby="scSteelHint">
+              <small id="scSteelHint">Coated recess + grating bars</small>
+            </div>
+            <div class="field">
+              <label for="scFc">Coating Breakdown f_c (%)</label>
+              <input id="scFc" name="fc" type="number" min="5" max="100" step="1" value="25" required aria-describedby="scFcHint">
+              <small id="scFcHint">High-velocity scour: 20–40%</small>
+            </div>
+            <div class="field">
+              <label for="scNobleA">Cu-Ni / Ti / Bronze Area / Bay (m²)</label>
+              <input id="scNobleA" name="nobleA" type="number" min="0" max="400" step="0.5" value="6" required aria-describedby="scNobleHint">
+              <small id="scNobleHint">Box cooler tubes, valve/strainer</small>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Turbulence, Seawater Resistivity &amp; Drydock Cycle</legend>
+          <div class="field-grid">
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="scFlow">Suction Turbulence Factor</label>
+              <select id="scFlow" name="flow">
+                <option value="1.00">1.00× — Crossover Header / Moderate Flow (&lt;1.5 m/s)</option>
+                <option value="1.25" selected>1.25× — Sea-Chest Grating Suction (1.5–3.0 m/s)</option>
+                <option value="1.50">1.50× — Heavy Pump Wake / Box Cooler (&gt;3.0 m/s)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="scRho">Seawater &rho; (&Omega;&middot;cm)</label>
+              <input id="scRho" name="rho" type="number" min="15" max="200" step="0.5" value="25.0" required aria-describedby="scRhoHint">
+              <small id="scRhoHint">Ocean ~20–25 · Estuary ~40–80</small>
+            </div>
+            <div class="field">
+              <label for="scTemp">Pocket Water Temp (&deg;C)</label>
+              <input id="scTemp" name="temp" type="number" min="2" max="65" step="1" value="28" required aria-describedby="scTempHint">
+              <small id="scTempHint">Zinc limit &le; 40 °C</small>
+            </div>
+            <div class="field">
+              <label for="scLife">Drydock Cycle (Years)</label>
+              <input id="scLife" name="life" type="number" min="1" max="10" step="0.5" value="5.0" required>
+            </div>
+            <div class="field">
+              <label for="scSym">Port/Stbd Even Count</label>
+              <select id="scSym" name="sym">
+                <option value="even" selected>Even Pcs/Bay (Symmetric)</option>
+                <option value="exact">Exact Minimum Pcs/Bay</option>
+              </select>
+            </div>
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="scPort">Shipyard Delivery Terms</label>
+              <select id="scPort" name="port">
+                <option value="CIF Singapore / Batam / Pasir Gudang Drydock" selected>CIF Singapore / Batam / Pasir Gudang</option>
+                <option value="CIF Dubai Drydocks / Duqm / Bahrain / Dammam">CIF Dubai / Duqm / Bahrain</option>
+                <option value="CIF Rotterdam / Tuzla / Piraeus / Gdansk">CIF Rotterdam / Tuzla / Piraeus</option>
+                <option value="FOB Qingdao / Zhoushan / Shanghai Drydock">FOB Qingdao / Zhoushan / Shanghai</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="res-heading" aria-live="polite">
+        <h2 id="res-heading">2. Governing Flush Anode MTO &amp; Box Cooler Drain Check</h2>
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl">Total Vessel Anodes</div>
+            <div class="kpi-val" id="kQty">—</div>
+            <div class="kpi-sub" id="kQtySub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Total Shipment Gross</div>
+            <div class="kpi-val" id="kGross">—</div>
+            <div class="kpi-sub" id="kGrossSub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Bay Current &amp; Noble Drain</div>
+            <div class="kpi-val" id="kCurr">—</div>
+            <div class="kpi-sub" id="kCurrSub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">McCoy R_a &amp; Unit Output</div>
+            <div class="kpi-val" id="kOut">—</div>
+            <div class="kpi-sub" id="kOutSub">—</div>
+          </div>
+        </div>
+
+        <div class="svg-box">
+          <svg viewBox="0 0 740 210" role="img" aria-label="Interactive schematic of ship sea chest grating, box cooler pocket, crossover header, and flush anode current distribution">
+            <rect x="0" y="0" width="740" height="210" rx="6" fill="#f8fafc"/>
+            <text x="14" y="21" font-size="12" font-weight="700" fill="#091a2f">Sea-Chest Grating, Box Cooler Pocket &amp; Crossover Header — Flush Anode Layout</text>
+
+            <!-- Sea chest cavity & hull plating -->
+            <rect x="16" y="34" width="235" height="132" rx="4" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
+            <rect x="16" y="54" width="8" height="92" fill="#0284c7"/>
+            <!-- Grating slots -->
+            <line x1="14" y1="64" x2="26" y2="64" stroke="#091a2f" stroke-width="3"/>
+            <line x1="14" y1="80" x2="26" y2="80" stroke="#091a2f" stroke-width="3"/>
+            <line x1="14" y1="96" x2="26" y2="96" stroke="#091a2f" stroke-width="3"/>
+            <line x1="14" y1="112" x2="26" y2="112" stroke="#091a2f" stroke-width="3"/>
+            <line x1="14" y1="128" x2="26" y2="128" stroke="#091a2f" stroke-width="3"/>
+            <text x="32" y="49" font-size="10" font-weight="700" fill="#1e293b">Sea-Chest Pocket (Coated Steel)</text>
+
+            <!-- Box Cooler / Cu-Ni bundle -->
+            <rect x="86" y="64" width="96" height="44" rx="4" fill="#fed7aa" stroke="#c2410c" stroke-width="1.5"/>
+            <line x1="94" y1="74" x2="174" y2="74" stroke="#ea580c" stroke-width="1.8"/>
+            <line x1="94" y1="84" x2="174" y2="84" stroke="#ea580c" stroke-width="1.8"/>
+            <line x1="94" y1="94" x2="174" y2="94" stroke="#ea580c" stroke-width="1.8"/>
+            <text x="92" y="105" font-size="9" font-weight="700" fill="#9a3412">Cu-Ni / Ti Bundle</text>
+
+            <!-- Crossover Header Pipe -->
+            <rect x="251" y="78" width="150" height="44" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/>
+            <rect x="292" y="70" width="18" height="60" rx="2" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
+            <text x="258" y="64" font-size="10" font-weight="700" fill="#1e293b">Crossover Header</text>
+            <text x="320" y="104" font-size="10" font-weight="700" fill="#0f172a">Strainer</text>
+
+            <!-- Flush Disc / Block Anodes highlighted -->
+            <circle cx="55" cy="146" r="11" fill="#0284c7" stroke="#091a2f" stroke-width="1.5"/>
+            <circle cx="55" cy="146" r="3" fill="#e2e8f0"/>
+            <rect x="195" y="142" width="38" height="14" rx="2" fill="#0284c7" stroke="#091a2f" stroke-width="1.5"/>
+            <circle cx="272" cy="108" r="9" fill="#0284c7" stroke="#091a2f" stroke-width="1.5"/>
+            <circle cx="378" cy="108" r="9" fill="#0284c7" stroke="#091a2f" stroke-width="1.5"/>
+            <text x="34" y="182" font-size="10" font-weight="700" fill="#0369a1" id="svgSkuLbl">AL4-012 Flush Discs/Blocks</text>
+
+            <!-- Right panel: Current & Sizing Bars -->
+            <text x="425" y="48" font-size="11" font-weight="700" fill="#091a2f">Per-Bay Current Load Breakdown (A)</text>
+            <text x="425" y="68" font-size="10" fill="#334155">Steel Cavity + Grating:</text>
+            <rect x="425" y="74" width="120" height="16" rx="3" fill="#0284c7" id="svgBarSteel"/>
+            <text x="552" y="86" font-size="10.5" font-weight="700" fill="#0f172a" id="svgTxtSteel">0.00 A</text>
+
+            <text x="425" y="110" font-size="10" fill="#9a3412">Cu-Ni / Ti / Bronze Drain:</text>
+            <rect x="425" y="116" width="100" height="16" rx="3" fill="#ea580c" id="svgBarNoble"/>
+            <text x="532" y="128" font-size="10.5" font-weight="700" fill="#9a3412" id="svgTxtNoble">0.00 A</text>
+
+            <rect x="425" y="144" width="295" height="44" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+            <text x="435" y="162" font-size="10.5" font-weight="700" fill="#14532d" id="svgSummaryTop">Governing: 0 pcs/bay · 0.0 kg total gross</text>
+            <text x="435" y="179" font-size="9.8" fill="#166534" id="svgSummaryBot">Fumigation-free plywood crates (&lt;= 1,500 kg gross/crate)</text>
+
+            <text x="14" y="201" font-size="9.5" fill="#475569">Verification Basis: Mass-Capacity vs. McCoy Resistance Output (R_a) · EN 10204 3.1 MTC · Spark OES COA</text>
+          </svg>
+        </div>
+
+        <div class="audit-note" id="scAudit"></div>
+        <div class="warn-note" id="scWarn" hidden></div>
+
+        <div class="cta-panel">
+          <h3>3. Request Sea-Chest &amp; Box Cooler Direct Foundry Quote (1-Click WhatsApp)</h3>
+          <p id="scCtaTxt"></p>
+          <div class="btn-row">
+            <a id="scWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello" target="_blank" rel="noopener">WhatsApp MTO Quote (+86 159 7878 1890)</a>
+            <a id="scSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/models/al4-012-disc-heat-exchanger-aluminum-anode.html" target="_blank" rel="noopener">View Official SKU Page</a>
+            <button type="button" id="scCsvBtn" class="btn btn-outline">Export MTO (.CSV)</button>
+            <a id="scMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Email Engineering</a>
+          </div>
+        </div>
+
+        <div class="search-row">
+          <search>
+            <div class="field">
+              <label for="scFilter">Filter Sea-Chest &amp; Waterbox Catalog (SKU, IMPA 67, Alloy, Fixing, or Reference Probe)</label>
+              <input type="search" id="scFilter" name="q" placeholder="e.g. AL4-012, AL6-016, ZEP, 673515, Ag/AgCl, bolt-on..." autocorrect="off" autocapitalize="none" spellcheck="false">
+            </div>
+          </search>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="scCap" class="table-wrapper">
+          <table>
+            <caption id="scCap">4. Sea-Chest, Box Cooler &amp; Crossover Header Anode Schedule (Unit Assembly Gross Weight)</caption>
+            <thead>
+              <tr>
+                <th scope="col">SKU</th>
+                <th scope="col">Supply Role &amp; Marine Service</th>
+                <th scope="col">Nominal Body &amp; Fixing</th>
+                <th scope="col">Unit Assembly Gross</th>
+                <th scope="col">20&deg;C Capacity</th>
+              </tr>
+            </thead>
+            <tbody id="scBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div><strong>CathPro</strong> (Jiaozuo Huayu Magnesium Co., Ltd.) · Manufacturer (Direct Foundry) of Al/Mg/Zn Sacrificial Anodes &amp; Zinc Ribbon · Supplier (Documented Project Package) of Dry-Shipped Reference Probes, Coupons, Non-Hazardous Test Stations &amp; MMO Anodes</div>
+      <div>
+        <a href="https://www.cathprocp.com/models/al4-012-disc-heat-exchanger-aluminum-anode.html" target="_blank" rel="noopener">AL4-012 Disc Anode</a> ·
+        <a href="https://www.cathprocp.com/models/al6-016-fpso-flush-hull-aluminum-anode.html" target="_blank" rel="noopener">AL6-016 Flush Block</a> ·
+        <a href="https://www.cathprocp.com/guides/dnv-tas0000505-hyal-aluminum-anode-capacity-verification.html" target="_blank" rel="noopener">DNV TAS0000505 Scope</a> ·
+        <a href="https://www.cathprocp.com/solutions/drydock-emergency-hull-anode-ready-molds-stock.html" target="_blank" rel="noopener">Drydock Ready Stock</a> ·
+        <a href="https://www.cathprocp.com/products.html" target="_blank" rel="noopener">All CathPro Products</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const MODELS = [
+      { sku: "AL4-012", role: "Manufacturer (Direct Foundry)", service: "Bolt-on disc HYAL Al-Zn-In anode for sea-chest gratings, box cooler covers & crossover spools (CP-AD-3)", dims: "Ø180 × 50 mm disc, single-stud steel boss", gross_kg: 3.50, kah: 6.40, area_m2: 0.054, dv: 0.25, u: 0.80, alloy: "HYAL", url: "https://www.cathprocp.com/models/al4-012-disc-heat-exchanger-aluminum-anode.html", calc: true },
+      { sku: "CP-AD-4", role: "Manufacturer (Direct Foundry)", service: "Medium bolt-on disc HYAL Al-Zn-In anode for high/low sea-chest pockets & strainer housings", dims: "Ø200 × 50 mm disc, cast-in steel boss", gross_kg: 4.00, kah: 7.40, area_m2: 0.063, dv: 0.25, u: 0.80, alloy: "HYAL", url: "https://www.cathprocp.com/aluminum-anode-specifications.html", calc: true },
+      { sku: "CP-AD-11", role: "Manufacturer (Direct Foundry)", service: "Heavy bolt-on disc HYAL Al-Zn-In anode for Cu-Ni / Titanium box cooler pockets & large headers", dims: "Ø300 × 60 mm disc, heavy mounting boss", gross_kg: 11.50, kah: 21.60, area_m2: 0.127, dv: 0.25, u: 0.80, alloy: "HYAL", url: "https://www.cathprocp.com/aluminum-anode-specifications.html", calc: true },
+      { sku: "AL6-016", role: "Manufacturer (Direct Foundry)", service: "Compact flush-mount HYAL Al-Zn-In block with two slotted M12 bolt tabs for sea chests & FPSO bays", dims: "6 kg class low-profile, slotted steel flat-bar tabs", gross_kg: 6.50, kah: 11.60, area_m2: 0.088, dv: 0.25, u: 0.85, alloy: "HYAL", url: "https://www.cathprocp.com/models/al6-016-fpso-flush-hull-aluminum-anode.html", calc: true },
+      { sku: "CP-AH-6", role: "Manufacturer (Direct Foundry)", service: "Weld-on flush HYAL Al-Zn-In hull/sea-chest bar (IMPA 673603 class)", dims: "400 × 120 × 50 mm, projecting steel straps", gross_kg: 6.50, kah: 11.60, area_m2: 0.095, dv: 0.25, u: 0.85, alloy: "HYAL", url: "https://www.cathprocp.com/aluminum-anode-specifications.html", calc: true },
+      { sku: "CP-AH-3", role: "Manufacturer (Direct Foundry)", service: "Compact weld-on flush HYAL Al-Zn-In block for tight sea-chest corners & strainer boxes", dims: "300 × 100 × 40 mm, projecting steel straps", gross_kg: 3.50, kah: 6.10, area_m2: 0.062, dv: 0.25, u: 0.85, alloy: "HYAL", url: "https://www.cathprocp.com/aluminum-anode-specifications.html", calc: true },
+      { sku: "ZEP-152", role: "Manufacturer (Direct Foundry)", service: "ZEP Style B (Ø152) ASTM B418 Type I zinc disc (IMPA 673515 / MIL ZEP-B, <=40 °C)", dims: "Ø152 × 25 mm disc, pipe-bushing core", gross_kg: 3.30, kah: 2.45, area_m2: 0.030, dv: 0.20, u: 0.80, alloy: "ZINC", url: "https://www.cathprocp.com/zinc-anode-specifications.html", calc: true },
+      { sku: "ZEP-229", role: "Manufacturer (Direct Foundry)", service: "ZEP Style B (Ø229) ASTM B418 Type I heavy zinc disc for cold/temperate waterboxes (<=40 °C)", dims: "Ø229 × 25 mm disc, pipe-bushing core", gross_kg: 7.30, kah: 5.45, area_m2: 0.059, dv: 0.20, u: 0.80, alloy: "ZINC", url: "https://www.cathprocp.com/zinc-anode-specifications.html", calc: true },
+      { sku: "ZHC-23", role: "Manufacturer (Direct Foundry)", service: "Bolt-on core-strap ASTM B418 Type I zinc slab (IMPA 673421 / MIL-DTL-18001L, <=40 °C)", dims: "305 × 152 × 32 mm, bolt-on core straps", gross_kg: 9.30, kah: 6.85, area_m2: 0.076, dv: 0.20, u: 0.85, alloy: "ZINC", url: "https://www.cathprocp.com/zinc-anode-specifications.html", calc: true },
+      { sku: "ZHS-23", role: "Manufacturer (Direct Foundry)", service: "Weld-on projecting-strap ASTM B418 Type I zinc slab (IMPA 673411 / MIL-DTL-18001L, <=40 °C)", dims: "305 × 152 × 32 mm, weld-on steel straps", gross_kg: 9.70, kah: 7.15, area_m2: 0.076, dv: 0.20, u: 0.85, alloy: "ZINC", url: "https://www.cathprocp.com/zinc-sacrificial-anodes.html", calc: true },
+      { sku: "AG-AGCL-SW", role: "Supplier (Documented Project Package)", service: "Dry-shipped permanent Ag/AgCl seawater reference electrode for sea-chest & crossover header potential check (non-hazardous monitor)", dims: "Flange / hull penetration probe (dry-shipped)", gross_kg: 1.80, kah: 0.00, area_m2: 0.010, dv: 0.00, u: 1.00, alloy: "MON", url: "https://www.cathprocp.com/models/permanent-ag-agcl-seawater-reference-electrode.html", calc: false }
+    ];
+
+    const PRESETS = {
+      sea_chest:      { sku: "AL4-012",   bays: 4, steelA: 14, fc: 25, nobleA: 6,  flow: "1.25", rho: 25.0, temp: 28, life: 5.0, sym: "even" },
+      box_cooler:     { sku: "CP-AD-11",  bays: 2, steelA: 22, fc: 20, nobleA: 28, flow: "1.50", rho: 22.0, temp: 38, life: 2.5, sym: "even" },
+      crossover_pipe: { sku: "AL6-016",   bays: 2, steelA: 18, fc: 15, nobleA: 5,  flow: "1.00", rho: 25.0, temp: 25, life: 5.0, sym: "even" },
+      tug_zinc:       { sku: "ZEP-152",   bays: 2, steelA: 8,  fc: 30, nobleA: 4,  flow: "1.25", rho: 45.0, temp: 22, life: 3.0, sym: "even" }
+    };
+
+    let lastRes = null;
+
+    function renderTable(activeSku) {
+      const q = (document.getElementById("scFilter").value || "").trim().toLowerCase();
+      const rows = MODELS.filter(x => {
+        if (!q) return true;
+        return `${x.sku} ${x.role} ${x.service} ${x.dims} ${x.alloy}`.toLowerCase().includes(q);
+      });
+      document.getElementById("scBody").innerHTML = rows.map(x => `
+        <tr class="${x.sku === activeSku ? "active-tr" : ""}">
+          <th scope="row">
+            <a href="${x.url}" target="_blank" rel="noopener">${x.sku}</a>
+            ${x.calc ? `<br><button type="button" class="use-btn" data-sku="${x.sku}">Select SKU</button>` : ""}
+          </th>
+          <td><strong>${x.role}</strong><br><span style="color:#475569;font-size:0.79rem">${x.service}</span></td>
+          <td>${x.dims}</td>
+          <td><strong>${x.gross_kg.toFixed(2)} kg</strong></td>
+          <td>${x.calc ? `${x.kah.toFixed(2)} kAh` : "Monitoring Probe"}</td>
+        </tr>
+      `).join("");
+    }
+
+    function recalc() {
+      const sku = document.getElementById("scSku").value;
+      const bays = Math.max(1, Math.round(Number(document.getElementById("scBays").value) || 1));
+      const steelA = Math.max(1, Number(document.getElementById("scSteelA").value) || 10);
+      const fc = Math.min(1, Math.max(0.05, (Number(document.getElementById("scFc").value) || 25) / 100));
+      const nobleA = Math.max(0, Number(document.getElementById("scNobleA").value) || 0);
+      const flowMult = Number(document.getElementById("scFlow").value) || 1.25;
+      const rho = Math.max(15, Number(document.getElementById("scRho").value) || 25);
+      const temp = Math.max(2, Number(document.getElementById("scTemp").value) || 28);
+      const life = Math.max(0.5, Number(document.getElementById("scLife").value) || 5);
+      const sym = document.getElementById("scSym").value;
+      const port = document.getElementById("scPort").value;
+
+      const m = MODELS.find(x => x.sku === sku) || MODELS[0];
+      const tempMult = temp > 25 ? (1 + (temp - 25) * 0.012) : 1.0;
+
+      // Coated sea-chest steel cavity (110 mA/m2 base bare-eq) + Cu-Ni/Ti/Bronze drain (195 mA/m2)
+      const iSteelBay = (steelA * fc * 110 * flowMult * tempMult) / 1000;
+      const iNobleBay = (nobleA * 195 * flowMult * tempMult) / 1000;
+      const iBay = iSteelBay + iNobleBay;
+      const iTot = iBay * bays;
+      const noblePct = iBay > 0 ? Math.round((iNobleBay / iBay) * 100) : 0;
+
+      let capDerate = 1.0;
+      if (m.alloy === "HYAL" && temp > 30) capDerate = Math.max(0.68, 1 - 0.007 * (temp - 30));
+      if (m.alloy === "ZINC" && temp > 40) capDerate = 0.65;
+      const effKah = m.kah * capDerate;
+
+      // McCoy end-of-life resistance check (60% active surface area remaining)
+      const rhoM = rho / 100;
+      const rMcCoy = (0.315 * rhoM) / Math.sqrt(m.area_m2 * 0.60);
+      const iOut = m.dv / Math.max(0.015, rMcCoy);
+
+      const qBayKah = iBay * life * 8.766;
+      const nMassBay = Math.ceil(qBayKah / (effKah * m.u));
+      const nOutBay = Math.ceil((iBay * 1.25) / Math.max(0.05, iOut));
+      let nPerBay = Math.max(2, nMassBay, nOutBay);
+      if (sym === "even" && nPerBay % 2 !== 0) nPerBay += 1;
+
+      const govDriver = nOutBay > nMassBay ? "McCoy Current Output" : "Ampere-Hour Mass";
+      const nTot = nPerBay * bays;
+      const totGross = nTot * m.gross_kg;
+      const crates = Math.max(1, Math.ceil(totGross / 1500));
+
+      document.getElementById("kQty").textContent = `${nTot.toLocaleString("en-US")} pcs`;
+      document.getElementById("kQtySub").textContent = `${nPerBay} pcs/bay × ${bays} bays (${govDriver})`;
+      document.getElementById("kGross").textContent = `${totGross.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} kg`;
+      document.getElementById("kGrossSub").textContent = `Unit: ${m.gross_kg.toFixed(2)} kg gross · ${crates} crate(s)`;
+      document.getElementById("kCurr").textContent = `${iTot.toFixed(1)} A`;
+      document.getElementById("kCurrSub").textContent = `${iBay.toFixed(2)} A/bay · ${noblePct}% Cu-Ni/Ti drain`;
+      document.getElementById("kOut").textContent = `${rMcCoy.toFixed(3)} Ω`;
+      document.getElementById("kOutSub").textContent = `${iOut.toFixed(2)} A/pc @ ${rho} Ω·cm`;
+
+      // Update SVG bars & labels
+      const maxBarI = Math.max(iSteelBay, iNobleBay, 0.1);
+      const wSteel = Math.max(14, Math.round((iSteelBay / maxBarI) * 140));
+      const wNoble = Math.max(iNobleBay > 0 ? 14 : 0, Math.round((iNobleBay / maxBarI) * 140));
+      document.getElementById("svgBarSteel").setAttribute("width", String(wSteel));
+      document.getElementById("svgBarNoble").setAttribute("width", String(wNoble));
+      document.getElementById("svgTxtSteel").setAttribute("x", String(425 + wSteel + 7));
+      document.getElementById("svgTxtNoble").setAttribute("x", String(425 + wNoble + 7));
+      document.getElementById("svgTxtSteel").textContent = `${iSteelBay.toFixed(2)} A/bay`;
+      document.getElementById("svgTxtNoble").textContent = `${iNobleBay.toFixed(2)} A/bay`;
+      document.getElementById("svgSkuLbl").textContent = `${m.sku} (${nPerBay} pcs/bay)`;
+      document.getElementById("svgSummaryTop").textContent = `MTO: ${m.sku} × ${nTot} pcs (${totGross.toFixed(1)} kg total gross)`;
+      document.getElementById("svgSummaryBot").textContent = `${crates} fumigation-free plywood crate(s) <= 1,500 kg gross/crate`;
+
+      document.getElementById("scAudit").innerHTML =
+        `<strong>Governing Engineering Check (${govDriver}):</strong> Each bay demands <strong>${iBay.toFixed(2)} A</strong> (${iSteelBay.toFixed(2)} A coated steel cavity + ${iNobleBay.toFixed(2)} A coupled Cu-Ni/Ti/bronze drain) at &rho; = ${rho} &Omega;&middot;cm and ${temp} &deg;C. Mass demand requires ${nMassBay} pcs/bay while McCoy output requires ${nOutBay} pcs/bay &rarr; supplying <strong>${nPerBay} pcs/bay (${nTot} pcs total)</strong> of <strong>${m.sku}</strong> (${m.role}).`;
+
+      const warnEl = document.getElementById("scWarn");
+      if (m.alloy === "ZINC" && temp > 40) {
+        warnEl.hidden = false;
+        warnEl.innerHTML = `<strong>Warm-Water Zinc Advisory (&gt;40 &deg;C):</strong> At ${temp} &deg;C inside a heated box cooler or tropical sea chest, ASTM B418 zinc risks potential reversal. Switch to <strong>AL4-012</strong>, <strong>CP-AD-11</strong>, or <strong>AL6-016</strong> HYAL Al-Zn-In.`;
+      } else if (m.alloy === "HYAL" && temp > 30) {
+        warnEl.hidden = false;
+        warnEl.innerHTML = `<strong>Elevated Temperature Derating Applied (${temp} &deg;C):</strong> HYAL capacity is derated to <strong>${effKah.toFixed(2)} kAh/pc</strong> (${Math.round(capDerate * 100)}% of 20 &deg;C rating) per DNV-RP-B401 guidance.`;
+      } else {
+        warnEl.hidden = true;
+      }
+
+      const msg = `Hello CathPro, please quote Ship Sea-Chest / Box Cooler / Crossover Header CP Anode MTO (${bays} bays, ${steelA} m2 steel + ${nobleA} m2 Cu-Ni/Ti per bay, rho=${rho} Ohm-cm, ${temp} C, ${life} yrs): ${m.sku} x ${nTot} pcs (${nPerBay} pcs/bay; Unit assembly gross weight: ${m.gross_kg.toFixed(2)} kg; Total shipment gross weight: ${totGross.toFixed(1)} kg in ${crates} fumigation-free plywood crates <=1,500 kg). Delivery: ${port}.`;
+      document.getElementById("scCtaTxt").textContent = msg;
+      const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+      document.getElementById("scWaBtn").href = wa;
+      document.getElementById("waTopBtn").href = wa;
+      document.getElementById("scSpecBtn").href = m.url;
+      document.getElementById("scMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent("Ship Sea-Chest & Box Cooler Anode MTO RFQ - " + m.sku + " x " + nTot + " pcs")}&body=${encodeURIComponent(msg)}`;
+
+      renderTable(m.sku);
+      lastRes = { m, bays, steelA, fc, nobleA, rho, temp, life, iBay, iTot, nPerBay, nTot, totGross, crates, port, rMcCoy, iOut };
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("scSku").value = p.sku;
+        document.getElementById("scBays").value = p.bays;
+        document.getElementById("scSteelA").value = p.steelA;
+        document.getElementById("scFc").value = p.fc;
+        document.getElementById("scNobleA").value = p.nobleA;
+        document.getElementById("scFlow").value = p.flow;
+        document.getElementById("scRho").value = p.rho;
+        document.getElementById("scTemp").value = p.temp;
+        document.getElementById("scLife").value = p.life;
+        document.getElementById("scSym").value = p.sym;
+        recalc();
+      });
+    });
+
+    document.getElementById("scBody").addEventListener("click", (e) => {
+      const btn = e.target.closest(".use-btn");
+      if (!btn) return;
+      document.getElementById("scSku").value = btn.dataset.sku;
+      recalc();
+      document.getElementById("scForm").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("scForm").addEventListener("input", recalc);
+    document.getElementById("scForm").addEventListener("change", recalc);
+    document.getElementById("scFilter").addEventListener("input", () => recalc());
+
+    document.getElementById("scCsvBtn").addEventListener("click", () => {
+      if (!lastRes) return;
+      const r = lastRes;
+      const rows = [
+        ["Field", "Value", "Unit / Notes"],
+        ["CathPro SKU", r.m.sku, r.m.role],
+        ["Service Description", r.m.service, r.m.dims],
+        ["Sea Chests / Bays", r.bays, "parallel compartments"],
+        ["Anodes per Bay", r.nPerBay, "pcs/bay"],
+        ["Total Vessel Anodes", r.nTot, "pcs"],
+        ["Unit Assembly Gross Weight", r.m.gross_kg.toFixed(2), "kg"],
+        ["Total Shipment Gross Weight", r.totGross.toFixed(1), "kg"],
+        ["Fumigation-Free Plywood Crates", r.crates, "<= 1,500 kg gross/crate"],
+        ["Total Current Demand", r.iTot.toFixed(2), "A"],
+        ["McCoy Resistance (R_a)", r.rMcCoy.toFixed(3), "Ohm"],
+        ["Anode Output Current", r.iOut.toFixed(2), "A/pc"],
+        ["Delivery Terms", r.port, "CathPro Direct Foundry"],
+        ["Direct RFQ Contact", "WhatsApp +86 159 7878 1890", "sales@cathprocp.com"]
+      ];
+      const csv = rows.map(row => row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_SeaChest_BoxCooler_MTO_${r.m.sku}.csv`;
+      a.click();
+    });
+
+    recalc();
+  </script>
+</body>
+</html>

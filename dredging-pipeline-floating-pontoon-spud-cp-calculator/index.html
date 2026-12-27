@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Marine Dredging Steel Discharge Pipeline, Floating Pontoon Collar &amp; Spud Pile Anode Calculator | CathPro</title>
+  <meta name="description" content="Cathodic protection MTO calculator for cutter-suction and hopper dredging spreads: floating steel discharge pontoons, submerged sinker pipelines (rigid saddle curvature R = OD_coated / 2), and spud piles in brackish estuary and seawater ports (DNV-RP-B401 / DNV-RP-F103 / BS EN 12496).">
+  <link rel="canonical" href="https://dongdongddd2.github.io/dredging-pipeline-floating-pontoon-spud-cp-calculator/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Marine Dredging Steel Discharge Pipeline, Floating Pontoon Collar & Spud Pile Anode Calculator",
+    "inLanguage": "en",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "creator": {
+      "@type": "Organization",
+      "name": "CathPro (Jiaozuo Huayu Magnesium Co., Ltd.)",
+      "url": "https://www.cathprocp.com/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --navy: #0a1b30;
+      --navy-2: #163254;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --target-size: 30px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) {
+      :root { --target-size: 44px; }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { max-width: 100%; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-wrap: break-word;
+    }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input:not([type="checkbox"], [type="radio"]), .btn) {
+      min-block-size: var(--target-size);
+      font: inherit;
+      font-size: max(1rem, 1em);
+    }
+    :where(a:any-link, button, input, select):focus-visible {
+      outline: 3px solid #0284c7;
+      outline-offset: 2px;
+    }
+    .skip-link {
+      position: absolute;
+      inset-inline-start: -9999px;
+      background: #fff;
+      color: var(--navy);
+      padding: 0.6rem 1rem;
+      font-weight: 700;
+      border-radius: 6px;
+      z-index: 100;
+    }
+    .skip-link:focus {
+      inset-inline-start: 0.75rem;
+      inset-block-start: 0.75rem;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #f8fafc;
+      padding: 1.4rem 1rem 1.65rem;
+      border-block-end: 3px solid #06b6d4;
+    }
+    .wrap {
+      max-inline-size: 1280px;
+      margin-inline: auto;
+      inline-size: 100%;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-block-end: 1rem;
+    }
+    .badge-row, .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+    .chip {
+      font-size: 0.77rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.18);
+      border: 1px solid rgba(103, 232, 249, 0.38);
+      color: #a5f3fc;
+    }
+    .nav-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.84rem;
+      padding: 0.38rem 0.68rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      display: inline-flex;
+      align-items: center;
+      min-block-size: var(--target-size);
+    }
+    .nav-links a:hover { background: rgba(255, 255, 255, 0.12); }
+    .nav-links a.wa-top {
+      background: #16a34a;
+      border-color: #22c55e;
+      color: #fff;
+      font-weight: 700;
+    }
+    .hero h1 {
+      font-size: clamp(1.32rem, 2.4vw, 2.0rem);
+      line-height: 1.24;
+      margin-block-end: 0.55rem;
+    }
+    .hero p {
+      color: #cbd5e1;
+      max-inline-size: 980px;
+      margin-block: 0 0.85rem;
+      font-size: 0.94rem;
+    }
+    .scope-banner {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(103, 232, 249, 0.35);
+      border-inline-start: 4px solid #06b6d4;
+      padding: 0.75rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      color: #e2e8f0;
+    }
+    .scope-banner a { color: #67e8f9; font-weight: 600; }
+    main { padding: 1.2rem 1rem 2.4rem; }
+    .preset-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-block-end: 1.2rem;
+    }
+    .preset-lbl {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-block-end: 0.6rem;
+    }
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: 0.6rem;
+    }
+    .preset-btn {
+      text-align: left;
+      background: #f8fafc;
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+      padding: 0.65rem 0.8rem;
+      cursor: pointer;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+    }
+    .preset-btn strong { display: block; font-size: 0.88rem; color: var(--ink); margin-block-end: 0.2rem; }
+    .preset-btn span { display: block; font-size: 0.77rem; color: var(--muted); }
+    .preset-btn[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .grid-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.2rem;
+      align-items: start;
+    }
+    @media (min-width: 980px) {
+      .grid-main { grid-template-columns: minmax(340px, 435px) minmax(0, 1fr); }
+    }
+    .grid-main > * {
+      min-inline-size: 0;
+      max-inline-size: 100%;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.05rem;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+    }
+    .card h2 {
+      font-size: 1.08rem;
+      margin-block-end: 0.85rem;
+      padding-block-end: 0.5rem;
+      border-block-end: 1px solid #e2e8f0;
+    }
+    fieldset {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 0.8rem;
+      margin: 0 0 0.85rem;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+    }
+    legend {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy-2);
+      padding-inline: 0.35rem;
+    }
+    .field-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.7rem;
+      min-inline-size: 0;
+    }
+    @media (min-width: 440px) {
+      .field-grid {
+        grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      }
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+    }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select {
+      inline-size: 100%;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+      padding: 0.45rem 0.58rem;
+      border: 1px solid #64748b;
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink);
+      text-overflow: ellipsis;
+    }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding-block-start: 0.25rem;
+    }
+    .check-row input[type="checkbox"] {
+      inline-size: 1.25rem;
+      block-size: 1.25rem;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+    .check-row label {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: 0.7rem;
+      margin-block-end: 1rem;
+    }
+    .kpi {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.78rem;
+      background: #f8fafc;
+      min-inline-size: 0;
+    }
+    .kpi.gov {
+      background: var(--green-soft);
+      border-color: #86efac;
+      border-inline-start: 4px solid var(--green);
+    }
+    .kpi-lbl {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+    .kpi-val {
+      font-size: 1.32rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      margin-block: 0.2rem;
+      color: var(--ink);
+    }
+    .kpi-sub { font-size: 0.77rem; color: #334155; }
+    .svg-box {
+      background: #0b192c;
+      border-radius: 8px;
+      padding: 0.65rem;
+      margin: 0 0 1rem;
+      border: 1px solid #1e3a5f;
+      max-inline-size: 100%;
+    }
+    .svg-box svg {
+      display: block;
+      inline-size: 100%;
+      max-inline-size: 100%;
+      block-size: auto;
+    }
+    .audit-note {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-inline-start: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.8rem 0.95rem;
+      font-size: 0.84rem;
+      margin-block-end: 1rem;
+    }
+    .warn-note {
+      background: var(--amber-soft);
+      border: 1px solid #f59e0b;
+      border-inline-start: 4px solid var(--amber);
+      border-radius: 8px;
+      padding: 0.72rem 0.9rem;
+      font-size: 0.83rem;
+      color: #78350f;
+      margin-block-end: 1rem;
+    }
+    .cta-panel {
+      background: #f0fdf4;
+      border: 1.5px solid #22c55e;
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-block-end: 1.1rem;
+    }
+    .cta-panel h3 { font-size: 1.02rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.85rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 0.95rem;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-align: center;
+    }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 250px; }
+    .btn-wa:hover { background: #166534; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 190px; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #64748b; flex: 1 1 155px; }
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin-block-end: 1rem;
+    }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.83rem;
+      --label-2: "Supply Role & Zone";
+      --label-3: "Geometry / Match";
+      --label-4: "Qty";
+      --label-5: "Unit Gross";
+      --label-6: "Total Gross";
+    }
+    caption {
+      text-align: left;
+      padding: 0.65rem 0.8rem;
+      font-weight: 700;
+      background: #f8fafc;
+      border-block-end: 1px solid var(--line);
+      color: var(--ink);
+    }
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+      background: var(--navy);
+      color: #fff;
+    }
+    th, td {
+      padding: 0.58rem 0.7rem;
+      text-align: left;
+      border-block-end: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      background: #fff;
+      font-weight: 700;
+    }
+    tbody tr.active-tr th, tbody tr.active-tr td { background: #e0f2fe; }
+    @container (width < 620px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr {
+        margin: 0.6rem;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+      }
+      tbody th {
+        position: static;
+        background: #f1f5f9;
+        border-radius: 8px 8px 0 0;
+      }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+      td:nth-child(6)::before { content: var(--label-6) ": "; }
+    }
+    .boundary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: 0.85rem;
+      margin-block-start: 0.5rem;
+    }
+    .boundary-card {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.85rem;
+      font-size: 0.82rem;
+    }
+    .boundary-card h3 { font-size: 0.92rem; margin-block-end: 0.35rem; color: var(--navy); }
+    .footer-links {
+      margin-block-start: 1.4rem;
+      padding-block-start: 1rem;
+      border-block-start: 1px solid var(--line);
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: space-between;
+    }
+    .footer-links a { color: #0369a1; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <a href="#main-calc" class="skip-link">Skip to dredging anode calculator</a>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">DNV-RP-B401 &middot; DNV-RP-F103 &middot; BS EN 12496</span>
+          <span class="chip">CSD / TSHD Pontoons &middot; Sinker Pipe Bracelets &middot; Spud Piles</span>
+        </div>
+        <nav class="nav-links" aria-label="CathPro dredging engineering links">
+          <a href="https://dongdongddd2.github.io/">All CP Calculators</a>
+          <a href="https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html" target="_blank" rel="noopener">Bracelet Anodes</a>
+          <a href="https://www.cathprocp.com/products.html" target="_blank" rel="noopener">All CP Products</a>
+          <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html" target="_blank" rel="noopener">HYAL Aluminum</a>
+          <a href="https://www.cathprocp.com/zinc-sacrificial-anodes.html" target="_blank" rel="noopener">ASTM B418 Zinc</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Hello%20CathPro%2C%20please%20quote%20dredging%20pontoon%2C%20sinker%20bracelet%20and%20spud%20pile%20anodes">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>Marine Dredging Steel Discharge Pipeline, Floating Pontoon Collar &amp; Spud Pile Anode Calculator</h1>
+      <p>Three-zone galvanic cathodic protection solver for reclamation and port dredging spreads: floating steel discharge pontoons under wave/beach abrasion, submerged sinker pipelines fitted with pipe-OD matched half-shell bracelets (rigid curvature invariant <code>R_saddle = OD_coated / 2</code>), and cutter-dredge spud piles penetrating abrasive seabed sediment across brackish estuary to full seawater resistivities (<code>20&ndash;350 &Omega;&middot;cm</code>).</p>
+      <div class="scope-banner">
+        <strong>DNV TAS0000505 Scope &amp; Unit Gross-Weight Basis:</strong> DNV Type Approval Certificate <code>TAS0000505</code> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">verify on DNV Approval Finder</a>) <strong>covers HYAL Al-Zn-In sacrificial-anode alloy material only</strong>; finished casting dimensions, steel insert details, and marine installation are engineered separately. All MTO weights report finished <strong>Unit Assembly Gross Weight (kg)</strong> and <strong>Total Shipment Gross Weight (kg)</strong> packed in fumigation-free plywood crates (&le; 1,500 kg gross/crate).
+      </div>
+    </div>
+  </header>
+
+  <main id="main-calc" class="wrap" tabindex="-1">
+    <section class="preset-box" aria-label="Dredging spread engineering presets">
+      <div class="preset-lbl">Load Dredging Spread Benchmark Preset (1-Click):</div>
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="port_csd" aria-pressed="true">
+          <strong>1. Port Capital CSD Spread (Seawater Harbour)</strong>
+          <span>45 Pontoons &middot; 850 m DN800 Sinker &middot; 2 Spuds &middot; 24 &Omega;&middot;cm &middot; 5 Yrs</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="estuary_reclaim" aria-pressed="false">
+          <strong>2. Brackish Estuary Land Reclamation Spread</strong>
+          <span>80 Pontoons &middot; 1,600 m DN900 Sinker &middot; 3 Spuds &middot; 95 &Omega;&middot;cm &middot; 5 Yrs</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="temperate_zinc" aria-pressed="false">
+          <strong>3. Temperate Harbour Beach Nourishment (Zinc Option)</strong>
+          <span>30 Pontoons (ZHS-42) &middot; 600 m DN600 Sinker &middot; 2 Spuds &middot; 16 &deg;C</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="coral_rock" aria-pressed="false">
+          <strong>4. Heavy Offshore Rock / Reef Trenching Spread</strong>
+          <span>60 Pontoons &middot; 1,200 m DN1000 Sinker &middot; 4 Spuds &middot; 33 &deg;C</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="drForm" class="card" onsubmit="return false;">
+        <h2>1. Dredging Spread Geometry &amp; Port Water</h2>
+
+        <fieldset>
+          <legend>A. Floating Steel Discharge Pontoons</legend>
+          <div class="field-grid">
+            <div class="field full">
+              <label for="pontSku">Pontoon Hull / Collar Anode Model</label>
+              <select id="pontSku">
+                <option value="AL16-003" selected>AL16-003 &mdash; 800&times;140&times;65 mm Flush HYAL Al (17.80 kg gross &middot; 32.0 kAh)</option>
+                <option value="AL6-015">AL6-015 &mdash; 500&times;125&times;50 mm Strap HYAL Al (7.00 kg gross &middot; 12.4 kAh)</option>
+                <option value="CP-AF-21">CP-AF-21 &mdash; 600&times;200&times;80 mm Heavy Flush HYAL Al (23.07 kg gross &middot; 42.35 kAh)</option>
+                <option value="ZHS-42">ZHS-42 &mdash; 305&times;152&times;64 mm ASTM B418 Type I Zinc (19.72 kg gross &middot; 14.51 kAh)</option>
+                <option value="ZN23-001">ZN23-001 &mdash; Streamlined U-Bolt / Strap ASTM B418 Zinc (11.40 kg gross &middot; 8.19 kAh)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pontCount">Floating Pontoon Units</label>
+              <input id="pontCount" type="number" min="1" max="500" step="1" value="45">
+              <small>Twin-float pairs / collars</small>
+            </div>
+            <div class="field">
+              <label for="pontArea">Wetted Area / Pontoon (m&sup2;)</label>
+              <input id="pontArea" type="number" min="2" max="150" step="0.5" value="10">
+              <small>Submerged steel float + swivel</small>
+            </div>
+            <div class="field">
+              <label for="pontFc">Pontoon Abrasion f_c (%)</label>
+              <input id="pontFc" type="number" min="5" max="100" step="1" value="30">
+              <small>Wave slam &amp; beaching 25&ndash;45%</small>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>B. Submerged Sinker Discharge Pipeline</legend>
+          <div class="field-grid">
+            <div class="field full">
+              <label for="bracSku">Sinker Half-Shell Bracelet Series</label>
+              <select id="bracSku">
+                <option value="AL33-011">AL33-011 &mdash; Compact HYAL Bracelet Pair (37.5 kg/pair gross &middot; 66.0 kAh)</option>
+                <option value="CP-AB-50">CP-AB-50 &mdash; 416&times;400&times;38 mm HYAL Pair (57.9 kg/pair gross &middot; 100.6 kAh)</option>
+                <option value="CP-AB-64">CP-AB-64 &mdash; 467&times;450&times;38 mm HYAL Pair (72.5 kg/pair gross &middot; 128.2 kAh)</option>
+                <option value="CP-AB-80">CP-AB-80 &mdash; 518&times;500&times;38 mm HYAL Pair (88.5 kg/pair gross &middot; 159.0 kAh)</option>
+                <option value="CP-AB-88" selected>CP-AB-88 &mdash; 569&times;500&times;38 mm HYAL Pair (97.5 kg/pair gross &middot; 175.2 kAh)</option>
+                <option value="CP-AB-138">CP-AB-138 &mdash; 569&times;500&times;57 mm Heavy Abrasion Pair (147.5 kg/pair gross &middot; 275.0 kAh)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pipeOd">Steel Pipe OD (mm)</label>
+              <input id="pipeOd" type="number" min="219.1" max="1422" step="0.1" value="813">
+              <small>610 (24&quot;), 813 (32&quot;), 914 (36&quot;)</small>
+            </div>
+            <div class="field">
+              <label for="coatMm">Coating Thickness (mm)</label>
+              <input id="coatMm" type="number" min="0.5" max="60" step="0.5" value="4.0">
+              <small>Sets R_saddle = OD_coated / 2</small>
+            </div>
+            <div class="field">
+              <label for="sinkerLen">Sinker Line Length (m)</label>
+              <input id="sinkerLen" type="number" min="24" max="8000" step="12" value="850">
+            </div>
+            <div class="field">
+              <label for="jointLen">Pipe Joint Length (m)</label>
+              <input id="jointLen" type="number" min="6" max="24" step="0.2" value="12.0">
+            </div>
+            <div class="field">
+              <label for="sinkerFc">Sinker Abrasion f_c (%)</label>
+              <input id="sinkerFc" type="number" min="2" max="100" step="1" value="25">
+              <small>Seabed drag &amp; ball-joint wear</small>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>C. Cutter-Dredge Spud Piles &amp; Estuary Water</legend>
+          <div class="field-grid">
+            <div class="field full">
+              <label for="spudSku">Spud Pile Anode Model</label>
+              <select id="spudSku">
+                <option value="CP-AS-59" selected>CP-AS-59 &mdash; 900 mm Stand-Off HYAL Al (67.2 kg gross &middot; 118.0 kAh)</option>
+                <option value="CP-AS-114">CP-AS-114 &mdash; 1500 mm Heavy Stand-Off HYAL Al (121.0 kg gross &middot; 228.0 kAh)</option>
+                <option value="AL16-003">AL16-003 &mdash; Recessed Flush Spud-Keeper HYAL Al (17.80 kg gross &middot; 32.0 kAh)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="spudCount">Spud Piles (Qty)</label>
+              <input id="spudCount" type="number" min="1" max="12" step="1" value="2">
+            </div>
+            <div class="field">
+              <label for="spudOd">Spud Pile OD (mm)</label>
+              <input id="spudOd" type="number" min="400" max="2600" step="50" value="1400">
+            </div>
+            <div class="field">
+              <label for="spudWater">Submerged Water Depth (m)</label>
+              <input id="spudWater" type="number" min="2" max="45" step="0.5" value="14">
+            </div>
+            <div class="field">
+              <label for="spudMud">Seabed Mud Penetration (m)</label>
+              <input id="spudMud" type="number" min="0" max="20" step="0.5" value="5">
+            </div>
+            <div class="field">
+              <label for="rhoWater">Water &rho; (&Omega;&middot;cm)</label>
+              <input id="rhoWater" type="number" min="16" max="450" step="1" value="24">
+              <small>Sea 20&ndash;25 &middot; Brackish 60&ndash;250</small>
+            </div>
+            <div class="field">
+              <label for="tempWater">Water Temp (&deg;C)</label>
+              <input id="tempWater" type="number" min="2" max="50" step="1" value="28">
+            </div>
+            <div class="field">
+              <label for="flowMode">Slurry &amp; Tide Regime</label>
+              <select id="flowMode">
+                <option value="1.00">1.00&times; &mdash; Sheltered Harbour / Low Current</option>
+                <option value="1.20" selected>1.20&times; &mdash; Coastal Tidal + Beach Landing</option>
+                <option value="1.35">1.35&times; &mdash; High-Velocity Surf / Reef Trench</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="lifeYr">Campaign Life (Yrs)</label>
+              <input id="lifeYr" type="number" min="1" max="25" step="0.5" value="5">
+            </div>
+            <div class="field full">
+              <label for="portTerm">Delivery Port &amp; Trade Terms</label>
+              <select id="portTerm">
+                <option value="CIF Rotterdam / Antwerp / Singapore / Jebel Ali" selected>CIF Rotterdam / Antwerp / Singapore / Jebel Ali</option>
+                <option value="CIF Tanjung Priok / Port Klang / Chittagong">CIF Tanjung Priok / Port Klang / Chittagong</option>
+                <option value="CIF Port Hedland / Dampier / Dar es Salaam">CIF Port Hedland / Dampier / Dar es Salaam</option>
+                <option value="FOB Qingdao Port, China">FOB Qingdao Port, China</option>
+              </select>
+            </div>
+            <div class="field full">
+              <div class="check-row">
+                <input id="incMon" type="checkbox" checked>
+                <label for="incMon">Include Dry-Shipped Ag/AgCl Reference Cells &amp; Non-Hazardous Test Stations (Supplier Scope)</label>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="resHeading">
+        <h2 id="resHeading">2. Three-Zone Dredging CP Anode MTO &amp; Packaging</h2>
+
+        <div class="kpi-grid" aria-live="polite">
+          <div class="kpi gov">
+            <div class="kpi-lbl">Total Shipment Gross</div>
+            <div class="kpi-val" id="kGrossVal">&mdash;</div>
+            <div class="kpi-sub" id="kGrossSub">&mdash;</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Pontoon Collar Anodes</div>
+            <div class="kpi-val" id="kPontVal">&mdash;</div>
+            <div class="kpi-sub" id="kPontSub">&mdash;</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Sinker Bracelet Pairs</div>
+            <div class="kpi-val" id="kBracVal">&mdash;</div>
+            <div class="kpi-sub" id="kBracSub">&mdash;</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Spud Pile Anodes</div>
+            <div class="kpi-val" id="kSpudVal">&mdash;</div>
+            <div class="kpi-sub" id="kSpudSub">&mdash;</div>
+          </div>
+        </div>
+
+        <figure class="svg-box">
+          <svg viewBox="0 0 760 270" role="img" aria-labelledby="svgTitle svgDesc">
+            <title id="svgTitle">Three-Zone Marine Dredging Cathodic Protection Schematic</title>
+            <desc id="svgDesc">Live engineering schematic showing floating pontoon collar anodes, submerged sinker pipeline half-shell bracelet matching exact coated pipe outer radius R_saddle = OD_coated / 2, and cutter-dredge spud pile anodes.</desc>
+            <rect width="760" height="270" fill="#0b192c" rx="6"/>
+
+            <!-- Waterline & Seabed -->
+            <path d="M 10 96 Q 70 88 130 96 T 250 96 T 370 96 T 490 96 T 610 96 T 750 96" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 3"/>
+            <text x="16" y="56" fill="#7dd3fc" font-size="9.5" font-weight="700">0.0 m LAT WATERLINE</text>
+            <rect x="10" y="206" width="740" height="24" fill="#292524" opacity="0.88"/>
+            <line x1="10" y1="206" x2="750" y2="206" stroke="#a8a29e" stroke-width="1.5"/>
+            <text x="18" y="222" fill="#d6d3d1" font-size="10" font-weight="600">ABRASIVE SEABED / TRENCH SEDIMENT</text>
+
+            <!-- Zone A: Floating Pontoon -->
+            <rect x="16" y="16" width="218" height="22" rx="4" fill="#163254" stroke="#38bdf8" stroke-width="1"/>
+            <text x="125" y="31" text-anchor="middle" fill="#e0f2fe" font-size="10.5" font-weight="700">A. FLOATING PONTOON COLLAR</text>
+            <rect x="42" y="78" width="166" height="42" rx="18" fill="#475569" stroke="#94a3b8" stroke-width="1.5"/>
+            <rect x="65" y="66" width="120" height="20" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>
+            <text x="125" y="79" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="700">Steel Discharge Pipe</text>
+            <rect x="62" y="116" width="44" height="10" rx="2" fill="#22c55e"/>
+            <rect x="144" y="116" width="44" height="10" rx="2" fill="#22c55e"/>
+            <text x="125" y="144" text-anchor="middle" fill="#86efac" font-size="10.5" font-weight="700" id="svgPontTxt">AL16-003 &times; 180 pcs</text>
+            <text x="125" y="159" text-anchor="middle" fill="#cbd5e1" font-size="9.5" id="svgPontSub">45 pontoons &middot; 4 pcs/unit</text>
+
+            <!-- Zone B: Sinker Pipeline & Rigid Saddle Bracelet -->
+            <rect x="252" y="16" width="266" height="22" rx="4" fill="#163254" stroke="#38bdf8" stroke-width="1"/>
+            <text x="385" y="31" text-anchor="middle" fill="#e0f2fe" font-size="10.5" font-weight="700">B. SINKER PIPE BRACELET (R = OD_c / 2)</text>
+            <path d="M 326 112 A 59 59 0 0 1 444 112 L 428 112 A 43 43 0 0 0 342 112 Z" fill="#0ea5e9"/>
+            <path d="M 444 126 A 59 59 0 0 1 326 126 L 342 126 A 43 43 0 0 0 428 126 Z" fill="#0ea5e9"/>
+            <rect x="322" y="113" width="20" height="12" fill="#64748b"/>
+            <rect x="428" y="113" width="20" height="12" fill="#64748b"/>
+            <circle cx="385" cy="119" r="42" fill="#f59e0b"/>
+            <circle cx="385" cy="119" r="37" fill="#1e293b"/>
+            <circle cx="385" cy="119" r="29" fill="#0f172a"/>
+            <line x1="385" y1="119" x2="416" y2="91" stroke="#f87171" stroke-width="2"/>
+            <text x="385" y="123" text-anchor="middle" fill="#f8fafc" font-size="9.5" font-weight="700" id="svgRadTxt">R = 410.5 mm</text>
+            <text x="385" y="193" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-weight="700" id="svgBracTxt">CP-AB-88 &times; 36 pairs (Every 2 joints)</text>
+
+            <!-- Zone C: Spud Pile -->
+            <rect x="534" y="16" width="210" height="22" rx="4" fill="#163254" stroke="#38bdf8" stroke-width="1"/>
+            <text x="639" y="31" text-anchor="middle" fill="#e0f2fe" font-size="10.5" font-weight="700">C. DREDGER SPUD PILES</text>
+            <rect x="615" y="52" width="48" height="176" fill="#475569" stroke="#cbd5e1" stroke-width="1.3"/>
+            <rect x="598" y="106" width="14" height="44" rx="2" fill="#22c55e"/>
+            <rect x="666" y="106" width="14" height="44" rx="2" fill="#22c55e"/>
+            <rect x="554" y="164" width="170" height="36" rx="4" fill="#0b192c" opacity="0.92" stroke="#334155"/>
+            <text x="639" y="179" text-anchor="middle" fill="#86efac" font-size="10.5" font-weight="700" id="svgSpudTxt">CP-AS-59 &times; 12 pcs</text>
+            <text x="639" y="194" text-anchor="middle" fill="#cbd5e1" font-size="9.5" id="svgSpudSub">2 spuds &middot; 6 pcs/spud</text>
+
+            <!-- Live Footer Strip -->
+            <rect x="10" y="236" width="740" height="26" rx="4" fill="#0f172a" stroke="#334155"/>
+            <text x="380" y="253" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="700" id="svgFootTxt">Water rho = 24 Ohm-cm | Mean Load = 58.2 A | Shipment = 7,521 kg gross (6 plywood crates &lt;= 1,500 kg)</text>
+          </svg>
+        </figure>
+
+        <div class="audit-note" id="auditBox"></div>
+        <div class="warn-note" id="warnBox" hidden></div>
+
+        <div class="cta-panel">
+          <h3>3. Request Direct Foundry Dredging Anode Quote (1-Click WhatsApp)</h3>
+          <p id="ctaSummary"></p>
+          <div class="btn-row">
+            <a id="waBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello" target="_blank" rel="noopener">WhatsApp Dredging MTO (+86 159 7878 1890)</a>
+            <a id="specBtn" class="btn btn-dark" href="https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html" target="_blank" rel="noopener">Bracelet Foundry Specs</a>
+            <button type="button" id="csvBtn" class="btn btn-outline">Export MTO (.CSV)</button>
+            <a id="mailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Email Engineering</a>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="mtoCap" class="table-wrapper">
+          <table>
+            <caption id="mtoCap">4. Consolidated Dredging Spread Cathodic Protection MTO (Unit Assembly Gross Weight Basis)</caption>
+            <thead>
+              <tr>
+                <th scope="col">SKU</th>
+                <th scope="col">Supply Role &amp; Zone</th>
+                <th scope="col">Geometry / Rigid Saddle Match</th>
+                <th scope="col">Qty</th>
+                <th scope="col">Unit Gross</th>
+                <th scope="col">Total Gross</th>
+              </tr>
+            </thead>
+            <tbody id="mtoBody"></tbody>
+          </table>
+        </div>
+
+        <div class="boundary-grid">
+          <div class="boundary-card">
+            <h3>Manufacturer (Direct Foundry)</h3>
+            <p>Jiaozuo Huayu Magnesium Co., Ltd. (CathPro) directly casts <strong>HYAL Al-Zn-In</strong> flush hull/pontoon anodes, half-shell sinker pipeline bracelets (custom-machined to <code>R_saddle = OD_coated / 2</code> per exact pipe OD), stand-off spud pile anodes, <strong>ASTM B418 Type I</strong> marine zinc blocks, magnesium anodes, and extruded zinc ribbon.</p>
+          </div>
+          <div class="boundary-card">
+            <h3>Supplier (Documented Project Package)</h3>
+            <p>Project packages also consolidate MMO/Ti, FeSiCr, dry-shipped permanent <code>Ag/AgCl</code> &amp; <code>Cu/CuSO4</code> reference electrodes (shipped drained with zero loose electrolyte), polarization coupons, and standard non-hazardous test stations &amp; TR cabinets (no hazardous-area certification, no wireless telemetry).</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) &middot; Direct Foundry for HYAL Al-Zn-In &amp; ASTM B418 Zinc &middot; Fumigation-Free Plywood Crates (&le; 1,500 kg gross/crate)</div>
+      <div>
+        <a href="https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html" target="_blank" rel="noopener">Offshore &amp; Sinker Pipeline Bracelets</a> &middot;
+        <a href="https://www.cathprocp.com/guides/subsea-pipeline-bracelet-anode-sizing-and-id-verification.html" target="_blank" rel="noopener">Bracelet ID Verification Guide</a> &middot;
+        <a href="https://www.cathprocp.com/models/al16-003-hull-flush-aluminum-anode.html" target="_blank" rel="noopener">AL16-003 Flush Anode</a> &middot;
+        <a href="https://www.cathprocp.com/models/al33-011-8inch-pipeline-bracelet-anode.html" target="_blank" rel="noopener">AL33-011 Bracelet</a> &middot;
+        <a href="https://www.cathprocp.com/products.html" target="_blank" rel="noopener">All CathPro Products</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const PONTOON_MODELS = [
+      { sku: "AL16-003", role: "Manufacturer (Direct Foundry)", name: "Low-Profile Flush Pontoon & Hull HYAL Al-Zn-In Anode", dims: "800 × 140 × 65 mm", gross_kg: 17.80, kah: 32.00, area_m2: 0.235, dv: 0.25, alloy: "AL", url: "https://www.cathprocp.com/models/al16-003-hull-flush-aluminum-anode.html" },
+      { sku: "AL6-015",  role: "Manufacturer (Direct Foundry)", name: "Weld-On Pontoon Strap HYAL Al-Zn-In Anode", dims: "500 × 125 × 50 mm", gross_kg: 7.00,  kah: 12.40, area_m2: 0.125, dv: 0.25, alloy: "AL", url: "https://www.cathprocp.com/models/al6-015-weld-on-hull-aluminum-anode.html" },
+      { sku: "CP-AF-21", role: "Manufacturer (Direct Foundry)", name: "Heavy Flush Pontoon & Swivel Frame HYAL Al-Zn-In Anode", dims: "600 × 200 × 80 mm", gross_kg: 23.07, kah: 42.35, area_m2: 0.248, dv: 0.25, alloy: "AL", url: "https://www.cathprocp.com/aluminum-sacrificial-anodes.html" },
+      { sku: "ZHS-42",   role: "Manufacturer (Direct Foundry)", name: "Heavy Weld-On ASTM B418 Type I Marine Zinc Anode", dims: "305 × 152 × 64 mm", gross_kg: 19.72, kah: 14.51, area_m2: 0.115, dv: 0.20, alloy: "ZN", url: "https://www.cathprocp.com/zinc-sacrificial-anodes.html" },
+      { sku: "ZN23-001", role: "Manufacturer (Direct Foundry)", name: "Streamlined U-Bolt / Strap ASTM B418 Type I Zinc Anode", dims: "300 × 150 × 50 mm", gross_kg: 11.40, kah: 8.19,  area_m2: 0.105, dv: 0.20, alloy: "ZN", url: "https://www.cathprocp.com/models/zn23-001-ubolt-ballast-zinc-anode.html" }
+    ];
+
+    const BRACELET_MODELS = [
+      { sku: "AL33-011",  role: "Manufacturer (Direct Foundry)", name: "Compact Sinker Line HYAL Half-Shell Bracelet Pair", dims: "8-in ref. half-shell pair", gross_kg: 37.5,  kah: 66.0,  area_m2: 0.42, dv: 0.25, alloy: "AL", url: "https://www.cathprocp.com/models/al33-011-8inch-pipeline-bracelet-anode.html" },
+      { sku: "CP-AB-50",  role: "Manufacturer (Direct Foundry)", name: "Medium Sinker Line HYAL Half-Shell Bracelet Pair", dims: "416 × 400 × 38 × 80 mm", gross_kg: 57.9,  kah: 100.6, area_m2: 0.62, dv: 0.25, alloy: "AL", url: "https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html" },
+      { sku: "CP-AB-64",  role: "Manufacturer (Direct Foundry)", name: "Standard Dredge Pipe HYAL Half-Shell Bracelet Pair", dims: "467 × 450 × 38 × 80 mm", gross_kg: 72.5,  kah: 128.2, area_m2: 0.78, dv: 0.25, alloy: "AL", url: "https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html" },
+      { sku: "CP-AB-80",  role: "Manufacturer (Direct Foundry)", name: "Large Bore Sinker HYAL Half-Shell Bracelet Pair", dims: "518 × 500 × 38 × 80 mm", gross_kg: 88.5,  kah: 159.0, area_m2: 0.94, dv: 0.25, alloy: "AL", url: "https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html" },
+      { sku: "CP-AB-88",  role: "Manufacturer (Direct Foundry)", name: "DN700-900 Sinker HYAL Half-Shell Bracelet Pair", dims: "569 × 500 × 38 × 80 mm", gross_kg: 97.5,  kah: 175.2, area_m2: 1.04, dv: 0.25, alloy: "AL", url: "https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html" },
+      { sku: "CP-AB-138", role: "Manufacturer (Direct Foundry)", name: "Heavy Slurry Abrasion HYAL Half-Shell Bracelet Pair", dims: "569 × 500 × 57 × 80 mm", gross_kg: 147.5, kah: 275.0, area_m2: 1.12, dv: 0.25, alloy: "AL", url: "https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html" }
+    ];
+
+    const SPUD_MODELS = [
+      { sku: "CP-AS-59",  role: "Manufacturer (Direct Foundry)", name: "Spud Pile Stand-Off HYAL Al-Zn-In Anode (900 mm)", dims: "900 × (135+165) × 150 mm", gross_kg: 67.2,  kah: 118.0, L_m: 0.90, r_m: 0.088, dv: 0.25, alloy: "AL", url: "https://www.cathprocp.com/aluminum-sacrificial-anodes.html" },
+      { sku: "CP-AS-114", role: "Manufacturer (Direct Foundry)", name: "Heavy Spud & Carriage Stand-Off HYAL Al-Zn-In Anode (1500 mm)", dims: "1500 × (148+178) × 170 mm", gross_kg: 121.0, kah: 228.0, L_m: 1.50, r_m: 0.104, dv: 0.25, alloy: "AL", url: "https://www.cathprocp.com/aluminum-sacrificial-anodes.html" },
+      { sku: "AL16-003",  role: "Manufacturer (Direct Foundry)", name: "Recessed Spud-Keeper Flush HYAL Al-Zn-In Anode", dims: "800 × 140 × 65 mm", gross_kg: 17.80, kah: 32.00, L_m: 0.80, r_m: 0.062, dv: 0.25, alloy: "AL", url: "https://www.cathprocp.com/models/al16-003-hull-flush-aluminum-anode.html" }
+    ];
+
+    const MONITORING_ITEMS = [
+      { sku: "CP-REF-AGCL-SW", role: "Supplier (Documented Project Package)", name: "Permanent Seawater Ag/AgCl Reference Cell (Dry-Shipped)", dims: "Submerged pile/pontoon cell (dry-shipped)", gross_kg: 2.4, url: "https://www.cathprocp.com/models/permanent-ag-agcl-seawater-reference-electrode.html" },
+      { sku: "CP-TS-STD", role: "Supplier (Documented Project Package)", name: "Non-Hazardous CP Test Station (No Wireless Telemetry)", dims: "Standard non-hazardous junction & shunt post", gross_kg: 8.5, url: "https://www.cathprocp.com/cathodic-protection-test-stations.html" }
+    ];
+
+    const PRESETS = {
+      port_csd:        { pontSku: "AL16-003", pontCount: 45, pontArea: 10, pontFc: 30, bracSku: "CP-AB-88",  pipeOd: 813,  coatMm: 4.0, sinkerLen: 850,  jointLen: 12.0, sinkerFc: 25, spudSku: "CP-AS-59",  spudCount: 2, spudOd: 1400, spudWater: 14, spudMud: 5, rho: 24, temp: 28, flow: "1.20", life: 5 },
+      estuary_reclaim: { pontSku: "CP-AF-21", pontCount: 80, pontArea: 12, pontFc: 35, bracSku: "CP-AB-138", pipeOd: 914,  coatMm: 5.0, sinkerLen: 1600, jointLen: 12.0, sinkerFc: 22, spudSku: "CP-AS-114", spudCount: 3, spudOd: 1600, spudWater: 16, spudMud: 6, rho: 95, temp: 29, flow: "1.20", life: 5 },
+      temperate_zinc:  { pontSku: "ZHS-42",   pontCount: 30, pontArea: 9,  pontFc: 28, bracSku: "CP-AB-64",  pipeOd: 610,  coatMm: 3.5, sinkerLen: 600,  jointLen: 12.2, sinkerFc: 28, spudSku: "AL16-003",  spudCount: 2, spudOd: 1100, spudWater: 11, spudMud: 4, rho: 22, temp: 16, flow: "1.00", life: 3 },
+      coral_rock:      { pontSku: "CP-AF-21", pontCount: 60, pontArea: 14, pontFc: 40, bracSku: "CP-AB-138", pipeOd: 1016, coatMm: 6.0, sinkerLen: 1200, jointLen: 12.0, sinkerFc: 35, spudSku: "CP-AS-114", spudCount: 4, spudOd: 1800, spudWater: 20, spudMud: 7, rho: 20, temp: 33, flow: "1.35", life: 6 }
+    };
+
+    let lastCalc = null;
+
+    function recalcDredging() {
+      const pontSku = document.getElementById("pontSku").value;
+      const pontCount = Math.max(1, Math.round(Number(document.getElementById("pontCount").value) || 45));
+      const pontArea = Math.max(1, Number(document.getElementById("pontArea").value) || 10);
+      const pontFc = Math.min(1, Math.max(0.02, (Number(document.getElementById("pontFc").value) || 30) / 100));
+
+      const bracSku = document.getElementById("bracSku").value;
+      const pipeOd = Math.max(114.3, Number(document.getElementById("pipeOd").value) || 813);
+      const coatMm = Math.max(0.4, Number(document.getElementById("coatMm").value) || 4.0);
+      const sinkerLen = Math.max(12, Number(document.getElementById("sinkerLen").value) || 850);
+      const jointLen = Math.max(6, Number(document.getElementById("jointLen").value) || 12.0);
+      const sinkerFc = Math.min(1, Math.max(0.02, (Number(document.getElementById("sinkerFc").value) || 25) / 100));
+
+      const spudSku = document.getElementById("spudSku").value;
+      const spudCount = Math.max(1, Math.round(Number(document.getElementById("spudCount").value) || 2));
+      const spudOd = Math.max(300, Number(document.getElementById("spudOd").value) || 1400);
+      const spudWater = Math.max(1, Number(document.getElementById("spudWater").value) || 14);
+      const spudMud = Math.max(0, Number(document.getElementById("spudMud").value) || 5);
+
+      const rho = Math.max(16, Number(document.getElementById("rhoWater").value) || 24);
+      const temp = Math.max(2, Number(document.getElementById("tempWater").value) || 28);
+      const flowMult = Number(document.getElementById("flowMode").value) || 1.2;
+      const yr = Math.max(0.5, Number(document.getElementById("lifeYr").value) || 5);
+      const port = document.getElementById("portTerm").value;
+      const incMon = document.getElementById("incMon").checked;
+
+      const pMod = PONTOON_MODELS.find(x => x.sku === pontSku) || PONTOON_MODELS[0];
+      const bMod = BRACELET_MODELS.find(x => x.sku === bracSku) || BRACELET_MODELS[4];
+      const sMod = SPUD_MODELS.find(x => x.sku === spudSku) || SPUD_MODELS[0];
+
+      const rhoM = rho / 100;
+      const tempJMult = temp > 25 ? (1 + (temp - 25) * 0.01) : 1.0;
+      const brackTaper = rho > 45 ? Math.max(0.75, 1 - 0.0008 * (rho - 45)) : 1.0;
+      const capDerateAl = temp > 30 ? Math.max(0.72, 1 - 0.007 * (temp - 30)) : 1.0;
+
+      // Zone A: Floating Pontoons
+      const iPontMean = (pontCount * pontArea * pontFc * 110 * flowMult * tempJMult * brackTaper) / 1000;
+      const iPontPeak = iPontMean * 1.30;
+      const pCapFactor = pMod.alloy === "AL" ? capDerateAl : (temp > 40 ? 0.65 : 1.0);
+      const pEffKah = pMod.kah * pCapFactor;
+      const rPontMcCoy = (0.315 * rhoM) / Math.sqrt(pMod.area_m2 * 0.60);
+      const iPontOut = pMod.dv / Math.max(0.015, rPontMcCoy);
+      const nPontMass = Math.ceil((iPontMean * yr * 8.766) / (pEffKah * 0.85));
+      const nPontCurr = Math.ceil(iPontPeak / Math.max(0.05, iPontOut));
+      let pcsPerPont = Math.max(2, Math.ceil(Math.max(nPontMass, nPontCurr) / pontCount));
+      if (pcsPerPont % 2 !== 0) pcsPerPont += 1;
+      const nPontTot = pcsPerPont * pontCount;
+
+      // Zone B: Submerged Sinker Pipeline (Rigid Curvature R_saddle = OD_coated / 2)
+      const odCoatedMm = pipeOd + 2 * coatMm;
+      const rSaddleMm = odCoatedMm / 2;
+      const aSinker = Math.PI * (pipeOd / 1000) * sinkerLen;
+      const iSinkMean = (aSinker * sinkerFc * 85 * flowMult * tempJMult * brackTaper) / 1000;
+      const iSinkPeak = iSinkMean * 1.35;
+      const bEffKah = bMod.kah * capDerateAl;
+      const rBracMcCoy = (0.315 * rhoM) / Math.sqrt(bMod.area_m2 * 0.60);
+      const iBracOut = bMod.dv / Math.max(0.012, rBracMcCoy);
+      const nBracMass = Math.ceil((iSinkMean * yr * 8.766) / (bEffKah * 0.80));
+      const nBracCurr = Math.ceil(iSinkPeak / Math.max(0.05, iBracOut));
+      const totalJoints = Math.max(1, Math.round(sinkerLen / jointLen));
+      const nBracMin = Math.max(2, nBracMass, nBracCurr);
+      const jointsInterval = Math.max(1, Math.floor(totalJoints / nBracMin));
+      const nBracPairs = Math.max(nBracMin, Math.ceil(totalJoints / jointsInterval));
+      const actualSpacingM = jointsInterval * jointLen;
+
+      // Zone C: Cutter-Dredge Spud Piles
+      const spudCirc = Math.PI * (spudOd / 1000);
+      const aSpudWater = spudCount * spudCirc * spudWater;
+      const aSpudMud = spudCount * spudCirc * spudMud;
+      const iSpudMean = (aSpudWater * 0.65 * 125 * flowMult * tempJMult * brackTaper + aSpudMud * 1.0 * 25 * tempJMult) / 1000;
+      const iSpudPeak = (aSpudWater * 0.85 * 125 * flowMult * tempJMult * brackTaper + aSpudMud * 1.0 * 25 * tempJMult) / 1000;
+      const sEffKah = sMod.kah * capDerateAl;
+      const rSpudDwight = (rhoM / (2 * Math.PI * (sMod.L_m * 0.90))) * Math.max(0.5, Math.log((4 * sMod.L_m * 0.90) / (sMod.r_m * 0.58)) - 1);
+      const iSpudOut = sMod.dv / Math.max(0.015, rSpudDwight);
+      const nSpudMass = Math.ceil((iSpudMean * yr * 8.766) / (sEffKah * 0.85));
+      const nSpudCurr = Math.ceil(iSpudPeak / Math.max(0.05, iSpudOut));
+      let pcsPerSpud = Math.max(2, Math.ceil(Math.max(nSpudMass, nSpudCurr) / spudCount));
+      if (pcsPerSpud % 2 !== 0) pcsPerSpud += 1;
+      const nSpudTot = pcsPerSpud * spudCount;
+
+      // Monitoring Hardware (Supplier Scope)
+      const nRefCells = incMon ? Math.max(2, Math.ceil(sinkerLen / 400)) : 0;
+      const nTestPosts = incMon ? Math.max(2, Math.ceil(sinkerLen / 400)) : 0;
+
+      // Total Shipment Gross Weight & Fumigation-Free Plywood Crates (<= 1,500 kg gross/crate)
+      const pontGross = nPontTot * pMod.gross_kg;
+      const bracGross = nBracPairs * bMod.gross_kg;
+      const spudGross = nSpudTot * sMod.gross_kg;
+      const monGross = incMon ? (nRefCells * 2.4 + nTestPosts * 8.5) : 0;
+      const totGross = pontGross + bracGross + spudGross + monGross;
+      const crates = Math.max(1, Math.ceil(totGross / 1500));
+      const iMeanTot = iPontMean + iSinkMean + iSpudMean;
+
+      // Update KPI cards
+      document.getElementById("kGrossVal").textContent = `${totGross.toLocaleString("en-US", { maximumFractionDigits: 1 })} kg`;
+      document.getElementById("kGrossSub").textContent = `${crates} fumigation-free crates (<=1,500 kg)`;
+      document.getElementById("kPontVal").textContent = `${nPontTot.toLocaleString("en-US")} pcs`;
+      document.getElementById("kPontSub").textContent = `${pMod.sku} (${pcsPerPont}/pontoon · ${pontGross.toFixed(0)} kg)`;
+      document.getElementById("kBracVal").textContent = `${nBracPairs.toLocaleString("en-US")} pairs`;
+      document.getElementById("kBracSub").textContent = `${bMod.sku} · R=${rSaddleMm.toFixed(1)} mm · ${actualSpacingM.toFixed(1)} m`;
+      document.getElementById("kSpudVal").textContent = `${nSpudTot.toLocaleString("en-US")} pcs`;
+      document.getElementById("kSpudSub").textContent = `${sMod.sku} (${pcsPerSpud}/spud · ${spudGross.toFixed(0)} kg)`;
+
+      // Update Dynamic Inline SVG
+      document.getElementById("svgPontTxt").textContent = `${pMod.sku} × ${nPontTot} pcs`;
+      document.getElementById("svgPontSub").textContent = `${pontCount} pontoons · ${pcsPerPont} pcs/unit`;
+      document.getElementById("svgRadTxt").textContent = `R = ${rSaddleMm.toFixed(1)} mm`;
+      document.getElementById("svgBracTxt").textContent = `${bMod.sku} × ${nBracPairs} pairs (Every ${jointsInterval} jt / ${actualSpacingM.toFixed(1)} m)`;
+      document.getElementById("svgSpudTxt").textContent = `${sMod.sku} × ${nSpudTot} pcs`;
+      document.getElementById("svgSpudSub").textContent = `${spudCount} spuds · ${pcsPerSpud} pcs/spud`;
+      document.getElementById("svgFootTxt").textContent = `Water rho = ${rho} Ohm-cm | Mean Load = ${iMeanTot.toFixed(1)} A | Shipment = ${totGross.toFixed(1)} kg gross (${crates} plywood crates <= 1,500 kg)`;
+
+      // Audit Diagnostics
+      const pontGov = nPontCurr > nPontMass ? `McCoy resistance (${iPontOut.toFixed(2)} A/pc)` : `Faraday charge`;
+      const bracGov = nBracCurr > nBracMass ? `McCoy bracelet output (${iBracOut.toFixed(2)} A/pair)` : `Faraday charge`;
+      const spudGov = nSpudCurr > nSpudMass ? `Dwight spud output (${iSpudOut.toFixed(2)} A/pc)` : `Faraday charge`;
+      document.getElementById("auditBox").innerHTML =
+        `<strong>Rigid Curvature &amp; Electrolyte Audit (${rho} &Omega;&middot;cm, ${temp} &deg;C):</strong> Sinker bracelet inner saddle is bored/cast strictly to <strong>R_saddle = ${rSaddleMm.toFixed(1)} mm</strong> (OD_coated = ${odCoatedMm.toFixed(1)} mm &mdash; never shared across different pipe diameters). Governing checks: Pontoons by <strong>${pontGov}</strong>; Sinker bracelets by <strong>${bracGov}</strong> every <strong>${jointsInterval} joint(s) (${actualSpacingM.toFixed(1)} m)</strong>; Spud piles by <strong>${spudGov}</strong>.`;
+
+      const warnings = [];
+      if (pMod.alloy === "ZN" && temp > 40) {
+        warnings.push("Thermal Warning: Above 40 °C, ASTM B418 zinc anodes risk passivating or reversing polarity; switch pontoon anodes to HYAL Al-Zn-In (AL16-003 / CP-AF-21).");
+      }
+      if (rho > 120) {
+        warnings.push(`High Brackish Resistivity (${rho} Ω·cm): Elevated water resistance reduces individual anode driving current; verify stand-off / bracelet spacing on site.`);
+      }
+      if (temp > 30) {
+        warnings.push(`Warm Water HYAL Capacity Derating (${temp} °C): Al-Zn-In capacity factor adjusted to ${(capDerateAl * 100).toFixed(1)}% of 20 °C rating.`);
+      }
+      const warnEl = document.getElementById("warnBox");
+      if (warnings.length > 0) {
+        warnEl.hidden = false;
+        warnEl.textContent = warnings.join(" ");
+      } else {
+        warnEl.hidden = true;
+        warnEl.textContent = "";
+      }
+
+      // Render MTO Table
+      const rows = [
+        { sku: pMod.sku, url: pMod.url, role: `${pMod.role} — Floating Pontoon Collars`, geom: `${pMod.dims} (${pontCount} pontoons × ${pcsPerPont}/unit)`, qty: `${nPontTot} pcs`, unitG: `${pMod.gross_kg.toFixed(2)} kg`, totG: `${pontGross.toFixed(1)} kg`, active: true },
+        { sku: bMod.sku, url: bMod.url, role: `${bMod.role} — Sinker Pipe Bracelets`, geom: `Custom R_saddle = ${rSaddleMm.toFixed(1)} mm (OD_c ${odCoatedMm.toFixed(1)} mm · every ${jointsInterval} jt)`, qty: `${nBracPairs} pairs`, unitG: `${bMod.gross_kg.toFixed(1)} kg`, totG: `${bracGross.toFixed(1)} kg`, active: true },
+        { sku: sMod.sku, url: sMod.url, role: `${sMod.role} — Cutter-Dredge Spud Piles`, geom: `${sMod.dims} (${spudCount} spuds × ${pcsPerSpud}/spud)`, qty: `${nSpudTot} pcs`, unitG: `${sMod.gross_kg.toFixed(2)} kg`, totG: `${spudGross.toFixed(1)} kg`, active: true }
+      ];
+      if (incMon) {
+        rows.push({ sku: MONITORING_ITEMS[0].sku, url: MONITORING_ITEMS[0].url, role: `${MONITORING_ITEMS[0].role} — Monitoring`, geom: MONITORING_ITEMS[0].dims, qty: `${nRefCells} pcs`, unitG: `${MONITORING_ITEMS[0].gross_kg.toFixed(1)} kg`, totG: `${(nRefCells * 2.4).toFixed(1)} kg`, active: false });
+        rows.push({ sku: MONITORING_ITEMS[1].sku, url: MONITORING_ITEMS[1].url, role: `${MONITORING_ITEMS[1].role} — Test Posts`, geom: MONITORING_ITEMS[1].dims, qty: `${nTestPosts} pcs`, unitG: `${MONITORING_ITEMS[1].gross_kg.toFixed(1)} kg`, totG: `${(nTestPosts * 8.5).toFixed(1)} kg`, active: false });
+      }
+      document.getElementById("mtoBody").innerHTML = rows.map(r => `
+        <tr class="${r.active ? "active-tr" : ""}">
+          <th scope="row"><a href="${r.url}" target="_blank" rel="noopener">${r.sku}</a></th>
+          <td>${r.role}</td>
+          <td>${r.geom}</td>
+          <td><strong>${r.qty}</strong></td>
+          <td>${r.unitG}</td>
+          <td><strong>${r.totG}</strong></td>
+        </tr>
+      `).join("");
+
+      const monTxt = incMon ? ` + ${nRefCells} pcs ${MONITORING_ITEMS[0].sku} dry-shipped Ag/AgCl cells + ${nTestPosts} pcs ${MONITORING_ITEMS[1].sku} non-hazardous test stations (Supplier)` : "";
+      const waMsg = `Hello CathPro, please quote Dredging CP MTO (${pontCount} pontoons, ${sinkerLen}m OD ${pipeOd}mm sinker R_saddle=${rSaddleMm.toFixed(1)}mm, ${spudCount} spuds, rho=${rho} Ohm-cm, ${yr} yrs): ${pMod.sku} x ${nPontTot} pcs + ${bMod.sku} x ${nBracPairs} pairs + ${sMod.sku} x ${nSpudTot} pcs${monTxt}. Total shipment gross weight: ${totGross.toFixed(1)} kg in ${crates} fumigation-free plywood crates (<=1,500 kg). Delivery: ${port}.`;
+      document.getElementById("ctaSummary").textContent = waMsg;
+      const waHref = `https://wa.me/8615978781890?text=${encodeURIComponent(waMsg)}`;
+      document.getElementById("waBtn").href = waHref;
+      document.getElementById("waTopBtn").href = waHref;
+      document.getElementById("specBtn").href = bMod.url;
+      document.getElementById("mailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent("Marine Dredging CP Anode MTO RFQ - " + bMod.sku + " & " + pMod.sku)}&body=${encodeURIComponent(waMsg)}`;
+
+      lastCalc = { rows, totGross, crates, port, rSaddleMm, odCoatedMm, pMod, bMod, sMod, nPontTot, nBracPairs, nSpudTot, rho, yr };
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("pontSku").value = p.pontSku;
+        document.getElementById("pontCount").value = p.pontCount;
+        document.getElementById("pontArea").value = p.pontArea;
+        document.getElementById("pontFc").value = p.pontFc;
+        document.getElementById("bracSku").value = p.bracSku;
+        document.getElementById("pipeOd").value = p.pipeOd;
+        document.getElementById("coatMm").value = p.coatMm;
+        document.getElementById("sinkerLen").value = p.sinkerLen;
+        document.getElementById("jointLen").value = p.jointLen;
+        document.getElementById("sinkerFc").value = p.sinkerFc;
+        document.getElementById("spudSku").value = p.spudSku;
+        document.getElementById("spudCount").value = p.spudCount;
+        document.getElementById("spudOd").value = p.spudOd;
+        document.getElementById("spudWater").value = p.spudWater;
+        document.getElementById("spudMud").value = p.spudMud;
+        document.getElementById("rhoWater").value = p.rho;
+        document.getElementById("tempWater").value = p.temp;
+        document.getElementById("flowMode").value = p.flow;
+        document.getElementById("lifeYr").value = p.life;
+        recalcDredging();
+      });
+    });
+
+    const drForm = document.getElementById("drForm");
+    drForm.addEventListener("input", recalcDredging);
+    drForm.addEventListener("change", recalcDredging);
+
+    document.getElementById("csvBtn").addEventListener("click", () => {
+      if (!lastCalc) return;
+      const lines = [
+        "SKU,Supply_Role_Zone,Geometry_Saddle_Match,Quantity,Unit_Assembly_Gross_kg,Total_Gross_kg,Crate_Packaging,Delivery_Terms",
+        ...lastCalc.rows.map(r => `"${r.sku}","${r.role}","${r.geom}","${r.qty}","${r.unitG}","${r.totG}","Fumigation-free plywood crates <=1500 kg (${lastCalc.crates} crates)","${lastCalc.port}"`),
+        `"TOTAL_SHIPMENT","All Zones Consolidated","Water rho=${lastCalc.rho} Ohm-cm; Life=${lastCalc.yr} yrs","-","-","${lastCalc.totGross.toFixed(1)} kg","${lastCalc.crates} crates","${lastCalc.port}"`
+      ];
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_Dredging_CP_MTO_${lastCalc.bMod.sku}.csv`;
+      a.click();
+    });
+
+    recalcDredging();
+  </script>
+</body>
+</html>

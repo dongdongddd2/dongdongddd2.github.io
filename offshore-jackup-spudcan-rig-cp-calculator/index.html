@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Offshore Jack-Up Drilling Rig Spudcan, Lattice Leg Chord &amp; Preload Tank CP Calculator (DNV-RP-B401)</title>
+  <meta name="description" content="Free DNV-RP-B401 cathodic protection MTO calculator for 3-leg and 4-leg offshore jack-up drilling rigs: spudcan mud-penetration footings, open-truss lattice leg rack/chords in wave turbulence, and seawater preload ballast tanks using HYAL Al-Zn-In and ASTM B418 Type I zinc anodes.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/offshore-jackup-spudcan-rig-cp-calculator/">
+  <meta property="og:title" content="Offshore Jack-Up Drilling Rig CP Calculator (DNV-RP-B401) | CathPro">
+  <meta property="og:description" content="Size spudcan mud-zone, lattice leg chord/rack, and preload ballast tank anodes with dual charge-mass and end-of-life resistance checks, dynamic rig diagram, unit gross weights, and CSV MTO export.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dongdongddd2.github.io/offshore-jackup-spudcan-rig-cp-calculator/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Offshore Jack-Up Drilling Rig Spudcan, Lattice Leg Chord & Preload Tank CP Calculator (DNV-RP-B401)",
+    "url": "https://dongdongddd2.github.io/offshore-jackup-spudcan-rig-cp-calculator/",
+    "inLanguage": "en",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --navy: #071828;
+      --navy-2: #102a43;
+      --navy-3: #1e3a5f;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --line-soft: #e2e8f0;
+      --accent: #0369a1;
+      --accent-soft: #e0f2fe;
+      --accent-mid: #0284c7;
+      --amber: #92400e;
+      --amber-bright: #d97706;
+      --amber-soft: #fef3c7;
+      --amber-border: #fcd34d;
+      --green: #166534;
+      --green-btn: #15803d;
+      --green-soft: #dcfce7;
+      --green-border: #86efac;
+      --slate-mud: #78350f;
+      --radius: 10px;
+      --radius-sm: 7px;
+      --shadow: 0 1px 3px rgba(7, 24, 40, 0.06), 0 4px 12px rgba(7, 24, 40, 0.04);
+      --target-size: 28px;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (pointer: coarse) {
+      :root { --target-size: 44px; }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-block-start: 1rem;
+    }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-wrap: break-word;
+    }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-block-start: 0; line-height: 1.25; }
+    p, li { text-wrap: pretty; }
+    code, .mono { font-family: var(--font-mono); font-size: 0.9em; }
+    img, svg { max-inline-size: 100%; }
+    :where(button, select, input, .btn) {
+      font-family: inherit;
+      font-size: 0.95rem;
+      min-block-size: var(--target-size);
+    }
+    :where(a, button, input, select, [tabindex="0"]):focus-visible {
+      outline: 3px solid #0284c7;
+      outline-offset: 2px;
+    }
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      inline-size: 1px !important;
+      block-size: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+    .skip-link:focus {
+      position: fixed;
+      inset-block-start: 0.75rem;
+      inset-inline-start: 0.75rem;
+      z-index: 100;
+      background: #ffffff;
+      color: var(--navy);
+      padding: 0.6rem 1rem;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .hero {
+      background:
+        linear-gradient(125deg, var(--navy) 0%, var(--navy-2) 58%, #163a5c 100%);
+      color: #f8fafc;
+      padding-block: max(1.25rem, env(safe-area-inset-top, 0px)) 1.65rem;
+      padding-inline: max(1rem, env(safe-area-inset-left, 0px)) max(1rem, env(safe-area-inset-right, 0px));
+      border-block-end: 4px solid var(--amber-bright);
+    }
+    .wrap {
+      max-inline-size: 1320px;
+      margin-inline: auto;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 0.9rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-block-end: 1.05rem;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      flex-wrap: balance;
+      gap: 0.45rem;
+    }
+    .chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(217, 119, 6, 0.22);
+      border: 1px solid rgba(251, 191, 36, 0.48);
+      color: #fde68a;
+    }
+    .chip.blue {
+      background: rgba(2, 132, 199, 0.22);
+      border-color: rgba(125, 211, 252, 0.45);
+      color: #e0f2fe;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      flex-wrap: balance;
+      gap: 0.45rem;
+      align-items: center;
+    }
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: var(--target-size);
+      padding: 0.32rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid rgba(226, 232, 240, 0.28);
+      color: #f1f5f9;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover { background: rgba(255, 255, 255, 0.1); }
+    .nav-links a.wa-top {
+      background: var(--green-btn);
+      border-color: #4ade80;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .nav-links a.wa-top:hover { background: #166534; }
+    .hero h1 {
+      font-size: clamp(1.38rem, 2.55vw, 2.1rem);
+      margin-block-end: 0.6rem;
+      max-inline-size: 980px;
+      color: #ffffff;
+    }
+    .hero-lead {
+      color: #dbeafe;
+      max-inline-size: 920px;
+      margin-block: 0 0.95rem;
+      font-size: 0.96rem;
+    }
+    .scope-banner {
+      background: rgba(7, 24, 40, 0.74);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      border-inline-start: 4px solid var(--amber-bright);
+      border-radius: 8px;
+      padding: 0.75rem 0.95rem;
+      font-size: 0.84rem;
+      color: #f1f5f9;
+      display: grid;
+      gap: 0.3rem;
+    }
+    .scope-banner a {
+      color: #bae6fd;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    main {
+      padding-block: 1.25rem max(2.5rem, env(safe-area-inset-bottom, 0px));
+      padding-inline: max(1rem, env(safe-area-inset-left, 0px)) max(1rem, env(safe-area-inset-right, 0px));
+    }
+
+    .preset-section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-block-end: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+    .preset-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-block-end: 0.7rem;
+    }
+    .preset-head h2 {
+      font-size: 0.98rem;
+      margin: 0;
+      color: var(--navy);
+    }
+    .preset-head span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.65rem;
+    }
+    .preset-btn {
+      text-align: start;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+      padding: 0.7rem 0.85rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .preset-btn:hover { border-color: var(--accent-mid); background: #f0f9ff; }
+    .preset-btn[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+    .preset-btn strong { font-size: 0.88rem; color: var(--navy); }
+    .preset-btn span { font-size: 0.78rem; color: var(--muted); }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+    @media (min-width: 1024px) {
+      .workspace-grid {
+        grid-template-columns: minmax(360px, 460px) minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.1rem;
+      box-shadow: var(--shadow);
+      min-inline-size: 0;
+    }
+    .card h2 {
+      font-size: 1.08rem;
+      color: var(--navy);
+      padding-block-end: 0.55rem;
+      margin-block-end: 0.9rem;
+      border-block-end: 1px solid var(--line-soft);
+    }
+    .card h3 {
+      font-size: 0.95rem;
+      color: var(--navy-2);
+      margin-block-end: 0.5rem;
+    }
+
+    fieldset {
+      border: 1px solid var(--line-soft);
+      border-radius: 8px;
+      padding: 0.75rem 0.8rem 0.85rem;
+      margin: 0 0 0.9rem;
+      min-inline-size: 0;
+      background: #fafcff;
+    }
+    fieldset:last-child { margin-block-end: 0; }
+    legend {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy-2);
+      padding-inline: 0.4rem;
+    }
+    fieldset.zone-mud { border-inline-start: 3px solid var(--amber-bright); background: #fffdf7; }
+    fieldset.zone-leg { border-inline-start: 3px solid var(--accent-mid); background: #f8fcff; }
+    fieldset.zone-tank { border-inline-start: 3px solid #0f766e; background: #f6fdfc; }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 0.7rem;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      min-inline-size: 0;
+    }
+    .field.span-all { grid-column: 1 / -1; }
+    .field label {
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+    .field .hint {
+      font-size: 0.74rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .field input,
+    .field select {
+      inline-size: 100%;
+      max-inline-size: 100%;
+      padding: 0.48rem 0.58rem;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--ink);
+    }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      min-block-size: var(--target-size);
+      padding-block: 0.2rem;
+      cursor: pointer;
+    }
+    .check-row input[type="checkbox"] {
+      min-block-size: 20px;
+      min-inline-size: 20px;
+      inline-size: 20px;
+      block-size: 20px;
+      margin-block-start: 0.15rem;
+      accent-color: var(--accent);
+      flex: 0 0 auto;
+    }
+    .check-row span {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #1e293b;
+      line-height: 1.38;
+    }
+
+    .results-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      min-inline-size: 0;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      margin-block-end: 0.95rem;
+    }
+    .kpi {
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.78rem 0.85rem;
+      min-inline-size: 0;
+    }
+    .kpi.gov {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      border-inline-start: 4px solid var(--green);
+    }
+    .kpi-lbl {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+    .kpi-val {
+      font-size: clamp(1.18rem, 2vw, 1.48rem);
+      font-weight: 800;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+      margin-block: 0.2rem 0.15rem;
+    }
+    .kpi-sub {
+      font-size: 0.77rem;
+      color: #334155;
+      line-height: 1.35;
+    }
+
+    .diagram-card {
+      padding: 1rem 1.05rem;
+    }
+    .zone-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      flex-wrap: balance;
+      gap: 0.45rem;
+      margin-block-end: 0.85rem;
+    }
+    .zone-tab {
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      color: var(--navy-2);
+      border-radius: 999px;
+      padding: 0.34rem 0.78rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .zone-tab[aria-pressed="true"] {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+    .svg-figure {
+      margin: 0;
+      display: grid;
+      gap: 0.7rem;
+    }
+    .svg-frame {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f8fbff;
+      padding: 0.5rem;
+      overflow: hidden;
+    }
+    .svg-frame svg {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+      aspect-ratio: 760 / 390;
+    }
+    .svg-caption {
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--line-soft);
+      border-radius: 7px;
+      padding: 0.65rem 0.85rem;
+    }
+    .weight-bars {
+      display: grid;
+      gap: 0.5rem;
+      margin-block-start: 0.75rem;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(90px, 155px) minmax(0, 1fr) auto;
+      gap: 0.55rem;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+    .bar-lbl { font-weight: 600; color: #1e293b; }
+    .bar-track {
+      block-size: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      block-size: 100%;
+      border-radius: 999px;
+      transition: inline-size 0.2s ease;
+    }
+    .bar-val {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .advisory-box {
+      border-radius: 8px;
+      padding: 0.78rem 0.95rem;
+      font-size: 0.84rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      color: #1e293b;
+      margin-block-end: 0.9rem;
+    }
+    .advisory-box.warn {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      border-inline-start: 4px solid var(--amber-bright);
+      color: var(--amber);
+    }
+    .advisory-list {
+      margin: 0.35rem 0 0;
+      padding-inline-start: 1.2rem;
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    .cta-panel {
+      background: #f0fdf4;
+      border: 1.5px solid #22c55e;
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+    .cta-panel h2 {
+      font-size: 1.02rem;
+      color: #14532d;
+      border: 0;
+      padding: 0;
+      margin-block-end: 0.35rem;
+    }
+    .cta-preview {
+      font-size: 0.83rem;
+      color: #14532d;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 0.65rem 0.8rem;
+      margin-block: 0 0.8rem;
+      font-family: var(--font-mono);
+      line-height: 1.45;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.58rem 0.95rem;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.87rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      min-block-size: max(var(--target-size), 40px);
+    }
+    .btn-wa { background: var(--green-btn); color: #ffffff; flex: 1 1 240px; }
+    .btn-wa:hover { background: #166534; }
+    .btn-dark { background: var(--navy); color: #ffffff; flex: 1 1 175px; }
+    .btn-dark:hover { background: var(--navy-3); }
+    .btn-outline { background: #ffffff; color: var(--ink); border-color: #94a3b8; flex: 1 1 150px; }
+    .btn-outline:hover { background: var(--surface-alt); border-color: var(--navy); }
+
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+    }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.83rem;
+      font-variant-numeric: tabular-nums;
+    }
+    caption {
+      text-align: start;
+      padding: 0.68rem 0.85rem;
+      font-weight: 700;
+      font-size: 0.86rem;
+      background: var(--surface-alt);
+      border-block-end: 1px solid var(--line);
+      color: var(--navy);
+    }
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: var(--navy);
+      color: #ffffff;
+    }
+    th, td {
+      padding: 0.58rem 0.7rem;
+      text-align: start;
+      border-block-end: 1px solid var(--line-soft);
+      vertical-align: top;
+    }
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      background: #ffffff;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    tbody tr.active-row th,
+    tbody tr.active-row td {
+      background: var(--accent-soft);
+    }
+    tbody tr.total-row th,
+    tbody tr.total-row td {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: var(--navy);
+      border-block-start: 2px solid var(--line);
+      border-block-end: 0;
+    }
+    tbody th a,
+    tbody td a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+    .role-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.14rem 0.45rem;
+      border-radius: 4px;
+      margin-block-end: 0.2rem;
+    }
+    .role-mfr { background: #dbeafe; color: #1e3a8a; }
+    .role-sup { background: #fef3c7; color: #92400e; }
+
+    #mtoTable {
+      --label-2: "SKU & Supply Role";
+      --label-3: "Demand / Governing";
+      --label-4: "Qty";
+      --label-5: "Unit Gross (kg)";
+      --label-6: "Total Gross (kg)";
+      --label-7: "Crates";
+    }
+    #skuTable {
+      --label-2: "Supply Role & Rig Zone";
+      --label-3: "Nominal Dimensions";
+      --label-4: "Unit Gross (kg)";
+      --label-5: "20 °C Cap. (kAh)";
+    }
+
+    @container (width < 640px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tbody tr {
+        margin: 0.65rem;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      tbody th {
+        position: static;
+        background: #f1f5f9;
+        border-block-end: 1px solid var(--line);
+      }
+      tbody tr.active-row th { background: #bae6fd; }
+      td {
+        border-block-end: 1px solid #f1f5f9;
+        padding-block: 0.42rem;
+      }
+      td:last-child { border-block-end: 0; }
+      td::before {
+        font-weight: 700;
+        color: var(--muted);
+      }
+      #mtoTable td:nth-child(2)::before { content: var(--label-2) ": "; }
+      #mtoTable td:nth-child(3)::before { content: var(--label-3) ": "; }
+      #mtoTable td:nth-child(4)::before { content: var(--label-4) ": "; }
+      #mtoTable td:nth-child(5)::before { content: var(--label-5) ": "; }
+      #mtoTable td:nth-child(6)::before { content: var(--label-6) ": "; }
+      #mtoTable td:nth-child(7)::before { content: var(--label-7) ": "; }
+      #skuTable td:nth-child(2)::before { content: var(--label-2) ": "; }
+      #skuTable td:nth-child(3)::before { content: var(--label-3) ": "; }
+      #skuTable td:nth-child(4)::before { content: var(--label-4) ": "; }
+      #skuTable td:nth-child(5)::before { content: var(--label-5) ": "; }
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-block-start: 1.25rem;
+    }
+    .notes-card ul {
+      margin: 0;
+      padding-inline-start: 1.2rem;
+      font-size: 0.85rem;
+      color: #334155;
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    .site-footer {
+      margin-block-start: 1.5rem;
+      padding-block-start: 1.1rem;
+      border-block-start: 1px solid var(--line);
+      font-size: 0.83rem;
+      color: var(--muted);
+      display: grid;
+      gap: 0.6rem;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 1.1rem;
+    }
+    .footer-links a { color: var(--accent); font-weight: 500; }
+    .formula-line {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--navy-2);
+      background: #f1f5f9;
+      padding: 0.35rem 0.55rem;
+      border-radius: 5px;
+      display: inline-block;
+      margin-block-start: 0.25rem;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-title" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="chip-row">
+          <span class="chip">3-Leg &amp; 4-Leg Jack-Up Rigs · Spudcan · Lattice Leg · Preload Tanks</span>
+          <span class="chip blue">DNV-RP-B401 · ASTM B418 Type I · HYAL Al-Zn-In</span>
+        </div>
+        <nav class="nav-links" aria-label="CathPro offshore jack-up resources">
+          <a href="https://dongdongddd2.github.io/">All CP Calculators</a>
+          <a href="https://www.cathprocp.com/applications/marine-offshore-cathodic-protection.html">Marine &amp; Offshore CP</a>
+          <a href="https://www.cathprocp.com/products.html">All Products</a>
+          <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">HYAL Anodes</a>
+          <a href="https://www.cathprocp.com/zinc-sacrificial-anodes.html">Zinc Anodes</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Hello%20CathPro%2C%20please%20quote%20offshore%20jack-up%20rig%20CP%20anodes">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+
+      <h1 id="main-title" tabindex="-1">Offshore Jack-Up Drilling Rig Spudcan, Lattice Leg Chord &amp; Preload Tank CP Calculator</h1>
+      <p class="hero-lead">Sizes sacrificial anodes across all three independent jack-up rig corrosion regimes under <strong>DNV-RP-B401</strong>: seabed mud-buried spudcan footings (<code>1,500 Ah/kg</code> HYAL / <code>700 Ah/kg</code> Zn), wave-turbulent open-truss lattice leg chords and K-braces, and intermittently flooded seawater preload ballast tanks. Runs dual Faraday charge-mass and end-of-life resistance checks (Modified Dwight / McCoy) on every zone.</p>
+
+      <div class="scope-banner">
+        <div><strong>DNV TAS0000505 Scope Notice:</strong> DNV Type Approval Certificate <code>TAS0000505</code> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">verify on DNV Approval Finder</a>) <strong>covers HYAL Al-Zn-In sacrificial-anode alloy material only</strong>; finished-anode geometry, rack-clearance engineering, and welding layout are project-specific.</div>
+        <div><strong>Supply Role &amp; Weight Basis:</strong> <strong>Manufacturer (Direct Foundry)</strong> for HYAL Al-Zn-In, ASTM B418 zinc, magnesium anodes &amp; zinc ribbon. <strong>Supplier (Documented Project Package)</strong> for MMO, FeSiCr, dry-shipped reference electrodes, coupons, and general-industrial non-hazardous test stations / TR cabinets (no hazardous-area certs, no wireless telemetry). All weights report <strong>Unit Assembly Gross Weight (kg)</strong> and <strong>Total Shipment Gross Weight (kg)</strong> in fumigation-free plywood crates (&le; 1,500 kg gross/crate).</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="preset-section" aria-labelledby="presetH">
+      <div class="preset-head">
+        <h2 id="presetH">Typical Jack-Up Rig Profiles</h2>
+        <span>Click any preset to load representative geometry, seawater climate, and survey interval</span>
+      </div>
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="gulf_3leg" aria-pressed="true">
+          <strong>1. 3-Leg Shallow Gulf / Middle East (90 m, 5-Yr SPS)</strong>
+          <span>Tropical 28 °C · &rho;<sub>sw</sub> 20 &Omega;&middot;cm · &rho;<sub>mud</sub> 90 &Omega;&middot;cm · HYAL throughout</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="northsea_3leg" aria-pressed="false">
+          <strong>2. 3-Leg North Sea Harsh-Env (120 m, 10-Yr Refit)</strong>
+          <span>Temperate 9 °C · &rho;<sub>sw</sub> 30 &Omega;&middot;cm · &rho;<sub>mud</sub> 150 &Omega;&middot;cm · Heavy CP-AS-311</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="workover_4leg" aria-pressed="false">
+          <strong>3. 4-Leg Workover Rig (60 m, 5-Yr Class Cycle)</strong>
+          <span>Tropical 27 °C · 4 legs · Legacy zinc preload retrofit (ZN23-001)</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="softclay_3leg" aria-pressed="false">
+          <strong>4. 3-Leg Soft-Clay Deep Penetration (105 m, 7.5-Yr)</strong>
+          <span>Subtropical 22 °C · &rho;<sub>mud</sub> 180 &Omega;&middot;cm · McCoy current-governed spudcan</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="workspace-grid">
+      <form id="rigForm" class="card" onsubmit="return false;" aria-label="Jack-up rig cathodic protection design parameters">
+        <h2>1. Rig Geometry, Environment &amp; Zone Parameters</h2>
+
+        <fieldset>
+          <legend>Rig Configuration &amp; Seawater Climate</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="legCount">Jack-Up Leg Count</label>
+              <select id="legCount">
+                <option value="3" selected>3-Leg Independent Truss</option>
+                <option value="4">4-Leg Independent Truss</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="designLife">Design / SPS Life (yrs)</label>
+              <input id="designLife" type="number" min="1" max="30" step="0.5" value="5">
+            </div>
+            <div class="field span-all">
+              <label for="climateZone">Operating Climate Region (DNV-RP-B401 Table A-1)</label>
+              <select id="climateZone">
+                <option value="tropical" selected>Tropical (&gt;20 °C — Arabian Gulf / SE Asia / West Africa)</option>
+                <option value="subtropical">Subtropical (12–20 °C — Gulf of Mexico / Mediterranean)</option>
+                <option value="temperate">Temperate (7–12 °C — Southern North Sea / Offshore UK)</option>
+                <option value="arctic">Arctic / Harsh (&lt;7 °C — Northern North Sea / Barents)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="swRho">Seawater &rho; (&Omega;&middot;cm)</label>
+              <input id="swRho" type="number" min="14" max="60" step="1" value="20">
+              <span class="hint">Gulf ~19–21 · North Sea ~28–32</span>
+            </div>
+            <div class="field">
+              <label for="swTemp">Water / Tank Temp (°C)</label>
+              <input id="swTemp" type="number" min="0" max="65" step="1" value="28">
+              <span class="hint">&gt;30 °C derates HYAL; &gt;40 °C check Zn</span>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="zone-mud">
+          <legend>Zone A · Spudcan Mud-Penetration Footing (Per Leg)</legend>
+          <div class="field-grid">
+            <div class="field span-all">
+              <label for="spudSku">Spudcan Anode Model</label>
+              <select id="spudSku">
+                <option value="CP-AF-21" selected>CP-AF-21 — Flush HYAL (23.0 kg gross · 41.0 kAh SW)</option>
+                <option value="AL16-003">AL16-003 — Low-Drag Flush Hull HYAL (17.8 kg gross · 32.0 kAh SW)</option>
+                <option value="ZHS-42">ZHS-42 — ASTM B418 Type I Flush Zinc (19.72 kg gross · 14.51 kAh SW)</option>
+                <option value="CP-AS-80">CP-AS-80 — Shielded Stand-Off HYAL (84.5 kg gross · 160.0 kAh SW)</option>
+                <option value="CP-AS-114">CP-AS-114 — Recessed Stand-Off HYAL (121.0 kg gross · 228.0 kAh SW)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="spudArea">Area / Spudcan (m²)</label>
+              <input id="spudArea" type="number" min="50" max="3000" step="10" value="520">
+            </div>
+            <div class="field">
+              <label for="spudRho">Mud &rho; (&Omega;&middot;cm)</label>
+              <input id="spudRho" type="number" min="40" max="400" step="5" value="90">
+              <span class="hint">Clay/silt 80–200 &Omega;&middot;cm</span>
+            </div>
+            <div class="field">
+              <label for="spudCoat">Coating Condition</label>
+              <select id="spudCoat">
+                <option value="bare" selected>Bare / Penetration-Abraded</option>
+                <option value="cat1">Cat I Epoxy (heavily worn)</option>
+                <option value="cat2">Cat II Marine Epoxy</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="spudScour">Burial / Scour Factor</label>
+              <select id="spudScour">
+                <option value="1.00" selected>1.00× Full Clay Burial (0.020 A/m²)</option>
+                <option value="1.25">1.25× Partial Scour / Sand (0.025 A/m²)</option>
+                <option value="1.50">1.50× High Scour Hardpan (0.030 A/m²)</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="zone-leg">
+          <legend>Zone B · Lattice Leg Rack, Chord &amp; Braces (Per Leg)</legend>
+          <div class="field-grid">
+            <div class="field span-all">
+              <label for="legSku">Lattice Leg Anode Model (Slender Stand-Off)</label>
+              <select id="legSku">
+                <option value="CP-AS-311">CP-AS-311 — Heavy Stand-Off HYAL (336.5 kg gross · 622.0 kAh)</option>
+                <option value="CP-AS-183">CP-AS-183 — Heavy Truss Stand-Off HYAL (202.5 kg gross · 365.2 kAh)</option>
+                <option value="A1TD-1">A1TD-1 — Slender Tubular-Insert HYAL (162.0 kg gross · 290.0 kAh)</option>
+                <option value="CP-AS-127" selected>CP-AS-127 — Low-Drag Chord Stand-Off HYAL (142.2 kg gross · 254.0 kAh)</option>
+                <option value="CP-AS-114">CP-AS-114 — Medium Chord Stand-Off HYAL (121.0 kg gross · 228.0 kAh)</option>
+                <option value="CP-AS-80">CP-AS-80 — Compact Brace Stand-Off HYAL (84.5 kg gross · 160.0 kAh)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="waterDepth">Submerged Leg Length (m)</label>
+              <input id="waterDepth" type="number" min="10" max="180" step="1" value="90">
+              <span class="hint">Mudline to LAT/MSL</span>
+            </div>
+            <div class="field">
+              <label for="legAreaPerM">Steel Area / m of Leg (m²/m)</label>
+              <input id="legAreaPerM" type="number" min="4" max="45" step="0.5" value="14">
+              <span class="hint">Chords + rack + K-braces</span>
+            </div>
+            <div class="field">
+              <label for="legCoat">Leg Coating Category</label>
+              <select id="legCoat">
+                <option value="bare">Bare Steel (uncoated)</option>
+                <option value="cat1">Cat I (&ge;200 &mu;m single coat)</option>
+                <option value="cat2" selected>Cat II (&ge;350 &mu;m marine epoxy)</option>
+                <option value="cat3">Cat III (&ge;450 &mu;m offshore epoxy)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="waveMult">Wave / Current Turbulence</label>
+              <select id="waveMult">
+                <option value="1.00">1.00× Sheltered Basin</option>
+                <option value="1.15" selected>1.15× Open-Shelf Current</option>
+                <option value="1.30">1.30× High-Energy Wave Zone</option>
+              </select>
+            </div>
+            <div class="field span-all">
+              <label for="nodeCrowd">K-Brace Node Shielding / Crowding Factor</label>
+              <select id="nodeCrowd">
+                <option value="0.85">0.85 — Congested K-Brace / Rack Gusset Nodes</option>
+                <option value="0.90" selected>0.90 — Standard Open-Truss Lattice Spacing</option>
+                <option value="1.00">1.00 — Unobstructed Main Chord Exterior</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="zone-tank">
+          <legend>Zone C · Seawater Preload Ballast Tanks (Whole Rig)</legend>
+          <div class="field-grid">
+            <div class="field span-all">
+              <label for="tankSku">Preload Tank Anode Model (Manhole-Portable &lt;25 kg)</label>
+              <select id="tankSku">
+                <option value="CP-AF-21" selected>CP-AF-21 — Flush HYAL (23.0 kg gross · 41.0 kAh)</option>
+                <option value="CP-AF-20">CP-AF-20 — Slender Stiffener-Bay HYAL (21.5 kg gross · 39.6 kAh)</option>
+                <option value="CP-AF-12">CP-AF-12 — Compact Overhead-Bay HYAL (13.2 kg gross · 24.0 kAh)</option>
+                <option value="ZHS-42">ZHS-42 — ASTM B418 Type I Zinc Block (19.72 kg gross · 14.51 kAh)</option>
+                <option value="ZHS-23">ZHS-23 — ASTM B418 Type I Compact Zinc (10.28 kg gross · 7.57 kAh)</option>
+                <option value="ZN23-001">ZN23-001 — U-Bolt/Strap Ballast Zinc Bar (11.4 kg gross · 8.19 kAh)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="tankCount">Preload Tank Count</label>
+              <input id="tankCount" type="number" min="1" max="36" step="1" value="6">
+            </div>
+            <div class="field">
+              <label for="tankArea">Wetted Area / Tank (m²)</label>
+              <input id="tankArea" type="number" min="50" max="5000" step="25" value="650">
+              <span class="hint">Incl. stiffeners/webs</span>
+            </div>
+            <div class="field">
+              <label for="tankCoat">Internal Coating</label>
+              <select id="tankCoat">
+                <option value="bare">Bare Steel (aged tank)</option>
+                <option value="cat1">Cat I Epoxy Ballast Coat</option>
+                <option value="cat2" selected>Cat II High-Build Ballast Epoxy</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="tankDuty">Flooded Duty Cycle (%)</label>
+              <input id="tankDuty" type="number" min="10" max="100" step="5" value="50">
+              <span class="hint">Mass scales; I<sub>cf</sub> stays 100%</span>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Monitoring Package &amp; Export Delivery</legend>
+          <div class="field-grid">
+            <div class="field span-all">
+              <label class="check-row" for="incRef">
+                <input id="incRef" type="checkbox" checked>
+                <span>Include permanent dry-shipped Ag/AgCl seawater reference electrodes (<code>CP-REF-AGAGCL-SW</code>, 2 pcs/leg, Supplier package)</span>
+              </label>
+            </div>
+            <div class="field span-all">
+              <label for="deliveryPort">Delivery Port / Incoterms Basis</label>
+              <select id="deliveryPort">
+                <option value="FOB Qingdao Port, China" selected>FOB Qingdao Port, China</option>
+                <option value="CIF Jebel Ali / Sharjah / Dammam (Middle East Rig Yards)">CIF Jebel Ali / Sharjah / Dammam (Middle East Rig Yards)</option>
+                <option value="CIF Singapore / Batam / Labuan (SE Asia Rig Yards)">CIF Singapore / Batam / Labuan (SE Asia Rig Yards)</option>
+                <option value="CIF Rotterdam / Aberdeen / Stavanger (North Sea)">CIF Rotterdam / Aberdeen / Stavanger (North Sea)</option>
+                <option value="CIF Houston / Galveston / Ciudad del Carmen">CIF Houston / Galveston / Ciudad del Carmen</option>
+                <option value="CIF Rio de Janeiro / Macae / Luanda">CIF Rio de Janeiro / Macae / Luanda</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <div class="results-col">
+        <section class="card" aria-labelledby="resH">
+          <h2 id="resH">2. Whole-Rig Cathodic Protection MTO Summary</h2>
+          <div id="liveAnnouncer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+          <div class="kpi-grid">
+            <div class="kpi gov">
+              <div class="kpi-lbl">Total Sacrificial Anodes</div>
+              <div class="kpi-val" id="kpiTotalPcs">—</div>
+              <div class="kpi-sub" id="kpiTotalPcsSub">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-lbl">Total Shipment Gross</div>
+              <div class="kpi-val" id="kpiGrossKg">—</div>
+              <div class="kpi-sub" id="kpiGrossSub">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-lbl">Peak Repolarization I<sub>cf</sub></div>
+              <div class="kpi-val" id="kpiIcf">—</div>
+              <div class="kpi-sub" id="kpiIcfSub">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-lbl">Total Charge Demand Q</div>
+              <div class="kpi-val" id="kpiQ">—</div>
+              <div class="kpi-sub" id="kpiQSub">—</div>
+            </div>
+          </div>
+
+          <div id="advisoryBox" class="advisory-box"></div>
+
+          <div class="cta-panel">
+            <h2>3. Request Direct Foundry &amp; Package Quote (1-Click WhatsApp)</h2>
+            <div class="cta-preview" id="ctaPreview">Calculating rig MTO…</div>
+            <div class="btn-row">
+              <a id="waMainBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello" target="_blank" rel="noopener">WhatsApp Rig MTO (+86 159 7878 1890)</a>
+              <button type="button" id="csvExportBtn" class="btn btn-outline">Export Full MTO (.CSV)</button>
+              <a id="mailMainBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Email Engineering RFQ</a>
+              <a class="btn btn-dark" href="https://www.cathprocp.com/applications/marine-offshore-cathodic-protection.html" target="_blank" rel="noopener">Marine &amp; Offshore CP Page</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="card diagram-card" aria-labelledby="diagH">
+          <h2 id="diagH">4. Interactive Jack-Up Leg &amp; Zone Schematic</h2>
+          <div class="zone-tabs" role="group" aria-label="Highlight rig protection zone">
+            <button type="button" class="zone-tab" data-zone="all" aria-pressed="true">All 3 Zones</button>
+            <button type="button" class="zone-tab" data-zone="spudcan" aria-pressed="false">Zone A · Spudcan Mud</button>
+            <button type="button" class="zone-tab" data-zone="leg" aria-pressed="false">Zone B · Lattice Leg</button>
+            <button type="button" class="zone-tab" data-zone="tank" aria-pressed="false">Zone C · Preload Tank</button>
+          </div>
+          <figure class="svg-figure">
+            <div class="svg-frame">
+              <svg id="rigSvg" role="img" viewBox="0 0 760 390" aria-labelledby="rigSvgTitle rigSvgDesc">
+                <title id="rigSvgTitle">Offshore jack-up drilling rig leg cathodic protection schematic</title>
+                <desc id="rigSvgDesc">Elevation schematic showing preload ballast tanks in the rig hull, open-truss lattice leg with rack teeth and stand-off anodes in seawater, mudline strata, and conical spudcan footing fitted with flush anodes.</desc>
+                <defs>
+                  <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#e0f2fe"/>
+                    <stop offset="100%" stop-color="#f0f9ff"/>
+                  </linearGradient>
+                  <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0284c7" stop-opacity="0.22"/>
+                    <stop offset="100%" stop-color="#0c4a6e" stop-opacity="0.45"/>
+                  </linearGradient>
+                  <linearGradient id="mudGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#92400e" stop-opacity="0.34"/>
+                    <stop offset="100%" stop-color="#451a03" stop-opacity="0.52"/>
+                  </linearGradient>
+                  <pattern id="rackHatch" width="8" height="10" patternUnits="userSpaceOnUse">
+                    <path d="M0,0 L6,0 L8,5 L6,10 L0,10 Z" fill="#475569"/>
+                  </pattern>
+                </defs>
+
+                <!-- Background strata -->
+                <rect x="0" y="0" width="760" height="122" fill="url(#skyGrad)"/>
+                <rect x="0" y="122" width="760" height="18" fill="#cbd5e1" fill-opacity="0.38"/>
+                <rect x="0" y="140" width="760" height="150" fill="url(#seaGrad)"/>
+                <rect x="0" y="290" width="760" height="100" fill="url(#mudGrad)"/>
+
+                <!-- Waterline & splash zone indicator -->
+                <path d="M0,122 Q30,117 60,122 T120,122 T180,122 T240,122 T300,122 T360,122 T420,122 T480,122 T540,122 T600,122 T660,122 T720,122 L760,122" fill="none" stroke="#0369a1" stroke-width="2.2"/>
+                <line x1="0" y1="140" x2="760" y2="140" stroke="#0c4a6e" stroke-dasharray="5 5" stroke-width="1"/>
+                <rect x="234" y="123.5" width="276" height="15" rx="3" fill="#f8fbff" fill-opacity="0.88"/>
+                <text x="240" y="134.5" font-size="10.2" font-weight="700" fill="#0c4a6e">SPLASH ZONE · Coating only (no submerged anodes)</text>
+
+                <!-- Mudline -->
+                <line x1="0" y1="290" x2="760" y2="290" stroke="#78350f" stroke-width="2.5"/>
+                <text x="14" y="308" font-size="10.5" font-weight="700" fill="#451a03">SEABED / MUDLINE</text>
+
+                <!-- Wave arrows -->
+                <g stroke="#0369a1" stroke-width="1.6" fill="none" opacity="0.72">
+                  <path d="M36,166 L98,166 M90,161 L98,166 L90,171"/>
+                  <path d="M24,198 L86,198 M78,193 L86,198 L78,203"/>
+                  <path d="M40,234 L94,234 M86,229 L94,234 L86,239"/>
+                </g>
+                <text id="svgWaveLabel" x="14" y="185" font-size="9.5" fill="#0c4a6e" font-weight="600">Wave / Current</text>
+
+                <!-- Jackhouse & Hull / Preload Ballast Tanks -->
+                <g id="svgZoneTank">
+                  <rect x="64" y="28" width="212" height="58" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+                  <rect x="74" y="38" width="84" height="38" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="1.4"/>
+                  <rect id="svgTankWaterL" x="75" y="57" width="82" height="18" fill="#0284c7" fill-opacity="0.65"/>
+                  <rect x="206" y="38" width="60" height="38" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="1.4"/>
+                  <rect id="svgTankWaterR" x="207" y="57" width="58" height="18" fill="#0284c7" fill-opacity="0.65"/>
+                  <!-- Tank flush anodes -->
+                  <rect x="86" y="64" width="16" height="6" rx="1" fill="#0f766e"/>
+                  <rect x="128" y="64" width="16" height="6" rx="1" fill="#0f766e"/>
+                  <rect x="224" y="64" width="16" height="6" rx="1" fill="#0f766e"/>
+                  <text x="116" y="50" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">PRELOAD</text>
+                  <text x="236" y="50" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">TANK</text>
+                  <!-- Callout -->
+                  <line x1="276" y1="54" x2="368" y2="54" stroke="#0f766e" stroke-width="1.8"/>
+                  <circle cx="276" cy="54" r="3.5" fill="#0f766e"/>
+                  <rect x="368" y="18" width="376" height="72" rx="7" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+                  <text id="svgTankTitle" x="382" y="38" font-size="11.5" font-weight="800" fill="#115e59">Zone C · Preload Ballast Tanks</text>
+                  <text id="svgTankLine1" x="382" y="57" font-size="10.8" fill="#0f172a">—</text>
+                  <text id="svgTankLine2" x="382" y="75" font-size="10" fill="#475569">—</text>
+                </g>
+
+                <!-- Open-Truss Lattice Leg -->
+                <g id="svgZoneLeg">
+                  <!-- Rack strips -->
+                  <rect x="148" y="16" width="6" height="278" fill="url(#rackHatch)"/>
+                  <rect x="210" y="16" width="6" height="278" fill="url(#rackHatch)"/>
+                  <!-- Main chords -->
+                  <rect x="154" y="16" width="10" height="278" fill="#334155"/>
+                  <rect x="200" y="16" width="10" height="278" fill="#334155"/>
+                  <!-- K-braces & horizontals -->
+                  <g stroke="#334155" stroke-width="4" stroke-linecap="round">
+                    <line x1="159" y1="106" x2="205" y2="106"/>
+                    <line x1="159" y1="146" x2="205" y2="146"/>
+                    <line x1="159" y1="194" x2="205" y2="194"/>
+                    <line x1="159" y1="242" x2="205" y2="242"/>
+                    <line x1="159" y1="290" x2="205" y2="290"/>
+                  </g>
+                  <g stroke="#475569" stroke-width="3">
+                    <line x1="159" y1="106" x2="205" y2="146"/>
+                    <line x1="205" y1="106" x2="159" y2="146"/>
+                    <line x1="159" y1="146" x2="205" y2="194"/>
+                    <line x1="205" y1="146" x2="159" y2="194"/>
+                    <line x1="159" y1="194" x2="205" y2="242"/>
+                    <line x1="205" y1="194" x2="159" y2="242"/>
+                    <line x1="159" y1="242" x2="205" y2="290"/>
+                    <line x1="205" y1="242" x2="159" y2="290"/>
+                  </g>
+                  <!-- Stand-off chord anodes -->
+                  <g fill="#0284c7" stroke="#071828" stroke-width="1">
+                    <rect x="132" y="156" width="11" height="28" rx="2"/>
+                    <rect x="221" y="156" width="11" height="28" rx="2"/>
+                    <rect x="132" y="206" width="11" height="28" rx="2"/>
+                    <rect x="221" y="206" width="11" height="28" rx="2"/>
+                    <rect x="132" y="252" width="11" height="26" rx="2"/>
+                    <rect x="221" y="252" width="11" height="26" rx="2"/>
+                  </g>
+                  <!-- Reference electrode indicator -->
+                  <g id="svgRefEl">
+                    <circle cx="248" cy="222" r="7" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+                    <text x="248" y="225.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="#92400e">RE</text>
+                    <line x1="210" y1="222" x2="241" y2="222" stroke="#b45309" stroke-dasharray="3 2" stroke-width="1.3"/>
+                  </g>
+                  <!-- Callout -->
+                  <line x1="232" y1="186" x2="368" y2="186" stroke="#0369a1" stroke-width="1.8"/>
+                  <circle cx="232" cy="186" r="3.5" fill="#0369a1"/>
+                  <rect x="368" y="148" width="376" height="84" rx="7" fill="#ffffff" stroke="#0369a1" stroke-width="2"/>
+                  <text id="svgLegTitle" x="382" y="168" font-size="11.5" font-weight="800" fill="#075985">Zone B · Open-Truss Lattice Leg</text>
+                  <text id="svgLegLine1" x="382" y="187" font-size="10.8" fill="#0f172a">—</text>
+                  <text id="svgLegLine2" x="382" y="205" font-size="10" fill="#475569">—</text>
+                  <text id="svgLegLine3" x="382" y="222" font-size="9.6" fill="#0369a1" font-weight="600">—</text>
+                </g>
+
+                <!-- Conical Spudcan Footing -->
+                <g id="svgZoneSpud">
+                  <polygon points="154,294 210,294 256,318 256,336 182,366 108,336 108,318" fill="#475569" stroke="#1e293b" stroke-width="2.2"/>
+                  <polygon points="120,322 244,322 182,354" fill="none" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1.2"/>
+                  <!-- Skirt & flush anodes -->
+                  <g fill="#f59e0b" stroke="#78350f" stroke-width="1">
+                    <rect x="120" y="303" width="16" height="6" rx="1" transform="rotate(-26 128 306)"/>
+                    <rect x="228" y="303" width="16" height="6" rx="1" transform="rotate(26 236 306)"/>
+                    <rect x="132" y="340" width="16" height="6" rx="1" transform="rotate(22 140 343)"/>
+                    <rect x="216" y="340" width="16" height="6" rx="1" transform="rotate(-22 224 343)"/>
+                  </g>
+                  <!-- Callout -->
+                  <line x1="256" y1="326" x2="368" y2="326" stroke="#b45309" stroke-width="1.8"/>
+                  <circle cx="256" cy="326" r="3.5" fill="#b45309"/>
+                  <rect x="368" y="284" width="376" height="84" rx="7" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+                  <text id="svgSpudTitle" x="382" y="304" font-size="11.5" font-weight="800" fill="#92400e">Zone A · Spudcan Mud-Penetration</text>
+                  <text id="svgSpudLine1" x="382" y="323" font-size="10.8" fill="#0f172a">—</text>
+                  <text id="svgSpudLine2" x="382" y="341" font-size="10" fill="#475569">—</text>
+                  <text id="svgSpudLine3" x="382" y="358" font-size="9.6" fill="#92400e" font-weight="600">—</text>
+                </g>
+
+                <!-- Dimension marker: submerged leg -->
+                <g fill="#075985" font-size="9.5" font-weight="700">
+                  <line x1="112" y1="142" x2="112" y2="288" stroke="#075985" stroke-width="1.2"/>
+                  <line x1="107" y1="142" x2="117" y2="142" stroke="#075985" stroke-width="1.2"/>
+                  <line x1="107" y1="288" x2="117" y2="288" stroke="#075985" stroke-width="1.2"/>
+                  <text id="svgDepthLbl" x="104" y="218" text-anchor="end">90 m</text>
+                </g>
+              </svg>
+            </div>
+            <figcaption class="svg-caption" id="svgCaption">Representative elevation of one independent jack-up leg showing hull preload tank, rack-pinion lattice chords, mudline transition, and conical spudcan footing. Use the zone buttons above to inspect each corrosion regime.</figcaption>
+          </figure>
+
+          <div class="weight-bars" aria-label="Total shipment gross weight distribution by zone">
+            <div class="bar-row">
+              <span class="bar-lbl">Spudcan Footings</span>
+              <div class="bar-track"><div class="bar-fill" id="barSpud" style="background:#d97706;inline-size:20%"></div></div>
+              <span class="bar-val" id="barSpudVal">—</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-lbl">Lattice Leg Chords</span>
+              <div class="bar-track"><div class="bar-fill" id="barLeg" style="background:#0284c7;inline-size:50%"></div></div>
+              <span class="bar-val" id="barLegVal">—</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-lbl">Preload Tanks</span>
+              <div class="bar-track"><div class="bar-fill" id="barTank" style="background:#0f766e;inline-size:30%"></div></div>
+              <span class="bar-val" id="barTankVal">—</span>
+            </div>
+            <div class="bar-row" id="barRefRow">
+              <span class="bar-lbl">Ag/AgCl Electrodes</span>
+              <div class="bar-track"><div class="bar-fill" id="barRef" style="background:#64748b;inline-size:2%"></div></div>
+              <span class="bar-val" id="barRefVal">—</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="mtoH">
+          <h2 id="mtoH">5. Zone-by-Zone Rig Material Take-Off (Unit Assembly Gross Weight)</h2>
+          <div tabindex="0" role="region" aria-labelledby="mtoCap" class="table-wrapper">
+            <table id="mtoTable">
+              <caption id="mtoCap">Calculated rig MTO by zone — dual check N<sub>final</sub> = max(N<sub>mass</sub>, N<sub>current,f</sub>), segregated fumigation-free plywood crates &le; 1,500 kg gross/crate</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Zone</th>
+                  <th scope="col">SKU &amp; Supply Role</th>
+                  <th scope="col">Demand / Governing</th>
+                  <th scope="col">Total Qty</th>
+                  <th scope="col">Unit Gross</th>
+                  <th scope="col">Total Gross</th>
+                  <th scope="col">Crates</th>
+                </tr>
+              </thead>
+              <tbody id="mtoBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="catH">
+          <h2 id="catH">6. Verified CathPro Jack-Up Rig Product Schedule</h2>
+          <div tabindex="0" role="region" aria-labelledby="skuCap" class="table-wrapper">
+            <table id="skuTable">
+              <caption id="skuCap">Reference SKU dimensions, finished unit assembly gross weight (kg), and nominal 20 °C seawater electrochemical capacity (kAh)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">SKU</th>
+                  <th scope="col">Supply Role &amp; Rig Zone</th>
+                  <th scope="col">Nominal Dimensions</th>
+                  <th scope="col">Unit Gross</th>
+                  <th scope="col">20 °C Cap.</th>
+                </tr>
+              </thead>
+              <tbody id="skuBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="notes-grid">
+      <section class="card notes-card" aria-labelledby="eqH">
+        <h2 id="eqH">Governing DNV-RP-B401 Equations Applied</h2>
+        <ul>
+          <li><strong>Coating Breakdown Factor:</strong> <span class="formula-line">f_cm = min(1, a + 0.5·b·t_f) · f_cf = min(1, a + b·t_f)</span> applied separately across 0–30 m wave-turbulence zone and &gt;30 m lower leg segments.</li>
+          <li><strong>Anode Mass-Capacity Check:</strong> <span class="formula-line">N_mass = ceil(Q_kAh / (u · C_nom,kAh · (ε_env / ε_sw)))</span> with <code>u = 0.90</code> (stand-off), <code>0.85</code> (flush); sediment <code>ε = 1,500 Ah/kg</code> (Al) / <code>700 Ah/kg</code> (Zn).</li>
+          <li><strong>End-of-Life Resistance &amp; Output:</strong> Stand-off uses Modified Dwight <span class="formula-line">R_a = (ρ / 2πL)·(ln(4L/r) − 1)</span>; flush uses McCoy <span class="formula-line">R_a = 0.315·ρ / √A</span>. Driving voltage <code>ΔE = 0.25 V</code> (Al SW), <code>0.20 V</code> (Al mud / Zn SW), <code>0.15 V</code> (Zn mud).</li>
+          <li><strong>Intermittent Preload Tanks:</strong> Charge demand <code>Q</code> scales by flooded duty cycle, while peak repolarization current <code>I_cf</code> stays at 100% whenever flooded.</li>
+        </ul>
+      </section>
+
+      <section class="card notes-card" aria-labelledby="fieldH">
+        <h2 id="fieldH">Jack-Up Yard Installation &amp; Procurement Checkpoints</h2>
+        <ul>
+          <li><strong>Rack-Pinion &amp; Guide Clearance:</strong> Keep weld-on stand-off anodes clear of jacking rack teeth, pinion envelopes, and upper/lower leg guide wear pads during full leg elevation.</li>
+          <li><strong>Spudcan Jetting &amp; Suction Lines:</strong> Prefer flush anodes on sloped spudcan cones and undersides so seabed penetration and extraction do not shear off stand-off brackets.</li>
+          <li><strong>Dry-Shipped Reference Electrodes:</strong> Permanent <code>CP-REF-AGAGCL-SW</code> seawater Ag/AgCl bodies are shipped drained and dry (no wet electrolyte fill included for air-freight compliance).</li>
+          <li><strong>Export Packaging &amp; Certificates:</strong> Fumigation-free plywood crates (&le; 1,500 kg gross/crate) ready for FOB Qingdao or CIF rig-yard delivery; DNV <code>TAS0000505</code> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">verify</a>) covers HYAL Al-Zn-In alloy material only.</li>
+        </ul>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <div><strong>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.)</strong> · Manufacturer (Direct Foundry) for HYAL Al-Zn-In, ASTM B418 Zinc &amp; Magnesium Sacrificial Anodes and Zinc Ribbon · Supplier (Documented Project Package) for Reference Electrodes, MMO, FeSiCr, Coupons &amp; Non-Hazardous Test Stations/TR Cabinets.</div>
+      <div class="footer-links">
+        <a href="https://www.cathprocp.com/applications/marine-offshore-cathodic-protection.html">Marine &amp; Offshore CP</a>
+        <a href="https://www.cathprocp.com/products.html">All CathPro Products</a>
+        <a href="https://www.cathprocp.com/aluminum-anode-specifications.html">HYAL Aluminum Anode Specs</a>
+        <a href="https://www.cathprocp.com/zinc-anode-specifications.html">ASTM B418 Zinc Specs</a>
+        <a href="https://www.cathprocp.com/guides/dnv-rp-b401-aluminum-anode-procurement.html">DNV-RP-B401 Procurement Guide</a>
+        <a href="https://www.cathprocp.com/guides/dnv-tas0000505-hyal-aluminum-anode-capacity-verification.html">TAS0000505 Verification Guide</a>
+        <a href="https://www.cathprocp.com/certificates.html">Certificates</a>
+        <a href="https://wa.me/8615978781890">WhatsApp +86 159 7878 1890</a>
+        <a href="mailto:sales@cathprocp.com">sales@cathprocp.com</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const MODELS = [
+        {
+          sku: "CP-AS-311",
+          alloy: "AL",
+          geom: "standoff",
+          role: "Manufacturer (Direct Foundry)",
+          zones: "Lattice leg heavy chords & subsea nodes",
+          dims: "2300 × (220+240) × 230 mm",
+          grossKg: 336.5,
+          kah: 622.0,
+          L: 2.30,
+          wt: 0.220,
+          wb: 0.240,
+          H: 0.230,
+          u: 0.90,
+          url: "https://www.cathprocp.com/aluminum-anode-specifications.html"
+        },
+        {
+          sku: "CP-AS-183",
+          alloy: "AL",
+          geom: "standoff",
+          role: "Manufacturer (Direct Foundry)",
+          zones: "Lattice leg heavy truss bays",
+          dims: "1600 × (200+210) × 220 mm",
+          grossKg: 202.5,
+          kah: 365.2,
+          L: 1.60,
+          wt: 0.200,
+          wb: 0.210,
+          H: 0.220,
+          u: 0.90,
+          url: "https://www.cathprocp.com/aluminum-anode-specifications.html"
+        },
+        {
+          sku: "A1TD-1",
+          alloy: "AL",
+          geom: "standoff",
+          role: "Manufacturer (Direct Foundry)",
+          zones: "Slender lattice leg chord (tubular insert)",
+          dims: "1800 × (160+185) × 165 mm",
+          grossKg: 162.0,
+          kah: 290.0,
+          L: 1.80,
+          wt: 0.160,
+          wb: 0.185,
+          H: 0.165,
+          u: 0.90,
+          url: "https://www.cathprocp.com/models/a1td-1-standoff-offshore-aluminum-anode.html"
+        },
+        {
+          sku: "CP-AS-127",
+          alloy: "AL",
+          geom: "standoff",
+          role: "Manufacturer (Direct Foundry)",
+          zones: "Low-drag lattice leg rack & chord",
+          dims: "1500 × (170+200) × 180 mm",
+          grossKg: 142.2,
+          kah: 254.0,
+          L: 1.50,
+          wt: 0.170,
+          wb: 0.200,
+          H: 0.180,
+          u: 0.90,
+          url: "https://www.cathprocp.com/aluminum-anode-specifications.html"
+        },
+        {
+          sku: "CP-AS-114",
+          alloy: "AL",
+          geom: "standoff",
+          role: "Manufacturer (Direct Foundry)",
+          zones: "Lattice brace & recessed spudcan bay",
+          dims: "1500 × (148+178) × 170 mm",
+          grossKg: 121.0,
+          kah: 228.0,
+          L: 1.50,
+          wt: 0.148,
+          wb: 0.178,
+          H: 0.170,
+          u: 0.90,
+          url: "https://www.cathprocp.com/aluminum-anode-specifications.html"
+        },
+        {
+          sku: "CP-AS-80",
+          alloy: "AL",
+          geom: "standoff",
+          role: "Manufacturer (Direct Foundry)",
+          zones: "Compact truss brace & shielded spudcan",
+          dims: "850 × (180+220) × 180 mm",
+          grossKg: 84.5,
+          kah: 160.0,
+          L: 0.85,
+          wt: 0.180,
+          wb: 0.220,
+          H: 0.180,
+          u: 0.90,
+          url: "https://www.cathprocp.com/aluminum-anode-specifications.html"
+        },
+        {
+          sku: "CP-AF-21",
+          alloy: "AL",
+          geom: "flush",
+          role: "Manufacturer (Direct Foundry)",
+          zones: "Spudcan cone & preload ballast tank",
+          dims: "500 × (115+135) × 130 mm",
+          grossKg: 23.0,
+          kah: 41.0,
+          L: 0.50,
+          wt: 0.115,
+          wb: 0.135,
+          H: 0.130,
+          u: 0.85,
+          url: "https://www.cathprocp.com/aluminum-anode-specifications.html"
+        },
+        {
+          sku: "CP-AF-20",
+          alloy: "AL",
+          geom: "flush",
+          role: "Manufacturer (Direct Foundry)",
+          zones: "Preload tank slender stiffener bay",
+          dims: "1500 × (65+75) × 70 mm",
+          grossKg: 21.5,
+          kah: 39.6,
+          L: 1.50,
+          wt: 0.065,
+          wb: 0.075,
+          H: 0.070,
+          u: 0.85,
+          url: "https://www.cathprocp.com/aluminum-anode-specifications.html"
+        },
+        {
+          sku: "AL16-003",
+          alloy: "AL",
+          geom: "flush",
+          role: "Manufacturer (Direct Foundry)",
+          zones: "Low-drag spudcan skirt & hull recess",
+          dims: "505 × (102+132) × 98.6 mm",
+          grossKg: 17.8,
+          kah: 32.0,
+          L: 0.505,
+          wt: 0.102,
+          wb: 0.132,
+          H: 0.0986,
+          u: 0.85,
+          url: "https://www.cathprocp.com/models/al16-003-hull-flush-aluminum-anode.html"
+        },
+        {
+          sku: "CP-AF-12",
+          alloy: "AL",
+          geom: "flush",
+          role: "Manufacturer (Direct Foundry)",
+          zones: "Compact preload tank bay (13.2 kg)",
+          dims: "1000 × (58.5+78.5) × 68 mm",
+          grossKg: 13.2,
+          kah: 24.0,
+          L: 1.00,
+          wt: 0.0585,
+          wb: 0.0785,
+          H: 0.068,
+          u: 0.85,
+          url: "https://www.cathprocp.com/aluminum-anode-specifications.html"
+        },
+        {
+          sku: "ZHS-42",
+          alloy: "ZN",
+          geom: "flush",
+          role: "Manufacturer (Direct Foundry)",
+          zones: "ASTM B418 Type I spudcan / tank zinc",
+          dims: "152 × 305 × 64 mm",
+          grossKg: 19.72,
+          kah: 14.51,
+          L: 0.305,
+          wt: 0.152,
+          wb: 0.152,
+          H: 0.064,
+          u: 0.85,
+          url: "https://www.cathprocp.com/zinc-anode-specifications.html"
+        },
+        {
+          sku: "ZHS-23",
+          alloy: "ZN",
+          geom: "flush",
+          role: "Manufacturer (Direct Foundry)",
+          zones: "ASTM B418 Type I compact tank zinc",
+          dims: "152 × 305 × 32 mm",
+          grossKg: 10.28,
+          kah: 7.57,
+          L: 0.305,
+          wt: 0.152,
+          wb: 0.152,
+          H: 0.032,
+          u: 0.85,
+          url: "https://www.cathprocp.com/zinc-anode-specifications.html"
+        },
+        {
+          sku: "ZN23-001",
+          alloy: "ZN",
+          geom: "flush",
+          role: "Manufacturer (Direct Foundry)",
+          zones: "U-bolt / strap preload ballast zinc bar",
+          dims: "Ballast zinc bar (U-bolt / weld strap)",
+          grossKg: 11.4,
+          kah: 8.19,
+          L: 0.65,
+          wt: 0.065,
+          wb: 0.070,
+          H: 0.055,
+          u: 0.85,
+          url: "https://www.cathprocp.com/models/zn23-001-ubolt-ballast-zinc-anode.html"
+        },
+        {
+          sku: "CP-REF-AGAGCL-SW",
+          alloy: "REF",
+          geom: "ref",
+          role: "Supplier (Documented Project Package)",
+          zones: "Permanent Ag/AgCl seawater survey electrode (dry-shipped)",
+          dims: "Dry-shipped subsea body (+/-5 mV)",
+          grossKg: 2.13,
+          kah: 0.0,
+          L: 0,
+          wt: 0,
+          wb: 0,
+          H: 0,
+          u: 1.0,
+          url: "https://www.cathprocp.com/models/permanent-ag-agcl-seawater-reference-electrode.html"
+        }
+      ];
+
+      const MODEL_MAP = Object.fromEntries(MODELS.map(m => [m.sku, m]));
+
+      const CLIMATE = {
+        tropical:    { label: "Tropical (>20 °C)",   sw: { ici: 0.150, icm: 0.070, icf: 0.090 }, deep: { ici: 0.130, icm: 0.060, icf: 0.080 } },
+        subtropical: { label: "Subtropical (12–20 °C)", sw: { ici: 0.170, icm: 0.080, icf: 0.110 }, deep: { ici: 0.150, icm: 0.070, icf: 0.090 } },
+        temperate:   { label: "Temperate (7–12 °C)", sw: { ici: 0.200, icm: 0.100, icf: 0.130 }, deep: { ici: 0.180, icm: 0.080, icf: 0.110 } },
+        arctic:      { label: "Arctic (<7 °C)",      sw: { ici: 0.250, icm: 0.120, icf: 0.170 }, deep: { ici: 0.220, icm: 0.100, icf: 0.130 } }
+      };
+
+      const COATING = {
+        bare: { s: [1.00, 0.000], d: [1.00, 0.000] },
+        cat1: { s: [0.10, 0.100], d: [0.10, 0.050] },
+        cat2: { s: [0.05, 0.025], d: [0.05, 0.015] },
+        cat3: { s: [0.02, 0.012], d: [0.02, 0.008] }
+      };
+
+      const PRESETS = {
+        gulf_3leg: {
+          legCount: "3", designLife: 5, climateZone: "tropical", swRho: 20, swTemp: 28,
+          spudSku: "CP-AF-21", spudArea: 520, spudRho: 90, spudCoat: "bare", spudScour: "1.00",
+          legSku: "CP-AS-127", waterDepth: 90, legAreaPerM: 14, legCoat: "cat2", waveMult: "1.15", nodeCrowd: "0.90",
+          tankSku: "CP-AF-21", tankCount: 6, tankArea: 650, tankCoat: "cat2", tankDuty: 50,
+          incRef: true, deliveryPort: "CIF Jebel Ali / Sharjah / Dammam (Middle East Rig Yards)"
+        },
+        northsea_3leg: {
+          legCount: "3", designLife: 10, climateZone: "temperate", swRho: 30, swTemp: 9,
+          spudSku: "AL16-003", spudArea: 780, spudRho: 150, spudCoat: "bare", spudScour: "1.25",
+          legSku: "CP-AS-311", waterDepth: 120, legAreaPerM: 18, legCoat: "cat3", waveMult: "1.30", nodeCrowd: "0.85",
+          tankSku: "CP-AF-20", tankCount: 9, tankArea: 800, tankCoat: "cat2", tankDuty: 60,
+          incRef: true, deliveryPort: "CIF Rotterdam / Aberdeen / Stavanger (North Sea)"
+        },
+        workover_4leg: {
+          legCount: "4", designLife: 5, climateZone: "tropical", swRho: 22, swTemp: 27,
+          spudSku: "ZHS-42", spudArea: 380, spudRho: 110, spudCoat: "bare", spudScour: "1.00",
+          legSku: "CP-AS-114", waterDepth: 60, legAreaPerM: 11, legCoat: "cat1", waveMult: "1.15", nodeCrowd: "0.90",
+          tankSku: "ZN23-001", tankCount: 8, tankArea: 450, tankCoat: "cat1", tankDuty: 45,
+          incRef: true, deliveryPort: "CIF Singapore / Batam / Labuan (SE Asia Rig Yards)"
+        },
+        softclay_3leg: {
+          legCount: "3", designLife: 7.5, climateZone: "subtropical", swRho: 24, swTemp: 22,
+          spudSku: "CP-AF-21", spudArea: 680, spudRho: 180, spudCoat: "bare", spudScour: "1.00",
+          legSku: "A1TD-1", waterDepth: 105, legAreaPerM: 15.5, legCoat: "cat2", waveMult: "1.15", nodeCrowd: "0.90",
+          tankSku: "CP-AF-12", tankCount: 6, tankArea: 720, tankCoat: "cat2", tankDuty: 50,
+          incRef: true, deliveryPort: "CIF Houston / Galveston / Ciudad del Carmen"
+        }
+      };
+
+      let lastState = null;
+      let activeZone = "all";
+      let announceTimer = null;
+
+      function fcFactors(coatKey, life, deep) {
+        const pair = (COATING[coatKey] || COATING.bare)[deep ? "d" : "s"];
+        const a = pair[0], b = pair[1];
+        return {
+          fci: Math.min(1, a),
+          fcm: Math.min(1, a + 0.5 * b * life),
+          fcf: Math.min(1, a + b * life)
+        };
+      }
+
+      function anodePerformance(m, rhoOhmCm, tempC, env, crowdFactor) {
+        const rhoM = rhoOhmCm / 100;
+        let epsRatio = 1.0;
+        let dV = 0.25;
+
+        if (m.alloy === "AL") {
+          const baseEps = env === "mud" ? 1500 : 2000;
+          const derated = tempC > 30
+            ? Math.max(760, baseEps - (env === "mud" ? 20.25 : 27) * (tempC - 30))
+            : baseEps;
+          epsRatio = derated / 2000;
+          dV = env === "mud" ? 0.20 : 0.25;
+        } else if (m.alloy === "ZN") {
+          const baseEps = env === "mud" ? 700 : 780;
+          const tempMult = tempC > 40 ? 0.65 : 1.0;
+          epsRatio = (baseEps * tempMult) / 780;
+          dV = env === "mud" ? 0.15 : 0.20;
+        }
+
+        let raEol = 0.10;
+        if (m.geom === "standoff") {
+          const wAvg = 0.5 * (m.wt + m.wb);
+          const legHyp = Math.hypot(m.H, 0.5 * (m.wb - m.wt));
+          const perim = m.wt + m.wb + 2 * legHyp;
+          const ri = perim / (2 * Math.PI);
+          const lf = m.L * 0.90;
+          const rCore = Math.min(0.042, Math.max(0.024, ri * 0.30));
+          const rf = Math.max(rCore, ri * Math.sqrt((1 - m.u) / 0.90));
+          raEol = (rhoM / (2 * Math.PI * lf)) * Math.max(0.25, Math.log((4 * lf) / rf) - 1);
+        } else {
+          const wAvg = 0.5 * (m.wt + m.wb);
+          const aInit = m.L * m.wt + 2 * m.H * (m.L + wAvg);
+          const aFinal = aInit * 0.78;
+          raEol = (0.315 * rhoM) / Math.sqrt(Math.max(0.02, aFinal));
+        }
+
+        const iaf = (dV / Math.max(0.015, raEol)) * crowdFactor;
+        const effKah = m.kah * epsRatio;
+        return { raEol, iaf, effKah, dV, epsRatio };
+      }
+
+      function numVal(id, fallback, minV, maxV) {
+        const el = document.getElementById(id);
+        const v = Number(el.value);
+        if (!Number.isFinite(v)) return fallback;
+        return Math.min(maxV, Math.max(minV, v));
+      }
+
+      function csvCell(val) {
+        const s = String(val == null ? "" : val);
+        const safe = /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
+        return '"' + safe.replaceAll('"', '""') + '"';
+      }
+
+      function calc() {
+        const legs = Number(document.getElementById("legCount").value) === 4 ? 4 : 3;
+        const life = numVal("designLife", 5, 1, 30);
+        const climKey = document.getElementById("climateZone").value;
+        const clim = CLIMATE[climKey] || CLIMATE.tropical;
+        const swRho = numVal("swRho", 20, 14, 60);
+        const swTemp = numVal("swTemp", 28, 0, 65);
+        const delivery = document.getElementById("deliveryPort").value;
+
+        // Zone A: Spudcan (per leg, buried mud)
+        const spudM = MODEL_MAP[document.getElementById("spudSku").value] || MODEL_MAP["CP-AF-21"];
+        const spudArea = numVal("spudArea", 520, 50, 3000);
+        const spudRho = numVal("spudRho", 90, 40, 400);
+        const spudCoat = document.getElementById("spudCoat").value;
+        const spudScour = Number(document.getElementById("spudScour").value) || 1.0;
+        const spudFc = fcFactors(spudCoat, life, true);
+        const spudIcmPerLeg = spudArea * 0.020 * spudScour * spudFc.fcm;
+        const spudIcfPerLeg = spudArea * 0.020 * spudScour * spudFc.fcf;
+        const spudQPerLeg = spudIcmPerLeg * life * 8.760;
+        const spudPerf = anodePerformance(spudM, spudRho, swTemp, "mud", 0.95);
+        const spudNmassLeg = Math.ceil(spudQPerLeg / (spudM.u * spudPerf.effKah));
+        const spudNcurLeg = Math.ceil(spudIcfPerLeg / Math.max(0.02, spudPerf.iaf));
+        const spudPerLeg = Math.max(2, spudNmassLeg, spudNcurLeg);
+        const spudQty = spudPerLeg * legs;
+        const spudGross = spudQty * spudM.grossKg;
+        const spudCrates = Math.max(1, Math.ceil(spudGross / 1500));
+        const spudGov = spudNcurLeg >= spudNmassLeg ? "EOL Current" : "Charge Mass";
+
+        // Zone B: Lattice Leg (per leg, depth-split 0-30 m & >30 m)
+        const legM = MODEL_MAP[document.getElementById("legSku").value] || MODEL_MAP["CP-AS-127"];
+        const waterDepth = numVal("waterDepth", 90, 10, 180);
+        const legAreaPerM = numVal("legAreaPerM", 14, 4, 45);
+        const legCoat = document.getElementById("legCoat").value;
+        const waveMult = Number(document.getElementById("waveMult").value) || 1.15;
+        const nodeCrowd = Number(document.getElementById("nodeCrowd").value) || 0.90;
+
+        const dShallow = Math.min(waterDepth, 30);
+        const dDeep = Math.max(0, waterDepth - 30);
+        const aShallow = dShallow * legAreaPerM;
+        const aDeep = dDeep * legAreaPerM;
+        const fcS = fcFactors(legCoat, life, false);
+        const fcD = fcFactors(legCoat, life, true);
+        const legTempMult = swTemp > 25 ? (1 + (swTemp - 25) * 0.008) : 1.0;
+
+        const legIcmPerLeg = (aShallow * clim.sw.icm * fcS.fcm + aDeep * clim.deep.icm * fcD.fcm) * waveMult * legTempMult;
+        const legIcfPerLeg = (aShallow * clim.sw.icf * fcS.fcf + aDeep * clim.deep.icf * fcD.fcf) * waveMult * legTempMult;
+        const legQPerLeg = legIcmPerLeg * life * 8.760;
+        const legPerf = anodePerformance(legM, swRho, swTemp, "sw", nodeCrowd);
+        const legNmassLeg = Math.ceil(legQPerLeg / (legM.u * legPerf.effKah));
+        const legNcurLeg = Math.ceil(legIcfPerLeg / Math.max(0.05, legPerf.iaf));
+        const legPerLeg = Math.max(2, legNmassLeg, legNcurLeg);
+        const legQty = legPerLeg * legs;
+        const legGross = legQty * legM.grossKg;
+        const legCrates = Math.max(1, Math.ceil(legGross / 1500));
+        const legGov = legNcurLeg >= legNmassLeg ? "EOL Current" : "Charge Mass";
+
+        // Zone C: Preload Ballast Tanks (whole rig)
+        const tankM = MODEL_MAP[document.getElementById("tankSku").value] || MODEL_MAP["CP-AF-21"];
+        const tankCount = Math.round(numVal("tankCount", 6, 1, 36));
+        const tankArea = numVal("tankArea", 650, 50, 5000);
+        const tankCoat = document.getElementById("tankCoat").value;
+        const tankDuty = numVal("tankDuty", 50, 10, 100) / 100;
+        const tankFc = fcFactors(tankCoat, life, false);
+        const tankTempMult = swTemp > 25 ? (1 + (swTemp - 25) * 0.010) : 1.0;
+
+        const tankIcmEach = tankArea * 0.080 * tankFc.fcm * tankTempMult;
+        const tankIcfEach = tankArea * 0.110 * tankFc.fcf * tankTempMult;
+        const tankQEach = tankIcmEach * life * 8.760 * tankDuty;
+        const tankPerf = anodePerformance(tankM, swRho, swTemp, "sw", 0.92);
+        const tankNmassEach = Math.ceil(tankQEach / (tankM.u * tankPerf.effKah));
+        const tankNcurEach = Math.ceil(tankIcfEach / Math.max(0.03, tankPerf.iaf));
+        const tankPerUnit = Math.max(2, tankNmassEach, tankNcurEach);
+        const tankQty = tankPerUnit * tankCount;
+        const tankGross = tankQty * tankM.grossKg;
+        const tankCrates = Math.max(1, Math.ceil(tankGross / 1500));
+        const tankGov = tankNcurEach >= tankNmassEach ? "EOL Current" : "Charge Mass";
+
+        // Optional Reference Electrodes (Supplier package)
+        const incRef = document.getElementById("incRef").checked;
+        const refM = MODEL_MAP["CP-REF-AGAGCL-SW"];
+        const refQty = incRef ? legs * 2 : 0;
+        const refGross = refQty * refM.grossKg;
+        const refCrates = refQty > 0 ? Math.max(1, Math.ceil(refGross / 1500)) : 0;
+
+        // Totals
+        const totAnodes = spudQty + legQty + tankQty;
+        const totGross = spudGross + legGross + tankGross + refGross;
+        const totCrates = spudCrates + legCrates + tankCrates + refCrates;
+        const totIcf = spudIcfPerLeg * legs + legIcfPerLeg * legs + tankIcfEach * tankCount;
+        const totQ = spudQPerLeg * legs + legQPerLeg * legs + tankQEach * tankCount;
+
+        // KPIs
+        document.getElementById("kpiTotalPcs").textContent = `${totAnodes.toLocaleString("en-US")} pcs`;
+        document.getElementById("kpiTotalPcsSub").textContent = refQty > 0
+          ? `Plus ${refQty} dry-shipped Ag/AgCl electrodes`
+          : `${legs} legs + ${tankCount} preload tanks`;
+        document.getElementById("kpiGrossKg").textContent = `${totGross.toLocaleString("en-US", { maximumFractionDigits: 1 })} kg`;
+        document.getElementById("kpiGrossSub").textContent = `${totCrates} plywood crate(s), <=1,500 kg gross/crate`;
+        document.getElementById("kpiIcf").textContent = `${totIcf.toFixed(1)} A`;
+        document.getElementById("kpiIcfSub").innerHTML = `Leg&nbsp;${(legIcfPerLeg * legs).toFixed(0)} · Spud&nbsp;${(spudIcfPerLeg * legs).toFixed(0)} · Tank&nbsp;${(tankIcfEach * tankCount).toFixed(0)}&nbsp;A`;
+        document.getElementById("kpiQ").textContent = `${Math.round(totQ).toLocaleString("en-US")} kAh`;
+        document.getElementById("kpiQSub").textContent = `${life}-yr design · ${clim.label}`;
+
+        // Advisories
+        const advs = [];
+        let isWarn = false;
+        if (swTemp > 40 && (spudM.alloy === "ZN" || tankM.alloy === "ZN")) {
+          isWarn = true;
+          advs.push(`Thermal alert (${swTemp} °C): Switch ASTM B418 zinc SKUs to HYAL Al-Zn-In (CP-AF-21 / CP-AF-20 / AL16-003) to avoid warm-water zinc potential reversal.`);
+        }
+        if (spudM.geom === "standoff") {
+          advs.push(`Spudcan clearance check: Stand-off model ${spudM.sku} must be recessed inside shielded leg-well gussets so seabed penetration does not shear brackets.`);
+        }
+        if (tankDuty < 0.45) {
+          advs.push(`Intermittent preload note (${Math.round(tankDuty * 100)}% flooded): Charge mass scales down with duty cycle, but peak I_cf remains 100% — keeping ${tankPerUnit} pcs/tank.`);
+        }
+        if (spudGov === "EOL Current" || legGov === "EOL Current" || tankGov === "EOL Current") {
+          const gList = [];
+          if (spudGov === "EOL Current") gList.push("Spudcan");
+          if (legGov === "EOL Current") gList.push("Lattice Leg");
+          if (tankGov === "EOL Current") gList.push("Preload Tank");
+          advs.push(`End-of-life resistance governs ${gList.join(", ")} (N_current,f >= N_mass), preventing under-current repolarization at year ${life}.`);
+        }
+        advs.push(`Verify rack-tooth, pinion, and leg-guide clearances before welding ${legM.sku} onto chords.`);
+
+        const advBox = document.getElementById("advisoryBox");
+        advBox.className = isWarn ? "advisory-box warn" : "advisory-box";
+        advBox.innerHTML = `<strong>Engineering Checkpoints (${legs}-Leg Rig, &rho;<sub>sw</sub>=${swRho} &Omega;&middot;cm, &rho;<sub>mud</sub>=${spudRho} &Omega;&middot;cm):</strong><ul class="advisory-list">${advs.map(a => `<li>${a}</li>`).join("")}</ul>`;
+
+        // MTO rows
+        const rows = [
+          {
+            zoneKey: "spudcan",
+            zone: `A · Spudcan Mud (${legs} legs)`,
+            sku: spudM.sku,
+            role: spudM.role,
+            roleCls: "role-mfr",
+            url: spudM.url,
+            detail: `${spudPerLeg}/leg · R=${spudPerf.raEol.toFixed(2)} Ω · I=${spudPerf.iaf.toFixed(2)} A · ${spudGov}`,
+            qty: spudQty,
+            unitKg: spudM.grossKg,
+            totKg: spudGross,
+            crates: spudCrates
+          },
+          {
+            zoneKey: "leg",
+            zone: `B · Lattice Legs (${legs}×${waterDepth} m)`,
+            sku: legM.sku,
+            role: legM.role,
+            roleCls: "role-mfr",
+            url: legM.url,
+            detail: `${legPerLeg}/leg · R=${legPerf.raEol.toFixed(3)} Ω · I=${legPerf.iaf.toFixed(2)} A · ${legGov}`,
+            qty: legQty,
+            unitKg: legM.grossKg,
+            totKg: legGross,
+            crates: legCrates
+          },
+          {
+            zoneKey: "tank",
+            zone: `C · Preload Tanks (${tankCount} tanks)`,
+            sku: tankM.sku,
+            role: tankM.role,
+            roleCls: "role-mfr",
+            url: tankM.url,
+            detail: `${tankPerUnit}/tank · R=${tankPerf.raEol.toFixed(3)} Ω · I=${tankPerf.iaf.toFixed(2)} A · ${tankGov}`,
+            qty: tankQty,
+            unitKg: tankM.grossKg,
+            totKg: tankGross,
+            crates: tankCrates
+          }
+        ];
+        if (incRef) {
+          rows.push({
+            zoneKey: "leg",
+            zone: `Monitoring (${legs} legs)`,
+            sku: refM.sku,
+            role: refM.role,
+            roleCls: "role-sup",
+            url: refM.url,
+            detail: `2/leg · Dry-shipped seawater Ag/AgCl body`,
+            qty: refQty,
+            unitKg: refM.grossKg,
+            totKg: refGross,
+            crates: refCrates
+          });
+        }
+
+        document.getElementById("mtoBody").innerHTML = rows.map(r => `
+          <tr class="${activeZone === r.zoneKey ? "active-row" : ""}">
+            <th scope="row">${r.zone}</th>
+            <td><span class="role-pill ${r.roleCls}">${r.role}</span><br><a href="${r.url}" target="_blank" rel="noopener" class="mono">${r.sku}</a></td>
+            <td>${r.detail}</td>
+            <td><strong>${r.qty.toLocaleString("en-US")} pcs</strong></td>
+            <td>${r.unitKg.toFixed(2)} kg</td>
+            <td><strong>${r.totKg.toLocaleString("en-US", { maximumFractionDigits: 1 })} kg</strong></td>
+            <td>${r.crates}</td>
+          </tr>
+        `).join("") + `
+          <tr class="total-row">
+            <th scope="row">Total Rig Package</th>
+            <td>Segregated fumigation-free plywood crates (&le;1,500 kg gross/crate)</td>
+            <td>${life}-yr · Peak I<sub>cf</sub> = ${totIcf.toFixed(1)} A</td>
+            <td>${(totAnodes + refQty).toLocaleString("en-US")} pcs</td>
+            <td>—</td>
+            <td>${totGross.toLocaleString("en-US", { maximumFractionDigits: 1 })} kg</td>
+            <td>${totCrates}</td>
+          </tr>
+        `;
+
+        // SKU Catalog table
+        const activeSkus = new Set([spudM.sku, legM.sku, tankM.sku]);
+        if (incRef) activeSkus.add(refM.sku);
+        document.getElementById("skuBody").innerHTML = MODELS.map(m => {
+          const isSup = m.alloy === "REF";
+          return `
+            <tr class="${activeSkus.has(m.sku) ? "active-row" : ""}">
+              <th scope="row"><a href="${m.url}" target="_blank" rel="noopener" class="mono">${m.sku}</a></th>
+              <td><span class="role-pill ${isSup ? "role-sup" : "role-mfr"}">${m.role}</span><br><span>${m.zones}</span></td>
+              <td>${m.dims}</td>
+              <td><strong>${m.grossKg.toFixed(2)} kg</strong></td>
+              <td>${isSup ? "Sensor" : m.kah.toFixed(2) + " kAh"}</td>
+            </tr>
+          `;
+        }).join("");
+
+        // Update inline SVG dynamic text & tank fill
+        const waterH = Math.round(36 * tankDuty);
+        const waterY = 75 - waterH;
+        document.getElementById("svgTankWaterL").setAttribute("y", String(waterY));
+        document.getElementById("svgTankWaterL").setAttribute("height", String(waterH));
+        document.getElementById("svgTankWaterR").setAttribute("y", String(waterY));
+        document.getElementById("svgTankWaterR").setAttribute("height", String(waterH));
+        document.getElementById("svgRefEl").style.display = incRef ? "inline" : "none";
+        document.getElementById("svgDepthLbl").textContent = `${waterDepth} m`;
+        document.getElementById("svgWaveLabel").textContent = `${waveMult.toFixed(2)}× turb.`;
+
+        document.getElementById("svgTankLine1").textContent = `${tankM.sku} × ${tankQty} pcs (${tankPerUnit}/tank × ${tankCount}) · ${tankGross.toFixed(0)} kg gross`;
+        document.getElementById("svgTankLine2").textContent = `Duty ${Math.round(tankDuty * 100)}% · Peak ${tankIcfEach.toFixed(1)} A/tank · ${tankGov} (${tankCrates} crate${tankCrates > 1 ? "s" : ""})`;
+        document.getElementById("svgLegLine1").textContent = `${legM.sku} × ${legQty} pcs (${legPerLeg}/leg × ${legs}) · ${legGross.toFixed(0)} kg gross`;
+        document.getElementById("svgLegLine2").textContent = `${waterDepth} m · I_cf ${legIcfPerLeg.toFixed(1)} A/leg · ${legGov} (${legCrates} crate${legCrates > 1 ? "s" : ""})`;
+        document.getElementById("svgLegLine3").textContent = incRef
+          ? `Includes ${refQty} × CP-REF-AGAGCL-SW (Supplier, dry-shipped)`
+          : `Ag/AgCl monitoring electrodes excluded`;
+        document.getElementById("svgSpudLine1").textContent = `${spudM.sku} × ${spudQty} pcs (${spudPerLeg}/leg × ${legs}) · ${spudGross.toFixed(0)} kg gross`;
+        document.getElementById("svgSpudLine2").textContent = `Mud ρ=${spudRho} Ω·cm · I_cf ${spudIcfPerLeg.toFixed(1)} A/leg · ${spudGov} (${spudCrates} crate${spudCrates > 1 ? "s" : ""})`;
+        document.getElementById("svgSpudLine3").textContent = spudM.alloy === "AL"
+          ? `Sediment capacity 1,500 Ah/kg · ΔE = 0.20 V`
+          : `Sediment capacity 700 Ah/kg · ΔE = 0.15 V`;
+
+        // Weight bars
+        const safeDen = Math.max(1, totGross);
+        document.getElementById("barSpud").style.inlineSize = `${Math.max(2, (spudGross / safeDen) * 100).toFixed(1)}%`;
+        document.getElementById("barSpudVal").textContent = `${spudGross.toFixed(0)} kg (${Math.round((spudGross / safeDen) * 100)}%)`;
+        document.getElementById("barLeg").style.inlineSize = `${Math.max(2, (legGross / safeDen) * 100).toFixed(1)}%`;
+        document.getElementById("barLegVal").textContent = `${legGross.toFixed(0)} kg (${Math.round((legGross / safeDen) * 100)}%)`;
+        document.getElementById("barTank").style.inlineSize = `${Math.max(2, (tankGross / safeDen) * 100).toFixed(1)}%`;
+        document.getElementById("barTankVal").textContent = `${tankGross.toFixed(0)} kg (${Math.round((tankGross / safeDen) * 100)}%)`;
+        document.getElementById("barRefRow").style.display = incRef ? "grid" : "none";
+        if (incRef) {
+          document.getElementById("barRef").style.inlineSize = `${Math.max(2, (refGross / safeDen) * 100).toFixed(1)}%`;
+          document.getElementById("barRefVal").textContent = `${refGross.toFixed(1)} kg`;
+        }
+
+        // Dynamic WhatsApp + mailto RFQ text
+        const refPart = incRef ? `; Monitoring: CP-REF-AGAGCL-SW x ${refQty} pcs (Supplier, dry-shipped)` : "";
+        const msg = `Hello CathPro, please quote Offshore Jack-Up Rig CP MTO (${legs}-leg, ${waterDepth} m, ${life}-yr, ${clim.label}, rho_sw=${swRho} Ohm-cm, rho_mud=${spudRho} Ohm-cm): Spudcan ${spudM.sku} x ${spudQty} pcs (${spudPerLeg}/leg); Lattice Legs ${legM.sku} x ${legQty} pcs (${legPerLeg}/leg); Preload Tanks ${tankM.sku} x ${tankQty} pcs (${tankPerUnit}/tank x ${tankCount})${refPart}. Total shipment gross weight: ${totGross.toFixed(1)} kg in ${totCrates} fumigation-free plywood crates (<=1,500 kg gross/crate). Terms: ${delivery}.`;
+
+        document.getElementById("ctaPreview").textContent = msg;
+        const waHref = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+        document.getElementById("waMainBtn").href = waHref;
+        document.getElementById("waTopBtn").href = waHref;
+        document.getElementById("mailMainBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent(`Jack-Up Rig CP MTO RFQ (${legs}-Leg, ${totGross.toFixed(0)} kg gross)`)}&body=${encodeURIComponent(msg)}`;
+
+        lastState = {
+          legs, waterDepth, life, delivery, climLabel: clim.label, swRho, spudRho,
+          rows, totQty: totAnodes + refQty, totGross, totCrates, totIcf
+        };
+
+        clearTimeout(announceTimer);
+        announceTimer = setTimeout(() => {
+          document.getElementById("liveAnnouncer").textContent =
+            `Updated: ${totAnodes} sacrificial anodes, total shipment gross weight ${totGross.toFixed(1)} kilograms across ${totCrates} plywood crates.`;
+        }, 450);
+      }
+
+      function applyZoneHighlight(zone) {
+        activeZone = zone;
+        document.querySelectorAll(".zone-tab").forEach(btn => {
+          btn.setAttribute("aria-pressed", btn.dataset.zone === zone ? "true" : "false");
+        });
+        const map = {
+          spudcan: document.getElementById("svgZoneSpud"),
+          leg: document.getElementById("svgZoneLeg"),
+          tank: document.getElementById("svgZoneTank")
+        };
+        Object.entries(map).forEach(([k, g]) => {
+          g.style.opacity = (zone === "all" || zone === k) ? "1" : "0.28";
+        });
+        const caps = {
+          all: "Representative elevation of one independent jack-up leg showing hull preload tank, rack-pinion lattice chords, mudline transition, and conical spudcan footing.",
+          spudcan: "Zone A (Spudcan Mud-Penetration): Flush castings avoid shearing during seabed penetration/extraction. Lower sediment capacity (1,500 Ah/kg Al, 700 Ah/kg Zn) and higher mud resistivity frequently push McCoy end-of-life resistance to govern.",
+          leg: "Zone B (Open-Truss Lattice Leg): Slender stand-off HYAL anodes reduce wave drag and stay clear of rack teeth/pinions. Depth-split coating breakdown combines 0–30 m wave turbulence and >30 m lower leg demand.",
+          tank: "Zone C (Seawater Preload Ballast Tanks): Man-portable (<25 kg gross) castings fit confined manholes. Charge mass scales with flooded duty cycle, while repolarization current I_cf stays at 100%."
+        };
+        document.getElementById("svgCaption").textContent = caps[zone] || caps.all;
+        calc();
+      }
+
+      document.querySelectorAll(".preset-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+          btn.setAttribute("aria-pressed", "true");
+          const p = PRESETS[btn.dataset.preset];
+          if (!p) return;
+          document.getElementById("legCount").value = p.legCount;
+          document.getElementById("designLife").value = p.designLife;
+          document.getElementById("climateZone").value = p.climateZone;
+          document.getElementById("swRho").value = p.swRho;
+          document.getElementById("swTemp").value = p.swTemp;
+          document.getElementById("spudSku").value = p.spudSku;
+          document.getElementById("spudArea").value = p.spudArea;
+          document.getElementById("spudRho").value = p.spudRho;
+          document.getElementById("spudCoat").value = p.spudCoat;
+          document.getElementById("spudScour").value = p.spudScour;
+          document.getElementById("legSku").value = p.legSku;
+          document.getElementById("waterDepth").value = p.waterDepth;
+          document.getElementById("legAreaPerM").value = p.legAreaPerM;
+          document.getElementById("legCoat").value = p.legCoat;
+          document.getElementById("waveMult").value = p.waveMult;
+          document.getElementById("nodeCrowd").value = p.nodeCrowd;
+          document.getElementById("tankSku").value = p.tankSku;
+          document.getElementById("tankCount").value = p.tankCount;
+          document.getElementById("tankArea").value = p.tankArea;
+          document.getElementById("tankCoat").value = p.tankCoat;
+          document.getElementById("tankDuty").value = p.tankDuty;
+          document.getElementById("incRef").checked = Boolean(p.incRef);
+          document.getElementById("deliveryPort").value = p.deliveryPort;
+          calc();
+        });
+      });
+
+      document.querySelectorAll(".zone-tab").forEach(btn => {
+        btn.addEventListener("click", () => applyZoneHighlight(btn.dataset.zone));
+      });
+
+      const form = document.getElementById("rigForm");
+      form.addEventListener("input", calc);
+      form.addEventListener("change", calc);
+
+      document.getElementById("csvExportBtn").addEventListener("click", () => {
+        if (!lastState) return;
+        const header = [
+          "Zone", "SKU", "Supply_Role", "Sizing_Detail",
+          "Quantity_pcs", "Unit_Assembly_Gross_kg", "Total_Gross_kg",
+          "Fumigation_Free_Plywood_Crates_Max1500kg", "Delivery_Terms", "Reference_URL"
+        ];
+        const lines = [header.map(csvCell).join(",")];
+        lastState.rows.forEach(r => {
+          lines.push([
+            r.zone, r.sku, r.role, r.detail,
+            r.qty, r.unitKg.toFixed(2), r.totKg.toFixed(1),
+            r.crates, lastState.delivery, r.url
+          ].map(csvCell).join(","));
+        });
+        lines.push([
+          `TOTAL (${lastState.legs}-Leg, ${lastState.waterDepth} m, ${lastState.life} yr)`,
+          "MIXED", "See line items",
+          `Peak Icf ${lastState.totIcf.toFixed(1)} A | DNV TAS0000505 covers HYAL alloy material only`,
+          lastState.totQty, "", lastState.totGross.toFixed(1),
+          lastState.totCrates, lastState.delivery,
+          "https://www.cathprocp.com/applications/marine-offshore-cathodic-protection.html"
+        ].map(csvCell).join(","));
+
+        const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `CathPro_JackUp_Rig_${lastState.legs}Leg_CP_MTO.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      });
+
+      calc();
+    })();
+  </script>
+</body>
+</html>

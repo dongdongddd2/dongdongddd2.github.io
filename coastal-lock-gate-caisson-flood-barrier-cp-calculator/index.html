@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Navigation Canal Lock Miter Gate, Drydock Caisson Gate &amp; Tidal Flood Barrier CP Calculator (BS EN 12496)</title>
+  <meta name="description" content="BS EN 12496 sacrificial and MMO ICCP anode MTO calculator for estuarine navigation canal lock miter gates, drydock caisson gates, and tidal flood barriers across 25 to 2,500 Ohm-cm water resistivity with Dwight resistance and stainless seal sill galvanic drain.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/coastal-lock-gate-caisson-flood-barrier-cp-calculator/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Navigation Canal Lock Miter Gate, Drydock Caisson Gate & Tidal Flood Barrier CP Calculator (BS EN 12496)",
+    "inLanguage": "en",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --navy: #0a1b30;
+      --navy-2: #14365c;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --teal: #0f766e;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --target-size: 28px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.56;
+      overflow-wrap: break-word;
+    }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input, .btn) { min-block-size: var(--target-size); font-size: 1rem; max-inline-size: 100%; }
+    :where(a:any-link, button, input, select):focus-visible { outline: 3px solid #0284c7; outline-offset: 2px; }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #f8fafc;
+      padding: 1.35rem 1rem 1.6rem;
+      border-bottom: 3px solid #0ea5e9;
+    }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; inline-size: 100%; min-inline-size: 0; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; justify-content: space-between; margin-block-end: 0.9rem; min-inline-size: 0; }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; max-inline-size: 100%; min-inline-size: 0; }
+    .chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.18);
+      border: 1px solid rgba(125, 211, 252, 0.4);
+      color: #bae6fd;
+      max-inline-size: 100%;
+    }
+    .nav-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.72rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.24);
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav-links a.wa-top { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.34rem, 2.4vw, 2.0rem); line-height: 1.24; margin-block-end: 0.55rem; }
+    .hero p { color: #cbd5e1; max-inline-size: 980px; margin-block: 0 0.85rem; font-size: 0.95rem; }
+    .scope-banner {
+      background: rgba(15, 23, 42, 0.76);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      border-inline-start: 4px solid #38bdf8;
+      padding: 0.75rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      color: #e2e8f0;
+    }
+    .scope-banner a { color: #7dd3fc; font-weight: 600; }
+
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .preset-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; margin-block-end: 1.2rem; min-inline-size: 0; }
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 0.65rem; }
+    .preset-btn {
+      text-align: left;
+      background: #f8fafc;
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+      padding: 0.68rem 0.82rem;
+      cursor: pointer;
+      min-inline-size: 0;
+    }
+    .preset-btn strong { display: block; font-size: 0.88rem; color: var(--ink); margin-block-end: 0.2rem; }
+    .preset-btn span { display: block; font-size: 0.77rem; color: var(--muted); }
+    .preset-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    @media (min-width: 980px) { .grid-main { grid-template-columns: minmax(340px, 435px) minmax(0, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; min-inline-size: 0; }
+    .card h2 { font-size: 1.08rem; margin-block-end: 0.85rem; padding-block-end: 0.5rem; border-block-end: 1px solid #e2e8f0; }
+
+    fieldset { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem; margin: 0 0 0.9rem; min-inline-size: 0; max-inline-size: 100%; }
+    legend { font-size: 0.82rem; font-weight: 700; color: var(--navy-2); padding-inline: 0.35rem; max-inline-size: 100%; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 0.7rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select {
+      inline-size: 100%;
+      max-inline-size: 100%;
+      min-inline-size: 0;
+      padding: 0.48rem 0.6rem;
+      border: 1px solid #64748b;
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink);
+      text-overflow: ellipsis;
+    }
+    .field input[type="range"] { padding: 0.2rem 0; border: 0; accent-color: var(--accent); }
+    .field small { font-size: 0.75rem; color: var(--muted); }
+    .mixer-readout {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      justify-content: space-between;
+      align-items: center;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; background: #f8fafc; min-inline-size: 0; }
+    .kpi.gov { background: var(--green-soft); border-color: #86efac; border-inline-start: 4px solid var(--green); }
+    .kpi-lbl { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 1.32rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; }
+    .kpi-sub { font-size: 0.78rem; color: #334155; }
+
+    .audit-note { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.85rem 0.95rem; font-size: 0.85rem; margin-block-end: 1rem; }
+    .audit-warn { background: var(--amber-soft); border-color: #fcd34d; border-inline-start: 4px solid var(--amber); color: #78350f; margin-block-start: 0.55rem; padding: 0.55rem 0.75rem; border-radius: 6px; font-size: 0.82rem; }
+
+    .svg-figure { margin: 0 0 1rem; border: 1px solid var(--line); border-radius: 8px; background: #0f172a; padding: 0.6rem; overflow: hidden; }
+    .svg-figure svg { display: block; inline-size: 100%; block-size: auto; max-inline-size: 100%; }
+    .svg-figure figcaption { color: #cbd5e1; font-size: 0.78rem; padding: 0.45rem 0.3rem 0.1rem; }
+
+    .cta-panel { background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: var(--radius); padding: 1rem; margin-block-end: 1.1rem; }
+    .cta-panel h3 { font-size: 1.02rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.86rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 1rem;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 240px; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 180px; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #64748b; flex: 1 1 145px; }
+
+    .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--line); border-radius: 8px; margin-block-end: 1rem; }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.83rem;
+      --label-2: "Supply Role & Service";
+      --label-3: "Nominal Dimensions";
+      --label-4: "Unit Gross";
+      --label-5: "20°C Capacity";
+    }
+    caption { text-align: left; padding: 0.65rem 0.8rem; font-weight: 700; background: #f8fafc; border-block-end: 1px solid var(--line); }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #fff; }
+    th, td { padding: 0.6rem 0.72rem; text-align: left; border-block-end: 1px solid #e2e8f0; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #fff; font-weight: 700; }
+    tbody tr.active-tr th, tbody tr.active-tr td { background: #e0f2fe; }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+    }
+
+    .bop-box { background: #f8fafc; border: 1px solid var(--line); border-radius: 8px; padding: 0.9rem; font-size: 0.84rem; }
+    .bop-box h3 { font-size: 0.95rem; margin-block-end: 0.45rem; color: var(--navy); }
+    .bop-box ul { margin: 0.35rem 0 0; padding-inline-start: 1.2rem; }
+    .bop-box li { margin-block-end: 0.3rem; }
+
+    .footer-links {
+      margin-block-start: 1.5rem;
+      padding-block-start: 1rem;
+      border-block-start: 1px solid var(--line);
+      font-size: 0.83rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: space-between;
+    }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">BS EN 12496 · DNV-RP-B401 · Estuarine 25–2,500 &Omega;&middot;cm Mixer</span>
+          <span class="chip">Lock Miter Gates · Drydock Caisson Gates · Tidal Flood Barriers</span>
+        </div>
+        <nav class="nav-links" aria-label="CathPro official product and engineering links">
+          <a href="https://www.cathprocp.com/zinc-sacrificial-anodes.html">Marine Zinc Anodes</a>
+          <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">Flush HYAL Aluminum</a>
+          <a href="https://www.cathprocp.com/magnesium-anode-specifications.html">Freshwater Magnesium</a>
+          <a href="https://www.cathprocp.com/products.html">All CathPro Products</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Hello%20CathPro%2C%20please%20quote%20lock%20gate%20and%20flood%20barrier%20CP%20anodes">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>Navigation Canal Lock Miter Gate, Drydock Caisson Gate &amp; Tidal Flood Barrier CP Calculator (BS EN 12496)</h1>
+      <p>Calculates sacrificial and ICCP anode quantities across freshwater-to-seawater estuarine navigation locks (<code>25 to 2,500 &Omega;&middot;cm</code> resistivity mixer where Dwight resistance governs single-anode current output), stainless steel seal sill / quoin galvanic drain, and low-profile flush zinc, aluminum, or magnesium anode geometry for tight gate recesses.</p>
+      <div class="scope-banner">
+        <strong>DNV TAS0000505 Scope &amp; Unit Gross Weight Basis:</strong> DNV Type Approval Certificate <code>TAS0000505</code> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">verify on DNV Approval Finder</a>) <strong>covers HYAL Al-Zn-In sacrificial-anode alloy material only</strong>. All MTO weights report <strong>Unit Assembly Gross Weight (kg)</strong> and <strong>Total Shipment Gross Weight (kg)</strong> packed in fumigation-free plywood crates (&le; 1,500 kg gross/crate).
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="preset-box" aria-label="Lock gate, caisson gate, and flood barrier presets">
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="brackish_miter" aria-pressed="true">
+          <strong>1. Estuarine Canal Lock Miter Gate (Brackish Mixing)</strong>
+          <span>2 gate leaves · 320 m&sup2;/leaf + 14 m&sup2; 316L sill · &rho; = 85 &Omega;&middot;cm · ZHS-42</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="drydock_caisson" aria-pressed="false">
+          <strong>2. Coastal Drydock Caisson Gate (Seawater Harbour)</strong>
+          <span>1 caisson gate · 1,450 m&sup2; + 24 m&sup2; Duplex sill · &rho; = 28 &Omega;&middot;cm · AL16-003</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="fresh_river_lock" aria-pressed="false">
+          <strong>3. Upper Freshwater River Lock Sector Gate (Dwight Governed)</strong>
+          <span>2 sector gates · 210 m&sup2;/gate + 9 m&sup2; SS sill · &rho; = 1,400 &Omega;&middot;cm · MG-48D5</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="tidal_flood_barrier" aria-pressed="false">
+          <strong>4. Tidal Storm-Surge Flood Barrier Gate Bays (20-Yr ICCP)</strong>
+          <span>4 barrier bays · 680 m&sup2;/bay + 22 m&sup2; SS sill · &rho; = 180 &Omega;&middot;cm · MMO-TUB-25x1000</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="lockForm" class="card" onsubmit="return false;" aria-labelledby="formHeading">
+        <h2 id="formHeading">1. Gate Geometry, Estuarine Resistivity Mixer &amp; Sill Drain</h2>
+        <fieldset>
+          <legend>Anode Model, Gate Count &amp; Wetted Surface Areas</legend>
+          <div class="field-grid">
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="lkSku">CathPro Anode Model</label>
+              <select id="lkSku" name="sku">
+                <option value="ZHS-42" selected>ZHS-42 — Heavy Flush Marine Zinc Slab 64 mm (19.72 kg gross · 14.51 kAh · Mfg)</option>
+                <option value="ZHS-23">ZHS-23 — Compact Low-Profile Zinc Slab 32 mm (10.28 kg gross · 7.57 kAh · Mfg)</option>
+                <option value="AL16-003">AL16-003 — Low-Profile Flush HYAL Aluminum 65 mm (17.80 kg gross · 32.00 kAh · Mfg)</option>
+                <option value="CP-AF-21">CP-AF-21 — Heavy Flush Ballast/Gate HYAL Aluminum (23.00 kg gross · 42.35 kAh · Mfg)</option>
+                <option value="MG-48D5">MG-48D5 — Bare Cast 48D5 M1C Magnesium Freshwater Lock (21.80 kg gross · 23.98 kAh · Mfg)</option>
+                <option value="MMO-TUB-25x1000">MMO-TUB-25x1000 — Tubular MMO Titanium ICCP Probe (2.20 kg gross · 2190 kAh · Supplier)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="lkUnits">Gate Leaves / Barrier Bays</label>
+              <input id="lkUnits" name="units" type="number" min="1" max="40" step="1" value="2">
+            </div>
+            <div class="field">
+              <label for="lkCsA">Coated Gate Area / Unit (m&sup2;)</label>
+              <input id="lkCsA" name="csA" type="number" min="5" max="15000" step="5" value="320">
+            </div>
+            <div class="field">
+              <label for="lkFc">Coating Breakdown f_c (%)</label>
+              <input id="lkFc" name="fc" type="number" min="1" max="100" step="1" value="18">
+              <small>BS EN 12496 lock silt/ice wear 12–25%</small>
+            </div>
+            <div class="field">
+              <label for="lkSsA">Stainless Seal Sill &amp; Quoin (m&sup2;/unit)</label>
+              <input id="lkSsA" name="ssA" type="number" min="0" max="500" step="0.5" value="14">
+              <small>Bare 316L/Duplex sill &amp; pintle drain</small>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Freshwater-to-Seawater Estuarine Resistivity Mixer (25–2,500 &Omega;&middot;cm)</legend>
+          <div class="field-grid">
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="lkRhoSlider">Estuarine Mixing Slider (&rho; = 25 to 2,500 &Omega;&middot;cm)</label>
+              <input id="lkRhoSlider" type="range" min="25" max="2500" step="5" value="85" aria-describedby="mixerStatus">
+              <div id="mixerStatus" class="mixer-readout">
+                <span id="mixZoneLabel">Brackish Tidal Lock</span>
+                <span id="mixTdsLabel">~7,530 mg/L TDS</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="lkRho">Water &rho; (&Omega;&middot;cm)</label>
+              <input id="lkRho" name="rho" type="number" min="25" max="2500" step="5" value="85">
+              <small>25 Seawater · 150 Brackish · 1,500 River</small>
+            </div>
+            <div class="field">
+              <label for="lkTemp">Water Temp (&deg;C)</label>
+              <input id="lkTemp" name="temp" type="number" min="2" max="40" step="1" value="16">
+            </div>
+            <div class="field">
+              <label for="lkFlow">Sluice / Tidal Flow Factor</label>
+              <select id="lkFlow" name="flow">
+                <option value="1.00">1.00&times; — Quiescent Drydock Basin</option>
+                <option value="1.20" selected>1.20&times; — Lock Filling Culvert Jets</option>
+                <option value="1.35">1.35&times; — High-Head Tidal Flood Barrier</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="lkLife">Design / Overhaul Life (Yrs)</label>
+              <input id="lkLife" name="yr" type="number" min="1" max="30" step="1" value="10">
+            </div>
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="lkPort">Destination Region / Incoterms</label>
+              <select id="lkPort" name="port">
+                <option value="CIF Rotterdam / Antwerp / Hamburg / Le Havre (North Sea Locks)" selected>CIF Rotterdam / Antwerp / Hamburg / Le Havre (North Sea Locks)</option>
+                <option value="CIF Panama / Cartagena / Colon (Canal Locks)">CIF Panama / Cartagena / Colon (Canal Locks)</option>
+                <option value="CIF Singapore / Busan / Klang (Port Caisson Gates)">CIF Singapore / Busan / Klang (Port Caisson Gates)</option>
+                <option value="FOB Qingdao / EXW Jiaozuo (Required for US Mg Shipments)">FOB Qingdao / EXW Jiaozuo (Required for US Mg Shipments)</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="resHeading">
+        <h2 id="resHeading">2. Lock Gate / Flood Barrier Anode MTO &amp; Dwight Resistance Check</h2>
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl">Total Lock / Barrier Anodes</div>
+            <div class="kpi-val" id="k1V">—</div>
+            <div class="kpi-sub" id="k1S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Total Shipment Gross</div>
+            <div class="kpi-val" id="k2V">—</div>
+            <div class="kpi-sub" id="k2S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Total Current &amp; Sill Drain</div>
+            <div class="kpi-val" id="k3V">—</div>
+            <div class="kpi-sub" id="k3S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Dwight R_a &amp; Unit Output</div>
+            <div class="kpi-val" id="k4V">—</div>
+            <div class="kpi-sub" id="k4S">—</div>
+          </div>
+        </div>
+
+        <div class="audit-note" id="auditBox" aria-live="polite"></div>
+
+        <figure class="svg-figure">
+          <svg id="lockSvg" viewBox="0 0 820 330" width="820" height="330" role="img" aria-labelledby="svgTitle svgDesc">
+            <title id="svgTitle">Estuarine Lock Miter Gate, Stainless Seal Sill &amp; Low-Profile Anode Layout</title>
+            <desc id="svgDesc">Live cross-section showing estuarine water resistivity zone, coated steel gate leaf, stainless steel seal sill and quoin galvanic drain, and mounted low-profile flush anodes or ICCP probes.</desc>
+            <defs>
+              <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" id="waterStopTop" stop-color="#0284c7" stop-opacity="0.35"/>
+                <stop offset="100%" id="waterStopBot" stop-color="#0c4a6e" stop-opacity="0.72"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="820" height="330" fill="#0f172a"/>
+            <rect x="0" y="54" width="820" height="236" fill="url(#waterGrad)"/>
+            <line x1="0" y1="54" x2="820" y2="54" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6,4"/>
+            <text x="16" y="34" fill="#e2e8f0" font-size="13" font-weight="700" id="svgHeaderTxt">Estuarine Lock Gate CP Schematic</text>
+            <text x="804" y="34" text-anchor="end" fill="#7dd3fc" font-size="12" font-weight="600" id="svgRhoTxt">rho = 85 Ohm-cm</text>
+
+            <rect x="14" y="290" width="792" height="28" fill="#334155"/>
+            <text x="24" y="309" fill="#cbd5e1" font-size="11" font-weight="600">Lock Floor Sill Concrete Apron &amp; Gate Recess Clearance</text>
+
+            <rect x="90" y="42" width="38" height="248" fill="#475569" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="109" y="170" text-anchor="middle" fill="#e2e8f0" font-size="10" transform="rotate(-90 109 170)">Concrete Wall / Quoin Recess</text>
+
+            <rect x="146" y="38" width="240" height="242" rx="3" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+            <line x1="146" y1="98" x2="386" y2="98" stroke="#475569" stroke-width="3"/>
+            <line x1="146" y1="158" x2="386" y2="158" stroke="#475569" stroke-width="3"/>
+            <line x1="146" y1="218" x2="386" y2="218" stroke="#475569" stroke-width="3"/>
+            <text x="266" y="76" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">Coated Steel Gate Leaf</text>
+            <text x="266" y="92" text-anchor="middle" fill="#94a3b8" font-size="10.5" id="svgCsTxt">320 m2/unit · f_c = 18%</text>
+
+            <rect x="128" y="64" width="18" height="216" fill="#f59e0b" stroke="#fde68a" stroke-width="1"/>
+            <rect x="146" y="280" width="240" height="10" fill="#f59e0b" stroke="#fde68a" stroke-width="1"/>
+            <text x="266" y="274" text-anchor="middle" fill="#fde68a" font-size="10.5" font-weight="700" id="svgSillTxt">316L/Duplex Seal Sill &amp; Quoin: 14 m2</text>
+
+            <g id="svgAnodesGroup">
+              <rect x="172" y="116" width="52" height="18" rx="3" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5"/>
+              <rect x="308" y="116" width="52" height="18" rx="3" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5"/>
+              <rect x="172" y="176" width="52" height="18" rx="3" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5"/>
+              <rect x="308" y="176" width="52" height="18" rx="3" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5"/>
+              <rect x="172" y="236" width="52" height="18" rx="3" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5"/>
+              <rect x="308" y="236" width="52" height="18" rx="3" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5"/>
+            </g>
+
+            <path d="M 198 136 Q 170 205 155 278" fill="none" stroke="#4ade80" stroke-width="1.8" stroke-dasharray="4,3"/>
+            <path d="M 334 196 Q 315 240 280 278" fill="none" stroke="#4ade80" stroke-width="1.8" stroke-dasharray="4,3"/>
+
+            <rect x="420" y="68" width="380" height="206" rx="8" fill="#0b1526" stroke="#334155" stroke-width="1.5"/>
+            <text x="438" y="92" fill="#38bdf8" font-size="12" font-weight="700" id="svgSkuTitle">ZHS-42 Flush Zinc Anode</text>
+            <text x="438" y="112" fill="#cbd5e1" font-size="11" id="svgRoleTxt">Role: Manufacturer (Direct Foundry)</text>
+            <text x="438" y="134" fill="#f8fafc" font-size="11.5" font-weight="700" id="svgGovTxt">Governing Criterion: Mass Capacity</text>
+            <text x="438" y="156" fill="#a7f3d0" font-size="11" id="svgDwightTxt">Dwight R_a = 1.31 Ohm | I_out = 0.19 A/pc</text>
+            <text x="438" y="178" fill="#fde68a" font-size="11" id="svgDrainTxt">Stainless Sill Galvanic Drain = 29% of Load</text>
+            <text x="438" y="200" fill="#e2e8f0" font-size="11" id="svgQtyTxt">MTO: 134 pcs total (67 pcs/unit)</text>
+            <text x="438" y="222" fill="#e2e8f0" font-size="11" id="svgGrossTxt">Shipment Gross: 2,642.5 kg (2 plywood crates)</text>
+            <text x="438" y="250" fill="#94a3b8" font-size="10">Dry-shipped Ag/AgCl ref cell + non-hazardous test station</text>
+          </svg>
+          <figcaption id="svgCaption">Interactive schematic updates live with estuarine water resistivity (25–2,500 &Omega;&middot;cm), stainless seal sill area, and selected CathPro anode profile.</figcaption>
+        </figure>
+
+        <div class="cta-panel">
+          <h3>3. Request Factory Direct Lock Gate / Flood Barrier MTO Quote</h3>
+          <p id="ctaTxt"></p>
+          <div class="btn-row">
+            <a id="waBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello" target="_blank" rel="noopener">WhatsApp MTO (+86 159 7878 1890)</a>
+            <a id="specBtn" class="btn btn-dark" href="https://www.cathprocp.com/zinc-sacrificial-anodes.html" target="_blank" rel="noopener">Official Anode Page</a>
+            <button type="button" id="csvBtn" class="btn btn-outline">Export MTO (.CSV)</button>
+            <a id="mailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Email Engineering</a>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="schedCap" class="table-wrapper">
+          <table>
+            <caption id="schedCap">4. CathPro Lock Gate, Caisson &amp; Flood Barrier Anode Schedule (Unit Assembly Gross Weight)</caption>
+            <thead>
+              <tr>
+                <th scope="col">SKU</th>
+                <th scope="col">Supply Role &amp; Service</th>
+                <th scope="col">Nominal Dimensions</th>
+                <th scope="col">Unit Gross</th>
+                <th scope="col">20&deg;C Capacity</th>
+              </tr>
+            </thead>
+            <tbody id="schedBody"></tbody>
+          </table>
+        </div>
+
+        <aside class="bop-box" aria-label="CathPro supply boundary and documentation scope">
+          <h3>CathPro Supply Boundary &amp; Inspection Scope</h3>
+          <ul>
+            <li><strong>Manufacturer (Direct Foundry):</strong> Sacrificial anodes (<code>ZHS-42</code>, <code>ZHS-23</code> ASTM B418 Type I zinc; <code>AL16-003</code>, <code>CP-AF-21</code> HYAL Al-Zn-In where DNV <code>TAS0000505</code> covers HYAL alloy material only; <code>MG-48D5</code> ASTM B843 M1C bare magnesium) and ASTM B418 Type II zinc ribbon.</li>
+            <li><strong>Supplier (Documented Project Package):</strong> <code>MMO-TUB-25x1000</code> IrO2/Ta2O5 titanium anodes, dry-shipped <a href="https://www.cathprocp.com/models/permanent-ag-agcl-seawater-reference-electrode.html" target="_blank" rel="noopener">Ag/AgCl &amp; Cu/CuSO4 reference electrodes</a> (shipped dry/drained with zero loose crystals or liquid bottles), polarization coupons, non-hazardous IP66 <a href="https://www.cathprocp.com/cathodic-protection-test-stations.html" target="_blank" rel="noopener">CP test stations</a>, and transformer-rectifier cabinets (non-hazardous IP66 enclosures only; explosion-proof certification excluded and zero wireless telemetry).</li>
+            <li><strong>Export Packing:</strong> All sacrificial and ICCP assemblies are quoted by Unit Assembly Gross Weight (kg) and Total Shipment Gross Weight (kg) in fumigation-free plywood crates (&le; 1,500 kg gross/crate).</li>
+          </ul>
+        </aside>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro · Jiaozuo Huayu Magnesium Co., Ltd. · Manufacturer of Al/Mg/Zn Sacrificial Anodes · Supplier of Documented ICCP Packages</div>
+      <div>
+        <a href="https://www.cathprocp.com/zinc-sacrificial-anodes.html">Marine Zinc Anodes</a> &middot;
+        <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">HYAL Aluminum Anodes</a> &middot;
+        <a href="https://www.cathprocp.com/magnesium-anode-specifications.html">Magnesium Specs</a> &middot;
+        <a href="https://www.cathprocp.com/solutions/port-sheet-pile-hyal-aluminum-vs-zinc-anodes.html">Harbor Al vs Zn Guide</a> &middot;
+        <a href="https://www.cathprocp.com/products.html">Full Catalog</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const MODELS = [
+      {
+        sku: "ZHS-42",
+        role: "Manufacturer (Direct Foundry)",
+        name: "Heavy Low-Profile Weld-On Marine Zinc Slab Anode for Brackish Lock Miter Gates & Drydock Caissons (ASTM B418 Type I / BS EN 12496)",
+        dims: "305 x 152 x 64 mm + weld-on straps",
+        gross_kg: 19.72,
+        kah: 14.51,
+        L_m: 0.305,
+        r_m: 0.062,
+        dv: 0.25,
+        flush: true,
+        alloy: "ZN",
+        color: "#94a3b8",
+        url: "https://www.cathprocp.com/zinc-sacrificial-anodes.html"
+      },
+      {
+        sku: "ZHS-23",
+        role: "Manufacturer (Direct Foundry)",
+        name: "Compact 32 mm Flush Zinc Slab Anode for Shallow Gate Sill Recesses & Culvert Screens (ASTM B418 Type I / BS EN 12496)",
+        dims: "305 x 152 x 32 mm + weld-on straps",
+        gross_kg: 10.28,
+        kah: 7.57,
+        L_m: 0.305,
+        r_m: 0.050,
+        dv: 0.25,
+        flush: true,
+        alloy: "ZN",
+        color: "#cbd5e1",
+        url: "https://www.cathprocp.com/zinc-anode-specifications.html"
+      },
+      {
+        sku: "AL16-003",
+        role: "Manufacturer (Direct Foundry)",
+        name: "Low-Profile Streamlined Flush HYAL Al-Zn-In Anode for Seawater Caisson Gates & Lock Leaves (DNV TAS0000505 covers HYAL alloy material only)",
+        dims: "800 x 140 x 65 mm (flush weld-on tabs)",
+        gross_kg: 17.80,
+        kah: 32.00,
+        L_m: 0.80,
+        r_m: 0.068,
+        dv: 0.25,
+        flush: true,
+        alloy: "AL",
+        color: "#38bdf8",
+        url: "https://www.cathprocp.com/models/al16-003-hull-flush-aluminum-anode.html"
+      },
+      {
+        sku: "CP-AF-21",
+        role: "Manufacturer (Direct Foundry)",
+        name: "Heavy Flush Ballast & Caisson Chamber HYAL Al-Zn-In Anode (DNV TAS0000505 covers HYAL alloy material only)",
+        dims: "500 x (115+135) x 130 mm + flat-bar strap",
+        gross_kg: 23.00,
+        kah: 42.35,
+        L_m: 0.50,
+        r_m: 0.088,
+        dv: 0.25,
+        flush: true,
+        alloy: "AL",
+        color: "#0ea5e9",
+        url: "https://www.cathprocp.com/aluminum-sacrificial-anodes.html"
+      },
+      {
+        sku: "MG-48D5",
+        role: "Manufacturer (Direct Foundry)",
+        name: "Bare Cast 48D5 High-Potential M1C Magnesium Anode (-1.72 V CSE) for Freshwater River Locks (ASTM B843 / EN 12438)",
+        dims: "140 x 146 x 735 mm + galvanized steel core",
+        gross_kg: 21.80,
+        kah: 23.98,
+        L_m: 0.735,
+        r_m: 0.085,
+        dv: 0.87,
+        flush: false,
+        alloy: "MG",
+        color: "#c084fc",
+        url: "https://www.cathprocp.com/magnesium-anode-specifications.html"
+      },
+      {
+        sku: "MMO-TUB-25x1000",
+        role: "Supplier (Documented Project Package)",
+        name: "IrO2/Ta2O5 MMO Titanium Tubular ICCP Anode for Variable-Salinity Tidal Flood Barriers & Deep Recesses",
+        dims: "Dia 25 x 1000 mm + PVDF lead cable",
+        gross_kg: 2.20,
+        kah: 2190.0,
+        L_m: 1.00,
+        r_m: 0.0125,
+        dv: 6.0,
+        flush: false,
+        alloy: "MMO",
+        color: "#f43f5e",
+        url: "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html"
+      }
+    ];
+
+    const PRESETS = {
+      brackish_miter:     { sku: "ZHS-42",          units: 2, csA: 320,  fc: 18, ssA: 14, rho: 85,   temp: 16, flow: "1.20", yr: 10 },
+      drydock_caisson:    { sku: "AL16-003",        units: 1, csA: 1450, fc: 20, ssA: 24, rho: 28,   temp: 18, flow: "1.00", yr: 10 },
+      fresh_river_lock:   { sku: "MG-48D5",         units: 2, csA: 210,  fc: 15, ssA: 9,  rho: 1400, temp: 14, flow: "1.20", yr: 5  },
+      tidal_flood_barrier:{ sku: "MMO-TUB-25x1000", units: 4, csA: 680,  fc: 18, ssA: 22, rho: 180,  temp: 15, flow: "1.35", yr: 20 }
+    };
+
+    let lastCalc = null;
+
+    function describeWaterZone(rho) {
+      const tds = Math.round(640000 / rho);
+      let zone = "Seawater / Coastal Harbour";
+      if (rho > 600) zone = "Freshwater River / Upper Canal Lock";
+      else if (rho > 200) zone = "Oligohaline Transition Estuary";
+      else if (rho > 55) zone = "Brackish Tidal Mixing Lock";
+      return { zone, tds };
+    }
+
+    function recalcLock() {
+      const sku = document.getElementById("lkSku").value;
+      const units = Math.max(1, Math.min(40, Math.round(Number(document.getElementById("lkUnits").value) || 1)));
+      const csA = Math.max(5, Number(document.getElementById("lkCsA").value) || 100);
+      const fc = Math.min(1, Math.max(0.01, (Number(document.getElementById("lkFc").value) || 18) / 100));
+      const ssA = Math.max(0, Number(document.getElementById("lkSsA").value) || 0);
+      const rho = Math.min(2500, Math.max(25, Number(document.getElementById("lkRho").value) || 85));
+      const temp = Math.min(40, Math.max(2, Number(document.getElementById("lkTemp").value) || 16));
+      const flowMult = Number(document.getElementById("lkFlow").value) || 1.2;
+      const yr = Math.max(1, Math.min(30, Number(document.getElementById("lkLife").value) || 10));
+      const port = document.getElementById("lkPort").value;
+
+      document.getElementById("lkRhoSlider").value = String(rho);
+      const wz = describeWaterZone(rho);
+      document.getElementById("mixZoneLabel").textContent = wz.zone;
+      document.getElementById("mixTdsLabel").textContent = `~${wz.tds.toLocaleString("en-US")} mg/L TDS`;
+
+      const m = MODELS.find(x => x.sku === sku) || MODELS[0];
+
+      // BS EN 12496 current demand across 25..2500 Ohm-cm estuarine water
+      const jSteel = Math.max(40, Math.min(115, 120 - 38 * Math.log10(rho / 20)));
+      const jSill = jSteel * 1.65; // Bare 316L / Duplex seal sill & quoin galvanic drain
+      const tempMult = temp > 20 ? (1 + (temp - 20) * 0.008) : 1.0;
+
+      const iCsUnit = (csA * fc * jSteel * flowMult * tempMult) / 1000;
+      const iSillUnit = (ssA * jSill * flowMult * tempMult) / 1000;
+      const iUnit = iCsUnit + iSillUnit;
+      const iPlant = iUnit * units;
+      const sillPct = iUnit > 0 ? Math.round((iSillUnit / iUnit) * 100) : 0;
+
+      // Dwight single-anode resistance at end-of-life (with 1.15x wall shielding for flush gate anodes)
+      const rhoM = rho / 100;
+      const lEol = m.L_m * 0.90;
+      const rEol = m.r_m * 0.65;
+      const shield = m.flush ? 1.15 : 1.00;
+      const rDwight = (rhoM / (2 * Math.PI * lEol)) * (Math.log((4 * lEol) / rEol) - 1) * shield;
+
+      // ICCP tubular MMO can be rectifier-boosted up to 8 A/pc safe surface cap; sacrificial anodes strictly follow dv / R_dwight
+      const iOutUnit = m.alloy === "MMO"
+        ? Math.min(8.0, m.dv / Math.max(0.05, rDwight))
+        : (m.dv / Math.max(0.02, rDwight));
+
+      const qUnitKah = iUnit * yr * 8.766;
+      const uf = m.alloy === "MMO" ? 1.0 : 0.85;
+      const nMassUnit = Math.ceil(qUnitKah / (m.kah * uf));
+      const nDwightUnit = Math.ceil((iUnit * 1.15) / Math.max(0.01, iOutUnit));
+      const nPerUnit = Math.max(2, nMassUnit, nDwightUnit);
+      const govCriterion = (nDwightUnit > nMassUnit) ? "Dwight Resistance Governed" : "Mass Capacity Governed";
+
+      const nTot = nPerUnit * units;
+      const totGross = nTot * m.gross_kg;
+      const crates = Math.max(1, Math.ceil(totGross / 1500));
+
+      document.getElementById("k1V").textContent = `${nTot.toLocaleString("en-US")} pcs`;
+      document.getElementById("k1S").textContent = `${nPerUnit} pcs/unit x ${units} (${govCriterion})`;
+      document.getElementById("k2V").textContent = `${totGross.toLocaleString("en-US", { maximumFractionDigits: 1 })} kg`;
+      document.getElementById("k2S").textContent = `Unit: ${m.gross_kg.toFixed(2)} kg gross · ${crates} crate(s)`;
+      document.getElementById("k3V").textContent = `${iPlant.toFixed(1)} A`;
+      document.getElementById("k3S").textContent = `${iUnit.toFixed(2)} A/unit · Sill drain = ${sillPct}%`;
+      document.getElementById("k4V").textContent = `${rDwight.toFixed(2)} Ω`;
+      document.getElementById("k4S").textContent = `${iOutUnit.toFixed(2)} A/pc @ ${rho} Ω·cm`;
+
+      const warnings = [];
+      if (m.alloy === "AL" && rho > 300) {
+        warnings.push("Estuarine Resistivity Advisory: Above 300 &Omega;&middot;cm (low chloride), HYAL Al-Zn-In alloys risk passivation; select <code>ZHS-42</code> up to 500 &Omega;&middot;cm or <code>MG-48D5</code> / MMO ICCP above 500 &Omega;&middot;cm.");
+      }
+      if (m.alloy === "ZN" && rho > 500) {
+        warnings.push("Dwight Resistance Advisory: Above 500 &Omega;&middot;cm, single zinc slab output drops sharply under Dwight resistance; switch to <code>MG-48D5</code> (-1.72 V CSE) or <code>MMO-TUB-25x1000</code> ICCP.");
+      }
+      if (m.alloy === "MG" && rho < 200) {
+        warnings.push("High-Salinity Advisory: Below 200 &Omega;&middot;cm, bare magnesium runs at excessive current density and coating disbondment risk; switch to <code>ZHS-42</code> or <code>AL16-003</code>.");
+      }
+      if (m.alloy === "MG") {
+        warnings.push("Magnesium Export Terms Notice: United States destination shipments of magnesium anodes are supplied strictly on FOB Qingdao or EXW Jiaozuo terms (US import AD/CVD duties for importer's account).");
+      }
+
+      const warnHtml = warnings.length
+        ? `<div class="audit-warn">${warnings.join(" ")}</div>`
+        : "";
+
+      document.getElementById("auditBox").innerHTML =
+        `<strong>BS EN 12496 Gate Verification (${wz.zone}):</strong> Coated steel gate demand (${csA} m&sup2;/unit @ ${fc * 100}% breakdown) plus bare stainless seal sill &amp; quoin drain (${ssA} m&sup2;/unit = <strong>${sillPct}% of total current</strong>) requires <strong>${iUnit.toFixed(2)} A/unit</strong>. At &rho; = ${rho} &Omega;&middot;cm, Dwight resistance is <strong>${rDwight.toFixed(2)} &Omega;</strong> (${iOutUnit.toFixed(2)} A/pc), making MTO <strong>${govCriterion}</strong> (${nMassUnit} pcs mass vs ${nDwightUnit} pcs resistance &rarr; <strong>${nPerUnit} pcs/unit</strong>).` + warnHtml;
+
+      // Update Interactive SVG Diagram
+      const tNorm = Math.min(1, Math.max(0, Math.log10(rho / 25) / Math.log10(2500 / 25)));
+      const topHex = tNorm > 0.6 ? "#0d9488" : (tNorm > 0.3 ? "#0369a1" : "#0284c7");
+      const botHex = tNorm > 0.6 ? "#115e59" : (tNorm > 0.3 ? "#1e3a5f" : "#0c4a6e");
+      document.getElementById("waterStopTop").setAttribute("stop-color", topHex);
+      document.getElementById("waterStopBot").setAttribute("stop-color", botHex);
+      document.getElementById("svgHeaderTxt").textContent = `${wz.zone} (${units} Unit${units > 1 ? "s" : ""})`;
+      document.getElementById("svgRhoTxt").textContent = `rho = ${rho} Ohm-cm (~${wz.tds} mg/L TDS)`;
+      document.getElementById("svgCsTxt").textContent = `${csA} m2/unit · f_c = ${Math.round(fc * 100)}% (${iCsUnit.toFixed(1)} A)`;
+      document.getElementById("svgSillTxt").textContent = `316L/Duplex Seal Sill & Quoin: ${ssA} m2 (${sillPct}% drain)`;
+      document.getElementById("svgSkuTitle").textContent = `${m.sku} (${m.alloy === "MMO" ? "ICCP Tubular" : "Low-Profile Sacrificial"})`;
+      document.getElementById("svgRoleTxt").textContent = `Role: ${m.role}`;
+      document.getElementById("svgGovTxt").textContent = `Criterion: ${govCriterion}`;
+      document.getElementById("svgDwightTxt").textContent = `Dwight R_a = ${rDwight.toFixed(2)} Ohm | Output = ${iOutUnit.toFixed(2)} A/pc`;
+      document.getElementById("svgDrainTxt").textContent = `Stainless Sill Drain = ${sillPct}% (${iSillUnit.toFixed(2)} A/unit)`;
+      document.getElementById("svgQtyTxt").textContent = `MTO: ${nTot} pcs total (${nPerUnit} pcs/unit)`;
+      document.getElementById("svgGrossTxt").textContent = `Gross Weight: ${totGross.toFixed(1)} kg (${crates} crate${crates > 1 ? "s" : ""} <= 1,500 kg)`;
+      document.querySelectorAll("#svgAnodesGroup rect").forEach(r => r.setAttribute("fill", m.color));
+
+      document.getElementById("schedBody").innerHTML = MODELS.map(x => `
+        <tr class="${x.sku === m.sku ? "active-tr" : ""}">
+          <th scope="row"><a href="${x.url}" target="_blank" rel="noopener">${x.sku}</a></th>
+          <td><strong>${x.role}</strong><br><span style="color:#475569;font-size:0.79rem">${x.name}</span></td>
+          <td>${x.dims}</td>
+          <td><strong>${x.gross_kg.toFixed(2)} kg</strong></td>
+          <td>${x.kah.toFixed(2)} kAh</td>
+        </tr>
+      `).join("");
+
+      const msg = `Hello CathPro, please quote Lock Gate / Flood Barrier CP MTO (${units} gate/bay units, CS=${csA} m2 @ ${Math.round(fc * 100)}% fc, Stainless Sill=${ssA} m2, rho=${rho} Ohm-cm, ${yr} yrs, ${govCriterion}): ${m.sku} (${m.role}) x ${nTot} pcs (${nPerUnit} pcs/unit; Unit Gross: ${m.gross_kg.toFixed(2)} kg; Total Shipment Gross Weight: ${totGross.toFixed(1)} kg in ${crates} fumigation-free plywood crates <=1,500 kg). Delivery: ${port}.`;
+      document.getElementById("ctaTxt").textContent = msg;
+      const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+      document.getElementById("waBtn").href = wa;
+      document.getElementById("waTopBtn").href = wa;
+      document.getElementById("specBtn").href = m.url;
+      document.getElementById("mailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent("Lock Gate / Caisson / Flood Barrier CP MTO RFQ - " + m.sku)}&body=${encodeURIComponent(msg)}`;
+
+      lastCalc = { m, units, csA, fc, ssA, rho, temp, yr, nPerUnit, nTot, totGross, crates, rDwight, iOutUnit, sillPct, govCriterion, port };
+    }
+
+    document.getElementById("lkRhoSlider").addEventListener("input", (e) => {
+      document.getElementById("lkRho").value = e.target.value;
+      recalcLock();
+    });
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("lkSku").value = p.sku;
+        document.getElementById("lkUnits").value = p.units;
+        document.getElementById("lkCsA").value = p.csA;
+        document.getElementById("lkFc").value = p.fc;
+        document.getElementById("lkSsA").value = p.ssA;
+        document.getElementById("lkRho").value = p.rho;
+        document.getElementById("lkRhoSlider").value = p.rho;
+        document.getElementById("lkTemp").value = p.temp;
+        document.getElementById("lkFlow").value = p.flow;
+        document.getElementById("lkLife").value = p.yr;
+        recalcLock();
+      });
+    });
+
+    document.getElementById("lockForm").addEventListener("input", recalcLock);
+    document.getElementById("lockForm").addEventListener("change", recalcLock);
+
+    document.getElementById("csvBtn").addEventListener("click", () => {
+      if (!lastCalc) return;
+      const csv = [
+        "SKU,Supply_Role,Gate_Units,Anodes_Per_Unit,Total_Anodes,Unit_Assembly_Gross_kg,Total_Shipment_Gross_kg,Plywood_Crates_Max1500kg,Water_Resistivity_Ohm_cm,Dwight_Ra_Ohm,Sill_Drain_Pct,Governing_Check,Delivery",
+        `${lastCalc.m.sku},"${lastCalc.m.role}",${lastCalc.units},${lastCalc.nPerUnit},${lastCalc.nTot},${lastCalc.m.gross_kg.toFixed(2)},${lastCalc.totGross.toFixed(1)},${lastCalc.crates},${lastCalc.rho},${lastCalc.rDwight.toFixed(2)},${lastCalc.sillPct}%,"${lastCalc.govCriterion}","${lastCalc.port}"`
+      ].join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_Lock_Gate_CP_MTO_${lastCalc.m.sku}.csv`;
+      a.click();
+    });
+
+    recalcLock();
+  </script>
+</body>
+</html>

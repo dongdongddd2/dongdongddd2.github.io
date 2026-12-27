@@ -1,0 +1,14 @@
+# Offshore Wind HVDC / HVAC Converter Substation (OSS) Heavy Jacket, Pin-Pile & J-Tube CP Calculator (CathPro)
+
+- Live Calculator: https://dongdongddd2.github.io/offshore-substation-oss-hvdc-jacket-cp-calculator/
+- Standard Basis: DNV-RP-B401 (2021), 30-to-35-year zero-intervention offshore wind converter substations (4/6/8-leg jackets, driven pin-piles in mud, and array/export cable J-tubes).
+- Mass & Packing Basis: Reports Unit Assembly Gross Weight (kg) and Total Shipment Gross Weight (kg) only, packed in fumigation-free plywood crates (<= 1,500 kg gross/crate).
+- DNV TAS0000505 Scope: Covers HYAL Al-Zn-In sacrificial-anode alloy material only — verify at https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505.
+- Manufacturer (Direct Foundry): HYAL Al-Zn-In sacrificial anodes (A1TD-1, CP-AS-311, CP-AS-183, CP-AS-127, CP-AS-114, CP-AB-283), zinc/magnesium anodes, and zinc ribbon coils.
+- Supplier (Documented Project Package): MMO/FeSiCr anodes, dry-shipped Ag/AgCl reference electrodes (CP-REF-AGAGCL-SW), coupons, and standard non-hazardous hardwired test stations & TR cabinets (no explosion-proof rating, no wireless telemetry).
+- Primary Product Page (A1TD-1): https://www.cathprocp.com/models/a1td-1-standoff-offshore-aluminum-anode.html
+- Full Catalog: https://www.cathprocp.com/products.html
+- Specifications: https://www.cathprocp.com/aluminum-anode-specifications.html
+- Offshore Applications: https://www.cathprocp.com/applications/marine-offshore-cathodic-protection.html
+- WhatsApp Engineering Desk: https://wa.me/8615978781890
+- Email: sales@cathprocp.com

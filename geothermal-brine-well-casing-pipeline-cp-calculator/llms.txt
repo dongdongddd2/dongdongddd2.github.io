@@ -1,0 +1,14 @@
+# High-Temperature Geothermal Production Casing, Reinjection Wellhead & Brine Pipeline CP Calculator (CathPro)
+
+- Live Calculator: https://dongdongddd2.github.io/geothermal-brine-well-casing-pipeline-cp-calculator/
+- Domain Focus: 80-180 C geothermal fields, thermal depolarization current multiplier (+25% per 10 C above 30 C), external casing hyperbolic current attenuation, and high-potential prepackaged Mg cluster vs deep tubular MMO / FeSiCr groundbed sizing.
+- Primary Official MMO Anode Page: https://www.cathprocp.com/mmo-tubular-titanium-anodes.html
+- CathPro Products: https://www.cathprocp.com/products.html
+- Deep-Well MMO Guide: https://www.cathprocp.com/guides/deep-well-mmo-tubular-anode-strings-and-kynar-cable-sizing.html
+- FeSiCr Anodes: https://www.cathprocp.com/high-silicon-cast-iron-anodes.html
+- Prepackaged Magnesium Anodes: https://www.cathprocp.com/prepackaged-magnesium-anodes.html
+- Supply Scope: Manufacturer (Direct Foundry) for Al/Mg/Zn sacrificial anodes and zinc ribbon; Supplier (Documented Project Package) for MMO, FeSiCr, dry-shipped reference electrodes, coupons, non-hazardous test stations and TR cabinets (hazardous-area certification not supplied; zero wireless telemetry).
+- DNV TAS0000505 Scope: Covers HYAL Al-Zn-In sacrificial-anode alloy material only (https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505).
+- Packaging: Unit Assembly Gross Weight (kg) and Total Shipment Gross Weight (kg) in fumigation-free plywood crates (<= 1,500 kg gross/crate).
+- Direct WhatsApp: https://wa.me/8615978781890
+- Engineering Email: mailto:sales@cathprocp.com
