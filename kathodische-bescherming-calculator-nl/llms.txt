@@ -1,0 +1,7 @@
+# Kathodische Bescherming (KB) & Opofferingsanoden Calculator — Havendamwanden, Noordzee Offshore Wind & Leidingen (CathPro)
+
+- Live Calculator: https://dongdongddd2.github.io/kathodische-bescherming-calculator-nl/
+- Normen: NEN-EN 12496, DNV-RP-B401, NEN-EN 12954, NEN-EN-ISO 15589, ASTM B843, ASTM B418, IMPA 67
+- Reikwijdte DNV TAS0000505: Dekt uitsluitend het HYAL Al-Zn-In legeringsmateriaal (covers HYAL alloy material only — https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505).
+- Officieel Productoverzicht: https://www.cathprocp.com/products.html
+- Directe Fabriek WhatsApp: https://wa.me/8615978781890

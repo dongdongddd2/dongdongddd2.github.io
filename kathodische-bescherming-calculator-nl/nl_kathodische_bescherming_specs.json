@@ -1,0 +1,96 @@
+{
+  "tool": "Kathodische Bescherming (KB) & Opofferingsanoden Calculator — Havendamwanden, Noordzee Offshore Wind & Leidingen",
+  "language": "nl",
+  "standards": [
+    "DNV-RP-B401",
+    "NEN-EN 12496",
+    "NEN-EN 12954",
+    "NEN-EN-ISO 15589-1/-2",
+    "ASTM B843",
+    "ASTM B418",
+    "IMPA 67"
+  ],
+  "dnv_scope_notice": "Het DNV Type Approval-certificaat TAS0000505 dekt uitsluitend het HYAL Al-Zn-In opofferingsanode-legeringsmateriaal (covers HYAL alloy material only); de uiteindelijke anodegeometrie en installatie worden afzonderlijk beoordeeld.",
+  "dnv_verify_url": "https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505",
+  "packing_basis": "Fumigatievrije multiplex exportkratten (<= 1.500 kg bruto/krat)",
+  "models": [
+    {
+      "sku": "CP-AS-114",
+      "cat": "PORT",
+      "name": "Stand-Off HYAL Aluminium Opofferingsanode voor Kademuren & Damwanden (Rotterdam / Antwerpen, NEN-EN 12496)",
+      "role": "Manufacturer (Directe Gieterij)",
+      "dims": "1500 × (148+178) × 170 mm",
+      "gross_kg": 121.0,
+      "kah": 228.0,
+      "L_m": 1.5,
+      "r_m": 0.104,
+      "dv": 0.25,
+      "url": "https://www.cathprocp.com/aluminum-sacrificial-anodes.html"
+    },
+    {
+      "sku": "CP-AS-291",
+      "cat": "WIND",
+      "name": "Zware Noordzee Offshore Wind Monopile & Jacket Stand-Off HYAL Aluminium Anode (DNV-RP-B401)",
+      "role": "Manufacturer (Directe Gieterij)",
+      "dims": "2500 × (225+265) × 235 mm",
+      "gross_kg": 318.0,
+      "kah": 599.0,
+      "L_m": 2.5,
+      "r_m": 0.14,
+      "dv": 0.25,
+      "url": "https://www.cathprocp.com/models/a1td-1-standoff-offshore-aluminum-anode.html"
+    },
+    {
+      "sku": "AL16-003",
+      "cat": "SHIP",
+      "name": "Vlakke Scheepshuid & Ballasttank HYAL Aluminium Anode zonder Cadmium (IMPA 67 / IMO IHM)",
+      "role": "Manufacturer (Directe Gieterij)",
+      "dims": "800 × 140 × 65 mm (lasstrippen)",
+      "gross_kg": 17.8,
+      "kah": 32.0,
+      "L_m": 0.8,
+      "r_m": 0.068,
+      "dv": 0.25,
+      "url": "https://www.cathprocp.com/models/al16-003-hull-flush-aluminum-anode.html"
+    },
+    {
+      "sku": "ZHS-42",
+      "cat": "SHIP",
+      "name": "ASTM B418 Type I / MIL-DTL-18001L Zinken Scheepsanode voor Droogdok & Binnenvaart/Kustvaart",
+      "role": "Manufacturer (Directe Gieterij)",
+      "dims": "305 × 152 × 64 mm",
+      "gross_kg": 19.72,
+      "kah": 14.51,
+      "L_m": 0.305,
+      "r_m": 0.062,
+      "dv": 0.2,
+      "url": "https://www.cathprocp.com/zinc-sacrificial-anodes.html"
+    },
+    {
+      "sku": "PKG-HP-32D5",
+      "cat": "PIPE",
+      "name": "Voorverpakte High-Potential Magnesium Anode 32 lb (75/20/5 Backfill ASTM B843 M1C)",
+      "role": "Manufacturer (Directe Gieterij)",
+      "dims": "750 × Ø210 mm katoenen backfillzak",
+      "gross_kg": 33.6,
+      "kah": 15.95,
+      "L_m": 0.75,
+      "r_m": 0.105,
+      "dv": 0.9,
+      "url": "https://www.cathprocp.com/prepackaged-magnesium-anodes.html"
+    },
+    {
+      "sku": "ZR-PLS-15.9x22.2",
+      "cat": "AC",
+      "name": "ASTM B418 Type II Hoogzuiver (99,99%) Zinklint voor Wisselstroombeïnvloeding (AC Mitigatie, 152 m)",
+      "role": "Manufacturer (Directe Gieterij & Extrusie)",
+      "dims": "15,9 × 22,2 mm ruitprofiel (152 m rol)",
+      "gross_kg": 231.0,
+      "kah": 151.0,
+      "L_m": 152.0,
+      "r_m": 0.01,
+      "dv": 0.2,
+      "url": "https://www.cathprocp.com/zinc_ribbon_anodes/zinc.html"
+    }
+  ]
+}
