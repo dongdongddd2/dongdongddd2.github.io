@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Calculator Protecție Catodică &amp; Anozi Sacrificiali MTO — Portul Constanța, Offshore Marea Neagră, Șantiere Navale &amp; Conducte (SR EN 12496 / DNV-RP-B401) | CathPro</title>
+  <meta name="description" content="Calculator ingineresc MTO pentru protecție catodică în Marea Neagră (salinitate redusă ~18 PSU, ρ = 42 Ω·cm), cheiuri de palplanșe Portul Constanța/Midia (SR EN 12496), conducte submarine (DNV-RP-F103), șantiere navale Mangalia/Galați/Tulcea (IMPA 67) și conducte îngropate de gaze (SR EN 12954 / ASTM B843).">
+  <link rel="canonical" href="https://dongdongddd2.github.io/calculator-protectie-catodica-ro/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Calculator Protecție Catodică & Anozi Sacrificiali MTO (SR EN 12496 / DNV-RP-B401 / ASTM B843)",
+    "inLanguage": "ro",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --navy: #0a1c33;
+      --navy-2: #16365d;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --target-size: 28px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.56; overflow-wrap: break-word; }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input, .btn) { min-block-size: var(--target-size); font-size: 1rem; }
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #f8fafc; padding: 1.5rem 1rem 1.7rem; border-bottom: 3px solid #38bdf8; }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; margin-block-end: 1rem; }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .chip { font-size: 0.78rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.35); color: #bae6fd; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 0.85rem; padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22); display: inline-flex; align-items: center; }
+    .nav-links a.wa-top { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.34rem, 2.4vw, 1.98rem); line-height: 1.26; margin-block-end: 0.55rem; }
+    .hero p { color: #cbd5e1; max-inline-size: 980px; margin-block: 0 0.85rem; font-size: 0.95rem; }
+    .scope-banner { background: rgba(15, 23, 42, 0.68); border: 1px solid rgba(125, 211, 252, 0.35); border-inline-start: 4px solid #38bdf8; padding: 0.75rem 0.95rem; border-radius: 8px; font-size: 0.83rem; color: #e2e8f0; }
+    .scope-banner a { color: #7dd3fc; font-weight: 600; }
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .preset-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; margin-block-end: 1.2rem; }
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.6rem; }
+    .preset-btn { text-align: left; background: #f8fafc; border: 1.5px solid var(--line); border-radius: 8px; padding: 0.65rem 0.8rem; cursor: pointer; }
+    .preset-btn strong { display: block; font-size: 0.88rem; color: var(--ink); margin-block-end: 0.2rem; }
+    .preset-btn span { display: block; font-size: 0.77rem; color: var(--muted); }
+    .preset-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    @media (min-width: 980px) { .grid-main { grid-template-columns: minmax(340px, 430px) minmax(0, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; }
+    .card h2 { font-size: 1.08rem; margin-block-end: 0.85rem; padding-block-end: 0.5rem; border-block-end: 1px solid #e2e8f0; }
+    fieldset { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem; margin: 0 0 0.9rem; min-inline-size: 0; }
+    legend { font-size: 0.82rem; font-weight: 700; color: var(--navy-2); padding-inline: 0.35rem; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.7rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select { inline-size: 100%; padding: 0.48rem 0.6rem; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: var(--ink); }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; background: #f8fafc; }
+    .kpi.gov { background: var(--green-soft); border-color: #86efac; border-inline-start: 4px solid var(--green); }
+    .kpi-lbl { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 1.38rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; }
+    .kpi-sub { font-size: 0.78rem; color: #334155; }
+    .audit-note { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem 0.95rem; font-size: 0.84rem; margin-block-end: 1rem; }
+    .cta-panel { background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: var(--radius); padding: 1rem; margin-block-end: 1.1rem; }
+    .cta-panel h3 { font-size: 1.02rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.86rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.6rem 1rem; border-radius: 7px; font-weight: 700; font-size: 0.88rem; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 250px; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 190px; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #94a3b8; flex: 1 1 150px; }
+    .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--line); border-radius: 8px; }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.84rem;
+      --label-2: "Rol & Descriere";
+      --label-3: "Dimensiuni";
+      --label-4: "Masă Brută Unitate (kg)";
+      --label-5: "Capacitate (kAh)";
+    }
+    caption { text-align: left; padding: 0.65rem 0.8rem; font-weight: 700; background: #f8fafc; border-block-end: 1px solid var(--line); }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #fff; }
+    th, td { padding: 0.6rem 0.75rem; text-align: left; border-block-end: 1px solid #e2e8f0; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #fff; font-weight: 700; }
+    tbody tr.active-tr th, tbody tr.active-tr td { background: #e0f2fe; }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+    }
+    .footer-links { margin-block-start: 1.5rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); font-size: 0.83rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: space-between; }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">SR EN 12496 · DNV-RP-B401 · DNV-RP-F103 · SR EN 12954 · ASTM B843</span>
+          <span class="chip">Portul Constanța · Marea Neagră Offshore · Șantiere Navale &amp; Conducte</span>
+        </div>
+        <nav class="nav-links" aria-label="Linkuri tehnice CathPro">
+          <a href="https://dongdongddd2.github.io/">Toate Calculatoarele CP</a>
+          <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">Anozi Aluminiu</a>
+          <a href="https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html">Anozi Brățară Subsea</a>
+          <a href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html">Anozi Magneziu</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Buna%20ziua%20CathPro%2C%20solicitam%20oferta%20directa%20de%20la%20turnatorie%20pentru%20anozi%20sacrificiali">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>Calculator Protecție Catodică &amp; Anozi Sacrificiali MTO: Cheiuri Portul Constanța, Offshore Marea Neagră, Șantiere Navale &amp; Conducte</h1>
+      <p>Dimensionare cu verificare dublă (bilanțul sarcinii Faraday + rezistența de dispersie H.B. Dwight calibrată pentru salinitatea specifică a Mării Negre ~17–18 PSU, ρ ≈ 42 Ω·cm): palplanșe și piloți tubulari în Portul Constanța/Midia, conducte submarine offshore (DNV-RP-F103), docuri navale Mangalia/Galați/Tulcea (IMPA 67) și conducte magistrale îngropate (ASTM B843 / SR EN 12954).</p>
+      <div class="scope-banner">
+        <strong>Domeniul Certificatului DNV TAS0000505 și Baza Greutății Brute:</strong> Certificatul de Aprobare de Tip DNV <code>TAS0000505</code> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">verificare pe DNV Approval Finder</a>) <strong>acoperă exclusiv materialul aliajului sacrificial HYAL Al-Zn-In</strong> (<em>covers HYAL alloy material only</em>); geometria finală a piesei turnate, armătura din oțel și instalarea se evaluează separat. Toate masele din tabelul MTO reprezintă <strong>Masa Brută Completă pe Unitate Asamblată (kg)</strong> în lăzi din placaj fără fumigație (&le; 1 500 kg brut/ladă).
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="preset-box" aria-label="Proiecte tipice România și Marea Neagră">
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="constanta" aria-pressed="true">
+          <strong>1. Cheu de Palplanșe Portul Constanța / Midia (SR EN 12496)</strong>
+          <span>6 500 m² oțel imersat · Apa Mării Negre ρ = 42 Ω·cm · 30 ani · CP-AS-114</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="blacksea" aria-pressed="false">
+          <strong>2. Conductă Submarină Gaze 16&quot; Marea Neagră (DNV-RP-F103)</strong>
+          <span>4 200 m² conductă 3LPP · ρ = 40 Ω·cm · 25 ani · Brățară CP-AB-16IN</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="santier" aria-pressed="false">
+          <strong>3. Șantier Naval Constanța / Mangalia / Galați (IMPA 67)</strong>
+          <span>5 600 m² carenă &amp; balast · Ciclu doc 5 ani · AL16-003 fără cadmiu</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="conducta" aria-pressed="false">
+          <strong>4. Conductă Magistrală Îngropată de Gaze / Apă (SR EN 12954)</strong>
+          <span>1 800 m² oțel 3LPE · Sol ρ = 2 600 Ω·cm · 20 ani · PKG-HP-32D5</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="roForm" class="card" onsubmit="return false;">
+        <h2>1. Parametrii Structurii și Mediului Electrolitic</h2>
+        <fieldset>
+          <legend>Suprafața Oțelului, Degradarea Acoperirii și Rezistivitatea</legend>
+          <div class="field-grid">
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="roSku">Model Anod CathPro (Turnătorie Directă)</label>
+              <select id="roSku">
+                <option value="CP-AS-114" selected>CP-AS-114 — Cheiuri Portuare &amp; Platforme Stand-Off HYAL (121,0 kg brut · 228,0 kAh)</option>
+                <option value="CP-AB-16IN">CP-AB-16IN — Brățară Conductă Submarină 16&quot; HYAL (96,0 kg brut · 178,0 kAh)</option>
+                <option value="AL16-003">AL16-003 — Anod Carenă &amp; Balast Navă HYAL IMPA 67 (17,8 kg brut · 32,0 kAh)</option>
+                <option value="ZHS-42">ZHS-42 — Anod Marin din Zinc ASTM B418 Tip I (19,72 kg brut · 14,51 kAh)</option>
+                <option value="PKG-HP-32D5">PKG-HP-32D5 — Anod Magneziu 32 lb M1C cu Backfill (33,6 kg brut · 15,95 kAh)</option>
+                <option value="MMO-TUB-25x1000">MMO-TUB-25x1000 — Anod Tubular Titan MMO ICCP Ø25×1000 mm (2,2 kg brut)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="roArea">Suprafața Oțelului de Protejat A (m²)</label>
+              <input id="roArea" type="number" min="10" max="200000" step="50" value="6500">
+            </div>
+            <div class="field">
+              <label for="roFc">Factor Mediu Defecte Acoperire f_c (%)</label>
+              <input id="roFc" type="number" min="0.5" max="100" step="0.5" value="18">
+            </div>
+            <div class="field">
+              <label for="roJ">Densitate Curent Oțel Gol (mA/m²)</label>
+              <input id="roJ" type="number" min="10" max="260" step="1" value="85">
+              <small>Marea Neagră 80-95 · Sol conducte 15-25 mA/m²</small>
+            </div>
+            <div class="field">
+              <label for="roRho">Rezistivitatea Mediului ρ (Ω·cm)</label>
+              <input id="roRho" type="number" min="18" max="25000" step="1" value="42">
+              <small>Marea Neagră ~42 · Estuar Dunăre/Sulina 120-450 · Sol 800-4000</small>
+            </div>
+            <div class="field">
+              <label for="roLife">Durata de Viață Proiectată (Ani)</label>
+              <input id="roLife" type="number" min="1" max="40" step="0.5" value="30">
+            </div>
+            <div class="field">
+              <label for="roPort">Condiție Livrare (CIF / FOB)</label>
+              <select id="roPort">
+                <option value="CIF Portul Constanța / Agigea / Midia (România)" selected>CIF Portul Constanța / Agigea / Midia</option>
+                <option value="CIF Galați / Tulcea / Brăila (România)">CIF Galați / Tulcea / Brăila</option>
+                <option value="FOB Portul Qingdao, China">FOB Portul Qingdao, China</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="roResH">
+        <h2 id="roResH">2. Rezultate Dimensionare și Extras de Materiale MTO</h2>
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl">Număr Necesar de Anozi</div>
+            <div class="kpi-val" id="rok1V">—</div>
+            <div class="kpi-sub" id="rok1S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Masă Brută Totală Livrare</div>
+            <div class="kpi-val" id="rok2V">—</div>
+            <div class="kpi-sub" id="rok2S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Curent Mediu &amp; Sarcină</div>
+            <div class="kpi-val" id="rok3V">—</div>
+            <div class="kpi-sub" id="rok3S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Rezistență Dwight &amp; Curent</div>
+            <div class="kpi-val" id="rok4V">—</div>
+            <div class="kpi-sub" id="rok4S">—</div>
+          </div>
+        </div>
+
+        <div class="audit-note" id="roAudit"></div>
+
+        <div class="cta-panel">
+          <h3>3. Solicitați Ofertă Directă de la Turnătorie (1-Click WhatsApp cu Lista MTO)</h3>
+          <p id="roCtaTxt"></p>
+          <div class="btn-row">
+            <a id="roWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Buna" target="_blank" rel="noopener">Ofertă WhatsApp (+86 159 7878 1890)</a>
+            <a id="roSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html" target="_blank" rel="noopener">Fișă Tehnică Oficială</a>
+            <button type="button" id="roCsvBtn" class="btn btn-outline">Descarcă Lista MTO (.CSV)</button>
+            <a id="roMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Trimite E-mail</a>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="roCap" class="table-wrapper">
+          <table>
+            <caption id="roCap">4. Specificații Tehnice Anozi CathPro pentru Porturi, Offshore, Șantiere Navale și Conducte (Masă Brută pe Unitate)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Cod Model SKU</th>
+                <th scope="col">Rol &amp; Descriere</th>
+                <th scope="col">Dimensiuni Nominale</th>
+                <th scope="col">Masă Brută Unitate</th>
+                <th scope="col">Capacitate</th>
+              </tr>
+            </thead>
+            <tbody id="roBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · Turnătorie Directă Anozi HYAL Aluminiu, Magneziu &amp; Zinc · Supplier Anozi Titan MMO</div>
+      <div>
+        <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">Anozi Aluminiu</a> ·
+        <a href="https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html">Anozi Brățară Subsea</a> ·
+        <a href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html">Anozi Magneziu</a> ·
+        <a href="https://www.cathprocp.com/mmo-tubular-titanium-anodes.html">Anozi Tubulari MMO</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const MODELS = [{"sku": "CP-AS-114", "cat": "PORT", "name": "Anod Sacrificial din Aluminiu HYAL Tip Stand-Off pentru Cheiuri de Palplanșe în Portul Constanța / Midia & Platforme Marea Neagră (SR EN 12496 / DNV-RP-B401)", "role": "Manufacturer (Turnătorie Directă)", "dims": "1500 × (148+178) × 170 mm", "gross_kg": 121.0, "kah": 228.0, "L_m": 1.5, "r_m": 0.104, "dv": 0.25, "url": "https://www.cathprocp.com/aluminum-sacrificial-anodes.html"}, {"sku": "CP-AB-16IN", "cat": "SUBSEA", "name": "Anod Brățară Submarin (Bracelet) 16\" din Aluminiu HYAL pentru Conducte Offshore de Gaze în Marea Neagră (DNV-RP-F103)", "role": "Manufacturer (Turnătorie Directă)", "dims": "ID 406 mm × L 600 × t 52 mm", "gross_kg": 96.0, "kah": 178.0, "L_m": 0.6, "r_m": 0.255, "dv": 0.25, "url": "https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html"}, {"sku": "AL16-003", "cat": "SHIP", "name": "Anod Naval HYAL Fără Cadmiu pentru Corpul Navei & Tancuri de Balast — Șantierele Constanța, Mangalia, Tulcea & Galați (IMPA 67)", "role": "Manufacturer (Turnătorie Directă)", "dims": "800 × 140 × 65 mm (tălpi sudabile)", "gross_kg": 17.8, "kah": 32.0, "L_m": 0.8, "r_m": 0.068, "dv": 0.25, "url": "https://www.cathprocp.com/models/al16-003-hull-flush-aluminum-anode.html"}, {"sku": "ZHS-42", "cat": "SHIP", "name": "Anod Sacrificial din Zinc Marin ASTM B418 Tip I pentru Nave Fluvio-Maritime Dunăre–Marea Neagră & Prize de Apă", "role": "Manufacturer (Turnătorie Directă)", "dims": "305 × 152 × 64 mm", "gross_kg": 19.72, "kah": 14.51, "L_m": 0.305, "r_m": 0.062, "dv": 0.2, "url": "https://www.cathprocp.com/zinc-sacrificial-anodes.html"}, {"sku": "PKG-HP-32D5", "cat": "SOIL", "name": "Anod Pre-Împachetat din Magneziu cu Potențial Ridicat M1C 32 lb (-1,75 V CSE) pentru Conducte Magistale de Gaze & Apă Îngropate (ASTM B843 / SR EN 12954)", "role": "Manufacturer (Turnătorie Directă)", "dims": "130 × 135 × 535 mm (în sac cu backfill)", "gross_kg": 33.6, "kah": 15.95, "L_m": 0.75, "r_m": 0.105, "dv": 0.9, "url": "https://www.cathprocp.com/models/hp-32d5-magnesium-anode.html"}, {"sku": "MMO-TUB-25x1000", "cat": "ICCP", "name": "Anod Tubular din Titan Acoperit cu MMO Ø25 × 1000 mm pentru Prize Anodice de Adâncime ICCP & Rezervoare (SR EN ISO 15589-1)", "role": "Supplier (Pachet Proiect Documentat)", "dims": "Ø25 × 1000 mm + cablu", "gross_kg": 2.2, "kah": 2190.0, "L_m": 1.0, "r_m": 0.0125, "dv": 4.0, "url": "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html"}];
+    const PRESETS = {
+      constanta: { sku: "CP-AS-114",  area: 6500, fc: 18,  j: 85, rho: 42,   life: 30 },
+      blacksea:  { sku: "CP-AB-16IN", area: 4200, fc: 3.5, j: 75, rho: 40,   life: 25 },
+      santier:   { sku: "AL16-003",   area: 5600, fc: 20,  j: 85, rho: 42,   life: 5 },
+      conducta:  { sku: "PKG-HP-32D5",area: 1800, fc: 3.5, j: 18, rho: 2600, life: 20 }
+    };
+    let lastRo = null;
+
+    function recalcRo() {
+      const sku = document.getElementById("roSku").value;
+      const A = Math.max(10, Number(document.getElementById("roArea").value) || 1000);
+      const fc = Math.min(1, Math.max(0.005, (Number(document.getElementById("roFc").value) || 18) / 100));
+      const j = Math.max(5, Number(document.getElementById("roJ").value) || 85);
+      const rho = Math.max(18, Number(document.getElementById("roRho").value) || 42);
+      const yr = Math.max(0.5, Number(document.getElementById("roLife").value) || 25);
+      const port = document.getElementById("roPort").value;
+
+      const m = MODELS.find(x => x.sku === sku) || MODELS[0];
+      const uf = m.cat === "SUBSEA" ? 0.80 : (m.cat === "ICCP" ? 1.0 : 0.85);
+      const iMean = (A * fc * j) / 1000;
+      const qKah = iMean * yr * 8.766;
+      const nMass = Math.ceil(qKah / (m.kah * uf));
+
+      const rhoM = rho / 100;
+      const rDw = (rhoM / (2 * Math.PI * m.L_m)) * (Math.log((4 * m.L_m) / m.r_m) - 1);
+      const iUnit = m.cat === "ICCP" ? 8.0 : (m.dv / Math.max(0.015, rDw));
+      const nDw = Math.ceil((iMean * 1.30) / Math.max(0.005, iUnit));
+      let nGov = Math.max(2, nMass, nDw);
+      if (m.cat === "SHIP" && nGov % 2 !== 0) nGov += 1;
+
+      const totGross = nGov * m.gross_kg;
+      const crates = Math.max(1, Math.ceil(totGross / 1500));
+
+      document.getElementById("rok1V").textContent = `${nGov.toLocaleString("ro-RO")} buc.`;
+      document.getElementById("rok1S").textContent = nDw > nMass ? `Guvernat de curentul Dwight (${nDw} > ${nMass})` : `Guvernat de sarcina Faraday (${nMass} >= ${nDw})`;
+      document.getElementById("rok2V").textContent = `${totGross.toLocaleString("ro-RO", {maximumFractionDigits: 1})} kg`;
+      document.getElementById("rok2S").textContent = `Unitate: ${m.gross_kg} kg brut · ${crates} lăzi (<=1 500 kg)`;
+      document.getElementById("rok3V").textContent = `${iMean.toFixed(2)} A`;
+      document.getElementById("rok3S").textContent = `${qKah.toFixed(1)} kAh pe ${yr} ani`;
+      document.getElementById("rok4V").textContent = `${rDw.toFixed(2)} Ω`;
+      document.getElementById("rok4S").textContent = `${iUnit.toFixed(2)} A / anod`;
+
+      document.getElementById("roAudit").innerHTML =
+        `<strong>Verificare Inginerească (SR EN 12496 / DNV-RP-B401):</strong> Model selectat <strong>${m.sku}</strong> (${m.name}) &mdash; ` +
+        `Masă brută pe unitate: <strong>${m.gross_kg} kg</strong>, masă brută totală expediție: <strong>${totGross.toFixed(1)} kg</strong> în ${crates} lăzi din placaj fără fumigație.`;
+
+      document.getElementById("roBody").innerHTML = MODELS.map(x => `
+        <tr class="${x.sku === m.sku ? 'active-tr' : ''}">
+          <th scope="row"><a href="${x.url}" target="_blank" rel="noopener">${x.sku}</a></th>
+          <td><strong>${x.role}</strong><br><span style="color:#475569;font-size:0.79rem">${x.name}</span></td>
+          <td>${x.dims}</td>
+          <td><strong>${x.gross_kg.toFixed(2)} kg</strong></td>
+          <td>${x.kah.toFixed(2)} kAh</td>
+        </tr>
+      `).join("");
+
+      const msg = `Bună ziua CathPro, solicităm ofertă directă de la turnătorie pentru următorul extras MTO protecție catodică (${A} m2 oțel, ρ=${rho} Ohm-cm, ${yr} ani): ${m.sku} (${m.name}) x ${nGov} buc. (Masă brută totală: ${totGross.toFixed(1)} kg în ${crates} lăzi din placaj fără fumigație <= 1 500 kg). Livrare: ${port}.`;
+      document.getElementById("roCtaTxt").textContent = msg;
+      const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+      document.getElementById("roWaBtn").href = wa;
+      document.getElementById("waTopBtn").href = wa;
+      document.getElementById("roSpecBtn").href = m.url;
+      document.getElementById("roMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent('Cerere Oferta Anozi Protectie Catodica - ' + m.sku)}&body=${encodeURIComponent(msg)}`;
+
+      lastRo = { m, nGov, totGross, crates, port };
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("roSku").value = p.sku;
+        document.getElementById("roArea").value = p.area;
+        document.getElementById("roFc").value = p.fc;
+        document.getElementById("roJ").value = p.j;
+        document.getElementById("roRho").value = p.rho;
+        document.getElementById("roLife").value = p.life;
+        recalcRo();
+      });
+    });
+
+    document.getElementById("roForm").addEventListener("input", recalcRo);
+    document.getElementById("roForm").addEventListener("change", recalcRo);
+    document.getElementById("roCsvBtn").addEventListener("click", () => {
+      if (!lastRo) return;
+      const csv = [
+        "SKU,Descriere,Cantitate_buc,Masa_Bruta_Unitate_kg,Masa_Bruta_Totala_kg,Lazi,Livrare",
+        `${lastRo.m.sku},"${lastRo.m.name}",${lastRo.nGov},${lastRo.m.gross_kg},${lastRo.totGross.toFixed(1)},${lastRo.crates},"${lastRo.port}"`
+      ].join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_Protectie_Catodica_MTO_${lastRo.m.sku}.csv`;
+      a.click();
+    });
+
+    recalcRo();
+  </script>
+</body>
+</html>
