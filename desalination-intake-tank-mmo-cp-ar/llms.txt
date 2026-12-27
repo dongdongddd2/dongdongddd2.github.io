@@ -1,0 +1,10 @@
+# حاسبة الحماية الكاثودية لمآخذ محطات التحلية والطاقة وشبكات MMO لقاع الخزانات (CathPro)
+
+- الحاسبة المباشرة: https://dongdongddd2.github.io/desalination-intake-tank-mmo-cp-ar/
+- المعايير: BS EN 12496, DNV-RP-B401, API RP 651
+- نطاق DNV TAS0000505: يغطي مادة سبيكة HYAL Al-Zn-In فقط (covers HYAL alloy material only — https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505).
+- الصفحات الرسمية:
+  - https://www.cathprocp.com/ar/index.html
+  - https://www.cathprocp.com/aluminum-sacrificial-anodes.html
+  - https://www.cathprocp.com/mmo-titanium-ribbon-anode.html
+- واتساب المصنع: https://wa.me/8615978781890

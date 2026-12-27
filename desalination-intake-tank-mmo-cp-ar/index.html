@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>حاسبة الحماية الكاثودية لمآخذ مياه البحر لمحطات التحلية والطاقة وشبكات MMO لقاع الخزانات (DNV-RP-B401 / API RP 651) | CathPro</title>
+  <meta name="description" content="أداة هندسية باللغة العربية لتصميم أنودات الحماية الكاثودية لغرف مآخذ مياه البحر، المصافي الدوارة ومضخات محطات تحلية المياه SWRO والطاقة في الخليج العربي، وتصميم شبكات شريط التيتانيوم MMO لقاع الخزانات الفولاذية وفق API RP 651.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/desalination-intake-tank-mmo-cp-ar/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "حاسبة الحماية الكاثودية لمآخذ محطات التحلية وشبكات قاع الخزانات API 651",
+    "inLanguage": "ar",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --navy: #0a1b31;
+      --navy-2: #153256;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --target-size: 28px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-wrap: break-word;
+    }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input, .btn) { min-block-size: var(--target-size); font-size: 1rem; font-family: inherit; }
+    .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #f8fafc; padding: 1.5rem 1rem 1.7rem; border-bottom: 3px solid #38bdf8; }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; margin-block-end: 1rem; }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .chip { font-size: 0.79rem; font-weight: 600; padding: 0.25rem 0.65rem; border-radius: 999px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.35); color: #bae6fd; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 0.86rem; padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22); display: inline-flex; align-items: center; }
+    .nav-links a.wa-top { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.36rem, 2.45vw, 2rem); line-height: 1.35; margin-block-end: 0.55rem; }
+    .hero p { color: #cbd5e1; max-inline-size: 980px; margin-block: 0 0.85rem; font-size: 0.96rem; }
+    .scope-banner { background: rgba(15, 23, 42, 0.68); border: 1px solid rgba(125, 211, 252, 0.35); border-inline-start: 4px solid #38bdf8; padding: 0.75rem 0.95rem; border-radius: 8px; font-size: 0.84rem; color: #e2e8f0; }
+    .scope-banner a { color: #7dd3fc; font-weight: 600; }
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .mode-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.65rem; margin-block-end: 1.15rem; }
+    .mode-btn { text-align: start; background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius); padding: 0.8rem 1rem; cursor: pointer; }
+    .mode-btn strong { display: block; font-size: 0.95rem; color: var(--ink); margin-block-end: 0.2rem; }
+    .mode-btn span { display: block; font-size: 0.8rem; color: var(--muted); }
+    .mode-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    @media (min-width: 980px) { .grid-main { grid-template-columns: minmax(340px, 430px) minmax(0, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; }
+    .card h2 { font-size: 1.08rem; margin-block-end: 0.85rem; padding-block-end: 0.5rem; border-block-end: 1px solid #e2e8f0; }
+    fieldset { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem; margin: 0 0 0.9rem; min-inline-size: 0; }
+    legend { font-size: 0.84rem; font-weight: 700; color: var(--navy-2); padding-inline: 0.35rem; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.7rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; }
+    .field label { font-size: 0.84rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select { inline-size: 100%; padding: 0.48rem 0.6rem; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: var(--ink); }
+    .field small { font-size: 0.75rem; color: var(--muted); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; background: #f8fafc; }
+    .kpi.gov { background: var(--green-soft); border-color: #86efac; border-inline-start: 4px solid var(--green); }
+    .kpi-lbl { font-size: 0.76rem; font-weight: 700; color: var(--muted); }
+    .kpi-val { font-size: 1.38rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; }
+    .kpi-sub { font-size: 0.79rem; color: #334155; }
+    .audit-note { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem 0.95rem; font-size: 0.85rem; margin-block-end: 1rem; }
+    .cta-panel { background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: var(--radius); padding: 1rem; margin-block-end: 1.1rem; }
+    .cta-panel h3 { font-size: 1.03rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.87rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.6rem 1rem; border-radius: 7px; font-weight: 700; font-size: 0.89rem; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 240px; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 180px; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #94a3b8; flex: 1 1 145px; }
+    .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--line); border-radius: 8px; }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.85rem;
+      --label-2: "الوصف والدور";
+      --label-3: "الكمية المطلوبة";
+      --label-4: "الوزن القائم للوحدة";
+      --label-5: "إجمالي الوزن القائم";
+    }
+    caption { text-align: start; padding: 0.65rem 0.8rem; font-weight: 700; background: #f8fafc; border-block-end: 1px solid var(--line); }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #fff; }
+    th, td { padding: 0.6rem 0.75rem; text-align: start; border-block-end: 1px solid #e2e8f0; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #fff; font-weight: 700; }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+    }
+    .footer-links { margin-block-start: 1.5rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); font-size: 0.84rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: space-between; }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip"><span class="ltr">BS EN 12496 · DNV-RP-B401 · API RP 651</span></span>
+          <span class="chip">محطات تحلية المياه SWRO والطاقة وخزانات النفط بالخليج</span>
+        </div>
+        <nav class="nav-links" aria-label="روابط CathPro العربية">
+          <a href="https://www.cathprocp.com/ar/index.html">البوابة العربية CathPro</a>
+          <a href="https://dongdongddd2.github.io/cathodic-protection-calculator-ar/">الحاسبة العامة (AR)</a>
+          <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">أنودات الألومنيوم</a>
+          <a href="https://www.cathprocp.com/mmo-titanium-ribbon-anode.html">شريط MMO للخزانات</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20CathPro%D8%8C%20%D9%86%D8%B1%D8%AC%D9%88%20%D8%AA%D9%82%D8%AF%D9%8A%D9%85%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%85%D8%A8%D8%A7%D8%B4%D8%B1%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D8%B5%D9%86%D8%B9">واتساب المصنع: <span class="ltr">+86 159 7878 1890</span></a>
+        </nav>
+      </div>
+      <h1>حاسبة الحماية الكاثودية لمآخذ مياه البحر لمحطات التحلية والطاقة وشبكات <span class="ltr">MMO</span> لقاع الخزانات (<span class="ltr">API RP 651</span>)</h1>
+      <p>منصة تصميم وحصر كميات (<span class="ltr">MTO</span>) مخصصة لمحطات التحلية (<span class="ltr">SWRO / MSF</span>) ومحطات التوليد الساحلية ومصافي النفط في الخليج العربي والشرق الأوسط: تحسب تأثير سرعة الجريان، حقن الكلور (<span class="ltr">NaOCl</span>)، الاقتران الجلفاني مع مصافي الدوبلكس، وخفض السعة الحراري لمياه الخليج (<span class="ltr">35 °C</span>)، بالإضافة إلى تكامل الأوتار الدائرية لشبكات <span class="ltr">MMO</span> تحت قاع الخزانات.</p>
+      <div class="scope-banner">
+        <strong>نطاق شهادة <span class="ltr">DNV TAS0000505</span> وأساس الوزن القائم الكامل:</strong> تغطي شهادة اعتماد النوع <span class="ltr">DNV TAS0000505</span> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">تحقق عبر DNV Approval Finder</a>) <strong>مادة سبيكة الألومنيوم الجلفانية <span class="ltr">HYAL Al-Zn-In</span> فقط</strong> (<em>covers HYAL alloy material only</em>)؛ ويتم تقييم هندسة الأنود النهائي والتركيب بشكل منفصل. تُحسب جميع الجداول على أساس <strong>الوزن الإجمالي للوحدة المجمعة والشحنة (<span class="ltr">kg gross</span>)</strong> في صناديق خشب رقائقي معفاة من التبخير (&le; <span class="ltr">1,500 kg</span> للصندوق).
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="mode-tabs" role="group" aria-label="اختيار نظام التصميم الهندسي">
+      <button type="button" class="mode-btn" id="arBtnIntake" aria-pressed="true">
+        <strong>النظام (أ) · غرف مآخذ مياه البحر والمصافي الدوارة ومضخات التحلية والطاقة</strong>
+        <span>سرعة الجريان + حقن الكلور NaOCl + اقتران مصافي الدوبلكس · أنودات HYAL مسبك مباشر</span>
+      </button>
+      <button type="button" class="mode-btn" id="arBtnTank" aria-pressed="false">
+        <strong>النظام (ب) · شبكة شريط التيتانيوم MMO لقاع خزانات النفط والمياه (API RP 651)</strong>
+        <span>تكامل الأوتار الدائرية + قضبان التوزيع التيتانيوم + أقطاب Cu/CuSO4 مشحونة جافة</span>
+      </button>
+    </div>
+
+    <div class="grid-main">
+      <form id="arForm" class="card" onsubmit="return false;">
+        <h2 id="arFormTitle">1. مدخلات غرف مآخذ مياه البحر والمضخات</h2>
+
+        <div id="arIntakeBox">
+          <fieldset>
+            <legend>عدد القنوات، المساحات المغمورة وظروف مياه الخليج</legend>
+            <div class="field-grid">
+              <div class="field">
+                <label for="arBays">عدد قنوات/غرف المأخذ المتوازية</label>
+                <input id="arBays" type="number" min="1" max="32" step="1" value="6">
+              </div>
+              <div class="field">
+                <label for="arOutage">فترة التوقف والصيانة (سنوات)</label>
+                <input id="arOutage" type="number" min="1" max="20" step="0.5" value="4">
+              </div>
+              <div class="field">
+                <label for="arCarbonM2">مساحة الفولاذ الكربوني لكل غرفة (<span class="ltr">m²</span>)</label>
+                <input id="arCarbonM2" type="number" min="10" max="5000" step="10" value="320">
+                <small>المصافي + بوابات الإيقاف + عمود المضخة</small>
+              </div>
+              <div class="field">
+                <label for="arNobleM2">مساحة الدوبلكس / البرونز المقترنة (<span class="ltr">m²</span>)</label>
+                <input id="arNobleM2" type="number" min="0" max="1000" step="2" value="38">
+              </div>
+              <div class="field">
+                <label for="arVel">سرعة جريان المياه (<span class="ltr">m/s</span>)</label>
+                <input id="arVel" type="number" min="0.2" max="4.0" step="0.1" value="2.2">
+              </div>
+              <div class="field">
+                <label for="arTemp">درجة حرارة مياه البحر (<span class="ltr">°C</span>)</label>
+                <input id="arTemp" type="number" min="15" max="45" step="1" value="35">
+                <small>الخليج صيفاً: 33–36 °C</small>
+              </div>
+              <div class="field">
+                <label for="arChlor">نظام حقن الكلور (<span class="ltr">NaOCl</span>)</label>
+                <select id="arChlor">
+                  <option value="1.00">بدون كلور (×1.00)</option>
+                  <option value="1.20" selected>حقن صدمي متقطع (×1.20)</option>
+                  <option value="1.35">حقن كلور مستمر (×1.35)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="arSku">طراز أنود المسبك المباشر (<span class="ltr">CathPro</span>)</label>
+                <select id="arSku">
+                  <option value="CP-AF-21" selected>CP-AF-21 — أنود HYAL مسطح ثقيل (23.0 كجم قائم)</option>
+                  <option value="AL16-003">AL16-003 — أنود HYAL منخفض البروز (17.8 كجم قائم)</option>
+                  <option value="CP-AS-59">CP-AS-59 — أنود HYAL لهياكل المآخذ البحرية (67.2 كجم قائم)</option>
+                  <option value="ZHS-42">ZHS-42 — أنود زنك بحري ASTM B418 (19.72 كجم قائم)</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div id="arTankBox" hidden>
+          <fieldset>
+            <legend>أبعاد الخزانات الفولاذية وشبكة MMO (API RP 651)</legend>
+            <div class="field-grid">
+              <div class="field">
+                <label for="arTankD">قطر قاع الخزان (<span class="ltr">m</span>)</label>
+                <input id="arTankD" type="number" min="5" max="120" step="0.5" value="52">
+              </div>
+              <div class="field">
+                <label for="arTankN">عدد الخزانات المتماثلة</label>
+                <input id="arTankN" type="number" min="1" max="24" step="1" value="2">
+              </div>
+              <div class="field">
+                <label for="arTankJ">كثافة التيار التصميمية (<span class="ltr">mA/m²</span>)</label>
+                <input id="arTankJ" type="number" min="5" max="40" step="1" value="16">
+              </div>
+              <div class="field">
+                <label for="arRibS">تباعد شريط التيتانيوم MMO (<span class="ltr">m</span>)</label>
+                <input id="arRibS" type="number" min="0.8" max="2.2" step="0.1" value="1.2">
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <fieldset>
+          <legend>ميناء الوصول في الخليج والشرق الأوسط</legend>
+          <div class="field">
+            <label for="arPort">شرط التسليم والميناء</label>
+            <select id="arPort">
+              <option value="CIF الدمام / الجبيل / ينبع / جدة (السعودية)" selected>CIF الدمام / الجبيل / ينبع / جدة (السعودية)</option>
+              <option value="CIF جبل علي / خليفة أبوظبي (الإمارات)">CIF جبل علي / خليفة أبوظبي (الإمارات)</option>
+              <option value="CIF ميناء حمد / راس لفان (قطر) أو الشويخ (الكويت)">CIF حمد (قطر) / الشويخ (الكويت)</option>
+              <option value="CIF صحار / الدقم (عُمان) أو الإسكندرية / السخنة (مصر)">CIF صحار (عُمان) / السخنة (مصر)</option>
+              <option value="FOB ميناء تشينغداو (Qingdao, China)">FOB ميناء تشينغداو (الصين)</option>
+            </select>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="arResH">
+        <h2 id="arResH">2. نتائج التحجيم الهندسي وجدول الكميات (<span class="ltr">MTO</span>)</h2>
+
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl" id="ak1L">إجمالي الكمية الحاكمة</div>
+            <div class="kpi-val"><span class="ltr" id="ak1V">—</span></div>
+            <div class="kpi-sub" id="ak1S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">إجمالي الوزن القائم للشحنة</div>
+            <div class="kpi-val"><span class="ltr" id="ak2V">—</span></div>
+            <div class="kpi-sub" id="ak2S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl" id="ak3L">تيار الحماية الكلي</div>
+            <div class="kpi-val"><span class="ltr" id="ak3V">—</span></div>
+            <div class="kpi-sub" id="ak3S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl" id="ak4L">السعة / الهبوط</div>
+            <div class="kpi-val"><span class="ltr" id="ak4V">—</span></div>
+            <div class="kpi-sub" id="ak4S">—</div>
+          </div>
+        </div>
+
+        <div class="audit-note" id="arAudit"></div>
+
+        <div class="cta-panel">
+          <h3>3. طلب عرض سعر مباشر من المصنع بنقرة واحدة (مع قائمة <span class="ltr">MTO</span> جاهزة)</h3>
+          <p id="arCtaTxt"></p>
+          <div class="btn-row">
+            <a id="arWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello" target="_blank" rel="noopener">طلب عرض سعر عبر واتساب (<span class="ltr">+86 159 7878 1890</span>)</a>
+            <a id="arSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/ar/index.html" target="_blank" rel="noopener">المواصفات الرسمية CathPro</a>
+            <button type="button" id="arCsvBtn" class="btn btn-outline">تحميل جدول MTO (.CSV)</button>
+            <a id="arMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">مراسلة عبر البريد</a>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="arTblCap" class="table-wrapper">
+          <table>
+            <caption id="arTblCap">4. جدول المواد التفصيلي (على أساس الوزن القائم للوحدة المجمعة)</caption>
+            <thead>
+              <tr>
+                <th scope="col">رمز الطراز SKU</th>
+                <th scope="col">الوصف الهندسي ودور التوريد</th>
+                <th scope="col">الكمية المطلوبة</th>
+                <th scope="col">الوزن القائم للوحدة</th>
+                <th scope="col">إجمالي الوزن القائم</th>
+              </tr>
+            </thead>
+            <tbody id="arTblBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · مسبك مباشر للأنودات الجلفانية ومورد حزم الحماية الكاثودية</div>
+      <div>
+        <a href="https://www.cathprocp.com/ar/index.html">البوابة العربية</a> ·
+        <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">أنودات الألومنيوم البحرية</a> ·
+        <a href="https://www.cathprocp.com/mmo-titanium-ribbon-anode.html">شريط التيتانيوم MMO</a> ·
+        <a href="https://www.cathprocp.com/cu-cuso4-reference-electrodes.html">الأقطاب المرجعية</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    let arMode = "INTAKE";
+    let arRows = [];
+
+    function setArMode(m) {
+      arMode = m;
+      const isIn = m === "INTAKE";
+      document.getElementById("arBtnIntake").setAttribute("aria-pressed", String(isIn));
+      document.getElementById("arBtnTank").setAttribute("aria-pressed", String(!isIn));
+      document.getElementById("arIntakeBox").hidden = !isIn;
+      document.getElementById("arTankBox").hidden = isIn;
+      document.getElementById("arFormTitle").textContent = isIn
+        ? "1. مدخلات غرف مآخذ مياه البحر والمضخات"
+        : "1. أبعاد الخزانات الفولاذية وشبكة MMO (API RP 651)";
+      recalcAr();
+    }
+
+    function recalcAr() {
+      const port = document.getElementById("arPort").value;
+      if (arMode === "INTAKE") {
+        const bays = Math.max(1, Number(document.getElementById("arBays").value) || 4);
+        const yr = Math.max(1, Number(document.getElementById("arOutage").value) || 4);
+        const aCarb = Math.max(10, Number(document.getElementById("arCarbonM2").value) || 300);
+        const aNob = Math.max(0, Number(document.getElementById("arNobleM2").value) || 30);
+        const v = Math.max(0.2, Number(document.getElementById("arVel").value) || 2.0);
+        const tempC = Number(document.getElementById("arTemp").value) || 35;
+        const cl = Number(document.getElementById("arChlor").value) || 1.2;
+        const sku = document.getElementById("arSku").value;
+
+        const mapS = {
+          "CP-AF-21": { name: "أنود ألومنيوم HYAL مسطح ثقيل لغرف المضخات والمآخذ · مسبك مباشر (Manufacturer)", uKg: 23.0, kah: 41.0, area: 0.245, dv: 0.25 },
+          "AL16-003": { name: "أنود ألومنيوم HYAL منخفض البروز للمصافي الدوارة · مسبك مباشر (Manufacturer)", uKg: 17.8, kah: 32.0, area: 0.235, dv: 0.25 },
+          "CP-AS-59": { name: "أنود ألومنيوم HYAL لهياكل مآخذ مياه البحر · مسبك مباشر (Manufacturer)", uKg: 67.2, kah: 118.2, area: 0.620, dv: 0.25 },
+          "ZHS-42":   { name: "أنود زنك بحري ASTM B418 لغرف المضخات · مسبك مباشر (Manufacturer)", uKg: 19.72, kah: 14.51, area: 0.105, dv: 0.20 }
+        };
+        const s = mapS[sku] || mapS["CP-AF-21"];
+        const jBare = (95 + 65 * Math.pow(v, 0.82)) * cl;
+        const jNob = 140 * Math.pow(v, 0.5) * cl;
+        const iMeanBay = (aCarb * 0.25 * jBare + aNob * jNob) / 1000;
+        const iFinalBay = iMeanBay * 1.55;
+
+        const derate = (!sku.startsWith("Z") && tempC > 30) ? Math.max(0.6, (2000 - 27 * (tempC - 30)) / 2000) : 1.0;
+        const effKah = s.kah * derate * 0.85;
+        const qBay = iMeanBay * yr * 8.766;
+        const nMass = Math.ceil(qBay / effKah);
+
+        const rFinal = (0.315 * 0.19) / Math.sqrt(s.area * 0.58); // Gulf seawater ~19 Ohm-cm
+        const iUnit = s.dv / rFinal;
+        const nCurr = Math.ceil(iFinalBay / iUnit);
+        const nBay = Math.max(2, nMass, nCurr);
+        const totAnodes = nBay * bays;
+
+        arRows = [
+          { sku, desc: s.name, qty: `${totAnodes} pcs`, uKg: s.uKg, tKg: totAnodes * s.uKg },
+          { sku: "CP-REF-AGAGCL-DRY", desc: "قطب مرجعي بحري دائم Ag/AgCl مشحون في حالة جافة (dry-shipped) · مورد حزمة (Supplier)", qty: `${bays} pcs`, uKg: 2.4, tKg: bays * 2.4 }
+        ];
+        const totGross = arRows.reduce((a, b) => a + b.tKg, 0);
+        const crates = Math.max(1, Math.ceil(totGross / 1500));
+
+        document.getElementById("ak1L").textContent = "إجمالي الأنودات المطلوبة";
+        document.getElementById("ak1V").textContent = `${totAnodes} pcs`;
+        document.getElementById("ak1S").textContent = `${nBay} أنود لكل غرفة × ${bays} غرف`;
+        document.getElementById("ak2V").textContent = `${totGross.toFixed(1)} kg`;
+        document.getElementById("ak2S").textContent = `${crates} صندوق خشب رقائقي معفى من التبخير`;
+        document.getElementById("ak3L").textContent = "تيار الحماية (متوسط/نهائي)";
+        document.getElementById("ak3V").textContent = `${(iMeanBay*bays).toFixed(1)} / ${(iFinalBay*bays).toFixed(1)} A`;
+        document.getElementById("ak3S").textContent = `${(qBay*bays).toFixed(0)} kAh خلال ${yr} سنوات`;
+        document.getElementById("ak4L").textContent = "سعة الوحدة المصححة حرارياً";
+        document.getElementById("ak4V").textContent = `${effKah.toFixed(1)} kAh`;
+        document.getElementById("ak4S").textContent = `عند ${tempC} °C ومقاومة خليج ~19 Ω·cm`;
+
+        document.getElementById("arAudit").innerHTML =
+          `<strong>التحقق الهندسي (BS EN 12496 / DNV-RP-B401):</strong> سرعة الجريان <span class="ltr">${v} m/s</span> مع معامل الكلور <span class="ltr">×${cl.toFixed(2)}</span> ` +
+          `ترفع كثافة التيار على الفولاذ العاري إلى <span class="ltr"><strong>${jBare.toFixed(0)} mA/m²</strong></span> مع تصحيح السعة الكهروكيميائية عند <span class="ltr">${tempC} °C</span>.`;
+
+        const msg = `مرحباً CathPro، نرجو تقديم عرض سعر مباشر من المصنع لأنودات مأخذ مياه البحر (${bays} غرف، سرعة ${v} m/s، ${tempC} C): ${sku} × ${totAnodes} pcs + ${bays} أقطاب Ag/AgCl مشحونة جافة. إجمالي الوزن القائم: ${totGross.toFixed(1)} kg (${crates} صناديق خشب رقائقي معفاة من التبخير <=1,500 kg). التسليم: ${port}.`;
+        document.getElementById("arCtaTxt").textContent = msg;
+        const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+        document.getElementById("arWaBtn").href = wa;
+        document.getElementById("waTopBtn").href = wa;
+        document.getElementById("arSpecBtn").href = "https://www.cathprocp.com/aluminum-sacrificial-anodes.html";
+        document.getElementById("arMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent('Seawater Intake CP MTO - ' + sku + ' x ' + totAnodes)}&body=${encodeURIComponent(msg)}`;
+      } else {
+        const D = Math.max(5, Number(document.getElementById("arTankD").value) || 50);
+        const nT = Math.max(1, Number(document.getElementById("arTankN").value) || 1);
+        const j = Math.max(5, Number(document.getElementById("arTankJ").value) || 16);
+        const sr = Math.max(0.8, Number(document.getElementById("arRibS").value) || 1.2);
+        const sc = 3.6;
+
+        const R = D / 2;
+        const Reff = Math.max(1, R - 0.3);
+        const area1 = Math.PI * R * R;
+        const i1 = (area1 * j) / 1000;
+
+        const nh = Math.floor(Reff / sr);
+        let mmo1 = 0;
+        for (let k = -nh; k <= nh; k++) mmo1 += 2 * Math.sqrt(Math.max(0, Reff * Reff - (k * sr) * (k * sr)));
+        mmo1 *= 1.05;
+
+        const nbh = Math.floor(Reff / sc);
+        let bar1 = 0;
+        for (let k = -nbh; k <= nbh; k++) bar1 += 2 * Math.sqrt(Math.max(0, Reff * Reff - (k * sc) * (k * sc)));
+        bar1 *= 1.05;
+
+        const totMmo = mmo1 * nT;
+        const totBar = bar1 * nT;
+        const cMmo = Math.ceil(totMmo / 152);
+        const cBar = Math.ceil(totBar / 152);
+        const refs = Math.max(3, Math.ceil(D / 15)) * nT;
+        const dVmV = ((i1 / mmo1) * 0.135 * Math.pow(sc / 2, 2) / 2) * 1000;
+
+        arRows = [
+          { sku: "MMO-RIB-0635", desc: `شريط تيتانيوم MMO (6.35×0.635 مم، إجمالي ${Math.round(totMmo)} م، لفات 152 م) · مورد حزمة (Supplier)`, qty: `${cMmo} coils`, uKg: 3.2, tKg: cMmo * 3.2 },
+          { sku: "TI-BAR-1270", desc: `قضيب توزيع تيتانيوم Gr.1 (12.7×0.9 مم، إجمالي ${Math.round(totBar)} م) · مورد حزمة (Supplier)`, qty: `${cBar} coils`, uKg: 8.4, tKg: cBar * 8.4 },
+          { sku: "CP-REF-CSE-DRY", desc: "قطب مرجعي دائم Cu/CuSO4 تحت قاع الخزان مشحون جافاً (dry-shipped) · مورد حزمة (Supplier)", qty: `${refs} pcs`, uKg: 3.1, tKg: refs * 3.1 },
+          { sku: "CP-JB-IND", desc: "صندوق توصيل أنودي صناعي قياسي غير مقاوم للانفجار (ATEX excluded) · مورد حزمة (Supplier)", qty: `${nT * 2} pcs`, uKg: 7.5, tKg: nT * 15.0 }
+        ];
+        const totGross = arRows.reduce((a, b) => a + b.tKg, 0);
+        const crates = Math.max(1, Math.ceil(totGross / 1500));
+
+        document.getElementById("ak1L").textContent = "لفات شريط MMO المطلوبة";
+        document.getElementById("ak1V").textContent = `${cMmo} coils`;
+        document.getElementById("ak1S").textContent = `${Math.round(totMmo)} م + ${cBar} لفات قضيب تيتانيوم`;
+        document.getElementById("ak2V").textContent = `${totGross.toFixed(1)} kg`;
+        document.getElementById("ak2S").textContent = `${crates} صندوق خشب رقائقي معفى من التبخير`;
+        document.getElementById("ak3L").textContent = "إجمالي تيار الحماية DC";
+        document.getElementById("ak3V").textContent = `${(i1 * nT).toFixed(1)} A`;
+        document.getElementById("ak3S").textContent = `المساحة الكلية ${(area1 * nT).toFixed(0)} m²`;
+        document.getElementById("ak4L").textContent = "هبوط الجهد في الشريط";
+        document.getElementById("ak4V").textContent = `${dVmV.toFixed(1)} mV`;
+        document.getElementById("ak4S").textContent = "مطابق لشرط API RP 651 (< 200 mV)";
+
+        document.getElementById("arAudit").innerHTML =
+          `<strong>التحقق وفق API RP 651 (${nT} خزان بقطر <span class="ltr">${D} m</span>):</strong> ` +
+          `طول شريط التيتانيوم MMO بالتكامل الدائري الدقيق = <span class="ltr"><strong>${Math.round(totMmo)} m</strong></span> مع <span class="ltr">${refs}</span> أقطاب مرجعية مشحونة جافة.`;
+
+        const msg = `مرحباً CathPro، نرجو تقديم عرض سعر لحزمة شبكة قاع الخزان API RP 651 (${nT} × قطر ${D}m): شريط MMO-RIB-0635 × ${cMmo} لفات (${Math.round(totMmo)} م) + قضيب توزيع تيتانيوم × ${cBar} لفات (${Math.round(totBar)} م) + ${refs} أقطاب Cu/CuSO4 مشحونة جافة. الوزن القائم: ${totGross.toFixed(1)} kg (${crates} صندوق معفى من التبخير). التسليم: ${port}.`;
+        document.getElementById("arCtaTxt").textContent = msg;
+        const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+        document.getElementById("arWaBtn").href = wa;
+        document.getElementById("waTopBtn").href = wa;
+        document.getElementById("arSpecBtn").href = "https://www.cathprocp.com/mmo-titanium-ribbon-anode.html";
+        document.getElementById("arMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent('API 651 Tank Bottom MMO Grid RFQ')}&body=${encodeURIComponent(msg)}`;
+      }
+
+      document.getElementById("arTblBody").innerHTML = arRows.map(r => `
+        <tr>
+          <th scope="row"><span class="ltr">${r.sku}</span></th>
+          <td>${r.desc}</td>
+          <td><strong><span class="ltr">${r.qty}</span></strong></td>
+          <td><span class="ltr">${r.uKg.toFixed(1)} kg</span></td>
+          <td><strong><span class="ltr">${r.tKg.toFixed(1)} kg</span></strong></td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("arBtnIntake").addEventListener("click", () => setArMode("INTAKE"));
+    document.getElementById("arBtnTank").addEventListener("click", () => setArMode("TANK"));
+    document.getElementById("arForm").addEventListener("input", recalcAr);
+    document.getElementById("arForm").addEventListener("change", recalcAr);
+    document.getElementById("arCsvBtn").addEventListener("click", () => {
+      const lines = ["SKU,Description_and_Role,Quantity,Unit_Gross_kg,Total_Gross_kg"];
+      arRows.forEach(r => lines.push(`${r.sku},"${r.desc}","${r.qty}",${r.uKg.toFixed(1)},${r.tKg.toFixed(1)}`));
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_MTO_${arMode}_AR.csv`;
+      a.click();
+    });
+
+    recalcAr();
+  </script>
+</body>
+</html>

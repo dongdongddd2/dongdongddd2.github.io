@@ -1,0 +1,14 @@
+{
+  "tool": "حاسبة الحماية الكاثودية لمآخذ مياه البحر لمحطات التحلية والطاقة وشبكات MMO لقاع الخزانات",
+  "language": "ar",
+  "direction": "rtl",
+  "standards": [
+    "BS EN 12496",
+    "DNV-RP-B401",
+    "API RP 651",
+    "ISO 15589-2"
+  ],
+  "dnv_scope_notice": "تغطي شهادة DNV TAS0000505 مادة سبيكة الألومنيوم HYAL Al-Zn-In فقط (covers HYAL alloy material only)؛ ويتم تقييم هندسة الأنود النهائي والتركيب بشكل منفصل.",
+  "dnv_verify_url": "https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505",
+  "packing_basis": "صناديق خشب رقائقي معفاة من التبخير (<= 1,500 كجم وزن قائم للصندوق)"
+}
