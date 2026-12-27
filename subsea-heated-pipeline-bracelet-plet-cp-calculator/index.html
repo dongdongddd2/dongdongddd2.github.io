@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DNV-RP-F103 Subsea Heated Pipeline Bracelet Anode Thermal Derating &amp; PLET/PLEM Drain MTO Calculator | CathPro</title>
+  <meta name="description" content="Free DNV-RP-F103 &amp; ISO 15589-2 subsea pipeline bracelet anode sizing calculator: computes elevated-temperature HYAL capacity derating (>30 °C), +1 mA/(m²·°C) thermal current density penalty, Concrete Weight Coating (CWC) outer-surface McCoy resistance, joint-interval spacing, and PLET/PLEM stand-off anode MTO.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/subsea-heated-pipeline-bracelet-plet-cp-calculator/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "DNV-RP-F103 Subsea Heated Pipeline Half-Shell Bracelet Anode & PLET/PLEM CP Calculator",
+    "inLanguage": "en",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --navy: #0a1b30;
+      --navy-2: #153359;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --target-size: 28px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.56; overflow-wrap: break-word; }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input, .btn) { min-block-size: var(--target-size); font-size: 1rem; }
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #f8fafc; padding: 1.5rem 1rem 1.7rem; border-bottom: 3px solid #38bdf8; }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; margin-block-end: 1rem; }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .chip { font-size: 0.78rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.38); color: #bae6fd; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 0.85rem; padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22); display: inline-flex; align-items: center; }
+    .nav-links a.wa-top { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.36rem, 2.45vw, 2.02rem); line-height: 1.25; margin-block-end: 0.55rem; }
+    .hero p { color: #cbd5e1; max-inline-size: 980px; margin-block: 0 0.85rem; font-size: 0.95rem; }
+    .scope-banner { background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(125, 211, 252, 0.35); border-inline-start: 4px solid #38bdf8; padding: 0.75rem 0.95rem; border-radius: 8px; font-size: 0.83rem; color: #e2e8f0; }
+    .scope-banner a { color: #7dd3fc; font-weight: 600; }
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .preset-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; margin-block-end: 1.2rem; }
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.6rem; }
+    .preset-btn { text-align: left; background: #f8fafc; border: 1.5px solid var(--line); border-radius: 8px; padding: 0.65rem 0.8rem; cursor: pointer; }
+    .preset-btn strong { display: block; font-size: 0.88rem; color: var(--ink); margin-block-end: 0.2rem; }
+    .preset-btn span { display: block; font-size: 0.77rem; color: var(--muted); }
+    .preset-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    @media (min-width: 980px) { .grid-main { grid-template-columns: minmax(340px, 435px) minmax(0, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; }
+    .card h2 { font-size: 1.08rem; margin-block-end: 0.85rem; padding-block-end: 0.5rem; border-block-end: 1px solid #e2e8f0; }
+    fieldset { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem; margin: 0 0 0.9rem; min-inline-size: 0; }
+    legend { font-size: 0.82rem; font-weight: 700; color: var(--navy-2); padding-inline: 0.35rem; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.7rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select { inline-size: 100%; padding: 0.48rem 0.6rem; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: var(--ink); }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; background: #f8fafc; }
+    .kpi.gov { background: var(--green-soft); border-color: #86efac; border-inline-start: 4px solid var(--green); }
+    .kpi-lbl { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; }
+    .kpi-sub { font-size: 0.78rem; color: #334155; }
+    .audit-note { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem 0.95rem; font-size: 0.84rem; margin-block-end: 1rem; }
+    .cta-panel { background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: var(--radius); padding: 1rem; margin-block-end: 1.1rem; }
+    .cta-panel h3 { font-size: 1.02rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.86rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.6rem 1rem; border-radius: 7px; font-weight: 700; font-size: 0.88rem; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 250px; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 190px; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #94a3b8; flex: 1 1 150px; }
+    .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--line); border-radius: 8px; }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.83rem;
+      --label-2: "Pipe OD & Profile";
+      --label-3: "Exposed Area (m²)";
+      --label-4: "Unit Gross (kg)";
+      --label-5: "20°C vs Hot kAh";
+    }
+    caption { text-align: left; padding: 0.65rem 0.8rem; font-weight: 700; background: #f8fafc; border-block-end: 1px solid var(--line); }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #fff; }
+    th, td { padding: 0.6rem 0.72rem; text-align: left; border-block-end: 1px solid #e2e8f0; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #fff; font-weight: 700; }
+    tbody tr.active-tr th, tbody tr.active-tr td { background: #e0f2fe; }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+    }
+    .footer-links { margin-block-start: 1.5rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); font-size: 0.83rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: space-between; }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">DNV-RP-F103 · ISO 15589-2 · Subsea Heated Flowlines &amp; CWC Trunklines</span>
+          <span class="chip">Half-Shell Tapered / CWC Bracelets (u=0.80) + PLET/PLEM Stand-Off Anodes</span>
+        </div>
+        <nav class="nav-links" aria-label="CathPro Subsea Pipeline links">
+          <a href="https://dongdongddd2.github.io/">All CP Calculators</a>
+          <a href="https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html">Subsea Bracelet Anodes</a>
+          <a href="https://www.cathprocp.com/models/a1td-1-standoff-offshore-aluminum-anode.html">PLET/PLEM Stand-Off</a>
+          <a href="https://dongdongddd2.github.io/pipeline-cp-attenuation-spacing-calculator/">cosh Attenuation Check</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Hello%20CathPro%2C%20please%20quote%20DNV-RP-F103%20subsea%20pipeline%20bracelet%20and%20PLET%20anodes">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>DNV-RP-F103 Subsea Heated Pipeline Half-Shell Bracelet Anode Thermal Derating &amp; PLET/PLEM MTO Calculator</h1>
+      <p>Implements full <code>DNV-RP-F103</code> thermal &amp; burial physics for subsea S-lay, J-lay, and reel-lay pipelines: <code>+1 mA/(m&sup2;&middot;&deg;C)</code> elevated-temperature current density above <code>25 &deg;C</code>, linear <code>HYAL Al-Zn-In</code> capacity derating above <code>30 &deg;C</code>, Concrete Weight Coating (CWC) outer-surface McCoy resistance (<code>u = 0.80</code>), integer pipe-joint spacing (<code>N &times; 12.2 m</code>), and bonded PLET/PLEM stand-off anode drain.</p>
+      <div class="scope-banner">
+        <strong>DNV TAS0000505 Scope &amp; Foundry Gross-Weight Basis:</strong> DNV Type Approval Certificate <code>TAS0000505</code> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">verify on DNV Approval Finder</a>) <strong>covers HYAL Al-Zn-In sacrificial-anode alloy material only</strong>; individual half-shell bracelet casting dimensions, bolt/weld strap details, and pipeline installation are evaluated separately. All MTO weights report <strong>Complete Unit Assembly Gross Weight (kg)</strong> in fumigation-free plywood crates (&le; 1,500 kg gross/crate).
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="preset-box" aria-label="Subsea pipeline bracelet presets">
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="hot_flowline_16" aria-pressed="true">
+          <strong>1. 16&Prime; Heated Subsea Tie-Back Flowline (62 &deg;C Interface, 28 km)</strong>
+          <span>3LPP wet-insulated · Buried trench &rho; = 110 &Omega;&middot;cm · +2 PLETs · CP-AB-16IN</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="gas_trunk_32" aria-pressed="false">
+          <strong>2. 32&Prime; Concrete-Coated (CWC) Export Gas Trunkline (65 km)</strong>
+          <span>3LPE + CWC cut-out · Exposed seabed &rho; = 26 &Omega;&middot;cm · 35 yrs · CP-AB-32IN</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="spm_sea_line_24" aria-pressed="false">
+          <strong>3. 24&Prime; Crude SPM / CBM Subsea Loading Sea-Line (12 km)</strong>
+          <span>45 &deg;C warm crude · Shallow mud &rho; = 85 &Omega;&middot;cm · 25 yrs · CP-AB-24IN</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="infield_12" aria-pressed="false">
+          <strong>4. 12&Prime; Deepwater Production &amp; Water-Injection Line (18 km)</strong>
+          <span>55 &deg;C fluid · +2 subsea manifolds/PLEMs · 25 yrs · CP-AB-12IN + CP-AS-291</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="brForm" class="card" onsubmit="return false;">
+        <h2>1. Subsea Pipeline Size, Anode Interface Temp &amp; Burial Regime</h2>
+        <fieldset>
+          <legend>DNV-RP-F103 Thermal &amp; Coating Breakdown Inputs</legend>
+          <div class="field-grid">
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="brSku">Half-Shell Bracelet Anode Size (Manufacturer)</label>
+              <select id="brSku">
+                <option value="CP-AB-08IN">CP-AB-08IN — 8&Prime; (219.1 mm) Half-Shell Bracelet (42.0 kg gross · 76 kAh @20°C)</option>
+                <option value="CP-AB-12IN">CP-AB-12IN — 12&Prime; (323.9 mm) Half-Shell Bracelet (68.0 kg gross · 124 kAh @20°C)</option>
+                <option value="CP-AB-16IN" selected>CP-AB-16IN — 16&Prime; (406.4 mm) Half-Shell Bracelet (96.0 kg gross · 178 kAh @20°C)</option>
+                <option value="CP-AB-20IN">CP-AB-20IN — 20&Prime; (508.0 mm) CWC/Tapered Bracelet (134.0 kg gross · 248 kAh @20°C)</option>
+                <option value="CP-AB-24IN">CP-AB-24IN — 24&Prime; (609.6 mm) CWC Cut-Out Bracelet (178.0 kg gross · 332 kAh @20°C)</option>
+                <option value="CP-AB-32IN">CP-AB-32IN — 32&Prime; (812.8 mm) Trunkline CWC Bracelet (246.0 kg gross · 462 kAh @20°C)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="brKm">Pipeline Length L (km)</label>
+              <input id="brKm" type="number" min="0.5" max="500" step="0.5" value="28">
+            </div>
+            <div class="field">
+              <label for="brTemp">Anode Surface Temp (&deg;C)</label>
+              <input id="brTemp" type="number" min="4" max="85" step="1" value="62">
+              <small>Outer coating/anode interface T</small>
+            </div>
+            <div class="field">
+              <label for="brBurial">Seabed Exposure</label>
+              <select id="brBurial">
+                <option value="exposed">Non-Buried Seawater (50 mA/m² @25°C, 2,500 Ah/kg)</option>
+                <option value="buried" selected>Trenched / Mud-Buried (20 mA/m² @25°C, 2,000 Ah/kg)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="brRho">Seawater / Mud &rho; (&Omega;&middot;cm)</label>
+              <input id="brRho" type="number" min="18" max="300" step="2" value="110">
+              <small>Open sea 22–30 · Seabed mud 70–150</small>
+            </div>
+            <div class="field">
+              <label for="brFcm">Mean Breakdown f_cm (%)</label>
+              <input id="brFcm" type="number" min="0.3" max="20" step="0.1" value="2.0">
+            </div>
+            <div class="field">
+              <label for="brFcf">Final EoL Breakdown f_cf (%)</label>
+              <input id="brFcf" type="number" min="0.5" max="30" step="0.1" value="3.5">
+            </div>
+            <div class="field">
+              <label for="brJoints">Max Joint Spacing (×12.2 m)</label>
+              <input id="brJoints" type="number" min="3" max="25" step="1" value="10">
+              <small>10 joints = 122 m max pitch</small>
+            </div>
+            <div class="field">
+              <label for="brLife">Design Life (Years)</label>
+              <input id="brLife" type="number" min="5" max="45" step="1" value="25">
+            </div>
+            <div class="field">
+              <label for="brPlets">Bonded PLETs / PLEMs</label>
+              <input id="brPlets" type="number" min="0" max="12" step="1" value="2">
+              <small>Adds CP-AS-291 stand-off MTO</small>
+            </div>
+            <div class="field">
+              <label for="brPort">Lay-Barge Mobilization Port</label>
+              <select id="brPort">
+                <option value="CIF Batam / Singapore / Sharjah / Jebel Ali" selected>CIF Batam / Singapore / Sharjah / Jebel Ali</option>
+                <option value="CIF Rotterdam / Aberdeen / Dusavik / Port Harcourt">CIF Rotterdam / Aberdeen / Dusavik / Port Harcourt</option>
+                <option value="CIF Macaé / Rio / Ciudad del Carmen / Houston">CIF Macaé / Rio / Ciudad del Carmen / Houston</option>
+                <option value="FOB Qingdao Port, China">FOB Qingdao Port, China</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="brResH">
+        <h2 id="brResH">2. DNV-RP-F103 Bracelet &amp; PLET Stand-Off MTO Summary</h2>
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl">Bracelet Sets &amp; Pitch</div>
+            <div class="kpi-val" id="brk1V">—</div>
+            <div class="kpi-sub" id="brk1S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">PLET Stand-Off Anodes</div>
+            <div class="kpi-val" id="brk2V">—</div>
+            <div class="kpi-sub" id="brk2S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Total Shipment Gross</div>
+            <div class="kpi-val" id="brk3V">—</div>
+            <div class="kpi-sub" id="brk3S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Hot Derated Capacity</div>
+            <div class="kpi-val" id="brk4V">—</div>
+            <div class="kpi-sub" id="brk4S">—</div>
+          </div>
+        </div>
+
+        <div class="audit-note" id="brAudit"></div>
+
+        <div class="cta-panel">
+          <h3>3. Request Subsea Bracelet &amp; PLET Anode Foundry Quote (1-Click WhatsApp)</h3>
+          <p id="brCtaTxt"></p>
+          <div class="btn-row">
+            <a id="brWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello" target="_blank" rel="noopener">WhatsApp Subsea Bracelet MTO (+86 159 7878 1890)</a>
+            <a id="brSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html" target="_blank" rel="noopener">Bracelet Anodes Catalog</a>
+            <button type="button" id="brCsvBtn" class="btn btn-outline">Export Subsea MTO (.CSV)</button>
+            <a id="brMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Email Subsea Desk</a>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="brCap" class="table-wrapper">
+          <table>
+            <caption id="brCap">4. CathPro Half-Shell Subsea Pipeline Bracelet Schedule (u = 0.80 · Complete Unit Assembly Gross Weight)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Bracelet SKU</th>
+                <th scope="col">Pipe OD &amp; Profile</th>
+                <th scope="col">Outer Area</th>
+                <th scope="col">Unit Gross</th>
+                <th scope="col">20&deg;C vs Hot kAh</th>
+              </tr>
+            </thead>
+            <tbody id="brBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · Direct Foundry for DNV-RP-F103 Half-Shell Bracelet &amp; DNV-RP-B401 Stand-Off HYAL Anodes</div>
+      <div>
+        <a href="https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html">Subsea Pipeline Bracelet Anodes</a> ·
+        <a href="https://www.cathprocp.com/models/a1td-1-standoff-offshore-aluminum-anode.html">PLET/PLEM Stand-Off Anodes</a> ·
+        <a href="https://dongdongddd2.github.io/pipeline-cp-attenuation-spacing-calculator/">cosh Attenuation Calculator</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const MODELS = [{"sku": "CP-AB-08IN", "od_in": 8, "od_m": 0.2191, "name": "8-Inch Half-Shell Tapered Subsea Bracelet HYAL Anode (DNV-RP-F103)", "gross_kg": 42.0, "kah_20c": 76.0, "area_m2": 0.44}, {"sku": "CP-AB-12IN", "od_in": 12, "od_m": 0.3239, "name": "12-Inch Half-Shell Tapered Subsea Bracelet HYAL Anode (DNV-RP-F103)", "gross_kg": 68.0, "kah_20c": 124.0, "area_m2": 0.65}, {"sku": "CP-AB-16IN", "od_in": 16, "od_m": 0.4064, "name": "16-Inch Half-Shell Tapered Subsea Bracelet HYAL Anode (DNV-RP-F103)", "gross_kg": 96.0, "kah_20c": 178.0, "area_m2": 0.88}, {"sku": "CP-AB-20IN", "od_in": 20, "od_m": 0.508, "name": "20-Inch Half-Shell Tapered/CWC Flush Bracelet HYAL Anode", "gross_kg": 134.0, "kah_20c": 248.0, "area_m2": 1.15}, {"sku": "CP-AB-24IN", "od_in": 24, "od_m": 0.6096, "name": "24-Inch Half-Shell CWC Cut-Out Subsea Bracelet HYAL Anode", "gross_kg": 178.0, "kah_20c": 332.0, "area_m2": 1.46}, {"sku": "CP-AB-32IN", "od_in": 32, "od_m": 0.8128, "name": "32-Inch Trunkline CWC Cut-Out Subsea Bracelet HYAL Anode", "gross_kg": 246.0, "kah_20c": 462.0, "area_m2": 1.88}];
+    const PRESETS = {
+      hot_flowline_16: { sku: "CP-AB-16IN", km: 28, temp: 62, bur: "buried",  rho: 110, fcm: 2.0, fcf: 3.5, jnt: 10, yr: 25, plets: 2 },
+      gas_trunk_32:    { sku: "CP-AB-32IN", km: 65, temp: 28, bur: "exposed", rho: 26,  fcm: 1.8, fcf: 3.2, jnt: 12, yr: 35, plets: 2 },
+      spm_sea_line_24: { sku: "CP-AB-24IN", km: 12, temp: 45, bur: "buried",  rho: 85,  fcm: 2.2, fcf: 3.8, jnt: 10, yr: 25, plets: 1 },
+      infield_12:      { sku: "CP-AB-12IN", km: 18, temp: 55, bur: "buried",  rho: 100, fcm: 2.0, fcf: 3.5, jnt: 10, yr: 25, plets: 2 }
+    };
+    let lastBr = null;
+
+    function recalcBr() {
+      const sku = document.getElementById("brSku").value;
+      const km = Math.max(0.5, Number(document.getElementById("brKm").value) || 28);
+      const temp = Math.max(2, Number(document.getElementById("brTemp").value) || 62);
+      const bur = document.getElementById("brBurial").value;
+      const rho = Math.max(18, Number(document.getElementById("brRho").value) || 110);
+      const fcm = Math.min(0.5, Math.max(0.002, (Number(document.getElementById("brFcm").value) || 2) / 100));
+      const fcf = Math.min(0.8, Math.max(fcm, (Number(document.getElementById("brFcf").value) || 3.5) / 100));
+      const maxJoints = Math.max(2, Math.round(Number(document.getElementById("brJoints").value) || 10));
+      const yr = Math.max(1, Number(document.getElementById("brLife").value) || 25);
+      const plets = Math.max(0, Math.round(Number(document.getElementById("brPlets").value) || 0));
+      const port = document.getElementById("brPort").value;
+
+      const m = MODELS.find(x => x.sku === sku) || MODELS[2];
+      const baseJ25 = bur === "buried" ? 20 : 50; // mA/m2 at <=25C per DNV-RP-F103
+      const jHot = baseJ25 + Math.max(0, temp - 25) * 1.0; // +1 mA/(m2·C) above 25 C
+      const burialCapMult = bur === "buried" ? 0.80 : 1.00; // 2000 vs 2500 Ah/kg
+      const tempCapMult = temp <= 30 ? 1.00 : Math.max(0.65, 1.0 - 0.0075 * (temp - 30));
+      const totalDerate = burialCapMult * tempCapMult;
+      const hotKah = m.kah_20c * totalDerate;
+
+      const areaPipe = Math.PI * m.od_m * (km * 1000);
+      const iMean = (areaPipe * fcm * jHot) / 1000;
+      const iFinal = (areaPipe * fcf * jHot) / 1000;
+      const qKah = iMean * yr * 8.766;
+
+      const rhoM = rho / 100;
+      const rMcCoyEol = (0.315 * rhoM) / Math.sqrt(m.area_m2 * 0.60); // 60% EoL exposed outer shell area
+      const dv = bur === "buried" ? 0.20 : 0.25; // Anoxic mud -1.00V vs -1.05V open sea
+      const iUnitEol = dv / Math.max(0.02, rMcCoyEol);
+
+      const nMass = Math.ceil(qKah / (hotKah * 0.80)); // u = 0.80 for bracelet anodes
+      const nEol = Math.ceil(iFinal / Math.max(0.05, iUnitEol));
+      const nSpacing = Math.ceil((km * 1000) / (maxJoints * 12.2)) + 1;
+      const nBrac = Math.max(2, nMass, nEol, nSpacing);
+      const effPitchM = (km * 1000) / Math.max(1, nBrac - 1);
+      const effJoints = Math.max(1, Math.round(effPitchM / 12.2));
+
+      // Each subsea PLET/PLEM structure (~180 m2 coated + mudmat skirt) protected by 4-6 x CP-AS-291 (318.0 kg gross)
+      const pletAnodes = plets * Math.max(4, Math.ceil((yr / 25) * 4));
+      const totGross = nBrac * m.gross_kg + pletAnodes * 318.0;
+      const crates = Math.max(1, Math.ceil(totGross / 1500));
+
+      document.getElementById("brk1V").textContent = `${nBrac.toLocaleString("en-US")} sets`;
+      document.getElementById("brk1S").textContent = `Every ~${effJoints} joints (${effPitchM.toFixed(0)} m)`;
+      document.getElementById("brk2V").textContent = plets > 0 ? `${pletAnodes} × CP-AS-291` : "0 pcs";
+      document.getElementById("brk2S").textContent = plets > 0 ? `For ${plets} PLET/PLEM structures` : "Pipeline bracelets only";
+      document.getElementById("brk3V").textContent = `${totGross.toLocaleString("en-US", {maximumFractionDigits: 1})} kg`;
+      document.getElementById("brk3S").textContent = `${crates} crate(s) (<=1,500 kg gross)`;
+      document.getElementById("brk4V").textContent = `${hotKah.toFixed(1)} kAh`;
+      document.getElementById("brk4S").textContent = `j_hot = ${jHot.toFixed(0)} mA/m² @ ${temp} °C`;
+
+      document.getElementById("brAudit").innerHTML =
+        `<strong>DNV-RP-F103 Thermal &amp; Mud Derating:</strong> At <strong>${temp} &deg;C</strong> (${bur} seabed, &rho; = ${rho} &Omega;&middot;cm), bare current density rises to <strong>${jHot.toFixed(0)} mA/m&sup2;</strong> while unit bracelet capacity derates from <strong>${m.kah_20c} kAh</strong> to <strong>${hotKah.toFixed(1)} kAh</strong> (u = 0.80) &mdash; governing quantity <strong>${nBrac} sets of ${m.sku}</strong>` +
+        (plets > 0 ? ` plus <strong>${pletAnodes} pcs of CP-AS-291</strong> (318.0 kg gross) for ${plets} PLET/PLEM terminations.` : `.`);
+
+      document.getElementById("brBody").innerHTML = MODELS.map(x => {
+        const xHot = x.kah_20c * totalDerate;
+        return `
+        <tr class="${x.sku === m.sku ? 'active-tr' : ''}">
+          <th scope="row"><a href="https://www.cathprocp.com/offshore-pipeline-bracelet-anodes.html" target="_blank" rel="noopener">${x.sku}</a></th>
+          <td><strong>Manufacturer</strong> · ${x.od_in}&Prime; (${Math.round(x.od_m * 1000)} mm)<br><span style="color:#475569;font-size:0.79rem">${x.name}</span></td>
+          <td>${x.area_m2.toFixed(2)} m²</td>
+          <td><strong>${x.gross_kg.toFixed(1)} kg</strong></td>
+          <td>${x.kah_20c} &rarr; <strong>${xHot.toFixed(1)} kAh</strong></td>
+        </tr>`;
+      }).join("");
+
+      const pletPart = plets > 0 ? ` + CP-AS-291 PLET/PLEM stand-off anodes x ${pletAnodes} pcs` : "";
+      const msg = `Hello CathPro, please quote DNV-RP-F103 Subsea Pipeline Bracelet Anode MTO (${km} km x ${m.od_in}-inch, T=${temp} C, ${bur} rho=${rho} Ohm-cm, ${yr} yrs): ${m.sku} x ${nBrac} sets (every ~${effJoints} joints)${pletPart} (Total shipment gross weight: ${totGross.toFixed(1)} kg in ${crates} fumigation-free plywood crates <=1,500 kg). Mobilization port: ${port}.`;
+      document.getElementById("brCtaTxt").textContent = msg;
+      const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+      document.getElementById("brWaBtn").href = wa;
+      document.getElementById("waTopBtn").href = wa;
+      document.getElementById("brMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent('DNV-RP-F103 Subsea Bracelet & PLET MTO RFQ - ' + m.sku)}&body=${encodeURIComponent(msg)}`;
+
+      lastBr = { m, km, temp, nBrac, effJoints, pletAnodes, totGross, crates, port };
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("brSku").value = p.sku;
+        document.getElementById("brKm").value = p.km;
+        document.getElementById("brTemp").value = p.temp;
+        document.getElementById("brBurial").value = p.bur;
+        document.getElementById("brRho").value = p.rho;
+        document.getElementById("brFcm").value = p.fcm;
+        document.getElementById("brFcf").value = p.fcf;
+        document.getElementById("brJoints").value = p.jnt;
+        document.getElementById("brLife").value = p.yr;
+        document.getElementById("brPlets").value = p.plets;
+        recalcBr();
+      });
+    });
+
+    document.getElementById("brForm").addEventListener("input", recalcBr);
+    document.getElementById("brForm").addEventListener("change", recalcBr);
+    document.getElementById("brCsvBtn").addEventListener("click", () => {
+      if (!lastBr) return;
+      const csv = [
+        "Bracelet_SKU,Pipeline_km,Temp_C,Bracelet_Sets,Joint_Interval,PLET_CP_AS_291_pcs,Total_Gross_kg,Crates,Delivery",
+        `${lastBr.m.sku},${lastBr.km},${lastBr.temp},${lastBr.nBrac},${lastBr.effJoints},${lastBr.pletAnodes},${lastBr.totGross.toFixed(1)},${lastBr.crates},"${lastBr.port}"`
+      ].join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_DNV_F103_Subsea_Bracelet_MTO_${lastBr.m.sku}.csv`;
+      a.click();
+    });
+
+    recalcBr();
+  </script>
+</body>
+</html>
