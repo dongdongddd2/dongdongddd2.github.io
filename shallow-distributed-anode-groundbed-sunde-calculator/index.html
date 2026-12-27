@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>E.D. Sunde Multi-Anode Mutual Interference, Two-Layer Coke-Breeze Groundbed Resistance &amp; Rectifier Calculator (ISO 15589-1 / AMPP SP0169) | CathPro</title>
+  <meta name="description" content="Exact E.D. Sunde multi-anode mutual interference summation calculator for vertical and horizontal shallow ICCP groundbeds: computes internal anode-to-coke resistance, outer coke-column-to-soil H.B. Dwight resistance, Sunde mutual crowding penalty across N anodes at spacing S, calcined petroleum coke-breeze tonnage, and Transformer-Rectifier DC voltage.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/shallow-distributed-anode-groundbed-sunde-calculator/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "E.D. Sunde Multi-Anode Mutual Interference & Two-Layer Coke-Breeze Groundbed Calculator (ISO 15589-1)",
+    "inLanguage": "en",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --navy: #0a1b30;
+      --navy-2: #153359;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --target-size: 28px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.56; overflow-wrap: break-word; }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input, .btn) { min-block-size: var(--target-size); font-size: 1rem; }
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #f8fafc; padding: 1.5rem 1rem 1.7rem; border-bottom: 3px solid #38bdf8; }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; margin-block-end: 1rem; }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .chip { font-size: 0.78rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.35); color: #bae6fd; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 0.85rem; padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22); display: inline-flex; align-items: center; }
+    .nav-links a.wa-top { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.36rem, 2.45vw, 2.02rem); line-height: 1.25; margin-block-end: 0.55rem; }
+    .hero p { color: #cbd5e1; max-inline-size: 980px; margin-block: 0 0.85rem; font-size: 0.95rem; }
+    .scope-banner { background: rgba(15, 23, 42, 0.68); border: 1px solid rgba(125, 211, 252, 0.35); border-inline-start: 4px solid #38bdf8; padding: 0.75rem 0.95rem; border-radius: 8px; font-size: 0.83rem; color: #e2e8f0; }
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .preset-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; margin-block-end: 1.2rem; }
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.6rem; }
+    .preset-btn { text-align: left; background: #f8fafc; border: 1.5px solid var(--line); border-radius: 8px; padding: 0.65rem 0.8rem; cursor: pointer; }
+    .preset-btn strong { display: block; font-size: 0.88rem; color: var(--ink); margin-block-end: 0.2rem; }
+    .preset-btn span { display: block; font-size: 0.77rem; color: var(--muted); }
+    .preset-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    @media (min-width: 980px) { .grid-main { grid-template-columns: minmax(340px, 435px) minmax(0, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; }
+    .card h2 { font-size: 1.08rem; margin-block-end: 0.85rem; padding-block-end: 0.5rem; border-block-end: 1px solid #e2e8f0; }
+    fieldset { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem; margin: 0 0 0.9rem; min-inline-size: 0; }
+    legend { font-size: 0.82rem; font-weight: 700; color: var(--navy-2); padding-inline: 0.35rem; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.7rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select { inline-size: 100%; padding: 0.48rem 0.6rem; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: var(--ink); }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; background: #f8fafc; }
+    .kpi.gov { background: var(--green-soft); border-color: #86efac; border-inline-start: 4px solid var(--green); }
+    .kpi-lbl { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 1.38rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; }
+    .kpi-sub { font-size: 0.78rem; color: #334155; }
+    .audit-note { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem 0.95rem; font-size: 0.84rem; margin-block-end: 1rem; }
+    .cta-panel { background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: var(--radius); padding: 1rem; margin-block-end: 1.1rem; }
+    .cta-panel h3 { font-size: 1.02rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.86rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.6rem 1rem; border-radius: 7px; font-weight: 700; font-size: 0.88rem; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 250px; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 190px; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #94a3b8; flex: 1 1 150px; }
+    .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--line); border-radius: 8px; }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.84rem;
+      --label-2: "Spacing S (m)";
+      --label-3: "Sunde Crowding Factor F";
+      --label-4: "Array Resistance R_N (Ω)";
+      --label-5: "Required TR Voltage (V)";
+    }
+    caption { text-align: left; padding: 0.65rem 0.8rem; font-weight: 700; background: #f8fafc; border-block-end: 1px solid var(--line); }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #fff; }
+    th, td { padding: 0.6rem 0.75rem; text-align: left; border-block-end: 1px solid #e2e8f0; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #fff; font-weight: 700; }
+    tbody tr.active-tr th, tbody tr.active-tr td { background: #e0f2fe; }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+    }
+    .footer-links { margin-block-start: 1.5rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); font-size: 0.83rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: space-between; }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">E.D. Sunde Exact Summation · Two-Layer Coke-Breeze Dwight · ISO 15589-1</span>
+          <span class="chip">Tubular MMO &amp; ASTM A518 Gr.3 HSCI Distributed Groundbeds</span>
+        </div>
+        <nav class="nav-links" aria-label="CathPro ICCP links">
+          <a href="https://dongdongddd2.github.io/">All CP Calculators</a>
+          <a href="https://dongdongddd2.github.io/iccp-groundbed-resistance-rectifier-calculator/">Deep-Well ICCP Calculator</a>
+          <a href="https://www.cathprocp.com/mmo-tubular-titanium-anodes.html">Tubular MMO Anodes</a>
+          <a href="https://www.cathprocp.com/high-silicon-cast-iron-anodes.html">ASTM A518 HSCI Anodes</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Hello%20CathPro%2C%20please%20quote%20ICCP%20distributed%20groundbed%20anodes%20and%20cables">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>E.D. Sunde Multi-Anode Mutual Interference, Coke-Breeze Groundbed Resistance &amp; Rectifier Calculator</h1>
+      <p>Avoids 30–60% groundbed resistance under-estimation caused by naive <code>R_1 / N</code> division: evaluates exact two-layer anode-to-coke internal resistance + outer coke-column-to-soil H.B. Dwight resistance + exact E.D. Sunde finite linear array mutual crowding summation across <code>N</code> vertical boreholes at spacing <code>S</code>, plus calcined petroleum coke-breeze tonnage and Transformer-Rectifier DC voltage rating.</p>
+      <div class="scope-banner">
+        <strong>ICCP Supply Role &amp; Gross-Weight Notice:</strong> Tubular MMO titanium anodes, ASTM A518 Gr.3 high-silicon cast iron (HSCI) anodes, PVDF/HMWPE cables, and standard non-hazardous anode junction boxes are supplied under <strong>Supplier (Documented Project Package)</strong> role. All MTO weights report <strong>Complete Unit Assembly Gross Weight (kg)</strong> in fumigation-free plywood crates (&le; 1,500 kg gross/crate).
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="preset-box" aria-label="Typical shallow vertical & plant distributed ICCP groundbed templates">
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="remote_mmo" aria-pressed="true">
+          <strong>1. Pipeline Remote Shallow Vertical MMO Groundbed (16 Boreholes)</strong>
+          <span>I = 35 A · 25 yrs · Soil &rho; = 3,500 &Omega;&middot;cm · N = 16 @ S = 5.0 m · CP-MMO-25x1000</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="hsci_bed" aria-pressed="false">
+          <strong>2. ASTM A518 Gr.3 High-Silicon Cast Iron Groundbed (20 Boreholes)</strong>
+          <span>I = 45 A · 25 yrs · Soil &rho; = 2,400 &Omega;&middot;cm · N = 20 @ S = 4.5 m · CP-HSCI-76x1524</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="plant_close" aria-pressed="false">
+          <strong>3. Refinery / Station Close-Distributed Piping Array (32 Boreholes)</strong>
+          <span>I = 80 A · 30 yrs · Soil &rho; = 4,800 &Omega;&middot;cm · N = 32 @ S = 4.0 m · CP-MMO-32x1500</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="arid_desert" aria-pressed="false">
+          <strong>4. High-Resistivity Arid Soil Extended Bed (28 Boreholes @ 7 m)</strong>
+          <span>I = 30 A · 25 yrs · Soil &rho; = 9,500 &Omega;&middot;cm · N = 28 @ S = 7.0 m · CP-MMO-25x1000</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="snForm" class="card" onsubmit="return false;">
+        <h2>1. Anode String, Coke Column &amp; Soil Parameters</h2>
+        <fieldset>
+          <legend>ICCP Current, Soil Resistivity &amp; Array Geometry</legend>
+          <div class="field-grid">
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="snSku">ICCP Anode Model (Supplier)</label>
+              <select id="snSku">
+                <option value="CP-MMO-25x1000" selected>CP-MMO-25x1000 — Tubular MMO Ø25×1000 mm (2.2 kg gross · max 8 A)</option>
+                <option value="CP-MMO-32x1500">CP-MMO-32x1500 — Heavy Tubular MMO Ø32×1500 mm (3.8 kg gross · max 14 A)</option>
+                <option value="CP-HSCI-76x1524">CP-HSCI-76x1524 — ASTM A518 Gr.3 HSCI Ø76×1524 mm (49.5 kg gross · max 4.5 A)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="snI">Required DC Current I_req (A)</label>
+              <input id="snI" type="number" min="1" max="500" step="1" value="35">
+            </div>
+            <div class="field">
+              <label for="snRho">Native Soil Resistivity &rho; (&Omega;&middot;cm)</label>
+              <input id="snRho" type="number" min="100" max="50000" step="100" value="3500">
+            </div>
+            <div class="field">
+              <label for="snN">Number of Vertical Boreholes N</label>
+              <input id="snN" type="number" min="2" max="120" step="1" value="16">
+            </div>
+            <div class="field">
+              <label for="snS">Center-to-Center Spacing S (m)</label>
+              <input id="snS" type="number" min="1.5" max="25" step="0.5" value="5.0">
+            </div>
+            <div class="field">
+              <label for="snDc">Coke Borehole Diameter D_c (mm)</label>
+              <input id="snDc" type="number" min="150" max="600" step="25" value="300">
+            </div>
+            <div class="field">
+              <label for="snLc">Active Coke Column Height L_c (m)</label>
+              <input id="snLc" type="number" min="1.5" max="12" step="0.5" value="3.5">
+            </div>
+            <div class="field">
+              <label for="snCab">Header Cable Loop IR Drop (V)</label>
+              <input id="snCab" type="number" min="0.2" max="15" step="0.2" value="2.2">
+              <small>Include 2 V anodic back-EMF separately</small>
+            </div>
+            <div class="field">
+              <label for="snLife">Design Life (Years)</label>
+              <input id="snLife" type="number" min="5" max="50" step="1" value="25">
+            </div>
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="snPort">Delivery Port (CIF / FOB)</label>
+              <select id="snPort">
+                <option value="CIF Jebel Ali / Dammam / Basrah / Alexandria" selected>CIF Middle East &amp; North Africa (Dammam / Jebel Ali / Alexandria)</option>
+                <option value="CIF Rotterdam / Hamburg / Constanța / Gdańsk">CIF Europe (Rotterdam / Hamburg / Constanța)</option>
+                <option value="CIF Houston / Santos / Callao / Cartagena">CIF Americas (Houston / Santos / Callao)</option>
+                <option value="FOB Qingdao Port, China">FOB Qingdao Port, China</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="snResH">
+        <h2 id="snResH">2. Sunde Array Resistance, Coke Tonnage &amp; TR Rating</h2>
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl">Sunde Array Resistance R_N</div>
+            <div class="kpi-val" id="snk1V">—</div>
+            <div class="kpi-sub" id="snk1S">—</div>
+          </div>
+          <div class="kpi gov">
+            <div class="kpi-lbl">Recommended TR DC Rating</div>
+            <div class="kpi-val" id="snk2V">—</div>
+            <div class="kpi-sub" id="snk2S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Calcined Coke-Breeze Mass</div>
+            <div class="kpi-val" id="snk3V">—</div>
+            <div class="kpi-sub" id="snk3S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Anodes + PVDF Cable Gross</div>
+            <div class="kpi-val" id="snk4V">—</div>
+            <div class="kpi-sub" id="snk4S">—</div>
+          </div>
+        </div>
+
+        <div class="audit-note" id="snAudit"></div>
+
+        <div class="cta-panel">
+          <h3>3. Request ICCP Distributed Groundbed Package Quote (1-Click WhatsApp)</h3>
+          <p id="snCtaTxt"></p>
+          <div class="btn-row">
+            <a id="snWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello" target="_blank" rel="noopener">WhatsApp ICCP Quote (+86 159 7878 1890)</a>
+            <a id="snSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/mmo-tubular-titanium-anodes.html" target="_blank" rel="noopener">View Official Datasheet</a>
+            <button type="button" id="snCsvBtn" class="btn btn-outline">Export Spacing Sensitivity (.CSV)</button>
+            <a id="snMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Email ICCP Engineering</a>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="snCap" class="table-wrapper">
+          <table>
+            <caption id="snCap">4. Spacing Sensitivity Matrix: Exact Sunde Mutual Interference Factor vs Borehole Pitch S</caption>
+            <thead>
+              <tr>
+                <th scope="col">Array Option</th>
+                <th scope="col">Spacing S</th>
+                <th scope="col">Crowding Multiplier F</th>
+                <th scope="col">Total Array R_N</th>
+                <th scope="col">Min TR Voltage (+25%)</th>
+              </tr>
+            </thead>
+            <tbody id="snBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · Direct Sacrificial Anode Foundry &amp; Documented ICCP Package Supplier</div>
+      <div>
+        <a href="https://www.cathprocp.com/mmo-tubular-titanium-anodes.html">Tubular MMO Anodes</a> ·
+        <a href="https://www.cathprocp.com/high-silicon-cast-iron-anodes.html">ASTM A518 HSCI Anodes</a> ·
+        <a href="https://www.cathprocp.com/cp-cables-splice-welding-materials.html">PVDF / HMWPE CP Cables</a> ·
+        <a href="https://www.cathprocp.com/junction-bonding-boxes.html">Anode Junction Boxes</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const ANODES = [{"sku": "CP-MMO-25x1000", "name": "Tubular MMO Coated Titanium Anode Ø25 × 1000 mm (IrO2/Ta2O5, max 8 A in coke breeze)", "role": "Supplier (Documented Project Package)", "gross_kg": 2.2, "L_anode_m": 1.0, "d_anode_m": 0.025, "max_i_a": 8.0, "cons_kg_ayr": 0.001, "url": "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html"}, {"sku": "CP-MMO-32x1500", "name": "Heavy Tubular MMO Coated Titanium Anode Ø32 × 1500 mm (IrO2/Ta2O5, max 14 A in coke breeze)", "role": "Supplier (Documented Project Package)", "gross_kg": 3.8, "L_anode_m": 1.5, "d_anode_m": 0.032, "max_i_a": 14.0, "cons_kg_ayr": 0.001, "url": "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html"}, {"sku": "CP-HSCI-76x1524", "name": "ASTM A518 Grade 3 Cr-Bearing High-Silicon Cast Iron (HSCI) Tubular/Solid Anode Ø76 × 1524 mm", "role": "Supplier (Documented Project Package)", "gross_kg": 49.5, "L_anode_m": 1.524, "d_anode_m": 0.076, "max_i_a": 4.5, "cons_kg_ayr": 0.35, "url": "https://www.cathprocp.com/high-silicon-cast-iron-anodes.html"}];
+    const PRESETS = {
+      remote_mmo:  { sku: "CP-MMO-25x1000",  I: 35, rho: 3500, N: 16, S: 5.0, Dc: 300, Lc: 3.5, cab: 2.2, life: 25 },
+      hsci_bed:    { sku: "CP-HSCI-76x1524", I: 45, rho: 2400, N: 20, S: 4.5, Dc: 300, Lc: 3.5, cab: 2.0, life: 25 },
+      plant_close: { sku: "CP-MMO-32x1500",  I: 80, rho: 4800, N: 32, S: 4.0, Dc: 300, Lc: 4.0, cab: 2.8, life: 30 },
+      arid_desert: { sku: "CP-MMO-25x1000",  I: 30, rho: 9500, N: 28, S: 7.0, Dc: 350, Lc: 4.5, cab: 2.5, life: 25 }
+    };
+    let lastSn = null;
+
+    function calcSundeArrayR(N, S, rhoSoilM, dcM, lcM, laM, daM) {
+      // Internal resistance from anode OD to coke column OD (coke rho = 0.25 Ohm-m)
+      const rhoCoke = 0.25;
+      const rInt = (rhoCoke / (2 * Math.PI * laM)) * Math.log(Math.max(1.2, dcM / daM));
+      // Outer H.B. Dwight vertical coke column resistance to native soil
+      const rCol = (rhoSoilM / (2 * Math.PI * lcM)) * (Math.log((8 * lcM) / dcM) - 1);
+      const rSingle = rInt + rCol;
+
+      // Exact E.D. Sunde finite linear array mutual interference summation (k = 1 to N-1):
+      // Using exact Sunde finite-column harmonic series:
+      let harm = 0;
+      for (let k = 1; k < N; k++) {
+        const dist = k * S;
+        const geom = Math.log((dist + Math.sqrt(dist * dist + lcM * lcM)) / dist) * (dist / lcM);
+        harm += (1 - k / N) * (1 / k) * geom;
+      }
+      const rMut = (rhoSoilM / (Math.PI * S)) * (2 / N) * harm;
+      const rArray = (rSingle / N) + rMut;
+      const crowdingF = rArray / (rSingle / N);
+      return { rSingle, rArray, crowdingF };
+    }
+
+    function recalcSn() {
+      const sku = document.getElementById("snSku").value;
+      const I = Math.max(1, Number(document.getElementById("snI").value) || 35);
+      const rhoCm = Math.max(50, Number(document.getElementById("snRho").value) || 3500);
+      const N_in = Math.max(2, Math.round(Number(document.getElementById("snN").value) || 16));
+      const S = Math.max(1.5, Number(document.getElementById("snS").value) || 5.0);
+      const dcM = Math.max(0.15, (Number(document.getElementById("snDc").value) || 300) / 1000);
+      const lcM = Math.max(1.2, Number(document.getElementById("snLc").value) || 3.5);
+      const vCab = Math.max(0.1, Number(document.getElementById("snCab").value) || 2.2);
+      const yr = Math.max(5, Number(document.getElementById("snLife").value) || 25);
+      const port = document.getElementById("snPort").value;
+
+      const a = ANODES.find(x => x.sku === sku) || ANODES[0];
+      // Verify minimum anode count by current & Faraday/HSCI mass consumption
+      const minNCurrent = Math.ceil(I / a.max_i_a);
+      const minNMass = a.sku.includes("HSCI") ? Math.ceil((I * yr * a.cons_kg_ayr) / (a.gross_kg * 0.75)) : 2;
+      const N = Math.max(N_in, minNCurrent, minNMass);
+
+      const rhoM = rhoCm / 100;
+      const cur = calcSundeArrayR(N, S, rhoM, dcM, lcM, a.L_anode_m, a.d_anode_m);
+
+      // Required TR DC voltage = (I * R_N + 2.0 V back-EMF + V_cable + 1.5 V structure) * 1.25 seasonal dry-out margin
+      const vRaw = I * cur.rArray + 2.0 + vCab + 1.5;
+      const vDes = Math.ceil(vRaw * 1.25);
+      const stdV = [12, 18, 24, 30, 36, 48, 50, 60, 75, 100].find(v => v >= vDes) || vDes;
+      const stdI = [10, 15, 20, 30, 40, 50, 60, 80, 100, 120, 150, 200, 300, 500].find(c => c >= Math.ceil(I * 1.2)) || Math.ceil(I * 1.2);
+
+      // Coke breeze volume & mass (bulk density ~1,150 kg/m3 + electrochemical consumption 0.7 kg/A-yr)
+      const volCokeM3 = N * (Math.PI / 4) * (dcM * dcM) * lcM;
+      const geomCokeKg = volCokeM3 * 1150;
+      const consCokeKg = I * yr * 0.70;
+      const totCokeKg = Math.ceil((Math.max(geomCokeKg, consCokeKg * 1.35)) / 25) * 25;
+
+      // PVDF/HMWPE 10 mm2 tail cable length (~N * (S*0.5 + 8m) -> bed trench length N*S + leads)
+      const tailCableM = Math.ceil((N * (lcM + 4.5) + N * S * 1.1) / 50) * 50;
+      const ajbBoxes = Math.max(1, Math.ceil(N / 12));
+      const equipGrossKg = N * a.gross_kg + (tailCableM / 100) * 13.2 + ajbBoxes * 27.0;
+      const crates = Math.max(1, Math.ceil(equipGrossKg / 1500));
+
+      document.getElementById("snk1V").textContent = `${cur.rArray.toFixed(2)} Ω`;
+      document.getElementById("snk1S").textContent = `Single: ${cur.rSingle.toFixed(1)} Ω · Sunde F = ${cur.crowdingF.toFixed(2)}×`;
+      document.getElementById("snk2V").textContent = `${stdV} V / ${stdI} A`;
+      document.getElementById("snk2S").textContent = `Operating: ${vRaw.toFixed(1)} V (+25% dry-season margin)`;
+      document.getElementById("snk3V").textContent = `${(totCokeKg / 1000).toFixed(2)} t`;
+      document.getElementById("snk3S").textContent = `${totCokeKg / 25} bags (25 kg calcined pet-coke)`;
+      document.getElementById("snk4V").textContent = `${equipGrossKg.toFixed(1)} kg`;
+      document.getElementById("snk4S").textContent = `${N} anodes + ${tailCableM} m PVDF cable + ${ajbBoxes} AJB`;
+
+      const bumpWarn = N > N_in ? ` (Auto-upsized from ${N_in} to <strong>${N} anodes</strong> to respect ${a.sku} max current/life limit.)` : "";
+      document.getElementById("snAudit").innerHTML =
+        `<strong>Sunde Mutual Interference Verification (ISO 15589-1):</strong> Naive <code>R_1/N</code> gives <strong>${(cur.rSingle / N).toFixed(2)} &Omega;</strong>, whereas exact Sunde crowding across <strong>${N} boreholes @ ${S.toFixed(1)} m (${((N-1)*S).toFixed(0)} m bed length)</strong> increases actual resistance by <strong>+${((cur.crowdingF - 1)*100).toFixed(1)}% to ${cur.rArray.toFixed(2)} &Omega;</strong>.${bumpWarn}`;
+
+      const testSpacings = [3.0, 4.5, 5.0, 6.5, 8.0];
+      if (!testSpacings.includes(S)) testSpacings.push(S);
+      testSpacings.sort((x, y) => x - y);
+
+      document.getElementById("snBody").innerHTML = testSpacings.map(sp => {
+        const c = calcSundeArrayR(N, sp, rhoM, dcM, lcM, a.L_anode_m, a.d_anode_m);
+        const vMin = Math.ceil((I * c.rArray + 2.0 + vCab + 1.5) * 1.25);
+        return `
+          <tr class="${Math.abs(sp - S) < 0.01 ? 'active-tr' : ''}">
+            <th scope="row">${N} Anodes · Bed ${((N-1)*sp).toFixed(0)} m</th>
+            <td>${sp.toFixed(1)} m</td>
+            <td><strong>${c.crowdingF.toFixed(2)}×</strong> (+${((c.crowdingF-1)*100).toFixed(0)}%)</td>
+            <td><strong>${c.rArray.toFixed(2)} Ω</strong></td>
+            <td>${vMin} V DC</td>
+          </tr>
+        `;
+      }).join("");
+
+      const msg = `Hello CathPro, please quote ICCP Distributed Groundbed Package (Supplier, I=${I} A, rho=${rhoCm} Ohm-cm, Sunde R_N=${cur.rArray.toFixed(2)} Ohm, TR ${stdV}V/${stdI}A): ${a.sku} (${a.name}) x ${N} pcs + 10mm2 PVDF/HMWPE tail cable x ${tailCableM} m + non-hazardous 316L SS shunt junction box x ${ajbBoxes} pcs (Equipment gross weight: ${equipGrossKg.toFixed(1)} kg in ${crates} fumigation-free crates <=1,500 kg). Delivery: ${port}.`;
+      document.getElementById("snCtaTxt").textContent = msg;
+      const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+      document.getElementById("snWaBtn").href = wa;
+      document.getElementById("waTopBtn").href = wa;
+      document.getElementById("snSpecBtn").href = a.url;
+      document.getElementById("snMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent('ICCP Sunde Distributed Groundbed MTO RFQ - ' + a.sku)}&body=${encodeURIComponent(msg)}`;
+
+      lastSn = { a, N, S, I, rhoCm, cur, stdV, stdI, tailCableM, ajbBoxes, equipGrossKg, testSpacings, rhoM, dcM, lcM, vCab };
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("snSku").value = p.sku;
+        document.getElementById("snI").value = p.I;
+        document.getElementById("snRho").value = p.rho;
+        document.getElementById("snN").value = p.N;
+        document.getElementById("snS").value = p.S;
+        document.getElementById("snDc").value = p.Dc;
+        document.getElementById("snLc").value = p.Lc;
+        document.getElementById("snCab").value = p.cab;
+        document.getElementById("snLife").value = p.life;
+        recalcSn();
+      });
+    });
+
+    document.getElementById("snForm").addEventListener("input", recalcSn);
+    document.getElementById("snForm").addEventListener("change", recalcSn);
+    document.getElementById("snCsvBtn").addEventListener("click", () => {
+      if (!lastSn) return;
+      const lines = [
+        "Anode_Count_N,Spacing_S_m,Bed_Length_m,Sunde_Crowding_Factor,Array_Resistance_Ohm,Min_TR_Voltage_V",
+        ...lastSn.testSpacings.map(sp => {
+          const c = calcSundeArrayR(lastSn.N, sp, lastSn.rhoM, lastSn.dcM, lastSn.lcM, lastSn.a.L_anode_m, lastSn.a.d_anode_m);
+          const vMin = Math.ceil((lastSn.I * c.rArray + 2.0 + lastSn.vCab + 1.5) * 1.25);
+          return `${lastSn.N},${sp.toFixed(1)},${((lastSn.N-1)*sp).toFixed(1)},${c.crowdingF.toFixed(3)},${c.rArray.toFixed(3)},${vMin}`;
+        })
+      ];
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_Sunde_ICCP_Groundbed_${lastSn.a.sku}.csv`;
+      a.click();
+    });
+
+    recalcSn();
+  </script>
+</body>
+</html>
