@@ -1,0 +1,15 @@
+# Open Cathodic Protection Excel Calculation Spreadsheets Library (8 Unlocked .XLSX Workbooks)
+
+- Library Portal: https://dongdongddd2.github.io/open-cp-excel-workbooks-library/
+- Direct .XLSX Downloads:
+  1. https://dongdongddd2.github.io/open-cp-excel-workbooks-library/workbooks/CathPro_DNV_RP_B401_Offshore_Anode_Sizing_2026.xlsx
+  2. https://dongdongddd2.github.io/open-cp-excel-workbooks-library/workbooks/CathPro_Offshore_Wind_Monopile_External_Internal_CP_2026.xlsx
+  3. https://dongdongddd2.github.io/open-cp-excel-workbooks-library/workbooks/CathPro_ASTM_B843_Buried_Pipeline_Magnesium_Anode_Sizing_2026.xlsx
+  4. https://dongdongddd2.github.io/open-cp-excel-workbooks-library/workbooks/CathPro_ASTM_B418_TypeII_AC_Mitigation_Zinc_Ribbon_Sizing_2026.xlsx
+  5. https://dongdongddd2.github.io/open-cp-excel-workbooks-library/workbooks/CathPro_API_RP_651_Storage_Tank_Bottom_MMO_Grid_Sizing_2026.xlsx
+  6. https://dongdongddd2.github.io/open-cp-excel-workbooks-library/workbooks/CathPro_ISO_12696_Concrete_Bridge_Pier_Pile_Jacket_CP_2026.xlsx
+  7. https://dongdongddd2.github.io/open-cp-excel-workbooks-library/workbooks/CathPro_IMPA67_MIL18001L_Marine_Hull_Ballast_MTO_2026.xlsx
+  8. https://dongdongddd2.github.io/open-cp-excel-workbooks-library/workbooks/CathPro_Anode_Export_Crate_20GP_Container_Payload_2026.xlsx
+- DNV TAS0000505 Scope: Covers HYAL Al-Zn-In sacrificial-anode alloy material only (https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505).
+- Official Catalog: https://www.cathprocp.com/products.html
+- Direct Factory MTO Desk (WhatsApp): https://wa.me/8615978781890

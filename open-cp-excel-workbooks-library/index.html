@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Open Cathodic Protection Excel Calculation Spreadsheets Library (8 Unlocked .XLSX Workbooks — DNV-RP-B401, ASTM B843, API 651, IMPA 67) | CathPro</title>
+  <meta name="description" content="Download 8 unlocked, zero-macro cathodic protection Excel calculation spreadsheets (.xlsx): DNV-RP-B401 offshore &amp; wind monopile anode sizing, ASTM B843 pipeline magnesium, ASTM B418 Type II AC mitigation zinc ribbon, API RP 651 tank bottom MMO grid, ISO 12696 concrete bridge CP, IMPA 67 ship drydock MTO, and 20GP crate planner.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/open-cp-excel-workbooks-library/">
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --navy: #0a1b30;
+      --navy-2: #153154;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --target-size: 28px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-wrap: break-word;
+    }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, a.btn, summary) { min-block-size: var(--target-size); }
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #f8fafc;
+      padding: 1.5rem 1rem 1.75rem;
+      border-bottom: 3px solid #38bdf8;
+    }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; margin-block-end: 1rem; }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .chip { font-size: 0.78rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.35); color: #bae6fd; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 0.85rem; padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22); display: inline-flex; align-items: center; }
+    .nav-links a.wa-top { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.38rem, 2.5vw, 2.02rem); line-height: 1.25; margin-block-end: 0.55rem; }
+    .hero p { color: #cbd5e1; max-inline-size: 980px; margin-block: 0 0.85rem; font-size: 0.95rem; }
+    .scope-banner {
+      background: rgba(15, 23, 42, 0.68);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      border-inline-start: 4px solid #38bdf8;
+      padding: 0.75rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      color: #e2e8f0;
+    }
+    .scope-banner a { color: #7dd3fc; font-weight: 600; }
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .wb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.1rem;
+    }
+    .wb-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.05rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .wb-top { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: space-between; margin-block-end: 0.55rem; font-size: 0.75rem; }
+    .wb-std { font-weight: 700; color: #075985; background: #e0f2fe; padding: 0.18rem 0.55rem; border-radius: 999px; }
+    .wb-meta { color: var(--muted); font-weight: 600; }
+    .wb-card h2 { font-size: 1.04rem; line-height: 1.32; margin-block-end: 0.4rem; }
+    .wb-file { font-size: 0.8rem; color: var(--muted); margin-block: 0 0.7rem; }
+    .f-preview {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 7px;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.79rem;
+      margin-block-end: 0.85rem;
+    }
+    .f-preview summary { cursor: pointer; font-weight: 700; color: #1e3a8a; }
+    .f-preview ul { margin: 0.5rem 0 0; padding-inline-start: 1.1rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 0.8rem;
+      border-radius: 7px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+    .btn-dl { background: #0284c7; color: #fff; flex: 1 1 175px; }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 155px; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #94a3b8; flex: 1 1 125px; }
+    .footer-links { margin-block-start: 1.6rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); font-size: 0.83rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: space-between; }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">8 Unlocked Zero-Macro .XLSX Engineering Workbooks</span>
+          <span class="chip">Blue Input Cells · Black Live Formulas · Pre-Cached Values</span>
+        </div>
+        <nav class="nav-links" aria-label="CathPro workbook links">
+          <a href="https://dongdongddd2.github.io/">All 20+ Web Calculators</a>
+          <a href="https://dongdongddd2.github.io/cathodic-protection-standards-cross-reference-atlas/">180-SKU Atlas</a>
+          <a href="./open_cp_workbooks_manifest.json">JSON Manifest</a>
+          <a class="wa-top" href="https://wa.me/8615978781890?text=Hello%20CathPro%20Engineering%2C%20please%20review%20our%20CP%20Excel%20calculation%20MTO%20and%20provide%20a%20factory%20quotation">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>Open Cathodic Protection Excel Calculation Spreadsheets Library (8 Unlocked .XLSX Workbooks)</h1>
+      <p>Audit-transparent corrosion engineering spreadsheets for EPC submittals, offshore wind &amp; jacket design reviews, pipeline integrity studies, and drydock purchasing. Every workbook is 100% macro-free (<code>.xlsx</code>), password-unlocked, uses standard Excel-2007 functions (<code>ROUNDUP</code>, <code>MAX</code>, <code>LN</code>, <code>PI</code>), and reports finished unit assembly gross weight.</p>
+      <div class="scope-banner">
+        <strong>DNV TAS0000505 Scope &amp; Trade Basis:</strong> DNV Type Approval Certificate <code>TAS0000505</code> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">verify on DNV Approval Finder</a>) covers the <strong>HYAL Al-Zn-In sacrificial-anode alloy material only</strong>; finished-anode geometry and installation are assessed separately. All shipments consolidate into fumigation-free plywood crates (&le; 1,500 kg gross/crate). US magnesium shipments are quoted strictly on <strong>FOB Qingdao</strong> or <strong>EXW Jiaozuo</strong> basis.
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="wb-grid" aria-label="Downloadable cathodic protection Excel calculation workbooks">
+      
+        <article class="wb-card">
+          <div class="wb-top">
+            <span class="wb-std">API RP 651 · AMPP SP0193</span>
+            <span class="wb-meta">.XLSX · 11 Unlocked Formulas · Zero Macros</span>
+          </div>
+          <h2>1. API RP 651 Aboveground Storage Tank Bottom MMO Titanium Ribbon Grid Workbook</h2>
+          <p class="wb-file">File: <code>CathPro_API_RP_651_Storage_Tank_Bottom_MMO_Grid_Sizing_2026.xlsx</code> (7.6 KB · Excel / LibreOffice / Google Sheets compatible)</p>
+          <details class="f-preview">
+            <summary>Inspect Unlocked Cell Formulas &amp; Pre-Cached Values (11 cells)</summary>
+            <ul><li><code>B14</code> (Tank Bottom Plate Wetted Area, A_bot): <code>=PI()*(B5/2)^2</code> &rarr; <strong>1385.4</strong></li><li><code>B15</code> (Total Required DC Protection Current, I_tot): <code>=(B14*B6)/1000</code> &rarr; <strong>20.78</strong></li><li><code>B16</code> (Total MMO Ribbon Length in Circular Grid): <code>=ROUNDUP(B14/B8,0)</code> &rarr; <strong>924</strong></li><li><code>B17</code> (Total Ti Conductor Bar Length (12.7x0.9mm)): <code>=ROUNDUP(B14/B9,0)</code> &rarr; <strong>462</strong></li></ul>
+          </details>
+          <div class="btn-row">
+            <a class="btn btn-dl" href="https://dongdongddd2.github.io/open-cp-excel-workbooks-library/workbooks/CathPro_API_RP_651_Storage_Tank_Bottom_MMO_Grid_Sizing_2026.xlsx">Download Unlocked .XLSX</a>
+            <a class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello%20CathPro%20Engineering%2C%20I%20downloaded%20CathPro_API_RP_651_Storage_Tank_Bottom_MMO_Grid_Sizing_2026.xlsx%20and%20would%20like%20a%20direct%20foundry%20quotation%20for%20my%20calculated%20MTO." target="_blank" rel="noopener">WhatsApp MTO Quote</a>
+            <a class="btn btn-outline" href="https://dongdongddd2.github.io/api-651-storage-tank-cp-calculator/">Web Calculator</a>
+            <a class="btn btn-outline" href="https://www.cathprocp.com/mmo-titanium-ribbon-anode.html" target="_blank" rel="noopener">CathPro Spec</a>
+          </div>
+        </article>
+        
+        <article class="wb-card">
+          <div class="wb-top">
+            <span class="wb-std">ASTM B418 Type II · AMPP SP0177 · ISO 18086</span>
+            <span class="wb-meta">.XLSX · 9 Unlocked Formulas · Zero Macros</span>
+          </div>
+          <h2>2. ASTM B418 Type II / AMPP SP0177 Pipeline AC Mitigation Diamond Zinc Ribbon Workbook</h2>
+          <p class="wb-file">File: <code>CathPro_ASTM_B418_TypeII_AC_Mitigation_Zinc_Ribbon_Sizing_2026.xlsx</code> (7.5 KB · Excel / LibreOffice / Google Sheets compatible)</p>
+          <details class="f-preview">
+            <summary>Inspect Unlocked Cell Formulas &amp; Pre-Cached Values (9 cells)</summary>
+            <ul><li><code>B16</code> (Total Zinc Ribbon Trench Length, L_tot): <code>=B5*B6</code> &rarr; <strong>3200.0</strong></li><li><code>B17</code> (Horizontal Earth Resistance, R_h): <code>=((B7/100)/(2*PI()*B16))*(LN(4*B16/B12)+LN(B16/B8)-2+(2*B8/B16))</code> &rarr; <strong>0.0173</strong></li><li><code>B18</code> (Estimated AC Discharge Current, I_ac): <code>=(B9-B10)/MAX(0.05,B17)</code> &rarr; <strong>360.0</strong></li><li><code>B19</code> (AC Current Density Check (<= 1.3 A/m)): <code>=B18/B16</code> &rarr; <strong>0.1125</strong></li></ul>
+          </details>
+          <div class="btn-row">
+            <a class="btn btn-dl" href="https://dongdongddd2.github.io/open-cp-excel-workbooks-library/workbooks/CathPro_ASTM_B418_TypeII_AC_Mitigation_Zinc_Ribbon_Sizing_2026.xlsx">Download Unlocked .XLSX</a>
+            <a class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello%20CathPro%20Engineering%2C%20I%20downloaded%20CathPro_ASTM_B418_TypeII_AC_Mitigation_Zinc_Ribbon_Sizing_2026.xlsx%20and%20would%20like%20a%20direct%20foundry%20quotation%20for%20my%20calculated%20MTO." target="_blank" rel="noopener">WhatsApp MTO Quote</a>
+            <a class="btn btn-outline" href="https://dongdongddd2.github.io/ac-mitigation-zinc-ribbon-calculator/">Web Calculator</a>
+            <a class="btn btn-outline" href="https://www.cathprocp.com/zinc_ribbon_anodes/zinc.html" target="_blank" rel="noopener">CathPro Spec</a>
+          </div>
+        </article>
+        
+        <article class="wb-card">
+          <div class="wb-top">
+            <span class="wb-std">ASTM B843 (M1C & AZ63B) · AMPP SP0169</span>
+            <span class="wb-meta">.XLSX · 13 Unlocked Formulas · Zero Macros</span>
+          </div>
+          <h2>3. ASTM B843 / ISO 15589-1 Buried Pipeline Prepackaged Magnesium Anode Sizing Workbook</h2>
+          <p class="wb-file">File: <code>CathPro_ASTM_B843_Buried_Pipeline_Magnesium_Anode_Sizing_2026.xlsx</code> (8.0 KB · Excel / LibreOffice / Google Sheets compatible)</p>
+          <details class="f-preview">
+            <summary>Inspect Unlocked Cell Formulas &amp; Pre-Cached Values (13 cells)</summary>
+            <ul><li><code>B20</code> (Total Pipeline Surface Area, A_pipe): <code>=PI()*B5*B6</code> &rarr; <strong>28745.6</strong></li><li><code>B21</code> (Mean CP Current Demand, I_req): <code>=B20*B7*B8</code> &rarr; <strong>12.936</strong></li><li><code>B22</code> (Total Charge Requirement, Q_total): <code>=B21*B9*8.76</code> &rarr; <strong>2266.3</strong></li><li><code>B23</code> (Single Vertical Anode Resistance, R_v): <code>=((B10/100)/(2*PI()*B12))*(LN(8*B12/B13)-1)</code> &rarr; <strong>11.25</strong></li></ul>
+          </details>
+          <div class="btn-row">
+            <a class="btn btn-dl" href="https://dongdongddd2.github.io/open-cp-excel-workbooks-library/workbooks/CathPro_ASTM_B843_Buried_Pipeline_Magnesium_Anode_Sizing_2026.xlsx">Download Unlocked .XLSX</a>
+            <a class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello%20CathPro%20Engineering%2C%20I%20downloaded%20CathPro_ASTM_B843_Buried_Pipeline_Magnesium_Anode_Sizing_2026.xlsx%20and%20would%20like%20a%20direct%20foundry%20quotation%20for%20my%20calculated%20MTO." target="_blank" rel="noopener">WhatsApp MTO Quote</a>
+            <a class="btn btn-outline" href="https://dongdongddd2.github.io/astm-b843-magnesium-anode-calculator/">Web Calculator</a>
+            <a class="btn btn-outline" href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html" target="_blank" rel="noopener">CathPro Spec</a>
+          </div>
+        </article>
+        
+        <article class="wb-card">
+          <div class="wb-top">
+            <span class="wb-std">Qingdao Export Crate <= 1,500 kg · 20GP FCL</span>
+            <span class="wb-meta">.XLSX · 10 Unlocked Formulas · Zero Macros</span>
+          </div>
+          <h2>4. Multi-SKU Sacrificial Anode Export Plywood Crate & 20GP FCL Container Payload Workbook</h2>
+          <p class="wb-file">File: <code>CathPro_Anode_Export_Crate_20GP_Container_Payload_2026.xlsx</code> (7.5 KB · Excel / LibreOffice / Google Sheets compatible)</p>
+          <details class="f-preview">
+            <summary>Inspect Unlocked Cell Formulas &amp; Pre-Cached Values (10 cells)</summary>
+            <ul><li><code>B18</code> (Line 1 Product Gross Subtotal): <code>=B6*B7</code> &rarr; <strong>9720.0</strong></li><li><code>B19</code> (Line 2 Product Gross Subtotal): <code>=B9*B10</code> &rarr; <strong>2848.0</strong></li><li><code>B20</code> (Line 3 Product Gross Subtotal): <code>=B12*B13</code> &rarr; <strong>4338.4</strong></li><li><code>B21</code> (Combined Anode Assembly Weight): <code>=B18+B19+B20</code> &rarr; <strong>16906.4</strong></li></ul>
+          </details>
+          <div class="btn-row">
+            <a class="btn btn-dl" href="https://dongdongddd2.github.io/open-cp-excel-workbooks-library/workbooks/CathPro_Anode_Export_Crate_20GP_Container_Payload_2026.xlsx">Download Unlocked .XLSX</a>
+            <a class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello%20CathPro%20Engineering%2C%20I%20downloaded%20CathPro_Anode_Export_Crate_20GP_Container_Payload_2026.xlsx%20and%20would%20like%20a%20direct%20foundry%20quotation%20for%20my%20calculated%20MTO." target="_blank" rel="noopener">WhatsApp MTO Quote</a>
+            <a class="btn btn-outline" href="https://dongdongddd2.github.io/anode-export-crate-20gp-fcl-planner/">Web Calculator</a>
+            <a class="btn btn-outline" href="https://www.cathprocp.com/cathodic-protection-materials-packages.html" target="_blank" rel="noopener">CathPro Spec</a>
+          </div>
+        </article>
+        
+        <article class="wb-card">
+          <div class="wb-top">
+            <span class="wb-std">DNV-RP-B401 · ISO 15589-2</span>
+            <span class="wb-meta">.XLSX · 20 Unlocked Formulas · Zero Macros</span>
+          </div>
+          <h2>5. DNV-RP-B401 Offshore Jacket & Subsea Structure 3-Regime Anode Sizing Workbook</h2>
+          <p class="wb-file">File: <code>CathPro_DNV_RP_B401_Offshore_Anode_Sizing_2026.xlsx</code> (8.7 KB · Excel / LibreOffice / Google Sheets compatible)</p>
+          <details class="f-preview">
+            <summary>Inspect Unlocked Cell Formulas &amp; Pre-Cached Values (20 cells)</summary>
+            <ul><li><code>B26</code> (Mean Coating Breakdown Factor, f_cm): <code>=MIN(1, B7 + 0.5*B8*B6)</code> &rarr; <strong>0.17</strong></li><li><code>B27</code> (Final Coating Breakdown Factor, f_cf): <code>=MIN(1, B7 + B8*B6)</code> &rarr; <strong>0.32</strong></li><li><code>B28</code> (Initial Current Demand, I_ci): <code>=B5*B9*B7</code> &rarr; <strong>12.6</strong></li><li><code>B29</code> (Mean Current Demand, I_cm): <code>=B5*B10*B26</code> &rarr; <strong>49.98</strong></li></ul>
+          </details>
+          <div class="btn-row">
+            <a class="btn btn-dl" href="https://dongdongddd2.github.io/open-cp-excel-workbooks-library/workbooks/CathPro_DNV_RP_B401_Offshore_Anode_Sizing_2026.xlsx">Download Unlocked .XLSX</a>
+            <a class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello%20CathPro%20Engineering%2C%20I%20downloaded%20CathPro_DNV_RP_B401_Offshore_Anode_Sizing_2026.xlsx%20and%20would%20like%20a%20direct%20foundry%20quotation%20for%20my%20calculated%20MTO." target="_blank" rel="noopener">WhatsApp MTO Quote</a>
+            <a class="btn btn-outline" href="https://dongdongddd2.github.io/dnv-rp-b401-anode-calculator/">Web Calculator</a>
+            <a class="btn btn-outline" href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html" target="_blank" rel="noopener">CathPro Spec</a>
+          </div>
+        </article>
+        
+        <article class="wb-card">
+          <div class="wb-top">
+            <span class="wb-std">IMPA Ch. 67 · MIL-DTL-18001L · IMO IHM</span>
+            <span class="wb-meta">.XLSX · 10 Unlocked Formulas · Zero Macros</span>
+          </div>
+          <h2>6. IMPA Chapter 67 & MIL-DTL-18001L Ship Drydock Hull & Ballast Anode MTO Workbook</h2>
+          <p class="wb-file">File: <code>CathPro_IMPA67_MIL18001L_Marine_Hull_Ballast_MTO_2026.xlsx</code> (7.5 KB · Excel / LibreOffice / Google Sheets compatible)</p>
+          <details class="f-preview">
+            <summary>Inspect Unlocked Cell Formulas &amp; Pre-Cached Values (10 cells)</summary>
+            <ul><li><code>B14</code> (Mean Total Vessel Current Demand, I_m): <code>=B5*B7</code> &rarr; <strong>149.6</strong></li><li><code>B15</code> (Total Drydock Cycle Charge Demand, Q_tot): <code>=B14*B6*8.76</code> &rarr; <strong>6552.48</strong></li><li><code>B16</code> (GOVERNING ANODE QUANTITY (Even Port/Stbd)): <code>=ROUNDUP(B15/(B10*B9)/2,0)*2</code> &rarr; <strong>276</strong></li><li><code>B17</code> (Port / Starboard Allocation): <code>=B16/2</code> &rarr; <strong>138</strong></li></ul>
+          </details>
+          <div class="btn-row">
+            <a class="btn btn-dl" href="https://dongdongddd2.github.io/open-cp-excel-workbooks-library/workbooks/CathPro_IMPA67_MIL18001L_Marine_Hull_Ballast_MTO_2026.xlsx">Download Unlocked .XLSX</a>
+            <a class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello%20CathPro%20Engineering%2C%20I%20downloaded%20CathPro_IMPA67_MIL18001L_Marine_Hull_Ballast_MTO_2026.xlsx%20and%20would%20like%20a%20direct%20foundry%20quotation%20for%20my%20calculated%20MTO." target="_blank" rel="noopener">WhatsApp MTO Quote</a>
+            <a class="btn btn-outline" href="https://dongdongddd2.github.io/impa-67-marine-hull-ballast-anode-selector/">Web Calculator</a>
+            <a class="btn btn-outline" href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html" target="_blank" rel="noopener">CathPro Spec</a>
+          </div>
+        </article>
+        
+        <article class="wb-card">
+          <div class="wb-top">
+            <span class="wb-std">ISO 12696 · BS EN 12696 · AMPP SP0290</span>
+            <span class="wb-meta">.XLSX · 11 Unlocked Formulas · Zero Macros</span>
+          </div>
+          <h2>7. ISO 12696 / AMPP SP0290 Coastal Concrete Bridge Pile Jacket Zinc Ribbon CP Workbook</h2>
+          <p class="wb-file">File: <code>CathPro_ISO_12696_Concrete_Bridge_Pier_Pile_Jacket_CP_2026.xlsx</code> (7.8 KB · Excel / LibreOffice / Google Sheets compatible)</p>
+          <details class="f-preview">
+            <summary>Inspect Unlocked Cell Formulas &amp; Pre-Cached Values (11 cells)</summary>
+            <ul><li><code>B18</code> (Total Jacketed Concrete Surface Area): <code>=B5*PI()*B6*B7</code> &rarr; <strong>190.0</strong></li><li><code>B19</code> (Total Embedded Steel Rebar Surface Area): <code>=B18*B8</code> &rarr; <strong>161.5</strong></li><li><code>B20</code> (Total Protection Current Demand, I_tot): <code>=(B19*B9)/1000</code> &rarr; <strong>1.94</strong></li><li><code>B21</code> (25-Year Faraday Charge Demand, Q_tot): <code>=B20*B10*8.76</code> &rarr; <strong>424.43</strong></li></ul>
+          </details>
+          <div class="btn-row">
+            <a class="btn btn-dl" href="https://dongdongddd2.github.io/open-cp-excel-workbooks-library/workbooks/CathPro_ISO_12696_Concrete_Bridge_Pier_Pile_Jacket_CP_2026.xlsx">Download Unlocked .XLSX</a>
+            <a class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello%20CathPro%20Engineering%2C%20I%20downloaded%20CathPro_ISO_12696_Concrete_Bridge_Pier_Pile_Jacket_CP_2026.xlsx%20and%20would%20like%20a%20direct%20foundry%20quotation%20for%20my%20calculated%20MTO." target="_blank" rel="noopener">WhatsApp MTO Quote</a>
+            <a class="btn btn-outline" href="https://dongdongddd2.github.io/reinforced-concrete-bridge-pier-cp-calculator/">Web Calculator</a>
+            <a class="btn btn-outline" href="https://www.cathprocp.com/zinc_ribbon_anodes/zinc.html" target="_blank" rel="noopener">CathPro Spec</a>
+          </div>
+        </article>
+        
+        <article class="wb-card">
+          <div class="wb-top">
+            <span class="wb-std">DNV-RP-B401 (2021) · DNV-ST-0126</span>
+            <span class="wb-meta">.XLSX · 14 Unlocked Formulas · Zero Macros</span>
+          </div>
+          <h2>8. DNV-RP-B401 & DNV-ST-0126 Offshore Wind XXL Monopile External + Internal CP Workbook</h2>
+          <p class="wb-file">File: <code>CathPro_Offshore_Wind_Monopile_External_Internal_CP_2026.xlsx</code> (8.1 KB · Excel / LibreOffice / Google Sheets compatible)</p>
+          <details class="f-preview">
+            <summary>Inspect Unlocked Cell Formulas &amp; Pre-Cached Values (14 cells)</summary>
+            <ul><li><code>B21</code> (External Seawater Wetted Area / WTG): <code>=PI()*B7*B8</code> &rarr; <strong>904.8</strong></li><li><code>B22</code> (External Mud-Zone Area / WTG): <code>=PI()*B7*B9</code> &rarr; <strong>848.2</strong></li><li><code>B23</code> (External Mean Current Demand / WTG): <code>=(B21*B10*B11)+(B22*0.020*0.50)</code> &rarr; <strong>19.25</strong></li><li><code>B24</code> (External Charge Demand / WTG): <code>=B23*B6*8.76</code> &rarr; <strong>4552.81</strong></li></ul>
+          </details>
+          <div class="btn-row">
+            <a class="btn btn-dl" href="https://dongdongddd2.github.io/open-cp-excel-workbooks-library/workbooks/CathPro_Offshore_Wind_Monopile_External_Internal_CP_2026.xlsx">Download Unlocked .XLSX</a>
+            <a class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello%20CathPro%20Engineering%2C%20I%20downloaded%20CathPro_Offshore_Wind_Monopile_External_Internal_CP_2026.xlsx%20and%20would%20like%20a%20direct%20foundry%20quotation%20for%20my%20calculated%20MTO." target="_blank" rel="noopener">WhatsApp MTO Quote</a>
+            <a class="btn btn-outline" href="https://dongdongddd2.github.io/offshore-wind-monopile-cp-calculator/">Web Calculator</a>
+            <a class="btn btn-outline" href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html" target="_blank" rel="noopener">CathPro Spec</a>
+          </div>
+        </article>
+        
+    </section>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · Open Corrosion Engineering Calculation Library</div>
+      <div>
+        <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">Aluminum Anodes</a> ·
+        <a href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html">Magnesium Anodes</a> ·
+        <a href="https://www.cathprocp.com/zinc-sacrificial-anodes.html">Zinc Anodes</a> ·
+        <a href="https://www.cathprocp.com/mmo-titanium-ribbon-anode.html">MMO Titanium</a> ·
+        <a href="https://www.cathprocp.com/products.html">Full Catalog</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
