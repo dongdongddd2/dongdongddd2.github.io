@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>EN 50162 &amp; ISO 21857 DC Rail / Metro Stray-Current Pipeline Corrosion &amp; Mitigation MTO Calculator | CathPro</title>
+  <meta name="description" content="Free EN 50162, ISO 21857 &amp; AMPP SP0169 DC electrified rail, metro and tramway stray-current corrosion calculator for buried gas, water and district-heating pipelines: calculates anodic holiday Faraday steel loss (9.13 kg/A-yr), wall perforation time, ASTM B418 Type II zinc ribbon grounding coils, MMO station anodes and IR-free coupon posts.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/dc-rail-stray-current-pipeline-mitigation-calculator/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "EN 50162 & ISO 21857 DC Rail / Metro Stray-Current Pipeline Corrosion & Mitigation Calculator",
+    "inLanguage": "en",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --navy: #0a1b30;
+      --navy-2: #153359;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --target-size: 28px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.56; overflow-wrap: break-word; }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input, .btn) { min-block-size: var(--target-size); font-size: 1rem; }
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #f8fafc; padding: 1.5rem 1rem 1.7rem; border-bottom: 3px solid #f97316; }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; margin-block-end: 1rem; }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .chip { font-size: 0.78rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgba(249, 115, 22, 0.18); border: 1px solid rgba(253, 186, 116, 0.4); color: #fed7aa; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 0.85rem; padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22); display: inline-flex; align-items: center; }
+    .nav-links a.wa-top { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.36rem, 2.45vw, 2.02rem); line-height: 1.25; margin-block-end: 0.55rem; }
+    .hero p { color: #cbd5e1; max-inline-size: 980px; margin-block: 0 0.85rem; font-size: 0.95rem; }
+    .scope-banner { background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(253, 186, 116, 0.38); border-inline-start: 4px solid #f97316; padding: 0.75rem 0.95rem; border-radius: 8px; font-size: 0.83rem; color: #e2e8f0; }
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .preset-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; margin-block-end: 1.2rem; }
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.6rem; }
+    .preset-btn { text-align: left; background: #f8fafc; border: 1.5px solid var(--line); border-radius: 8px; padding: 0.65rem 0.8rem; cursor: pointer; }
+    .preset-btn strong { display: block; font-size: 0.88rem; color: var(--ink); margin-block-end: 0.2rem; }
+    .preset-btn span { display: block; font-size: 0.77rem; color: var(--muted); }
+    .preset-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    @media (min-width: 980px) { .grid-main { grid-template-columns: minmax(340px, 435px) minmax(0, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; }
+    .card h2 { font-size: 1.08rem; margin-block-end: 0.85rem; padding-block-end: 0.5rem; border-block-end: 1px solid #e2e8f0; }
+    fieldset { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem; margin: 0 0 0.9rem; min-inline-size: 0; }
+    legend { font-size: 0.82rem; font-weight: 700; color: var(--navy-2); padding-inline: 0.35rem; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.7rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select { inline-size: 100%; padding: 0.48rem 0.6rem; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: var(--ink); }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; background: #f8fafc; }
+    .kpi.gov { background: var(--green-soft); border-color: #86efac; border-inline-start: 4px solid var(--green); }
+    .kpi-lbl { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; }
+    .kpi-sub { font-size: 0.78rem; color: #334155; }
+    .audit-note { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem 0.95rem; font-size: 0.84rem; margin-block-end: 1rem; }
+    .cta-panel { background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: var(--radius); padding: 1rem; margin-block-end: 1.1rem; }
+    .cta-panel h3 { font-size: 1.02rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.86rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.6rem 1rem; border-radius: 7px; font-weight: 700; font-size: 0.88rem; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 250px; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 190px; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #94a3b8; flex: 1 1 150px; }
+    .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--line); border-radius: 8px; }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.83rem;
+      --label-2: "Supply Role & Item";
+      --label-3: "Quantity";
+      --label-4: "Unit Gross (kg)";
+      --label-5: "Line Gross (kg)";
+    }
+    caption { text-align: left; padding: 0.65rem 0.8rem; font-weight: 700; background: #f8fafc; border-block-end: 1px solid var(--line); }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #fff; }
+    th, td { padding: 0.6rem 0.72rem; text-align: left; border-block-end: 1px solid #e2e8f0; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #fff; font-weight: 700; }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+    }
+    .footer-links { margin-block-start: 1.5rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); font-size: 0.83rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: space-between; }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">EN 50162 · ISO 21857 · AMPP SP0169 · 750V / 1500V / 3000V DC Traction Stray Current</span>
+          <span class="chip">Faraday Steel Loss (9.13 kg/A&middot;yr) · Zinc Ribbon Discharge Mat + IR-Free Coupon MTO</span>
+        </div>
+        <nav class="nav-links" aria-label="CathPro Stray-Current CP links">
+          <a href="https://dongdongddd2.github.io/">All CP Calculators</a>
+          <a href="https://www.cathprocp.com/zinc_ribbon_anodes/zinc.html">ASTM B418 Zinc Ribbon</a>
+          <a href="https://www.cathprocp.com/mmo-tubular-titanium-anodes.html">Substation MMO ICCP</a>
+          <a href="https://www.cathprocp.com/polarization-coupons-probes.html">IR-Free Coupons</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Hello%20CathPro%2C%20please%20quote%20DC%20rail%20stray-current%20mitigation%20zinc%20ribbon%20and%20monitoring%20MTO">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>EN 50162 &amp; ISO 21857 DC Rail / Metro Stray-Current Pipeline Corrosion &amp; Mitigation MTO Calculator</h1>
+      <p>Quantifies dynamic DC traction stray-current pickup and anodic holiday wall perforation risk near traction substations (<code>9.13 kg Fe / A&middot;yr</code> Faraday dissolution), then sizes an integrated <code>EN 50162 / ISO 21857</code> mitigation bill of materials: sacrificial <code>ASTM B418 Type II</code> zinc ribbon discharge mats, potential-controlled <code>MMO</code> station anodes, and dynamic <code>IR-Free</code> coupon + dry-shipped <code>Cu/CuSO4</code> monitoring posts.</p>
+      <div class="scope-banner">
+        <strong>Manufacturer vs Supplier Role &amp; Gross-Weight Basis:</strong> <code>ASTM B418 Type II</code> Diamond Zinc Ribbon coils (<code>ZR-STD-12.7x14.2</code>, <code>215.0 kg</code> gross/305 m coil) are manufactured directly at CathPro's foundry (<strong>Manufacturer</strong>). Tubular MMO anodes, standard non-hazardous test stations, dual-lead polarization coupons, and dry-shipped permanent <code>Cu/CuSO4</code> reference electrodes (zero loose copper-sulfate crystals or liquid chemicals) are supplied under <strong>Supplier</strong> role. All MTO weights state <strong>Complete Unit Assembly Gross Weight (kg)</strong> in fumigation-free plywood crates (&le; 1,500 kg gross/crate).
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="preset-box" aria-label="DC transit stray-current presets">
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="urban_metro_750" aria-pressed="true">
+          <strong>1. Urban 750 V / 1,500 V DC Metro Parallel Gas/Water Main (3.6 km)</strong>
+          <span>Anodic substation zone 1.2 km · Peak anodic shift +380 mV · Soil &rho; = 1,800 &Omega;&middot;cm</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="rail_3000v" aria-pressed="false">
+          <strong>2. 3,000 V DC Main-Line Railway Parallel Transmission Pipeline (9.0 km)</strong>
+          <span>Anodic zone 2.4 km · Peak shift +520 mV · Dual zinc ribbon + MMO ICCP bed</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="tram_crossing" aria-pressed="false">
+          <strong>3. City Light-Rail / Tramway Depot &amp; Multi-Utility Crossing (1.5 km)</strong>
+          <span>Depot return-rail discharge zone 0.9 km · High holiday perforation risk</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="dc_hvdc_electrode" aria-pressed="false">
+          <strong>4. HVDC / Heavy DC Industrial Corridor Pipeline Interference (6.0 km)</strong>
+          <span>2.0 km anodic zone · Continuous zinc ribbon + 500 m coupon telemetry posts</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="scForm" class="card" onsubmit="return false;">
+        <h2>1. DC Transit Exposure Corridor &amp; Anodic Shift</h2>
+        <fieldset>
+          <legend>EN 50162 Dynamic Potential Shift &amp; Pipe Geometry</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="scCorKm">Parallel Corridor (km)</label>
+              <input id="scCorKm" type="number" min="0.3" max="100" step="0.1" value="3.6">
+            </div>
+            <div class="field">
+              <label for="scAnodKm">Anodic Substation Zone (km)</label>
+              <input id="scAnodKm" type="number" min="0.2" max="40" step="0.1" value="1.2">
+              <small>Where current leaves pipe to substation</small>
+            </div>
+            <div class="field">
+              <label for="scShiftMv">Peak Anodic Shift &Delta;E (mV)</label>
+              <input id="scShiftMv" type="number" min="20" max="3000" step="10" value="380">
+              <small>EN 50162 limit ~100–200 mV max</small>
+            </div>
+            <div class="field">
+              <label for="scDuty">Peak Traction Duty (%)</label>
+              <input id="scDuty" type="number" min="5" max="100" step="5" value="35">
+              <small>Time-averaged train acceleration fraction</small>
+            </div>
+            <div class="field">
+              <label for="scWtMm">Pipe Steel Wall WT (mm)</label>
+              <input id="scWtMm" type="number" min="3" max="32" step="0.5" value="9.5">
+            </div>
+            <div class="field">
+              <label for="scHolCm2">Worst Holiday Area (cm²)</label>
+              <input id="scHolCm2" type="number" min="0.5" max="50" step="0.5" value="5.0">
+              <small>Concentrates anodic discharge density!</small>
+            </div>
+            <div class="field">
+              <label for="scRho">Soil Resistivity &rho; (&Omega;&middot;cm)</label>
+              <input id="scRho" type="number" min="200" max="15000" step="100" value="1800">
+            </div>
+            <div class="field">
+              <label for="scRuns">Zinc Ribbon Runs in Anodic Zone</label>
+              <select id="scRuns">
+                <option value="1">1 Parallel Run (Moderate Shift &lt;250 mV)</option>
+                <option value="2" selected>2 Parallel Runs (3 &amp; 9 O'Clock Trench Mat)</option>
+              </select>
+            </div>
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="scPort">Export Destination / Terms</label>
+              <select id="scPort">
+                <option value="CIF Jebel Ali / Dammam / Doha / Alexandria (Metro & Rail Corridors)" selected>CIF Jebel Ali / Dammam / Doha / Alexandria (Metro &amp; Rail Corridors)</option>
+                <option value="CIF Rotterdam / Hamburg / Antwerp / Felixstowe / Genoa">CIF Rotterdam / Hamburg / Antwerp / Felixstowe / Genoa</option>
+                <option value="CIF Singapore / Laem Chabang / Tanjung Priok / Manila / Santos">CIF Singapore / Laem Chabang / Tanjung Priok / Manila / Santos</option>
+                <option value="FOB Qingdao Port, China">FOB Qingdao Port, China</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="scResH">
+        <h2 id="scResH">2. Unmitigated Perforation Risk &amp; EN 50162 Mitigation MTO</h2>
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl">Unmitigated Wall Penetration</div>
+            <div class="kpi-val" id="sck1V">—</div>
+            <div class="kpi-sub" id="sck1S">—</div>
+          </div>
+          <div class="kpi gov">
+            <div class="kpi-lbl">Zinc Ribbon Coils (305 m)</div>
+            <div class="kpi-val" id="sck2V">—</div>
+            <div class="kpi-sub" id="sck2S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Coupon + Dry-CSE Posts</div>
+            <div class="kpi-val" id="sck3V">—</div>
+            <div class="kpi-sub" id="sck3S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Consolidated Gross Weight</div>
+            <div class="kpi-val" id="sck4V">—</div>
+            <div class="kpi-sub" id="sck4S">—</div>
+          </div>
+        </div>
+
+        <div class="audit-note" id="scAudit"></div>
+
+        <div class="cta-panel">
+          <h3>3. Request DC Stray-Current Mitigation &amp; Monitoring Package Quote (1-Click WhatsApp)</h3>
+          <p id="scCtaTxt"></p>
+          <div class="btn-row">
+            <a id="scWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello" target="_blank" rel="noopener">WhatsApp Stray-Current MTO (+86 159 7878 1890)</a>
+            <a id="scSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/zinc_ribbon_anodes/zinc.html" target="_blank" rel="noopener">ASTM B418 Zinc Ribbon Spec</a>
+            <button type="button" id="scCsvBtn" class="btn btn-outline">Export EN 50162 MTO (.CSV)</button>
+            <a id="scMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Email Engineering</a>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="scCap" class="table-wrapper">
+          <table>
+            <caption id="scCap">4. Integrated EN 50162 / ISO 21857 Stray-Current Mitigation &amp; Monitoring MTO (Complete Unit Gross Weight)</caption>
+            <thead>
+              <tr>
+                <th scope="col">SKU</th>
+                <th scope="col">Supply Role &amp; Item Description</th>
+                <th scope="col">Quantity</th>
+                <th scope="col">Unit Gross</th>
+                <th scope="col">Line Gross</th>
+              </tr>
+            </thead>
+            <tbody id="scBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · Direct Foundry for ASTM B418 Type II Zinc Ribbon · Supplier of MMO, Coupons &amp; Test Stations</div>
+      <div>
+        <a href="https://www.cathprocp.com/zinc_ribbon_anodes/zinc.html">ASTM B418 Type II Zinc Ribbon</a> ·
+        <a href="https://www.cathprocp.com/mmo-tubular-titanium-anodes.html">Tubular MMO Anodes</a> ·
+        <a href="https://www.cathprocp.com/polarization-coupons-probes.html">IR-Free Polarization Coupons</a> ·
+        <a href="https://www.cathprocp.com/cathodic-protection-test-stations.html">CP Test Stations</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const PRESETS = {
+      urban_metro_750:  { cor: 3.6, anod: 1.2, mv: 380, duty: 35, wt: 9.5,  hol: 5.0, rho: 1800, runs: "2" },
+      rail_3000v:       { cor: 9.0, anod: 2.4, mv: 520, duty: 40, wt: 12.7, hol: 4.0, rho: 2200, runs: "2" },
+      tram_crossing:    { cor: 1.5, anod: 0.9, mv: 440, duty: 30, wt: 7.1,  hol: 3.0, rho: 1400, runs: "2" },
+      dc_hvdc_electrode:{ cor: 6.0, anod: 2.0, mv: 600, duty: 55, wt: 11.1, hol: 6.0, rho: 2500, runs: "2" }
+    };
+    let lastSc = null;
+
+    function recalcSc() {
+      const corKm = Math.max(0.2, Number(document.getElementById("scCorKm").value) || 3.6);
+      const anodKm = Math.min(corKm, Math.max(0.2, Number(document.getElementById("scAnodKm").value) || 1.2));
+      const mv = Math.max(10, Number(document.getElementById("scShiftMv").value) || 380);
+      const duty = Math.min(1, Math.max(0.05, (Number(document.getElementById("scDuty").value) || 35) / 100));
+      const wtMm = Math.max(2, Number(document.getElementById("scWtMm").value) || 9.5);
+      const holCm2 = Math.max(0.5, Number(document.getElementById("scHolCm2").value) || 5.0);
+      const rho = Math.max(150, Number(document.getElementById("scRho").value) || 1800);
+      const runs = Number(document.getElementById("scRuns").value) || 2;
+      const port = document.getElementById("scPort").value;
+
+      // Spread resistance of circular coating holiday R_hol = rho / (4 * r_hol)
+      const rHolCm = Math.sqrt(holCm2 / Math.PI);
+      const rSpreadOhm = rho / (4 * rHolCm);
+      const iHolPeakMa = (mv / rSpreadOhm); // mV / Ohm = mA
+      const iHolMeanA = (iHolPeakMa * duty) / 1000;
+      const jAnodicAm2 = iHolMeanA / (holCm2 * 1e-4);
+      // Faraday steel penetration rate: 1 A/m2 anodic DC dissolves 1.16 mm/year of carbon steel
+      const penMmYr = Math.max(0.02, jAnodicAm2 * 1.16);
+      const perfYears = wtMm / penMmYr;
+
+      // Mitigation MTO
+      const zrMeters = anodKm * 1000 * runs * 1.05; // 5% snake/slack allowance
+      const zrCoils = Math.max(1, Math.ceil(zrMeters / 305));
+      const mmoPcs = mv >= 350 ? Math.max(4, Math.ceil((anodKm * mv) / 140)) : 4;
+      const monPosts = Math.max(3, Math.ceil(corKm / 0.5) + 1); // Every 500 m along rail corridor
+
+      const lines = [
+        { sku: "ZR-STD-12.7x14.2", role: "Manufacturer", desc: "ASTM B418 Type II Diamond Zinc Ribbon (12.7×14.2 mm × 305 m Coil) Sacrificial Stray-Current Discharge Mat", qty: zrCoils, unit: "coils", ug: 215.0, url: "https://www.cathprocp.com/models/zinc-ribbon-12x14-standard-astm-b418.html" },
+        { sku: "CP-MMO-25x1000",   role: "Supplier",     desc: "Tubular MMO Titanium Anode Ø25×1000 mm for Potential-Controlled Substation Groundbed", qty: mmoPcs, unit: "pcs", ug: 2.2, url: "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html" },
+        { sku: "CP-TS-08-CS",      role: "Supplier",     desc: "Non-Hazardous 8-Terminal Stray-Current Monitoring Test Post (500 m Spacing)", qty: monPosts, unit: "pcs", ug: 11.5, url: "https://www.cathprocp.com/cathodic-protection-test-stations.html" },
+        { sku: "CP-COUP-100",      role: "Supplier",     desc: "100 cm² Dual-Lead IR-Free Stray-Current Polarization Coupon (ISO 21857)", qty: monPosts, unit: "pcs", ug: 1.4, url: "https://www.cathprocp.com/polarization-coupons-probes.html" },
+        { sku: "CP-REF-CSE-DRY",   role: "Supplier",     desc: "Dry-Shipped Permanent Buried Cu/CuSO4 Reference Electrode (Hydrate at Site)", qty: monPosts, unit: "pcs", ug: 1.8, url: "https://www.cathprocp.com/cu-cuso4-reference-electrodes.html" }
+      ];
+
+      const totGross = lines.reduce((acc, x) => acc + x.qty * x.ug, 0);
+      const crates = Math.max(1, Math.ceil(totGross / 1500));
+
+      document.getElementById("sck1V").textContent = perfYears < 2 ? `${(perfYears * 12).toFixed(1)} mos` : `${perfYears.toFixed(1)} yrs`;
+      document.getElementById("sck1S").textContent = `${penMmYr.toFixed(2)} mm/yr @ ${holCm2} cm² holiday`;
+      document.getElementById("sck2V").textContent = `${zrCoils} coils`;
+      document.getElementById("sck2S").textContent = `${Math.round(zrMeters).toLocaleString("en-US")} m ZR-STD-12.7x14.2`;
+      document.getElementById("sck3V").textContent = `${monPosts} stations`;
+      document.getElementById("sck3S").textContent = `+ ${mmoPcs} × CP-MMO-25x1000`;
+      document.getElementById("sck4V").textContent = `${totGross.toLocaleString("en-US", {maximumFractionDigits: 1})} kg`;
+      document.getElementById("sck4S").textContent = `${crates} crate(s) (<=1,500 kg gross)`;
+
+      document.getElementById("scAudit").innerHTML =
+        `<strong>EN 50162 / ISO 21857 Faraday Audit:</strong> A <strong>+${mv} mV</strong> anodic shift (${Math.round(duty*100)}% traction duty, &rho; = ${rho} &Omega;&middot;cm) drives <strong>${iHolPeakMa.toFixed(1)} mA</strong> peak discharge through a ${holCm2} cm&sup2; coating holiday &mdash; thinning a ${wtMm} mm steel wall at <strong>${penMmYr.toFixed(2)} mm/yr</strong>. Continuous bonding to <strong>${zrCoils} coils of ZR-STD-12.7x14.2</strong> (Manufacturer) + <strong>${mmoPcs} × CP-MMO-25x1000</strong> (Supplier) safely diverts earth return current off the pipe wall.`;
+
+      document.getElementById("scBody").innerHTML = lines.map(x => `
+        <tr>
+          <th scope="row"><a href="${x.url}" target="_blank" rel="noopener">${x.sku}</a></th>
+          <td><strong>${x.role}</strong> · ${x.desc}</td>
+          <td><strong>${x.qty} ${x.unit}</strong></td>
+          <td>${x.ug.toFixed(1)} kg</td>
+          <td><strong>${(x.qty * x.ug).toFixed(1)} kg</strong></td>
+        </tr>
+      `).join("");
+
+      const msg = `Hello CathPro, please quote EN 50162 / ISO 21857 DC Rail Stray-Current Mitigation MTO (${corKm} km corridor, ${anodKm} km anodic zone, +${mv} mV shift): ZR-STD-12.7x14.2 Zinc Ribbon (Manufacturer) x ${zrCoils} coils + CP-MMO-25x1000 (Supplier) x ${mmoPcs} pcs + Monitoring Stations/Coupons/Dry-CSE (Supplier) x ${monPosts} sets (Total gross weight: ${totGross.toFixed(1)} kg in ${crates} fumigation-free plywood crates <=1,500 kg). Delivery: ${port}.`;
+      document.getElementById("scCtaTxt").textContent = msg;
+      const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+      document.getElementById("scWaBtn").href = wa;
+      document.getElementById("waTopBtn").href = wa;
+      document.getElementById("scMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent('EN 50162 DC Rail Stray-Current Mitigation MTO RFQ')}&body=${encodeURIComponent(msg)}`;
+
+      lastSc = { lines, totGross, crates, port };
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("scCorKm").value = p.cor;
+        document.getElementById("scAnodKm").value = p.anod;
+        document.getElementById("scShiftMv").value = p.mv;
+        document.getElementById("scDuty").value = p.duty;
+        document.getElementById("scWtMm").value = p.wt;
+        document.getElementById("scHolCm2").value = p.hol;
+        document.getElementById("scRho").value = p.rho;
+        document.getElementById("scRuns").value = p.runs;
+        recalcSc();
+      });
+    });
+
+    document.getElementById("scForm").addEventListener("input", recalcSc);
+    document.getElementById("scForm").addEventListener("change", recalcSc);
+    document.getElementById("scCsvBtn").addEventListener("click", () => {
+      if (!lastSc) return;
+      const rows = [
+        "SKU,Supply_Role,Description,Quantity,Unit,Unit_Gross_kg,Line_Gross_kg",
+        ...lastSc.lines.map(x => `${x.sku},${x.role},"${x.desc}",${x.qty},${x.unit},${x.ug},${(x.qty * x.ug).toFixed(1)}`),
+        `TOTAL,CONSOLIDATED,"${lastSc.port}",${lastSc.crates},crates,-,${lastSc.totGross.toFixed(1)}`
+      ];
+      const blob = new Blob(["\uFEFF" + rows.join("\n")], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "CathPro_EN50162_DC_Rail_Stray_Current_Mitigation_MTO.csv";
+      a.click();
+    });
+
+    recalcSc();
+  </script>
+</body>
+</html>
