@@ -1,0 +1,70 @@
+{
+  "tool": "Calculateur Protection Cathodique Rideaux de Palplanches Portuaires, Quais & Éolien Offshore",
+  "language": "fr",
+  "standards": [
+    "NF EN 12496",
+    "DNV-RP-B401",
+    "ISO 15589-2",
+    "IMPA Chapitre 67"
+  ],
+  "dnv_scope_notice": "Le certificat DNV TAS0000505 couvre uniquement le matériau d'alliage sacrificiel HYAL Al-Zn-In (covers HYAL alloy material only) ; la géométrie finale et l'installation sur ouvrage sont évaluées séparément.",
+  "dnv_verify_url": "https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505",
+  "packing_basis": "Caisses en contreplaqué sans fumigation (<= 1 500 kg brut/caisse)",
+  "models": [
+    {
+      "sku": "CP-AS-114",
+      "name": "Anode Aluminium HYAL Stand-Off Quai & Pieux Portuaires",
+      "supply_role": "Manufacturer (Fonderie Directe)",
+      "dims": "1500 × (148+178) × 170 mm",
+      "gross_kg": 121.0,
+      "kah": 228.0,
+      "L_m": 1.5,
+      "r_m": 0.104,
+      "url": "https://www.cathprocp.com/fr/anodes-aluminium.html"
+    },
+    {
+      "sku": "CP-AS-183",
+      "name": "Anode Aluminium HYAL Lourde Jacket & Éolien Offshore",
+      "supply_role": "Manufacturer (Fonderie Directe)",
+      "dims": "1600 × (200+210) × 220 mm",
+      "gross_kg": 202.5,
+      "kah": 365.2,
+      "L_m": 1.6,
+      "r_m": 0.132,
+      "url": "https://www.cathprocp.com/fr/anodes-aluminium.html"
+    },
+    {
+      "sku": "CP-AS-59",
+      "name": "Anode Aluminium HYAL Alvéole Rideau de Palplanches U/Z",
+      "supply_role": "Manufacturer (Fonderie Directe)",
+      "dims": "900 × (150+170) × 160 mm",
+      "gross_kg": 67.2,
+      "kah": 118.2,
+      "L_m": 0.9,
+      "r_m": 0.098,
+      "url": "https://www.cathprocp.com/fr/anodes-aluminium.html"
+    },
+    {
+      "sku": "AL16-003",
+      "name": "Anode Aluminium HYAL Profil Bas Coque & Carénage IMPA 67",
+      "supply_role": "Manufacturer (Fonderie Directe)",
+      "dims": "800 × 140 × 65 mm (pattes à souder)",
+      "gross_kg": 17.8,
+      "kah": 32.0,
+      "L_m": 0.8,
+      "r_m": 0.068,
+      "url": "https://www.cathprocp.com/models/al16-003-hull-flush-aluminum-anode.html"
+    },
+    {
+      "sku": "ZHS-42",
+      "name": "Anode Zinc Marin ASTM B418 Type I/II Bassin & Écluse",
+      "supply_role": "Manufacturer (Fonderie Directe)",
+      "dims": "305 × 152 × 64 mm",
+      "gross_kg": 19.72,
+      "kah": 14.51,
+      "L_m": 0.305,
+      "r_m": 0.062,
+      "url": "https://www.cathprocp.com/zinc-sacrificial-anodes.html"
+    }
+  ]
+}

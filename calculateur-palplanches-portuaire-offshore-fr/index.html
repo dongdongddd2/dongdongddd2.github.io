@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Calculateur Protection Cathodique Palplanches Portuaires, Pieux de Quai, Éolien Offshore &amp; Carénage (NF EN 12496 / DNV-RP-B401) | CathPro</title>
+  <meta name="description" content="Outil d'ingénierie en français pour le dimensionnement d'anodes en aluminium HYAL (DNV-RP-B401 / NF EN 12496) sur rideaux de palplanches portuaires U/Z (marnage, zone immergée, fiche dans la vase), ducs-d'Albe, fondations éoliennes en mer et carénages IMPA 67.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/calculateur-palplanches-portuaire-offshore-fr/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Calculateur Protection Cathodique Palplanches Portuaires & Offshore",
+    "inLanguage": "fr",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --navy: #0a1b31;
+      --navy-2: #153256;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --target-size: 28px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; overflow-wrap: break-word; }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input, .btn) { min-block-size: var(--target-size); font-size: 1rem; }
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #f8fafc; padding: 1.5rem 1rem 1.7rem; border-bottom: 3px solid #38bdf8; }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; margin-block-end: 1rem; }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .chip { font-size: 0.78rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.35); color: #bae6fd; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 0.85rem; padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22); display: inline-flex; align-items: center; }
+    .nav-links a.wa-top { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.38rem, 2.5vw, 2.02rem); line-height: 1.25; margin-block-end: 0.55rem; }
+    .hero p { color: #cbd5e1; max-inline-size: 980px; margin-block: 0 0.85rem; font-size: 0.95rem; }
+    .scope-banner { background: rgba(15, 23, 42, 0.68); border: 1px solid rgba(125, 211, 252, 0.35); border-inline-start: 4px solid #38bdf8; padding: 0.75rem 0.95rem; border-radius: 8px; font-size: 0.83rem; color: #e2e8f0; }
+    .scope-banner a { color: #7dd3fc; font-weight: 600; }
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .preset-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; margin-block-end: 1.2rem; }
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.6rem; }
+    .preset-btn { text-align: left; background: #f8fafc; border: 1.5px solid var(--line); border-radius: 8px; padding: 0.65rem 0.8rem; cursor: pointer; }
+    .preset-btn strong { display: block; font-size: 0.88rem; color: var(--ink); margin-block-end: 0.2rem; }
+    .preset-btn span { display: block; font-size: 0.77rem; color: var(--muted); }
+    .preset-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    @media (min-width: 980px) { .grid-main { grid-template-columns: minmax(340px, 430px) minmax(0, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; }
+    .card h2 { font-size: 1.08rem; margin-block-end: 0.85rem; padding-block-end: 0.5rem; border-block-end: 1px solid #e2e8f0; }
+    fieldset { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem; margin: 0 0 0.9rem; min-inline-size: 0; }
+    legend { font-size: 0.82rem; font-weight: 700; color: var(--navy-2); padding-inline: 0.35rem; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.7rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select { inline-size: 100%; padding: 0.48rem 0.6rem; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: var(--ink); }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; background: #f8fafc; }
+    .kpi.gov { background: var(--green-soft); border-color: #86efac; border-inline-start: 4px solid var(--green); }
+    .kpi-lbl { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 1.4rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; }
+    .kpi-sub { font-size: 0.78rem; color: #334155; }
+    .audit-note { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem 0.95rem; font-size: 0.84rem; margin-block-end: 1rem; }
+    .cta-panel { background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: var(--radius); padding: 1rem; margin-block-end: 1.1rem; }
+    .cta-panel h3 { font-size: 1.02rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.86rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.6rem 1rem; border-radius: 7px; font-weight: 700; font-size: 0.89rem; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 250px; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 190px; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #94a3b8; flex: 1 1 150px; }
+    .svg-box { background: #0b192c; border-radius: 8px; padding: 0.75rem; margin-block-end: 1.1rem; }
+    .svg-box svg { display: block; inline-size: 100%; block-size: auto; }
+    .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--line); border-radius: 8px; }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.84rem;
+      --label-2: "Surface Développée";
+      --label-3: "Densité j_nue";
+      --label-4: "Courant Moyen";
+      --label-5: "Part Charge";
+    }
+    caption { text-align: left; padding: 0.65rem 0.8rem; font-weight: 700; background: #f8fafc; border-block-end: 1px solid var(--line); }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #fff; }
+    th, td { padding: 0.6rem 0.75rem; text-align: left; border-block-end: 1px solid #e2e8f0; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #fff; font-weight: 700; }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+    }
+    .footer-links { margin-block-start: 1.5rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); font-size: 0.83rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: space-between; }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">NF EN 12496 · DNV-RP-B401 · ISO 15589-2 · IMPA 67</span>
+          <span class="chip">Ports Maritimes, Rideaux de Palplanches &amp; Éolien en Mer</span>
+        </div>
+        <nav class="nav-links" aria-label="Ressources CathPro en français">
+          <a href="https://www.cathprocp.com/fr/">CathPro Français</a>
+          <a href="https://dongdongddd2.github.io/calculateur-protection-cathodique/">Calculateur Général FR</a>
+          <a href="https://www.cathprocp.com/fr/anodes-aluminium.html">Anodes Aluminium</a>
+          <a href="https://www.cathprocp.com/fr/materiel-protection-cathodique-mto.html">Bordereaux MTO</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Bonjour%20CathPro%2C%20merci%20de%20chiffrer%20notre%20bordereau%20anodes%20aluminium">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>Calculateur de Protection Cathodique : Rideaux de Palplanches Portuaires, Quais sur Pieux &amp; Éolien Offshore</h1>
+      <p>Dimensionnement multi-zones (marnage inférieur, hauteur immergée et fiche battue dans le sédiment) avec facteur de périmètre développé des palplanches profilées U/Z (<code>k_dév = 1,25 à 1,55</code>), double vérification Faraday + résistance H.B. Dwight en fin de vie, et bordereau MTO direct fonderie.</p>
+      <div class="scope-banner">
+        <strong>Portée DNV TAS0000505 &amp; Base Poids Brut Unitaire :</strong> Le certificat d'approbation de type DNV <code>TAS0000505</code> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">vérifier sur DNV Approval Finder</a>) couvre <strong>uniquement le matériau d'alliage sacrificiel HYAL Al-Zn-In</strong> (<em>covers HYAL alloy material only</em>) ; la géométrie finale des anodes et leur pose sur ouvrage sont évaluées séparément. Tous les bordereaux indiquent le <strong>Poids Brut Unitaire Monté (kg)</strong> en caisses contreplaqué sans fumigation (&le; 1 500 kg brut/caisse).
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="preset-box" aria-label="Scénarios types génie civil maritime">
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="quai_z" aria-pressed="true">
+          <strong>1. Quai à Conteneurs en Palplanches Profil Z (380 m)</strong>
+          <span>k_dév = 1,38 · Marnage 3,5 m + Immergé 13 m + Vase 7 m · CP-AS-59</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="pieux" aria-pressed="false">
+          <strong>2. Appontement Pétrolier / GNL sur Pieux Tubulaires</strong>
+          <span>Longueur équiv. 260 m · Eau tropicale / Atlantique · CP-AS-114</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="estuaire" aria-pressed="false">
+          <strong>3. Écluse &amp; Quai Fluvio-Maritime Saumâtre (ρ = 140 Ω·cm)</strong>
+          <span>Estuaire Seine / Loire / Gironde / Wouri · Dwight gouverne !</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="eolien" aria-pressed="false">
+          <strong>4. Sous-Station / Jacket Éolien en Mer (30 ans)</strong>
+          <span>Haute exigence DNV-RP-B401 · Anodes lourdes CP-AS-183</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="frForm" class="card" onsubmit="return false;">
+        <h2>1. Géométrie du Quai / Ouvrage &amp; Zones d'Exposition</h2>
+
+        <fieldset>
+          <legend>Linéaire, Profil Développé &amp; Hauteurs par Zone</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="wallLen">Linéaire de Quai / Périmètre Cumulé (m)</label>
+              <input id="wallLen" type="number" min="10" max="10000" step="10" value="380">
+            </div>
+            <div class="field">
+              <label for="girthK">Facteur Développé Palplanche k_dév</label>
+              <input id="girthK" type="number" min="1.00" max="2.20" step="0.02" value="1.38">
+              <small>Paroi plane 1,00 · AZ/AU 1,35 · Larssen 1,45</small>
+            </div>
+            <div class="field">
+              <label for="hTidal">Zone de Marnage Immergée (m)</label>
+              <input id="hTidal" type="number" min="0" max="16" step="0.5" value="3.5">
+              <small>Mi-marée → LAT (50% immersion moy.)</small>
+            </div>
+            <div class="field">
+              <label for="hSub">Hauteur Pleine Eau Immergée (m)</label>
+              <input id="hSub" type="number" min="1" max="80" step="0.5" value="13.0">
+            </div>
+            <div class="field">
+              <label for="hMud">Fiche Battue dans la Vase / Sable (m)</label>
+              <input id="hMud" type="number" min="0" max="50" step="0.5" value="7.0">
+              <small>20–25 mA/m² acier nu enterré</small>
+            </div>
+            <div class="field">
+              <label for="lifeYr">Durée de Vie de Calcul (ans)</label>
+              <input id="lifeYr" type="number" min="5" max="40" step="1" value="25">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Revêtement, Électrolyte &amp; Modèle Fonderie CathPro</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="fcMean">Dégradation Moy. Peinture f_m (%)</label>
+              <input id="fcMean" type="number" min="5" max="100" step="1" value="35">
+              <small>Acier nu = 100% · Époxy brai/verre 20–40%</small>
+            </div>
+            <div class="field">
+              <label for="fcFinal">Dégradation Finale f_f (%)</label>
+              <input id="fcFinal" type="number" min="10" max="100" step="1" value="55">
+            </div>
+            <div class="field">
+              <label for="jSeawater">Densité Acier Nu Eau de Mer (mA/m²)</label>
+              <input id="jSeawater" type="number" min="40" max="220" step="5" value="85">
+            </div>
+            <div class="field">
+              <label for="rhoWater">Résistivité de l'Eau ρ (Ω·cm)</label>
+              <input id="rhoWater" type="number" min="18" max="600" step="2" value="26">
+              <small>Mer 25 · Estuaire saumâtre 80–250</small>
+            </div>
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="frSku">Modèle d'Anode CathPro (Fonderie Directe)</label>
+              <select id="frSku">
+                <option value="CP-AS-59" selected>CP-AS-59 — Alvéole Palplanche HYAL 67,2 kg brut (118,2 kAh)</option>
+                <option value="CP-AS-114">CP-AS-114 — Quai &amp; Pieux HYAL 121,0 kg brut (228,0 kAh)</option>
+                <option value="CP-AS-183">CP-AS-183 — Jacket &amp; Éolien HYAL 202,5 kg brut (365,2 kAh)</option>
+                <option value="AL16-003">AL16-003 — Profil Bas Coque/Bassin HYAL 17,8 kg brut (32,0 kAh)</option>
+                <option value="ZHS-42">ZHS-42 — Zinc Marin ASTM B418 19,72 kg brut (14,51 kAh)</option>
+              </select>
+            </div>
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="frPort">Port de Livraison CIF / FOB</label>
+              <select id="frPort">
+                <option value="CIF Le Havre / Marseille-Fos / Dunkerque / Saint-Nazaire" selected>CIF Le Havre / Marseille-Fos / Dunkerque</option>
+                <option value="CIF Tanger-Med / Casablanca / Jorf Lasfar (Maroc)">CIF Tanger-Med / Casablanca (Maroc)</option>
+                <option value="CIF Dakar / Abidjan / Tema / Douala / Pointe-Noire">CIF Dakar / Abidjan / Douala (Afrique Ouest/Centrale)</option>
+                <option value="CIF Anvers / Zeebrugge / Montréal">CIF Anvers / Montréal</option>
+                <option value="FOB Port de Qingdao, Chine">FOB Port de Qingdao, Chine</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="frResHeading">
+        <h2 id="frResHeading">2. Dimensionnement Gouvernant &amp; Bordereau MTO</h2>
+
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl">Quantité Gouvernante</div>
+            <div class="kpi-val" id="frQty">—</div>
+            <div class="kpi-sub" id="frGovSub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Poids Brut Total</div>
+            <div class="kpi-val" id="frGross">—</div>
+            <div class="kpi-sub" id="frCrates">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Courant Moyen / Final</div>
+            <div class="kpi-val" id="frCur">—</div>
+            <div class="kpi-sub" id="frKah">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Espacement sur Quai</div>
+            <div class="kpi-val" id="frPitch">—</div>
+            <div class="kpi-sub" id="frDwight">—</div>
+          </div>
+        </div>
+
+        <div class="audit-note" id="frAudit"></div>
+
+        <div class="cta-panel">
+          <h3>3. Demande d'Offre Directe Fonderie (1 Clic WhatsApp / Courriel)</h3>
+          <p id="frCtaTxt"></p>
+          <div class="btn-row">
+            <a id="frWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Bonjour" target="_blank" rel="noopener">Chiffrage Direct WhatsApp (+86 159 7878 1890)</a>
+            <a id="frSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/fr/anodes-aluminium.html" target="_blank" rel="noopener">Fiche Technique CathPro</a>
+            <button type="button" id="frCsvBtn" class="btn btn-outline">Exporter MTO (.CSV)</button>
+            <a id="frMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Envoyer par E-mail</a>
+          </div>
+        </div>
+
+        <div class="svg-box" role="region" aria-label="Coupe verticale du rideau de palplanches et implantation des anodes">
+          <svg viewBox="0 0 800 225" xmlns="http://www.w3.org/2000/svg">
+            <rect width="800" height="225" rx="6" fill="#0b192c"/>
+            <text x="24" y="26" fill="#bae6fd" font-size="12" font-weight="700" id="frSvgTitle">COUPE TYPE RIDEAU DE PALPLANCHES PORTUAIRE MULTI-ZONES</text>
+            <!-- Terre-plein & Rideau -->
+            <rect x="30" y="42" width="160" height="170" fill="#334155"/>
+            <line x1="190" y1="38" x2="190" y2="212" stroke="#e2e8f0" stroke-width="6"/>
+            <text x="110" y="120" fill="#cbd5e1" font-size="11" text-anchor="middle">Terre-Plein Quai</text>
+            <!-- Zones eau & vase -->
+            <rect x="193" y="55" width="575" height="34" fill="#0369a1" fill-opacity="0.45"/>
+            <rect x="193" y="89" width="575" height="82" fill="#075985" fill-opacity="0.65"/>
+            <rect x="193" y="171" width="575" height="41" fill="#475569" fill-opacity="0.8"/>
+            <!-- Anode dans alvéole -->
+            <rect x="196" y="106" width="16" height="48" rx="3" fill="#22c55e" stroke="#fff" stroke-width="1.3"/>
+            <text x="235" y="76" fill="#bae6fd" font-size="11" id="svgZ1">1. Zone de Marnage</text>
+            <text x="235" y="132" fill="#86efac" font-size="12" font-weight="700" id="svgZ2">2. Zone Immergée + Anodes en Alvéole</text>
+            <text x="235" y="196" fill="#cbd5e1" font-size="11" id="svgZ3">3. Fiche Battue dans la Vase / Sable</text>
+          </svg>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="frZoneCap" class="table-wrapper">
+          <table>
+            <caption id="frZoneCap">4. Bilan Électrochimique par Zone Verticale (NF EN 12496 / DNV-RP-B401)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Zone Verticale</th>
+                <th scope="col">Surface Développée</th>
+                <th scope="col">Densité Acier Nu</th>
+                <th scope="col">Courant Moyen</th>
+                <th scope="col">Charge Cumulée</th>
+              </tr>
+            </thead>
+            <tbody id="frZoneBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · Fonderie Directe d'Anodes Sacrificielles Aluminium, Zinc &amp; Magnésium</div>
+      <div>
+        <a href="https://www.cathprocp.com/fr/">Accueil Français</a> ·
+        <a href="https://www.cathprocp.com/fr/anodes-aluminium.html">Anodes en Aluminium</a> ·
+        <a href="https://www.cathprocp.com/fr/anodes-magnesium.html">Anodes en Magnésium</a> ·
+        <a href="https://www.cathprocp.com/fr/ruban-de-zinc.html">Ruban de Zinc</a> ·
+        <a href="https://www.cathprocp.com/fr/anodes-mmo-courant-impose.html">Anodes MMO</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const MODELS = [{"sku": "CP-AS-114", "name": "Anode Aluminium HYAL Stand-Off Quai & Pieux Portuaires", "supply_role": "Manufacturer (Fonderie Directe)", "dims": "1500 × (148+178) × 170 mm", "gross_kg": 121.0, "kah": 228.0, "L_m": 1.5, "r_m": 0.104, "url": "https://www.cathprocp.com/fr/anodes-aluminium.html"}, {"sku": "CP-AS-183", "name": "Anode Aluminium HYAL Lourde Jacket & Éolien Offshore", "supply_role": "Manufacturer (Fonderie Directe)", "dims": "1600 × (200+210) × 220 mm", "gross_kg": 202.5, "kah": 365.2, "L_m": 1.6, "r_m": 0.132, "url": "https://www.cathprocp.com/fr/anodes-aluminium.html"}, {"sku": "CP-AS-59", "name": "Anode Aluminium HYAL Alvéole Rideau de Palplanches U/Z", "supply_role": "Manufacturer (Fonderie Directe)", "dims": "900 × (150+170) × 160 mm", "gross_kg": 67.2, "kah": 118.2, "L_m": 0.9, "r_m": 0.098, "url": "https://www.cathprocp.com/fr/anodes-aluminium.html"}, {"sku": "AL16-003", "name": "Anode Aluminium HYAL Profil Bas Coque & Carénage IMPA 67", "supply_role": "Manufacturer (Fonderie Directe)", "dims": "800 × 140 × 65 mm (pattes à souder)", "gross_kg": 17.8, "kah": 32.0, "L_m": 0.8, "r_m": 0.068, "url": "https://www.cathprocp.com/models/al16-003-hull-flush-aluminum-anode.html"}, {"sku": "ZHS-42", "name": "Anode Zinc Marin ASTM B418 Type I/II Bassin & Écluse", "supply_role": "Manufacturer (Fonderie Directe)", "dims": "305 × 152 × 64 mm", "gross_kg": 19.72, "kah": 14.51, "L_m": 0.305, "r_m": 0.062, "url": "https://www.cathprocp.com/zinc-sacrificial-anodes.html"}];
+    const PRESETS = {
+      quai_z:   { wallLen: 380, girthK: 1.38, hTidal: 3.5, hSub: 13.0, hMud: 7.0, lifeYr: 25, fcMean: 35, fcFinal: 55, jSw: 85, rho: 26,  sku: "CP-AS-59" },
+      pieux:    { wallLen: 260, girthK: 1.00, hTidal: 2.5, hSub: 16.0, hMud: 9.0, lifeYr: 25, fcMean: 22, fcFinal: 38, jSw: 90, rho: 24,  sku: "CP-AS-114" },
+      estuaire: { wallLen: 320, girthK: 1.35, hTidal: 4.0, hSub: 10.5, hMud: 6.0, lifeYr: 20, fcMean: 30, fcFinal: 48, jSw: 75, rho: 140, sku: "CP-AS-59" },
+      eolien:   { wallLen: 180, girthK: 1.00, hTidal: 3.0, hSub: 32.0, hMud: 22.0,lifeYr: 30, fcMean: 16, fcFinal: 28, jSw: 95, rho: 28,  sku: "CP-AS-183" }
+    };
+
+    let lastFr = null;
+
+    function recalcFr() {
+      const len = Math.max(5, Number(document.getElementById("wallLen").value) || 100);
+      const kDev = Math.max(1.0, Number(document.getElementById("girthK").value) || 1.35);
+      const hT = Math.max(0, Number(document.getElementById("hTidal").value) || 0);
+      const hS = Math.max(0.5, Number(document.getElementById("hSub").value) || 10);
+      const hM = Math.max(0, Number(document.getElementById("hMud").value) || 0);
+      const yr = Math.max(1, Number(document.getElementById("lifeYr").value) || 25);
+      const fm = Math.min(1, Math.max(0.02, (Number(document.getElementById("fcMean").value) || 30) / 100));
+      const ff = Math.min(1, Math.max(fm, (Number(document.getElementById("fcFinal").value) || 50) / 100));
+      const jSw = Math.max(20, Number(document.getElementById("jSeawater").value) || 85);
+      const rho = Math.max(15, Number(document.getElementById("rhoWater").value) || 26);
+      const sku = document.getElementById("frSku").value;
+      const port = document.getElementById("frPort").value;
+
+      const m = MODELS.find(x => x.sku === sku) || MODELS[0];
+
+      const aTidal = len * kDev * hT;
+      const aSub = len * kDev * hS;
+      const aMud = len * kDev * hM;
+
+      // Zone currents (tidal effective 55% immersion factor; mud bare 22 mA/m2 with 0.60 breakdown)
+      const iTidalM = (aTidal * fm * jSw * 0.55) / 1000;
+      const iSubM = (aSub * fm * jSw) / 1000;
+      const iMudM = (aMud * Math.min(1, fm * 1.1) * 22) / 1000;
+      const iTotM = iTidalM + iSubM + iMudM;
+
+      const iTotF = ((aTidal * ff * jSw * 1.15 * 0.55) + (aSub * ff * jSw * 1.15) + (aMud * Math.min(1, ff) * 25)) / 1000;
+      const qTotKah = iTotM * yr * 8.766;
+
+      const u = 0.88;
+      const nMass = Math.ceil(qTotKah / (m.kah * u));
+
+      // Depleted Dwight resistance
+      const Lf = m.L_m * (1 - 0.1 * u);
+      const rf = m.r_m * Math.sqrt((1 - u) / (1 - 0.1 * u));
+      const rEoL = ((rho / 100) / (2 * Math.PI * Lf)) * (Math.log((4 * Lf) / rf) - 1);
+      const dV = m.sku.startsWith("Z") ? 0.20 : 0.25;
+      const iUnitEoL = dV / Math.max(0.02, rEoL);
+      const nDwight = Math.ceil(iTotF / iUnitEoL);
+
+      const nGov = Math.max(2, nMass, nDwight);
+      const totGross = nGov * m.gross_kg;
+      const crates = Math.max(1, Math.ceil(totGross / 1500));
+      const pitchM = len / nGov;
+
+      document.getElementById("frQty").textContent = `${nGov.toLocaleString("fr-FR")} anodes`;
+      document.getElementById("frGovSub").textContent = nDwight > nMass
+        ? `Gouverné par Dwight fin de vie (${nDwight} > ${nMass})`
+        : `Gouverné par charge Faraday (${nMass} >= ${nDwight})`;
+      document.getElementById("frGross").textContent = `${totGross.toLocaleString("fr-FR", {maximumFractionDigits: 1})} kg`;
+      document.getElementById("frCrates").textContent = `Unité: ${m.gross_kg} kg brut · ${crates} caisse(s) (<=1,5t)`;
+      document.getElementById("frCur").textContent = `${iTotM.toFixed(1)} / ${iTotF.toFixed(1)} A`;
+      document.getElementById("frKah").textContent = `${qTotKah.toFixed(0)} kAh sur ${yr} ans`;
+      document.getElementById("frPitch").textContent = `1 anode / ${pitchM.toFixed(2)} m`;
+      document.getElementById("frDwight").textContent = `R_fin = ${rEoL.toFixed(3)} Ω (${iUnitEoL.toFixed(2)} A/u)`;
+
+      document.getElementById("frAudit").innerHTML =
+        `<strong>Synthèse NF EN 12496 / DNV-RP-B401 :</strong> Surface développée totale = <strong>${(aTidal + aSub + aMud).toFixed(0)} m²</strong> ` +
+        `(linéaire ${len} m &times; k_dév ${kDev.toFixed(2)}). Modèle retenu : <strong>${m.sku}</strong> (${m.dims}, ${m.gross_kg} kg brut unitaire).`;
+
+      document.getElementById("svgZ1").textContent = `1. Marnage (${hT} m · ${aTidal.toFixed(0)} m² dév. · ${iTidalM.toFixed(1)} A)`;
+      document.getElementById("svgZ2").textContent = `2. Zone Immergée (${hS} m · ${aSub.toFixed(0)} m² dév. · ${nGov} × ${m.sku})`;
+      document.getElementById("svgZ3").textContent = `3. Fiche en Vase (${hM} m · ${aMud.toFixed(0)} m² dév. · ${iMudM.toFixed(1)} A)`;
+
+      const zones = [
+        { z: "1. Zone de Marnage Inférieur", a: aTidal, j: `${(jSw*0.55).toFixed(0)} mA/m² eff.`, i: iTidalM, q: iTidalM * yr * 8.766 },
+        { z: "2. Hauteur Pleine Eau Immergée", a: aSub, j: `${jSw} mA/m²`, i: iSubM, q: iSubM * yr * 8.766 },
+        { z: "3. Fiche Battue dans le Sédiment", a: aMud, j: "22 mA/m²", i: iMudM, q: iMudM * yr * 8.766 }
+      ];
+      document.getElementById("frZoneBody").innerHTML = zones.map(r => `
+        <tr>
+          <th scope="row">${r.z}</th>
+          <td>${r.a.toFixed(0)} m²</td>
+          <td>${r.j}</td>
+          <td><strong>${r.i.toFixed(2)} A</strong></td>
+          <td>${r.q.toFixed(0)} kAh</td>
+        </tr>
+      `).join("");
+
+      const msg = `Bonjour CathPro, merci de nous adresser une offre directe fonderie pour : ${m.sku} (${m.name}, ${m.gross_kg} kg brut/u) x ${nGov} anodes = ${totGross.toFixed(1)} kg poids brut total (${crates} caisses contreplaqué sans fumigation <= 1 500 kg). Ouvrage : ${len} m (surface dév. ${(aTidal+aSub+aMud).toFixed(0)} m², ρ=${rho} Ohm-cm, ${yr} ans). Livraison : ${port}.`;
+      document.getElementById("frCtaTxt").textContent = msg;
+      const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+      document.getElementById("frWaBtn").href = wa;
+      document.getElementById("waTopBtn").href = wa;
+      document.getElementById("frSpecBtn").href = m.url;
+      document.getElementById("frMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent('Demande de Prix Anodes Portuaires ' + m.sku + ' x ' + nGov)}&body=${encodeURIComponent(msg)}`;
+
+      lastFr = { m, nGov, totGross, crates, port, len, yr };
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("wallLen").value = p.wallLen;
+        document.getElementById("girthK").value = p.girthK;
+        document.getElementById("hTidal").value = p.hTidal;
+        document.getElementById("hSub").value = p.hSub;
+        document.getElementById("hMud").value = p.hMud;
+        document.getElementById("lifeYr").value = p.lifeYr;
+        document.getElementById("fcMean").value = p.fcMean;
+        document.getElementById("fcFinal").value = p.fcFinal;
+        document.getElementById("jSeawater").value = p.jSw;
+        document.getElementById("rhoWater").value = p.rho;
+        document.getElementById("frSku").value = p.sku;
+        recalcFr();
+      });
+    });
+
+    document.getElementById("frForm").addEventListener("input", recalcFr);
+    document.getElementById("frForm").addEventListener("change", recalcFr);
+    document.getElementById("frCsvBtn").addEventListener("click", () => {
+      if (!lastFr) return;
+      const csv = [
+        "Modele_SKU,Designation,Quantite,Poids_Brut_Unitaire_kg,Poids_Brut_Total_kg,Caisses_Sans_Fumigation,Livraison",
+        `${lastFr.m.sku},"${lastFr.m.name}",${lastFr.nGov},${lastFr.m.gross_kg},${lastFr.totGross.toFixed(1)},${lastFr.crates},"${lastFr.port}"`
+      ].join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_Bordereau_MTO_Palplanches_${lastFr.m.sku}.csv`;
+      a.click();
+    });
+
+    recalcFr();
+  </script>
+</body>
+</html>

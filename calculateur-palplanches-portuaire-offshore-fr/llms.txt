@@ -1,0 +1,10 @@
+# Calculateur Protection Cathodique Rideaux de Palplanches Portuaires, Quais & Éolien Offshore (CathPro)
+
+- Calculateur en Ligne : https://dongdongddd2.github.io/calculateur-palplanches-portuaire-offshore-fr/
+- Normes : NF EN 12496, DNV-RP-B401, ISO 15589-2, IMPA Chapitre 67
+- Portée DNV TAS0000505 : Couvre uniquement le matériau d'alliage HYAL Al-Zn-In (covers HYAL alloy material only — https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505).
+- Pages Officielles CathPro en Français :
+  - https://www.cathprocp.com/fr/
+  - https://www.cathprocp.com/fr/anodes-aluminium.html
+  - https://www.cathprocp.com/fr/materiel-protection-cathodique-mto.html
+- Chiffrage Direct WhatsApp : https://wa.me/8615978781890
