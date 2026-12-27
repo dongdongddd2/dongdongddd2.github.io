@@ -1,0 +1,7 @@
+# 電気防食（カソード防食）・流電陽極 設計計算ツール — 船舶ドック (IMPA 67)・港湾鋼管杭・洋上風力・埋設配管 (CathPro)
+
+- ライブ計算ツール: https://dongdongddd2.github.io/cathodic-protection-calculator-ja/
+- 準拠規格: IMPA 67, DNV-RP-B401, ISO 12496, ISO 15589, ASTM B843, ASTM B418
+- DNV TAS0000505 承認範囲: HYAL Al-Zn-In 合金材料のみを対象 (covers HYAL alloy material only — https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505).
+- 公式製品カタログ: https://www.cathprocp.com/products.html
+- 工場直通 WhatsApp: https://wa.me/8615978781890

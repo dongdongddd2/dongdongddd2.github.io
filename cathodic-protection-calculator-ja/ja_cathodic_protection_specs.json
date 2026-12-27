@@ -1,0 +1,95 @@
+{
+  "tool": "電気防食（カソード防食）・流電陽極 設計計算ツール — 船舶ドック (IMPA 67)・港湾鋼管杭・洋上風力・埋設配管",
+  "language": "ja",
+  "standards": [
+    "DNV-RP-B401",
+    "ISO 12496",
+    "ISO 15589-1/-2",
+    "ASTM B843",
+    "ASTM B418",
+    "IMPA 67"
+  ],
+  "dnv_scope_notice": "DNV型式承認証明書 TAS0000505 は HYAL Al-Zn-In 流電陽極合金材料のみを対象としており (covers HYAL alloy material only)、最終的な陽極形状および現地施工は個別に評価されます。",
+  "dnv_verify_url": "https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505",
+  "packing_basis": "燻蒸不要合板輸出木箱 (1箱あたり総重量 1,500 kg以下)",
+  "models": [
+    {
+      "sku": "AL16-003",
+      "cat": "SHIP",
+      "name": "船体外板・バラストタンク用 カドミウムフリー HYAL アルミニウム流電陽極 (IMPA 67 / IMO IHM準拠)",
+      "role": "Manufacturer (鋳造メーカー直販)",
+      "dims": "800 × 140 × 65 mm (溶接脚付)",
+      "gross_kg": 17.8,
+      "kah": 32.0,
+      "L_m": 0.8,
+      "r_m": 0.068,
+      "dv": 0.25,
+      "url": "https://www.cathprocp.com/models/al16-003-hull-flush-aluminum-anode.html"
+    },
+    {
+      "sku": "ZHS-42",
+      "cat": "SHIP",
+      "name": "ASTM B418 Type I / MIL-DTL-18001L 船舶ドック用 亜鉛流電陽極",
+      "role": "Manufacturer (鋳造メーカー直販)",
+      "dims": "305 × 152 × 64 mm",
+      "gross_kg": 19.72,
+      "kah": 14.51,
+      "L_m": 0.305,
+      "r_m": 0.062,
+      "dv": 0.2,
+      "url": "https://www.cathprocp.com/zinc-sacrificial-anodes.html"
+    },
+    {
+      "sku": "CP-AS-114",
+      "cat": "PORT",
+      "name": "港湾鋼管杭・鋼矢板岸壁用 スタンドオフ型 HYAL アルミニウム陽極 (DNV-RP-B401)",
+      "role": "Manufacturer (鋳造メーカー直販)",
+      "dims": "1500 × (148+178) × 170 mm",
+      "gross_kg": 121.0,
+      "kah": 228.0,
+      "L_m": 1.5,
+      "r_m": 0.104,
+      "dv": 0.25,
+      "url": "https://www.cathprocp.com/aluminum-sacrificial-anodes.html"
+    },
+    {
+      "sku": "CP-AS-291",
+      "cat": "WIND",
+      "name": "洋上風力モノパイル・ジャケット基礎用 大型スタンドオフ HYAL アルミニウム陽極 (DNV-RP-B401)",
+      "role": "Manufacturer (鋳造メーカー直販)",
+      "dims": "2500 × (225+265) × 235 mm",
+      "gross_kg": 318.0,
+      "kah": 599.0,
+      "L_m": 2.5,
+      "r_m": 0.14,
+      "dv": 0.25,
+      "url": "https://www.cathprocp.com/models/a1td-1-standoff-offshore-aluminum-anode.html"
+    },
+    {
+      "sku": "PKG-HP-32D5",
+      "cat": "PIPE",
+      "name": "バックフィル充填済 高電位マグネシウム陽極 32 lb (75/20/5 バックフィル ASTM B843 M1C)",
+      "role": "Manufacturer (鋳造メーカー直販)",
+      "dims": "750 × Ø210 mm 綿袋入り",
+      "gross_kg": 33.6,
+      "kah": 15.95,
+      "L_m": 0.75,
+      "r_m": 0.105,
+      "dv": 0.9,
+      "url": "https://www.cathprocp.com/prepackaged-magnesium-anodes.html"
+    },
+    {
+      "sku": "ZR-PLS-15.9x22.2",
+      "cat": "AC",
+      "name": "ASTM B418 Type II 高純度 (99.99%) 交流誘導対策用 亜鉛リボン陽極 (152 m巻)",
+      "role": "Manufacturer (鋳造・押出メーカー直販)",
+      "dims": "15.9 × 22.2 mm 菱形断面 (152 mコイル)",
+      "gross_kg": 231.0,
+      "kah": 151.0,
+      "L_m": 152.0,
+      "r_m": 0.01,
+      "dv": 0.2,
+      "url": "https://www.cathprocp.com/zinc_ribbon_anodes/zinc.html"
+    }
+  ]
+}
