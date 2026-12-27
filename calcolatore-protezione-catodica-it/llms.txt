@@ -1,0 +1,7 @@
+# Calcolatore Protezione Catodica e Anodi Sacrificali — Porti, Cantieri Navali (IMPA 67) & Condotte (CathPro)
+
+- Calcolatore Live: https://dongdongddd2.github.io/calcolatore-protezione-catodica-it/
+- Norme: UNI EN 12496, DNV-RP-B401, UNI EN 12954, UNI EN ISO 15589, ASTM B843, ASTM B418, IMPA 67
+- Ambito DNV TAS0000505: Copre esclusivamente il materiale della lega HYAL Al-Zn-In (covers HYAL alloy material only — https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505).
+- Catalogo Ufficiale: https://www.cathprocp.com/products.html
+- WhatsApp Fonderia Diretta: https://wa.me/8615978781890

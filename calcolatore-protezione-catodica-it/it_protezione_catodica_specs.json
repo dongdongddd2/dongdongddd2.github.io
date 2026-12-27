@@ -1,0 +1,97 @@
+{
+  "tool": "Calcolatore Protezione Catodica e Anodi Sacrificali — Porti, Cantieri Navali (IMPA 67) & Condotte Interrate",
+  "language": "it",
+  "standards": [
+    "DNV-RP-B401",
+    "UNI EN 12496",
+    "UNI EN 12954",
+    "UNI EN ISO 15589-1/-2",
+    "UNI EN ISO 13174",
+    "ASTM B843",
+    "ASTM B418",
+    "IMPA 67"
+  ],
+  "dnv_scope_notice": "Il certificato di approvazione DNV TAS0000505 copre esclusivamente il materiale della lega galvanica HYAL Al-Zn-In (covers HYAL alloy material only); la geometria finale dell'anodo e l'installazione sono valutate separatamente.",
+  "dnv_verify_url": "https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505",
+  "packing_basis": "Casse in compensato esenti da fumigazione (<= 1.500 kg lordi/cassa)",
+  "models": [
+    {
+      "sku": "CP-AS-114",
+      "cat": "PORT",
+      "name": "Anodo sacrificale in alluminio HYAL Stand-Off per banchine portuali e palancole (DNV-RP-B401 / UNI EN 12496)",
+      "role": "Manufacturer (Fonderia Diretta)",
+      "dims": "1500 × (148+178) × 170 mm",
+      "gross_kg": 121.0,
+      "kah": 228.0,
+      "L_m": 1.5,
+      "r_m": 0.104,
+      "dv": 0.25,
+      "url": "https://www.cathprocp.com/aluminum-sacrificial-anodes.html"
+    },
+    {
+      "sku": "CP-AF-21",
+      "cat": "PORT",
+      "name": "Anodo a montaggio radente HYAL per prese acqua di mare, paratoie e cassoni (UNI EN 12496)",
+      "role": "Manufacturer (Fonderia Diretta)",
+      "dims": "600 × 200 × 80 mm",
+      "gross_kg": 23.07,
+      "kah": 42.35,
+      "L_m": 0.6,
+      "r_m": 0.088,
+      "dv": 0.25,
+      "url": "https://www.cathprocp.com/aluminum-sacrificial-anodes.html"
+    },
+    {
+      "sku": "AL16-003",
+      "cat": "SHIP",
+      "name": "Anodo navale a basso profilo HYAL senza cadmio per carena e casse di zavorra (IMPA 67 / IMO IHM)",
+      "role": "Manufacturer (Fonderia Diretta)",
+      "dims": "800 × 140 × 65 mm (staffe saldate)",
+      "gross_kg": 17.8,
+      "kah": 32.0,
+      "L_m": 0.8,
+      "r_m": 0.068,
+      "dv": 0.25,
+      "url": "https://www.cathprocp.com/models/al16-003-hull-flush-aluminum-anode.html"
+    },
+    {
+      "sku": "ZHS-42",
+      "cat": "SHIP",
+      "name": "Anodo navale in zinco ASTM B418 Tipo I / MIL-DTL-18001L per bacino di carenaggio",
+      "role": "Manufacturer (Fonderia Diretta)",
+      "dims": "305 × 152 × 64 mm",
+      "gross_kg": 19.72,
+      "kah": 14.51,
+      "L_m": 0.305,
+      "r_m": 0.062,
+      "dv": 0.2,
+      "url": "https://www.cathprocp.com/zinc-sacrificial-anodes.html"
+    },
+    {
+      "sku": "PKG-HP-32D5",
+      "cat": "PIPE",
+      "name": "Anodo in magnesio ad alto potenziale preconfezionato 32 lb (75/20/5 backfill ASTM B843 M1C)",
+      "role": "Manufacturer (Fonderia Diretta)",
+      "dims": "750 × Ø210 mm in sacco di cotone",
+      "gross_kg": 33.6,
+      "kah": 15.95,
+      "L_m": 0.75,
+      "r_m": 0.105,
+      "dv": 0.9,
+      "url": "https://www.cathprocp.com/prepackaged-magnesium-anodes.html"
+    },
+    {
+      "sku": "ZR-PLS-15.9x22.2",
+      "cat": "AC",
+      "name": "Nastro di zinco ASTM B418 Tipo II (99,99%) per mitigazione interferenze CA su metanodotti (152 m)",
+      "role": "Manufacturer (Colata ed Estrusione Diretta)",
+      "dims": "Sezione a rombo 15,9 × 22,2 mm (bobina 152 m)",
+      "gross_kg": 231.0,
+      "kah": 151.0,
+      "L_m": 152.0,
+      "r_m": 0.01,
+      "dv": 0.2,
+      "url": "https://www.cathprocp.com/zinc_ribbon_anodes/zinc.html"
+    }
+  ]
+}

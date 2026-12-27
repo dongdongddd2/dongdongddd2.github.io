@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Calcolatore Protezione Catodica e Anodi Sacrificali — Banchine Portuali (UNI EN 12496 / DNV-RP-B401), Cantieri Navali (IMPA 67) &amp; Condotte | CathPro</title>
+  <meta name="description" content="Strumento di dimensionamento a doppio criterio (capacità di carica di Faraday + resistenza di dispersione di H.B. Dwight) per palancole portuali (Genova, Gioia Tauro, Trieste, Ravenna), carenaggio navale IMPA 67 e metanodotti/acquedotti interrati (UNI EN 12954 / ISO 15589 / ASTM B843).">
+  <link rel="canonical" href="https://dongdongddd2.github.io/calcolatore-protezione-catodica-it/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Calcolatore Protezione Catodica e Dimensionamento Anodi Sacrificali (Porti, Cantieri Navali & Condotte)",
+    "inLanguage": "it",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --navy: #0a1b30;
+      --navy-2: #153154;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --target-size: 28px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; overflow-wrap: break-word; }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input, .btn) { min-block-size: var(--target-size); font-size: 1rem; }
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #f8fafc; padding: 1.5rem 1rem 1.7rem; border-bottom: 3px solid #38bdf8; }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; margin-block-end: 1rem; }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .chip { font-size: 0.78rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.35); color: #bae6fd; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 0.85rem; padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22); display: inline-flex; align-items: center; }
+    .nav-links a.wa-top { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.36rem, 2.45vw, 2rem); line-height: 1.25; margin-block-end: 0.55rem; }
+    .hero p { color: #cbd5e1; max-inline-size: 980px; margin-block: 0 0.85rem; font-size: 0.95rem; }
+    .scope-banner { background: rgba(15, 23, 42, 0.68); border: 1px solid rgba(125, 211, 252, 0.35); border-inline-start: 4px solid #38bdf8; padding: 0.75rem 0.95rem; border-radius: 8px; font-size: 0.83rem; color: #e2e8f0; }
+    .scope-banner a { color: #7dd3fc; font-weight: 600; }
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .preset-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; margin-block-end: 1.2rem; }
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.6rem; }
+    .preset-btn { text-align: left; background: #f8fafc; border: 1.5px solid var(--line); border-radius: 8px; padding: 0.65rem 0.8rem; cursor: pointer; }
+    .preset-btn strong { display: block; font-size: 0.88rem; color: var(--ink); margin-block-end: 0.2rem; }
+    .preset-btn span { display: block; font-size: 0.77rem; color: var(--muted); }
+    .preset-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    @media (min-width: 980px) { .grid-main { grid-template-columns: minmax(340px, 430px) minmax(0, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; }
+    .card h2 { font-size: 1.08rem; margin-block-end: 0.85rem; padding-block-end: 0.5rem; border-block-end: 1px solid #e2e8f0; }
+    fieldset { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem; margin: 0 0 0.9rem; min-inline-size: 0; }
+    legend { font-size: 0.82rem; font-weight: 700; color: var(--navy-2); padding-inline: 0.35rem; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.7rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select { inline-size: 100%; padding: 0.48rem 0.6rem; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: var(--ink); }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; background: #f8fafc; }
+    .kpi.gov { background: var(--green-soft); border-color: #86efac; border-inline-start: 4px solid var(--green); }
+    .kpi-lbl { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 1.4rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; }
+    .kpi-sub { font-size: 0.78rem; color: #334155; }
+    .audit-note { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem 0.95rem; font-size: 0.84rem; margin-block-end: 1rem; }
+    .cta-panel { background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: var(--radius); padding: 1rem; margin-block-end: 1.1rem; }
+    .cta-panel h3 { font-size: 1.02rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.86rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.6rem 1rem; border-radius: 7px; font-weight: 700; font-size: 0.88rem; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 250px; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 190px; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #94a3b8; flex: 1 1 150px; }
+    .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--line); border-radius: 8px; }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.84rem;
+      --label-2: "Ruolo e Descrizione";
+      --label-3: "Dimensioni";
+      --label-4: "Lordo Unitario (kg)";
+      --label-5: "Capacità (kAh)";
+    }
+    caption { text-align: left; padding: 0.65rem 0.8rem; font-weight: 700; background: #f8fafc; border-block-end: 1px solid var(--line); }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #fff; }
+    th, td { padding: 0.6rem 0.75rem; text-align: left; border-block-end: 1px solid #e2e8f0; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #fff; font-weight: 700; }
+    tbody tr.active-tr th, tbody tr.active-tr td { background: #e0f2fe; }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+    }
+    .footer-links { margin-block-start: 1.5rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); font-size: 0.83rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: space-between; }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">UNI EN 12496 · DNV-RP-B401 · UNI EN 12954 · IMPA 67</span>
+          <span class="chip">Porti Mediterranei · Cantieri Navali · Metanodotti &amp; Acquedotti</span>
+        </div>
+        <nav class="nav-links" aria-label="Collegamenti tecnici CathPro">
+          <a href="https://dongdongddd2.github.io/">Tutti i Calcolatori CP</a>
+          <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">Anodi in Alluminio</a>
+          <a href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html">Anodi in Magnesio</a>
+          <a href="https://www.cathprocp.com/zinc-sacrificial-anodes.html">Anodi in Zinco</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Buongiorno%20CathPro%2C%20richiediamo%20quotazione%20diretta%20di%20fonderia%20per%20anodi%20sacrificali">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>Calcolatore Protezione Catodica e Anodi Sacrificali: Banchine Portuali, Carenaggio Navale (IMPA 67) &amp; Condotte Interrate</h1>
+      <p>Dimensionamento ingegneristico MTO a doppio criterio (bilancio di carica di Faraday + resistenza di dispersione di H.B. Dwight) per palancole portuali e terminali GNL nel Mediterraneo e Adriatico, bacini di carenaggio (Genova, Trieste, Napoli, Palermo) e condotte interrate in acciaio (con convertitore di potenziale Cu/CuSO4 ↔ Ag/AgCl).</p>
+      <div class="scope-banner">
+        <strong>Ambito del Certificato DNV TAS0000505 e Base Peso Lordo:</strong> Il certificato di omologazione <code>DNV TAS0000505</code> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">verifica su DNV Approval Finder</a>) <strong>copre esclusivamente il materiale della lega sacrificale HYAL Al-Zn-In</strong> (<em>covers HYAL alloy material only</em>); la geometria finale dell'anodo e l'installazione in opera sono valutate separatamente. Tutte le distinte MTO sono espresse in <strong>Peso Lordo Unitario Assemblato (kg)</strong> in casse di compensato esenti da fumigazione (&le; 1.500 kg lordi/cassa).
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="preset-box" aria-label="Scenari ingegneristici predefiniti">
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="port" aria-pressed="true">
+          <strong>1. Banchina Portuale in Palancole d'Acciaio (Mediterraneo / Adriatico)</strong>
+          <span>5.800 m² acciaio immerso · Vita 25 anni · Stand-Off CP-AS-114</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="drydock" aria-pressed="false">
+          <strong>2. Bacino di Carenaggio Navale 5 Anni (IMPA 67 Senza Cadmio)</strong>
+          <span>6.800 m² carena bagnata · IMO IHM · HYAL AL16-003</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="pipeline" aria-pressed="false">
+          <strong>3. Metanodotto / Acquedotto Interrato (UNI EN 12954 / ASTM B843)</strong>
+          <span>13.200 m² acciaio 3LPE · ρ = 2.200 Ω·cm · Magnesio PKG-HP-32D5</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="ac" aria-pressed="false">
+          <strong>4. Mitigazione Interferenza CA Elettrodotto 380 kV (Nastro Zinco)</strong>
+          <span>Parallelismo AT · ASTM B418 Tipo II · ZR-PLS-15.9x22.2</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="itForm" class="card" onsubmit="return false;">
+        <h2>1. Parametri della Struttura ed Elettrolita</h2>
+
+        <fieldset>
+          <legend>Superficie Metallica da Proteggere e Resistività</legend>
+          <div class="field-grid">
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="itSku">Modello Anodo CathPro (Fonderia Diretta)</label>
+              <select id="itSku">
+                <option value="CP-AS-114" selected>CP-AS-114 — Stand-Off Portuale HYAL Alluminio (121,0 kg lordi · 228,0 kAh)</option>
+                <option value="CP-AF-21">CP-AF-21 — Anodo Radente Prese Mare HYAL (23,07 kg lordi · 42,35 kAh)</option>
+                <option value="AL16-003">AL16-003 — Anodo Carena Navale HYAL IMPA 67 (17,8 kg lordi · 32,0 kAh)</option>
+                <option value="ZHS-42">ZHS-42 — Blocco Navale in Zinco ASTM B418 (19,72 kg lordi · 14,51 kAh)</option>
+                <option value="PKG-HP-32D5">PKG-HP-32D5 — Magnesio Preconfezionato 32 lb (33,6 kg lordi · 15,95 kAh)</option>
+                <option value="ZR-PLS-15.9x22.2">ZR-PLS-15.9x22.2 — Nastro di Zinco 152 m per Mitigazione CA (231,0 kg lordi)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="itArea">Superficie Acciaio A (m²)</label>
+              <input id="itArea" type="number" min="10" max="200000" step="50" value="5800">
+            </div>
+            <div class="field">
+              <label for="itFc">Fattore Degrado Rivestimento f_c (%)</label>
+              <input id="itFc" type="number" min="0.5" max="100" step="0.5" value="18">
+            </div>
+            <div class="field">
+              <label for="itJ">Densità di Corrente Acciaio Nudo (mA/m²)</label>
+              <input id="itJ" type="number" min="2" max="300" step="1" value="85">
+            </div>
+            <div class="field">
+              <label for="itRho">Resistività Acqua / Terreno ρ (Ω·cm)</label>
+              <input id="itRho" type="number" min="15" max="30000" step="5" value="22">
+              <small>Tirreno/Ionio ~20 · Adriatico ~24 · Suolo 1500+</small>
+            </div>
+            <div class="field">
+              <label for="itLife">Vita Utile di Progetto (Anni)</label>
+              <input id="itLife" type="number" min="1" max="40" step="0.5" value="25">
+            </div>
+            <div class="field">
+              <label for="itPort">Porto di Destinazione (CIF / FOB)</label>
+              <select id="itPort">
+                <option value="CIF Genova / La Spezia / Livorno (Italia)" selected>CIF Genova / La Spezia / Livorno</option>
+                <option value="CIF Trieste / Venezia / Ravenna (Adriatico)">CIF Trieste / Venezia / Ravenna</option>
+                <option value="CIF Gioia Tauro / Napoli / Taranto / Augusta">CIF Gioia Tauro / Napoli / Taranto</option>
+                <option value="FOB Porto di Qingdao, Cina">FOB Porto di Qingdao, Cina</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Convertitore Rapido Potenziale Elettrodo di Riferimento (25 °C)</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="itMvIn">Potenziale Misurato (mV)</label>
+              <input id="itMvIn" type="number" step="5" value="-850">
+            </div>
+            <div class="field">
+              <label for="itRefFrom">Elettrodo di Riferimento</label>
+              <select id="itRefFrom">
+                <option value="CSE" selected>Cu/CuSO4 Saturo (CSE)</option>
+                <option value="AGSW">Ag/AgCl (Acqua di Mare)</option>
+                <option value="ZN">Zinco Puro (ASTM B418)</option>
+              </select>
+            </div>
+          </div>
+          <div id="itRefOut" style="margin-top:0.55rem;font-size:0.81rem;color:#075985;font-weight:600"></div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="itResH">
+        <h2 id="itResH">2. Risultati del Dimensionamento e Riepilogo MTO (Peso Lordo)</h2>
+
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl">Quantità Governante</div>
+            <div class="kpi-val" id="ik1V">—</div>
+            <div class="kpi-sub" id="ik1S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Peso Lordo Spedizione</div>
+            <div class="kpi-val" id="ik2V">—</div>
+            <div class="kpi-sub" id="ik2S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Corrente &amp; Carica Totale</div>
+            <div class="kpi-val" id="ik3V">—</div>
+            <div class="kpi-sub" id="ik3S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Resistenza Dwight &amp; Erogazione</div>
+            <div class="kpi-val" id="ik4V">—</div>
+            <div class="kpi-sub" id="ik4S">—</div>
+          </div>
+        </div>
+
+        <div class="audit-note" id="itAudit"></div>
+
+        <div class="cta-panel">
+          <h3>3. Richiedi Offerta Diretta di Fonderia (WhatsApp 1-Click con Distinta MTO)</h3>
+          <p id="itCtaTxt"></p>
+          <div class="btn-row">
+            <a id="itWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Buongiorno" target="_blank" rel="noopener">WhatsApp Fonderia (+86 159 7878 1890)</a>
+            <a id="itSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html" target="_blank" rel="noopener">Scheda Tecnica Ufficiale</a>
+            <button type="button" id="itCsvBtn" class="btn btn-outline">Scarica MTO (.CSV)</button>
+            <a id="itMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Invia Email</a>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="itCap" class="table-wrapper">
+          <table>
+            <caption id="itCap">4. Catalogo Anodi Sacrificali CathPro (Base Peso Lordo Unitario Assemblato)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Codice SKU</th>
+                <th scope="col">Ruolo e Descrizione</th>
+                <th scope="col">Dimensioni Nominali</th>
+                <th scope="col">Lordo Unitario</th>
+                <th scope="col">Capacità</th>
+              </tr>
+            </thead>
+            <tbody id="itBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · Fonderia Diretta di Anodi in Alluminio, Magnesio e Zinco</div>
+      <div>
+        <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">Anodi in Alluminio</a> ·
+        <a href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html">Anodi in Magnesio</a> ·
+        <a href="https://www.cathprocp.com/zinc-sacrificial-anodes.html">Anodi in Zinco</a> ·
+        <a href="https://www.cathprocp.com/cu-cuso4-reference-electrodes.html">Elettrodi di Riferimento</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const MODELS = [{"sku": "CP-AS-114", "cat": "PORT", "name": "Anodo sacrificale in alluminio HYAL Stand-Off per banchine portuali e palancole (DNV-RP-B401 / UNI EN 12496)", "role": "Manufacturer (Fonderia Diretta)", "dims": "1500 × (148+178) × 170 mm", "gross_kg": 121.0, "kah": 228.0, "L_m": 1.5, "r_m": 0.104, "dv": 0.25, "url": "https://www.cathprocp.com/aluminum-sacrificial-anodes.html"}, {"sku": "CP-AF-21", "cat": "PORT", "name": "Anodo a montaggio radente HYAL per prese acqua di mare, paratoie e cassoni (UNI EN 12496)", "role": "Manufacturer (Fonderia Diretta)", "dims": "600 × 200 × 80 mm", "gross_kg": 23.07, "kah": 42.35, "L_m": 0.6, "r_m": 0.088, "dv": 0.25, "url": "https://www.cathprocp.com/aluminum-sacrificial-anodes.html"}, {"sku": "AL16-003", "cat": "SHIP", "name": "Anodo navale a basso profilo HYAL senza cadmio per carena e casse di zavorra (IMPA 67 / IMO IHM)", "role": "Manufacturer (Fonderia Diretta)", "dims": "800 × 140 × 65 mm (staffe saldate)", "gross_kg": 17.8, "kah": 32.0, "L_m": 0.8, "r_m": 0.068, "dv": 0.25, "url": "https://www.cathprocp.com/models/al16-003-hull-flush-aluminum-anode.html"}, {"sku": "ZHS-42", "cat": "SHIP", "name": "Anodo navale in zinco ASTM B418 Tipo I / MIL-DTL-18001L per bacino di carenaggio", "role": "Manufacturer (Fonderia Diretta)", "dims": "305 × 152 × 64 mm", "gross_kg": 19.72, "kah": 14.51, "L_m": 0.305, "r_m": 0.062, "dv": 0.2, "url": "https://www.cathprocp.com/zinc-sacrificial-anodes.html"}, {"sku": "PKG-HP-32D5", "cat": "PIPE", "name": "Anodo in magnesio ad alto potenziale preconfezionato 32 lb (75/20/5 backfill ASTM B843 M1C)", "role": "Manufacturer (Fonderia Diretta)", "dims": "750 × Ø210 mm in sacco di cotone", "gross_kg": 33.6, "kah": 15.95, "L_m": 0.75, "r_m": 0.105, "dv": 0.9, "url": "https://www.cathprocp.com/prepackaged-magnesium-anodes.html"}, {"sku": "ZR-PLS-15.9x22.2", "cat": "AC", "name": "Nastro di zinco ASTM B418 Tipo II (99,99%) per mitigazione interferenze CA su metanodotti (152 m)", "role": "Manufacturer (Colata ed Estrusione Diretta)", "dims": "Sezione a rombo 15,9 × 22,2 mm (bobina 152 m)", "gross_kg": 231.0, "kah": 151.0, "L_m": 152.0, "r_m": 0.01, "dv": 0.2, "url": "https://www.cathprocp.com/zinc_ribbon_anodes/zinc.html"}];
+    const PRESETS = {
+      port:     { sku: "CP-AS-114", area: 5800,  fc: 18,  j: 85, rho: 22,   life: 25 },
+      drydock:  { sku: "AL16-003",  area: 6800,  fc: 20,  j: 90, rho: 21,   life: 5 },
+      pipeline: { sku: "PKG-HP-32D5", area: 13200, fc: 2.5, j: 15, rho: 2200, life: 20 },
+      ac:       { sku: "ZR-PLS-15.9x22.2", area: 4500, fc: 2.0, j: 18, rho: 1800, life: 25 }
+    };
+
+    let lastIt = null;
+
+    function updateRef() {
+      const val = Number(document.getElementById("itMvIn").value) || -850;
+      const from = document.getElementById("itRefFrom").value;
+      const offsets = { CSE: 316, AGSW: 250, ZN: -780 };
+      const she = val + offsets[from];
+      const cse = Math.round(she - 316);
+      const ag = Math.round(she - 250);
+      const zn = Math.round(she + 780);
+      document.getElementById("itRefOut").textContent = `Conversioni (25 °C): ${cse} mV vs Cu/CuSO4 | ${ag} mV vs Ag/AgCl (Mare) | +${zn} mV vs Zinco`;
+    }
+
+    function recalcIt() {
+      const sku = document.getElementById("itSku").value;
+      const A = Math.max(10, Number(document.getElementById("itArea").value) || 1000);
+      const fc = Math.min(1, Math.max(0.005, (Number(document.getElementById("itFc").value) || 15) / 100));
+      const j = Math.max(1, Number(document.getElementById("itJ").value) || 80);
+      const rho = Math.max(15, Number(document.getElementById("itRho").value) || 22);
+      const yr = Math.max(0.5, Number(document.getElementById("itLife").value) || 25);
+      const port = document.getElementById("itPort").value;
+
+      const m = MODELS.find(x => x.sku === sku) || MODELS[0];
+      const iMean = (A * fc * j) / 1000;
+      const qKah = iMean * yr * 8.766;
+      const nMass = Math.ceil(qKah / (m.kah * 0.85));
+
+      const rhoM = rho / 100;
+      const rDw = (rhoM / (2 * Math.PI * m.L_m)) * (Math.log((4 * m.L_m) / m.r_m) - 1);
+      const iUnit = m.dv / Math.max(0.015, rDw);
+      const nDw = Math.ceil((iMean * 1.35) / iUnit);
+      let nGov = Math.max(2, nMass, nDw);
+      if (m.cat === "SHIP" && nGov % 2 !== 0) nGov += 1;
+
+      const unitWord = m.sku.startsWith("ZR-") ? "bobine" : "pz";
+      const totGross = nGov * m.gross_kg;
+      const crates = Math.max(1, Math.ceil(totGross / 1500));
+
+      document.getElementById("ik1V").textContent = `${nGov.toLocaleString("it-IT")} ${unitWord}`;
+      document.getElementById("ik1S").textContent = nDw > nMass ? `Governato da corrente Dwight (${nDw} > ${nMass})` : `Governato da carica Faraday (${nMass} >= ${nDw})`;
+      document.getElementById("ik2V").textContent = `${totGross.toLocaleString("it-IT", {maximumFractionDigits: 1})} kg`;
+      document.getElementById("ik2S").textContent = `Unitario: ${m.gross_kg} kg lordi · ${crates} casse (<=1.500 kg)`;
+      document.getElementById("ik3V").textContent = `${iMean.toFixed(2)} A`;
+      document.getElementById("ik3S").textContent = `${qKah.toFixed(1)} kAh su ${yr} anni`;
+      document.getElementById("ik4V").textContent = `${rDw.toFixed(2)} Ω`;
+      document.getElementById("ik4S").textContent = `${iUnit.toFixed(2)} A / unità`;
+
+      document.getElementById("itAudit").innerHTML =
+        `<strong>Verifica Ingegneristica:</strong> Modello selezionato <strong>${m.sku}</strong> (${m.name}) &mdash; ` +
+        `Peso lordo unitario assemblato: <strong>${m.gross_kg} kg</strong>, peso lordo totale spedizione: <strong>${totGross.toFixed(1)} kg</strong> (${crates} casse di compensato esenti da fumigazione).`;
+
+      document.getElementById("itBody").innerHTML = MODELS.map(x => `
+        <tr class="${x.sku === m.sku ? 'active-tr' : ''}">
+          <th scope="row"><a href="${x.url}" target="_blank" rel="noopener">${x.sku}</a></th>
+          <td><strong>${x.role}</strong><br><span style="color:#475569;font-size:0.79rem">${x.name}</span></td>
+          <td>${x.dims}</td>
+          <td><strong>${x.gross_kg.toFixed(2)} kg</strong></td>
+          <td>${x.kah.toFixed(2)} kAh</td>
+        </tr>
+      `).join("");
+
+      const msg = `Buongiorno CathPro, richiediamo offerta diretta di fonderia per la seguente distinta MTO di protezione catodica: ${m.sku} (${m.name}) x ${nGov} ${unitWord} (Peso lordo totale spedizione: ${totGross.toFixed(1)} kg, ${crates} casse in compensato esenti da fumigazione <= 1.500 kg). Progetto: ${A} m2 acciaio, ρ=${rho} Ohm-cm, ${yr} anni. Consegna: ${port}.`;
+      document.getElementById("itCtaTxt").textContent = msg;
+      const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+      document.getElementById("itWaBtn").href = wa;
+      document.getElementById("waTopBtn").href = wa;
+      document.getElementById("itSpecBtn").href = m.url;
+      document.getElementById("itMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent('Richiesta Offerta Anodi Protezione Catodica - ' + m.sku)}&body=${encodeURIComponent(msg)}`;
+
+      lastIt = { m, nGov, unitWord, totGross, crates, port };
+      updateRef();
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("itSku").value = p.sku;
+        document.getElementById("itArea").value = p.area;
+        document.getElementById("itFc").value = p.fc;
+        document.getElementById("itJ").value = p.j;
+        document.getElementById("itRho").value = p.rho;
+        document.getElementById("itLife").value = p.life;
+        recalcIt();
+      });
+    });
+
+    document.getElementById("itForm").addEventListener("input", recalcIt);
+    document.getElementById("itForm").addEventListener("change", recalcIt);
+    document.getElementById("itCsvBtn").addEventListener("click", () => {
+      if (!lastIt) return;
+      const csv = [
+        "SKU,Descrizione,Quantita,Unita,Lordo_Unitario_kg,Lordo_Totale_kg,Casse,Consegna",
+        `${lastIt.m.sku},"${lastIt.m.name}",${lastIt.nGov},${lastIt.unitWord},${lastIt.m.gross_kg},${lastIt.totGross.toFixed(1)},${lastIt.crates},"${lastIt.port}"`
+      ].join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_Protezione_Catodica_MTO_${lastIt.m.sku}.csv`;
+      a.click();
+    });
+
+    recalcIt();
+  </script>
+</body>
+</html>
