@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<title>Anode RFQ • Drydock replacements, packaged magnesium and tank grids | CathPro</title>
+<meta name="description" content="Build a quote request from your material list. Split drydock anodes by fitting, check cable lengths on packaged magnesium units or compare MMO ribbon and bare titanium coil quantities.">
+<style>
+:root{--ink:#122d3b;--pale:#f2f6f7;--line:#ccd9dc;--grey:#496271;--teal:#006c64;--deep:#103748;--hot:#bd1556;--risk:#8a4300;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--pale);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ul,figure,fieldset,pre{margin:0}
+a{color:var(--teal);text-underline-offset:3px}
+button,a,input,select,textarea,summary{font:inherit;touch-action:manipulation}
+button,summary{cursor:pointer;color:inherit}
+button{background:transparent;border:0;padding:0}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus,textarea:focus,select:focus{outline:3px solid #087b98;outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+[hidden]{display:none!important}
+.shell{width:min(1200px,calc(100% - 72px));margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.bar,.flex,.row,.pair,.nav,.label,.tools,.contacts,.pillbox{display:flex;align-items:center;gap:12px}
+.bar,.row{justify-content:space-between}
+.bar{min-height:74px}
+.bar a{display:inline-flex;align-items:center;font-size:15px;font-weight:600;text-decoration:none;min-height:44px}
+.bar a svg{width:134px;height:auto}
+.word{font-size:14px;font-weight:600;color:var(--grey);border-left:1px solid var(--line);padding-left:16px;margin-left:4px}
+.back{font-size:14px}
+.nav{gap:0;margin-top:24px;border-bottom:1px solid #bacbce}
+.nav button{display:flex;align-items:center;gap:11px;font-weight:600;font-size:17px;padding:14px 22px;border-bottom:3px solid transparent;min-height:60px;color:var(--grey)}
+.nav button:hover{background:#e6eeee}
+.nav button[aria-pressed=true]{color:#075950;background:#fff;border-color:#08756a}
+.nav svg{width:28px;height:27px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+.hero{padding:28px 0 26px;gap:28px}
+h1{font-size:clamp(26px,3.2vw,40px);letter-spacing:-.037em;line-height:1.15}
+.hero p{max-width:735px;color:var(--grey);font-size:17px;margin-top:11px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:45px;font-size:15px;font-weight:650;line-height:1.3;background:white;border:1px solid #abbfc4;border-radius:6px;padding:10px 15px;text-decoration:none;text-align:center;color:var(--ink)}
+.btn:hover,.textbtn:hover{color:#006d66;background-color:#ebf6f4}
+.btn.main{background:var(--teal);color:#fff;border-color:var(--teal)}
+.btn.main:hover{background-color:#00584d}
+.btn[aria-disabled=true]{color:#526a74;background:#e9eff1;cursor:default;border-color:#c6d2d6}
+.textbtn{color:var(--teal);padding:6px 3px;font-weight:600;font-size:14px;min-height:44px}
+.tools{flex-shrink:0}.demo{white-space:nowrap}
+#sample{background:#fcf1d8;color:#6c3c00;padding:14px 18px;border-radius:6px;margin-bottom:18px;font-size:15px}
+#sample .btn{min-width:148px}
+.layout{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(365px,1fr);align-items:start;gap:26px}
+main{padding-bottom:30px}
+section,aside{min-width:0}
+.sheet,.draft{background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.sheet{padding:22px 24px}
+.sheet+.sheet,.sheet+details{margin-top:18px}
+h2{font-size:21px;line-height:1.35;letter-spacing:-.024em}
+h3{font-size:17px;letter-spacing:-.01em}
+.small,small,summary{font-size:14px;line-height:1.45;color:var(--grey)}
+.kicker{font-weight:700;font-size:12px;letter-spacing:.105em;text-transform:uppercase;color:var(--teal)}
+.kicker+h2{margin-top:4px}
+.line{border-top:1px solid var(--line);margin-top:16px;padding-top:10px;scroll-margin-top:18px}
+.line .row{min-height:45px}
+.line .row .textbtn{margin-left:10px}
+.chip{display:inline-block;padding:5px 9px;background:#e8f2f0;color:#135e5a;border-radius:4px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:17px 15px;margin-top:12px;align-items:start}
+.fields>*{min-width:0}
+.full,.help,.measure{grid-column:1/-1}
+label,.group{display:block;font-size:14px;line-height:1.4;font-weight:650}
+input,select,textarea{display:block;padding:10px 11px;border:1px solid #a6b9bf;color:var(--ink);background:#fff;width:100%;max-width:100%;border-radius:5px;min-height:45px;line-height:1.3;font-weight:450;font-size:16px;margin:6px 0 0}
+textarea{resize:vertical}
+select{padding-right:6px}
+input::placeholder,textarea::placeholder{color:#647783;opacity:1}
+[aria-invalid=true]{border-color:#b53b21;background:#fff7f5}
+.note{display:block;font-weight:400;font-size:14px;line-height:1.45;color:var(--grey);margin-top:6px}
+.unit{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:6px}
+.smallset{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.result{margin-top:16px;color:var(--teal);font-size:15px;line-height:1.55;font-weight:600;overflow-wrap:anywhere}
+.result:empty{margin:0}
+.error,.bad{color:#903500}
+.error:empty{display:none}
+.error{display:block;margin-top:6px;font-size:14px}
+.add{margin-top:18px;width:100%;border-style:dashed}
+.minor{border-top:1px solid var(--line);padding:15px 0 0;margin-top:18px}
+summary{color:var(--teal);font-weight:650;line-height:1.5;min-height:44px;padding:11px 0}
+details[open]>summary{margin-bottom:5px}
+details p{font-size:15px;margin-bottom:8px}
+.calc{padding:15px 0 8px}
+aside{position:static}
+.draft-heading{background:var(--deep);padding:22px 23px;color:white}
+.draft-heading .kicker{color:#a8e4d8}
+.draft-heading h2{font-weight:600;margin-top:5px;font-size:24px;overflow-wrap:anywhere}
+.draft-heading p{font-size:14px;color:#daebf1;line-height:1.5;margin-top:7px}
+.draft-body{padding:18px 22px 19px}
+#hold{padding:12px;background:#fef3dc;color:#724300;font-size:14px;margin-bottom:15px;border-radius:6px}#hold p{margin:6px 0 12px}.approve{display:flex;gap:12px;align-items:center;min-height:44px}.approve input{width:20px;min-width:20px;min-height:20px;height:20px;margin:0}#alerts{background:#fff4df;color:#784400;font-size:14px;margin-bottom:12px;padding:11px 13px;border-radius:5px;overflow-wrap:anywhere}
+#alerts:empty{display:none}
+#alerts ul{padding-left:17px}
+#alerts li+li{margin-top:5px}
+.draft .row{margin-bottom:6px}
+#preview{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#173644;padding:13px 14px;background:#f5f8f9;border-radius:6px;max-height:none;overflow:visible;border:1px solid #dde6e7;scrollbar-gutter:stable}
+.pillbox{justify-content:space-between;gap:6px}
+.contacts{gap:9px;margin:8px 0 11px;flex-wrap:wrap}
+.contacts .btn{flex:1 1 140px}
+#feedback{min-height:0;font-size:14px;color:var(--teal);margin:4px 0}
+#feedback:empty{display:none}
+#why{margin-top:10px}
+#resources{margin:15px 0;display:flex;gap:4px 18px;flex-wrap:wrap}
+#resources a{display:block;min-height:42px;font-weight:600;font-size:14px;padding:10px 0}
+.disc{margin-top:14px;color:var(--grey);font-size:14px}
+footer{margin-top:20px;border-top:1px solid var(--line);padding:20px 0;line-height:1.8;color:var(--grey);font-size:14px;overflow-wrap:anywhere}
+footer span{display:inline-block;margin-right:14px}
+#jump{display:inline-flex}
+strong{font-weight:650}
+@media(max-height:820px){aside{position:static}}
+@media(max-width:960px){.shell{width:min(720px,calc(100% - 44px))}.layout{display:block}aside{position:static;margin-top:22px}.hero{flex-wrap:wrap;gap:14px}.nav button{flex:1;justify-content:center;padding:12px 8px;font-size:16px}.word{display:none}#jump{display:inline-flex}#preview{max-height:none}}
+@media(max-width:600px){
+.shell{width:calc(100% - 28px)}
+.bar{min-height:58px}.bar a svg{width:114px}.bar a{font-size:14px}
+.nav{margin-top:12px}.nav button{flex-direction:column;gap:4px;padding:9px 1px 8px;font-size:14px;line-height:1.3}.nav svg{width:25px}
+.hero{padding:20px 0 17px;align-items:flex-start;flex-direction:column;gap:14px}.hero p{font-size:16px;margin-top:8px}
+.sheet{padding:18px 15px}.fields{gap:13px;grid-template-columns:minmax(0,1fr)}
+h2{font-size:19px}.line .row{flex-wrap:wrap;gap:2px 4px}.line .row .textbtn{margin-left:4px}
+.draft-heading,.draft-body{padding:17px 15px}
+.draft-heading h2{font-size:22px}.btn{padding:10px 12px;font-size:15px}
+#sample{flex-wrap:wrap}.tools{gap:8px}.tools button{flex-shrink:0}
+.contacts{flex-direction:column;align-items:stretch}.contacts .btn{flex:auto}.smallset{gap:8px}.smallset input{padding:10px 8px}
+}
+#pasteBox{margin:10px 0 0}#pasteBox[open]{background:#f2f7f7;border-radius:7px;padding:0 13px 12px}#pasteBox p{margin:6px 0 12px}#pasteBox .row{flex-wrap:wrap}#pasteMsg,#batch{color:#824000;font-size:14px}#pasteMsg:empty,#batch:empty{display:none}#batch{padding-top:8px}.recipe{background:white;padding:12px;border-radius:6px;margin:12px 0;font-size:14px}.recipe #order{margin:3px 0 0;font-size:14px}.source{margin-top:18px;border-top:1px solid var(--line);padding-top:9px}.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:8px 0 12px}.cases article{padding:18px;background:white;border:1px solid var(--line);border-radius:8px;font-size:14px}.cases h3{margin-bottom:8px}.cases a{display:inline-flex;min-height:44px;align-items:center}
+@media print{body{background:#fff}.shell{width:100%}header,.nav,.hero,.source,.sheet,details,.contacts,.pillbox,#jump,#feedback,#why,#resources,footer,.disc,section,.draft-body .row,button{display:none!important}.layout{display:block}aside{position:static}.draft-heading,.draft-heading p,.draft-heading .kicker{color:#133647;background:white}#preview{max-height:none;overflow:visible;white-space:pre-wrap}#alerts{display:block}}
+.maplist{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 12px;margin:16px 0}
+.maplist>div{min-width:0}
+.maplist label,.maplist span{overflow-wrap:anywhere}
+.maplist span{display:block;color:#3e5a68;font-size:14px}
+.maplist select{padding:7px}
+#matcher{padding:12px 14px;border:1px solid #accfcd;border-radius:6px;margin:10px 0;background:#fff}
+#matcher .approve{font-size:15px}
+#matchTip{font-size:14px}
+@media(max-width:690px){.maplist{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="shell bar"><div class="flex"><a data-route="" aria-label="CathPro home" target="_blank" rel="noopener"><svg aria-label="CathPro" height="25" role="img" viewBox="-22 -8 2064 344" width="150" xmlns="http://www.w3.org/2000/svg"><title>CathPro</title><g fill="#E11463" fill-rule="evenodd"><path d="M 171 0 C 211 0 251 12 279 34 C 298 49 298 67 284 84 L 275 94 C 261 109 246 111 229 99 C 211 86 192 79 170 79 C 124 79 87 115 87 164 C 87 213 123 249 170 249 C 193 249 212 240 229 224 C 244 210 257 209 273 222 L 279 227 C 292 238 293 254 281 269 C 256 303 215 328 164 328 C 72 328 0 256 0 164 C 0 72 75 0 171 0 Z" transform="translate(0 0)"></path><path d="M 164 0 C 197 0 220 17 232 48 L 326 292 C 332.6 309.2 322 324 305 324 L 270 324 C 258 324 251 318 247 306 L 226 239 C 207 250 187 255 164 255 C 141 255 121 250 102 239 L 81 306 C 77 318 70 324 58 324 L 23 324 C 6 324 -4.6 309.2 2 292 L 96 48 C 108 17 131 0 164 0 Z M 164 81 C 157 81 153 85 150 94 L 115 192 C 130 201 147 205 164 205 C 181 205 198 201 213 192 L 178 94 C 175 85 171 81 164 81 Z" transform="translate(297 0)"></path><path d="M 33 4 L 219 4 C 239 4 252 17 252 37 L 252 48 C 252 68 239 81 219 81 L 168 81 L 168 291 C 168 311 155 324 135 324 L 117 324 C 97 324 84 311 84 291 L 84 81 L 33 81 C 13 81 0 68 0 48 L 0 37 C 0 17 13 4 33 4 Z" transform="translate(565 0)"></path><path d="M 33 4 L 51 4 C 71 4 84 17 84 37 L 84 127 L 180 127 L 180 37 C 180 17 193 4 213 4 L 231 4 C 251 4 264 17 264 37 L 264 291 C 264 311 251 324 231 324 L 213 324 C 193 324 180 311 180 291 L 180 204 L 84 204 L 84 291 C 84 311 71 324 51 324 L 33 324 C 13 324 0 311 0 291 L 0 37 C 0 17 13 4 33 4 Z" transform="translate(843 0)"></path><path d="M 33 4 L 142 4 C 206 4 248 48 248 108 C 248 168 204 213 142 213 L 84 213 L 84 291 C 84 311 71 324 51 324 L 33 324 C 13 324 0 311 0 291 L 0 37 C 0 17 13 4 33 4 Z M 88 71 C 85.5 71 84 72.5 84 75 L 84 144 C 84 146.5 85.5 148 88 148 L 124 148 C 148 148 164 132 164 109 C 164 86 148 71 124 71 Z" transform="translate(1139 0)"></path><path d="M 33 4 L 142 4 C 206 4 248 48 248 108 C 248 153 224 187 187 202 L 211 238 C 233 271 250 286 276 290 C 285 291.4 287 298 281 305 C 269 320 250 328 226 328 C 188 328 161 311 140 276 L 111 228 C 102 213 94 207 84 205 L 84 291 C 84 311 71 324 51 324 L 33 324 C 13 324 0 311 0 291 L 0 37 C 0 17 13 4 33 4 Z M 88 71 C 85.5 71 84 72.5 84 75 L 84 144 C 84 146.5 85.5 148 88 148 L 124 148 C 148 148 164 132 164 109 C 164 86 148 71 124 71 Z" transform="translate(1414 0)"></path><path d="M 168 0 C 263 0 336 72 336 164 C 336 256 263 328 168 328 C 73 328 0 256 0 164 C 0 72 73 0 168 0 Z M 168 79 C 122 79 88 115 88 164 C 88 213 122 249 168 249 C 214 249 248 213 248 164 C 248 115 214 79 168 79 Z" transform="translate(1684 0)"></path></g></svg></a><span class="word">Cathodic protection materials</span></div><a class="back" data-route="products.html" target="_blank" rel="noopener">Product catalogue ↗</a></div></header>
+<main class="shell">
+<nav class="nav" aria-label="Choose a project">
+<button data-mode="ship"><svg viewBox="0 0 32 30" aria-hidden="true"><path d="M2 15h27l-6 8H8zM8 15V8h11l4 7M12 8V4h4v4M3 26q4-3 8 0t8 0t9 0M9 19h4m3 0h4"/></svg>Drydock</button>
+<button data-mode="pipe"><svg viewBox="0 0 32 30" aria-hidden="true"><ellipse cx="7" cy="16" rx="5.4" ry="8"/><ellipse cx="7" cy="16" rx="2.2" ry="4.4"/><path d="M7 8h16c8 0 8 16 0 16H7m10-16c6 1 6 15 0 16M22 4v4"/></svg>Pipeline</button>
+<button data-mode="tank"><svg viewBox="0 0 32 30" aria-hidden="true"><ellipse cx="16" cy="8" rx="12" ry="4"/><path d="M4 8v13c0 6 24 6 24 0V8M4 19c1-5 23-5 24 0M7 17l13 8m-9-9 13 8m-15-1 10-7m-4 9 10-8"/></svg>Tank bottom</button>
+</nav>
+<div class="hero row"><div><h1 id="title"></h1><p id="intro"></p></div><div class="tools"><button class="btn demo" id="try">Try an example</button><a class="btn main" href="#draft" id="jump">Review draft ↓</a></div></div>
+<div class="row" id="sample" hidden><div><strong>Example only.</strong> <span id="sampleText"></span> Contact links are off.</div><button id="leave" class="btn">Back to my list</button></div>
+<div class="layout">
+<section aria-label="Material requirements">
+<div class="sheet">
+<div class="kicker" id="scope"></div><h2 id="section"></h2>
+<p id="tip" class="small" style="margin-top:7px"></p>
+<details id="pasteBox">
+<summary>Paste rows from a spreadsheet</summary>
+<p id="pasteTip"></p>
+<div class="recipe"><strong>Column order</strong><p id="order"></p><button id="headerCopy" class="textbtn">Copy column headings</button></div>
+<label for="paste">Tab-separated rows</label>
+<textarea id="paste" rows="4" spellcheck="false" autocomplete="off"></textarea>
+<p class="small">Paste up to 100 lines in this order, with or without the headings. Use a decimal point and no thousands separators. For a different order, include your headings and match the columns first.</p>
+<button id="match" type="button" class="textbtn">Match my column headings</button>
+<div id="matcher" hidden>
+<h3>Check the column matches</h3>
+<p id="matchTip"></p>
+<div id="matchList" class="maplist"></div>
+<label class="approve"><input type="checkbox" id="mapOK">The first row contains headings. I have checked the matches, units and any columns left out.</label>
+<button id="unmatch" class="textbtn" type="button">Use the standard order</button>
+</div>
+<div class="row"><button class="btn" id="insert">Add to my list</button><button class="textbtn" id="discard">Clear pasted text</button></div>
+<p id="pasteMsg" role="status"></p>
+</details>
+<div id="batch" role="status"></div>
+<div id="items"></div><datalist id="suggestions"></datalist>
+<button id="add" class="add btn"></button>
+</div>
+<div class="sheet">
+<h2>Project details</h2>
+<p class="note">Include what you know. You can add drawings in your email or chat.</p>
+<div id="project" class="fields"></div>
+</div>
+<details class="sheet"><summary id="check"></summary><div id="help"></div></details>
+<p class="disc">This list uses your quantities. Your project engineer confirms the design, material suitability and installation details.</p>
+</section>
+<aside id="draft" aria-label="Quotation request" tabindex="-1">
+<div class="draft">
+<div class="draft-heading" aria-live="polite"><div class="kicker" id="state">Request for quotation</div><h2 id="total"></h2><p id="subtotal"></p></div>
+<div class="draft-body">
+<div id="hold" hidden><b>Calculator estimate</b><p id="limits"></p>
+<label class="approve"><input type="checkbox" id="checked">I have reviewed these quantities and specifications for a budget enquiry.</label>
+<button id="empty" class="textbtn">Discard estimate and start over</button></div>
+<div id="alerts" role="status"></div>
+<div class="row"><h3>Message to CathPro</h3></div>
+<pre id="preview" tabindex="0"></pre>
+<div class="pillbox"><button class="textbtn" id="copy">Copy message</button><button class="textbtn" id="save">Save as text ↓</button></div>
+<div id="feedback" role="status"></div>
+<div class="contacts"><a id="mail" class="btn main" target="_blank" rel="noopener">Open email ↗</a><a id="wa" class="btn" target="_blank" rel="noopener">Open WhatsApp ↗</a></div>
+<p class="small" id="why"></p>
+</div></div>
+<div id="resources"></div>
+<p class="small">Your list stays in this tab until you copy, save or open a draft in another app. Review the message there before sending. Refreshing clears the list. An online draft includes the tool reference so CathPro can match replies.</p>
+</aside></div>
+<details class="source">
+<summary>Worked examples and public sources</summary>
+<div class="cases">
+<article><h3>Shipyard anodes by mounting</h3>
+<p>One yard list uses AHW055 for both 128 bolt-on and 32 weld-on aluminium anodes. Request 160 anodes on two lines. Keep the 256 M6 stainless steel bolts on a separate hardware line.</p>
+<a rel="noopener" target="_blank" href="https://cochinshipyard.in/uploads/TENDOR/cadda917eb93c2a3172313537ecbebab.pdf#page=6">HCSL shipyard schedule, pp. 6 and 8 ↗</a></article>
+<article><h3>Prepackaged magnesium leads</h3>
+<p>A utility estimated annual demand at 5,000 units of 9D3 with a 5 ft lead. That gives 7,620 m of cable on the stated basis. Keep the specified 8 AWG conductor and confirm the measurement point.</p>
+<a rel="noopener" target="_blank" href="https://www.ebmud.com/application/files/9617/3999/6366/RFQ_2514_-_Magnesium_Anodes_Final.pdf#page=18">EBMUD RFQ 2514, pp. 3–4 and 18 ↗</a></article>
+<article><h3>Tank bottom grid materials</h3>
+<p>Two tanks at 770 ft of MMO ribbon each require 469.392 m in total. Approximately 320 ft of bare titanium conductor per tank gives about 195.072 m separately. Check joints against the layout before specifying coil sizes.</p>
+<a rel="noopener" target="_blank" href="https://www.wbdg.org/FFC/DOD/STC/tsewg_tp16.pdf#page=131">TSEWG TP-16, §5.11.3 ↗</a></article></div>
+<p>These examples illustrate how to read a schedule. Use your own project documents for orders.</p>
+</details>
+<footer><span>Supplier · CathPro</span><span>sales@cathprocp.com</span><span>WhatsApp +86 159 7878 1890</span></footer>
+</main>
+<noscript>Enable JavaScript to prepare the list or email sales@cathprocp.com with your drawing and quantities.</noscript>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const site='https://www.cathprocp.com/';
+const phone='8615978781890', email='sales@cathprocp.com';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const meta={
+ ship:{title:'Drydock anode replacement list',intro:'Start with the yard schedule. Keep bolt-on and weld-on parts separate, even when they share a model number.',scope:'Hull, rudder and tanks',section:'Anodes by location',tip:'Enter the full quantity for each line, including both sides of the vessel. Count fasteners separately.',add:'Add another location or fitting',subject:'Drydock anodes',check:'What should I measure before ordering?',help:'For a bolt-on part, give the hole diameter, centre distance, slot size and clearances. For a welded part, give the exposed strap length and spacing. Include a drawing revision or a photo with a scale. A catalogue reference alone may cover several mountings.',sample:'Two mounting types from a public shipyard schedule. Quantities are for practice.'},
+ pipe:{title:'Prepackaged magnesium anodes',intro:'Check the anode profile, cable and bag against your pipeline schedule. See the total lead length before you request a quote.',scope:'Buried pipeline',section:'Packaged units and leads',tip:'Use one line per grade, profile and cable. A weight class alone may fit several castings.',add:'Add another anode or cable type',subject:'Prepackaged magnesium anodes',check:'Which dimensions and lead length matter?',help:'Give the casting and bag dimensions separately. Say whether the specified lead is the full cable or only the length outside the bag. We will check the cable, backfill and packed weight against your specification before confirming the offer.',sample:'The high-potential 9D3 line from a public annual estimate. This is a quantity check only.'},
+ tank:{title:'Tank bottom ribbon and conductor bar',intro:'Check coated MMO ribbon and bare titanium separately. Compare the scheduled metres with full coils before you order.',scope:'External tank bottom',section:'Material lengths',tip:'Enter the combined length for all tanks on each line. Use the controlling units on the drawing. Leave coil fields blank for a quote by length.',add:'Add another section or material',subject:'Tank bottom MMO ribbon and titanium conductor bar',check:'How are full and partial coils counted?',help:'Each line uses its own coil length. The last coil can be shorter if the supplier agrees. The full-coil comparison shows extra material and does not change the request. Confirm continuous run lengths, splices and any cutting allowance on your drawing. The count check assumes full coils first, then at most one partial coil. For several short coils, enter separate lines or describe the split in the notes.',sample:'Two tanks from a public design example. The coil length is for comparison only.'}
+};
+const materials=['MMO-coated titanium ribbon','Bare titanium conductor bar'];
+const demos={
+ ship:{project:{basis:'Budget estimate',notes:'M6 stainless steel bolts priced separately.'},lines:[
+ {zone:'Multiple locations',metal:'Aluminium',code:'AHW055',fix:'Bolt-on',qty:'128',hardware:'256',fitting:'M6 stainless steel bolts'},
+ {zone:'Multiple locations',metal:'Aluminium',code:'AHW055',fix:'Weld-on',qty:'32'}]},
+ pipe:{project:{basis:'Estimated annual demand'},lines:[{alloy:'M1C • High potential',code:'9D3',qty:'5000',cable:'8 AWG stranded copper, black TW or THHN',length:'5',unit:'ft',mix:'75/20/5 in a cotton bag',details:'Galvanized steel core. Check bag dimensions.'}]},
+ tank:{project:{basis:'Budget estimate',detail:'2 tanks, 70 ft diameter each',notes:'14 power feeds and 10 reference assemblies. Conductor length is approximate.'},lines:[
+ {material:materials[0],wide:'0.25',thick:'0.025',sizeunit:'in',length:'1540',unit:'ft',coil:'500',cu:'ft'},
+ {material:materials[1],wide:'0.5',thick:'0.04',sizeunit:'in',length:'640',unit:'ft',coil:'500',cu:'ft'}]}
+};
+const blank=k=>({project:{},lines:k==='tank'?materials.map(material=>({material})):[{}]});
+let mode=Object.hasOwn(meta,location.hash.slice(1))?location.hash.slice(1):'ship';
+const lists={ship:blank('ship'),pipe:blank('pipe'),tank:blank('tank')};
+const trials={};let demo=false;
+const sessionKey=()=>Array.from(crypto.getRandomValues(new Uint8Array(5)),v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();
+const refs={};
+const data=()=>demo?trials[mode]:lists[mode];
+const text=v=>String(v??'').replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,' ').trim();
+let current={}, prefix='';
+function input(key,placeholder='',opts={}){
+ const id=prefix+key;
+ const common='id="'+id+'" data-k="'+key+'"';
+ const val=esc(current[key]||'');
+ const a=opts.aria?' aria-label="'+esc(opts.aria)+'"':'';
+ if(opts.choices)return '<select '+common+a+'>'+opts.choices.map(o=>{
+   const [v,l]=Array.isArray(o)?o:[o,o];return '<option value="'+esc(v)+'" '+((current[key]||'')===v?'selected':'')+'>'+esc(l)+'</option>'
+ }).join('')+'</select>';
+ const attr=common+a+(key==='code'?' list="suggestions"':'')+' autocomplete="off" placeholder="'+esc(placeholder)+'" data-limit="'+(opts.max||120)+'"';
+ if(opts.area)return '<textarea rows="3" '+attr+'>'+val+'</textarea>';
+ return '<input '+attr+' type="text" value="'+val+'" '+(opts.num?'inputmode="'+opts.num+'" data-num="'+opts.num+'"':'')+'>'
+}
+function field(k,label,ph='',o={}){
+ return '<div class="'+(o.full?'full':'')+'"><label for="'+prefix+k+'">'+label+'</label>'+input(k,ph,o)+(o.note?'<span class="note">'+o.note+'</span>':'')+'<span class="error" id="'+prefix+k+'Error"></span></div>'
+}
+const sel=(k,l,c,opts={})=>field(k,l,'',{choices:c,...opts});
+const count=(k,l,p='')=>field(k,l,p,{num:'numeric',max:10});
+function unit(k,u,l,ph=''){
+ return '<div><label for="'+prefix+k+'">'+l+'</label><div class="unit">'+input(k,ph,{num:'decimal',max:18})+input(u,'',{choices:['m','ft'],aria:l+' unit'})+'</div><span class="error" id="'+prefix+k+'Error"></span></div>'
+}
+const optional=[['','Confirm with CathPro']];
+function lineFields(a,i){
+ prefix='l'+i+'-';current=a;
+ if(mode==='ship')return field('zone','Location','e.g. Port hull')+count('qty','Anodes (pcs)')+
+ sel('metal','Material',[...optional,'Zinc','Aluminium','Other • see notes'])+sel('fix','Mounting',[...optional,'Bolt-on','Weld-on','Clamp-on','Other • see notes'])+
+ field('code','Part number or drawing reference','e.g. Yard drawing and revision',{full:true})+
+ field('spec','Body size and mounting details','L × W × H, units, hole centres or strap size',{full:true,max:210})+
+ count('hardware','Separate fasteners (qty)')+field('fitting','Fastener type and unit','e.g. M12 U-bolt sets');
+ if(mode==='pipe')return sel('alloy','Magnesium grade',[...optional,'M1C • High potential','AZ63B • Standard potential','Other • see notes'])+
+ field('code','Model or drawing reference','e.g. 17D3 or custom profile')+
+ count('qty','Packaged units (sets)')+sel('mix','Backfill',[...optional,'75/20/5 in a cotton bag','Per project specification'],{note:'75/20/5 refers to gypsum, bentonite and sodium sulfate, in that order.'})+
+ field('cable','Lead specification','Conductor size, insulation and colour',{full:true})+
+ unit('length','unit','Lead per set')+sel('basis','Length measured',[['','To be checked'],'Outside the bag','Total cable per set'])+
+ field('details','Casting, bag and core details','Dimensions with units, core finish or drawing revision',{full:true,max:240})+
+ '<div class="full"><button type="button" class="textbtn" data-action="config">Fill missing cable and backfill details</button><p class="small">For standard profiles only. Your drawing takes priority.</p><p class="note" id="hint'+i+'" role="status"></p></div>';
+ return sel('material','Material',materials,{full:true})+
+ '<div class="full"><div class="smallset">'+field('wide','Width','',{num:'decimal',max:16})+field('thick','Thickness','',{num:'decimal',max:16})+'</div></div>'+
+ sel('sizeunit','Section units',['mm','in'])+field('grade','Titanium grade','As specified')+
+ unit('length','unit','Required length')+unit('coil','cu','Full coil length (optional)')+
+ count('rolls','Coils shown on list (optional)')+sel('policy','Coil basis',[['','Check with supplier'],'Full coils only','Part coil allowed'])+
+ field('detail','Line reference or constraints','Drawing, minimum continuous run or connection details',{full:true,max:200})
+}
+function paint(){
+ if(typeof transfer!=='undefined'&&transfer?.mode===mode&&!demo)transfer.checked=false;
+ const m=meta[mode],d=data();
+ initBatch();
+ for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
+ for(const id of ['title','intro','tip','scope','section','check'])$(id).textContent=m[id];
+ $('help').textContent=m.help;$('add').textContent='+ '+m.add;
+ $('sample').hidden=!demo;$('try').hidden=demo;$('sampleText').textContent=m.sample;
+ $('items').innerHTML=d.lines.map((a,i)=>'<div class="line" data-ix="'+i+'"><div class="row"><h3>Line '+(i+1)+'</h3><div><button class="textbtn" data-action="duplicate" aria-label="Duplicate line '+(i+1)+'">Duplicate</button>'+(d.lines.length>1?'<button class="textbtn" data-action="remove" aria-label="Remove line '+(i+1)+'">Remove</button>':'')+'</div></div><div class="fields">'+lineFields(a,i)+'</div><div class="result" id="result'+i+'"></div></div>').join('');
+ prefix='p-';current=d.project;
+ $('project').innerHTML=sel('basis','Quantity basis',[['','Please select'],'Project requirement','Budget estimate','Estimated annual demand'])+
+ field('delivery','Delivery location','Country and port or yard')+
+ field('detail',({ship:'Vessel reference and docking window',pipe:'Pipeline, drawing or specification',tank:'Tank count, diameters and grid drawing'})[mode],({ship:'Vessel or yard reference, dates',pipe:'Pipe size, length or drawing revision',tank:'Include units and drawing revision'})[mode],{full:true,max:175})+
+ field('notes','Other requirements',({ship:'Inspection documents, delivery date, spares',pipe:'Cable terminations, tests or delivery date',tank:'Power feeds, cable schedule, joints or delivery date'})[mode],{full:true,max:420,area:true});
+ update()
+}
+function showLine(i){paint();let el=document.querySelector('[data-ix="'+i+'"]');if(el){el.scrollIntoView({block:'start'});el.querySelector('input,select').focus({preventScroll:true})}}
+$('add').onclick=()=>{let a=data().lines;a.push(mode==='tank'?{material:materials[0]}:{});showLine(a.length-1)};
+$('items').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-action]');if(!b)return;
+ const i=Number(b.closest('[data-ix]').dataset.ix),a=data().lines;
+ if(b.dataset.action==='remove'){a.splice(i,1);showLine(Math.max(0,i-1))}
+ if(b.dataset.action==='duplicate'){let n=JSON.parse(JSON.stringify(a[i]));for(let key of (mode==='tank'?['length','rolls']:['qty','hardware','fitting']))n[key]='';a.splice(i+1,0,n);showLine(i+1)}
+ if(b.dataset.action==='config'){
+  const o=a[i],c=text(o.code).toUpperCase(),az=c==='AZ-17D3';
+  if(!['M1C • High potential','AZ63B • Standard potential'].includes(o.alloy)||gradeConflict(o)||!(az&&o.alloy.startsWith('AZ63B')||/^(?:(?:PKG-)?HP-|AZ63B-)?(3D3|5D3|5D5|9D2|9D3|17D2|17D3|20D2|32D3|32D5|40D3|48D5|60S4)$/.test(c))){
+   $('hint'+i).textContent='Choose a grade and a standard profile such as 17D3. For a custom part, enter the drawing requirements.';return
+  }
+  if(['cable','details','length','basis','mix'].some(k=>text(o[k])&&!o._auto?.[k])||text(data().project.notes)||text(data().project.detail)||o.unit==='ft'){
+   $('hint'+i).textContent='Your list already includes project requirements. Enter any missing details from your drawing. No defaults were added.';return
+  }
+  const auto=o._auto||(o._auto={});
+  function suggest(k,v){if(!text(o[k])){o[k]=v;auto[k]=true}}
+  if(!text(o.cable))suggest('cable',az?'1 × 10 mm² copper, XLPE/PVC':'12 AWG copper, PVC');
+  if(!text(o.length)&&o.unit!=='ft'&&!text(o.basis)){suggest('length','3');o.unit='m'}
+  if(!text(o.details))suggest('mix','75/20/5 in a cotton bag');
+  suggest('details','Galvanized steel core');
+  paint();$('hint'+i).textContent='Check the suggested details against your drawing. Please specify where the lead length starts.'
+ }
+});
+function edit(e){
+ if(typeof transfer!=='undefined'&&transfer?.mode===mode&&!demo)transfer.checked=false;
+ const t=e.target,k=t.dataset.k;if(!k)return;
+ const a=t.closest('[data-ix]'),obj=a?data().lines[Number(a.dataset.ix)]:data().project;
+ if(obj._auto){
+  if(k==='unit'&&obj._auto.length&&obj.unit!==t.value){delete obj.length;$('l'+a.dataset.ix+'-length').value=''}
+  if(k==='basis'&&obj._auto.length&&t.value){delete obj.length;delete obj._auto.length;$('l'+a.dataset.ix+'-length').value=''}
+  if(['code','alloy','details','cable'].includes(k)&&obj[k]!==t.value){
+   delete obj._auto[k];
+   for(const f of Object.keys(obj._auto)){delete obj[f];$('l'+a.dataset.ix+'-'+f).value=''}
+   delete obj._auto
+  }else delete obj._auto[k==='unit'?'length':k]
+ }
+ obj[k]=t.value;
+ if(a&&$('hint'+a.dataset.ix))$('hint'+a.dataset.ix).textContent=obj._auto&&Object.keys(obj._auto).length?'Check the suggested details against your drawing.':'';
+ update()
+}
+document.querySelector('section').addEventListener('input',edit);
+document.querySelector('section').addEventListener('change',edit);
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
+ if(b.dataset.mode===mode)return;mode=b.dataset.mode;demo=false;paint();try{history.replaceState(null,'','#'+mode)}catch{}
+});
+$('jump').onclick=e=>{e.preventDefault();$('draft').focus({preventScroll:true});$('draft').scrollIntoView({block:'start'})};
+$('try').onclick=()=>{trials[mode]=JSON.parse(JSON.stringify(demos[mode]));demo=true;paint()};
+$('leave').onclick=()=>{demo=false;paint()};
+window.addEventListener('hashchange',()=>{
+ const next=location.hash.slice(1);
+ if(!Object.hasOwn(meta,next)||next===mode)return;
+ mode=next;demo=false;paint()
+});
+
+
+const knownCodes={
+  "ship": [
+    "CP-AF-21",
+    "CP-AF-20",
+    "CP-AF-18",
+    "CP-AF-12",
+    "CP-AF-9",
+    "CP-AF-8",
+    "CP-AF-5",
+    "CP-AF-3",
+    "CP-AH-15",
+    "CP-AH-13",
+    "CP-AH-11",
+    "CP-AH-9",
+    "CP-AH-6",
+    "CP-AH-5",
+    "CP-AH-4",
+    "CP-AH-3",
+    "CP-AH-2",
+    "CP-AH-1",
+    "CP-AD-11",
+    "CP-AD-9",
+    "CP-AD-7",
+    "CP-AD-4",
+    "CP-AD-3",
+    "CP-AD-2",
+    "ZHS-23",
+    "ZHS-42",
+    "ZHC-23",
+    "ZHC-42",
+    "ZHB-23",
+    "ZSS-12",
+    "ZSS-24",
+    "ZTS",
+    "ZEP Style A",
+    "ZEP Style B (Ø51)",
+    "ZEP Style B (Ø76)",
+    "ZEP Style B (Ø102)",
+    "ZEP Style B (Ø127)",
+    "ZEP Style B (Ø152)",
+    "ZEP Style B (Ø229)",
+    "ZEP Style B (Ø279)",
+    "ZEP Style C",
+    "ZBP",
+    "ZBS",
+    "AL16-003",
+    "AL4-012",
+    "AL6-015",
+    "AL6-016",
+    "ZN23-001"
+  ],
+  "pipe": [
+    "PKG-HP-3D3",
+    "PKG-HP-5D5",
+    "PKG-HP-9D3",
+    "PKG-HP-17D3",
+    "PKG-HP-20D2",
+    "PKG-HP-32D3",
+    "PKG-HP-32D5",
+    "PKG-HP-40D3",
+    "PKG-HP-48D5",
+    "PKG-HP-4x4x60",
+    "AZ63B-17D3",
+    "AZ63B-32D5",
+    "HP-9D3",
+    "HP-17D3",
+    "HP-20D2",
+    "HP-32D3",
+    "HP-32D5",
+    "HP-48D5",
+    "HP-60-4X4X60"
+  ]
+}
+;
+knownCodes.pipe=['3D3','5D3','9D2','9D3','17D2','17D3','20D2','32D3','32D5','40D3','48D5','60S4','AZ-17D3',...knownCodes.pipe];
+const gradeConflict=o=>{
+ const c=text(o.code).toUpperCase(),g=text(o.alloy);
+ return /^AZ(?:63B)?-/.test(c)&&g.startsWith('M1C')||/^(?:PKG-)?HP-/.test(c)&&g.startsWith('AZ63B')
+};
+const sheets={
+ ship:{
+  order:['Location','Material','Reference','Mounting','Anodes (pcs)','Details','Hardware qty','Hardware type'],
+  keys:['zone','metal','code','fix','qty','spec','hardware','fitting'],
+  n:5,tip:'Use the first five columns for each item. Add details and hardware if needed. For material use Al or Zn and for mounting use bolt-on, weld-on or clamp-on. Leave unknowns blank.'
+ },
+ pipe:{
+  order:['Grade','Reference','Sets','Lead length','Unit','Measured','Cable','Details'],
+  keys:['alloy','code','qty','length','unit','basis','cable','details'],
+  n:3,tip:'Start with grade (M1C or AZ63B), reference and sets. For leads add length per set, m or ft, and total or exposed. The final two columns are optional.'
+ },
+ tank:{
+  order:['Material','Width','Thickness','Section unit','Total length','Length unit','Coil length','Coil unit','Coils','Details'],
+  keys:['material','wide','thick','sizeunit','length','unit','coil','cu','rolls','detail'],
+  n:6,tip:'Use MMO for coated ribbon or Ti for bare conductor. Use mm or in for sections and m or ft for lengths. Only the first six columns are required. Give total lengths for all tanks.'
+ }
+};
+const options={
+ alloy:{m1c:'M1C • High potential',az63b:'AZ63B • Standard potential'},
+ metal:{al:'Aluminium',aluminium:'Aluminium',aluminum:'Aluminium',zn:'Zinc',zinc:'Zinc'},
+ fix:{'bolt-on':'Bolt-on','weld-on':'Weld-on','clamp-on':'Clamp-on'},
+ material:{mmo:materials[0],ti:materials[1]},
+ unit:{m:'m',ft:'ft'},cu:{m:'m',ft:'ft'},sizeunit:{mm:'mm',in:'in'},basis:{total:'Total cable per set',exposed:'Outside the bag'}
+};
+function parseRows(source,kind){
+ const s=sheets[kind],raw=source.replace(/\r\n?/g,'\n').split('\n');
+ const lines=[];
+ for(let [j,row] of raw.entries()){
+  if(row.trim()==='')continue;
+  let cells=row.split('\t').map(text);
+  if(!columnMode&&!lines.length&&cells.length>=s.n&&cells.length<=s.keys.length&&cells.every((t,i)=>t.toLowerCase()===s.order[i].toLowerCase()))continue;
+  const fail=msg=>{throw Error('Row '+(j+1)+' • '+msg)};
+  if(cells.length<s.n||cells.length>s.keys.length)fail('Use '+s.n+' to '+s.keys.length+' tab-separated columns.');
+  let o={};
+  for(const [i,value] of cells.entries()){
+   if(!value)continue;
+   const k=s.keys[i],v=value.toLowerCase(),label=s.order[i];
+   if(value.length>({spec:210,details:240,detail:200}[k]||120))fail('Shorten the entry under '+label+'.');
+   if(value.startsWith('=')||/[\u2028\u2029]/.test(value))fail('Paste plain values only.');
+   if(Object.hasOwn(options,k)){
+    if(!Object.hasOwn(options[k],v))fail('Check '+label+'. Use '+Object.keys(options[k]).join(', ')+'.');
+    o[k]=options[k][v]
+   }else{
+    if(['qty','rolls','hardware'].includes(k)&&!qty(value))fail('Enter a positive whole number under '+label+'.');
+    if(['wide','thick','length','coil'].includes(k)&&!dec(value,['wide','thick'].includes(k)?6:4))fail('Check the number under '+label+'.');
+    o[k]=value
+   }
+  }
+  if(kind!=='tank'&&!o.qty)fail('Give the quantity.');
+  if(kind==='ship'&&!o.zone&&!o.code&&!o.metal&&!o.fix&&!o.spec)fail('Include a location or part detail.');
+  if(kind==='pipe'){
+   if(!o.alloy&&!o.code&&!o.details)fail('Add a grade or reference.');
+   if(gradeConflict(o))fail('Grade and model conflict.');
+   if(Boolean(o.length)!==Boolean(o.unit))fail('Use both a lead length and a unit, or leave both blank.')
+  }
+  if(kind==='tank'){
+   if(!o.material||!o.length||!o.unit)fail('Specify the material, total length and unit.');
+   if(o.wide||o.thick){if(!o.wide||!o.thick||!o.sizeunit)fail('Give both dimensions and their unit.')}
+   if(Boolean(o.coil)!==Boolean(o.cu)||o.rolls&&!o.coil)fail('Include a coil length and unit.')
+  }
+  lines.push(o);
+  if(lines.length>100)fail('Paste up to 100 items at a time.')
+ }
+ if(!lines.length)throw Error('Paste at least one item.');
+ return lines
+}
+let shown='';
+const pasted={};
+function initBatch(){
+ const s=sheets[mode],current=mode+(demo?'Demo':'Live');
+ if(current!==shown){
+  clearMatch();
+  if(shown)pasted[shown]=$('paste').value;
+  $('pasteBox').open=false;$('pasteMsg').textContent='';$('batch').textContent='';
+  $('paste').value=pasted[current]||'';$('pasteBox').hidden=demo;
+  $('pasteBox').open=!demo&&!!$('paste').value.trim();
+  $('suggestions').innerHTML=(knownCodes[mode]||[]).map(c=>'<option value="'+esc(c)+'"></option>').join('');
+  $('order').textContent=s.order.join('  /  ');$('pasteTip').textContent=s.tip;
+  shown=current
+ }
+}
+$('headerCopy').onclick=async()=>{
+ const head=sheets[mode].order.join('\t');
+ try{await navigator.clipboard.writeText(head);$('pasteMsg').textContent='Column headings copied.'}
+ catch{let el=document.createElement('textarea');el.value=head;$('pasteBox').appendChild(el);el.focus();el.select();$('pasteMsg').textContent='Select Copy to copy the headings.';el.onblur=()=>el.remove()}
+};
+$('discard').onclick=()=>{clearMatch();$('pasteMsg').textContent='';$('paste').value='';update()};
+$('paste').oninput=()=>{
+ clearMatch();
+ if(transfer?.mode===mode)transfer.checked=false;
+ $('pasteMsg').textContent='';$('batch').textContent='';update()
+};
+$('insert').onclick=()=>{
+ let batch;
+ try{batch=parseRows(afterMapping($('paste').value),mode)}
+ catch(e){$('pasteMsg').textContent=e.message+' No rows added.';return}
+ const d=data();clearMatch();
+ if(JSON.stringify(d.lines)===JSON.stringify(blank(mode).lines))d.lines=[];
+ const at=d.lines.length;
+ d.lines.push(...batch);
+ $('paste').value='';$('pasteMsg').textContent='';$('pasteBox').open=false;
+ $('batch').textContent='Added '+(batch.length===1?'one row':batch.length+' rows')+'. Check the quantities and units below.';
+ showLine(at)
+};
+
+
+const aliasesByMode={
+ ship:{location:'zone',position:'zone',area:'zone','part no.':'code','part number':'code',model:'code',alloy:'metal',fixing:'fix',pcs:'qty','qty (pcs)':'qty','quantity (pcs)':'qty','anode quantity':'qty','mounting details':'spec','fasteners (pcs)':'hardware','fastener type':'fitting'},
+ pipe:{'alloy grade':'alloy',alloy:'alloy',model:'code',profile:'code','qty (sets)':'qty','quantity (sets)':'qty','lead unit':'unit','cable per set':'length','lead per set':'length','lead specification':'cable','length basis':'basis'},
+ tank:{'strip width':'wide','strip thickness':'thick','required length':'length','section units':'sizeunit','length units':'unit','full coil length':'coil','coil length unit':'cu','no. of coils':'rolls'}
+};
+let columnMode=false;
+const clearMatch=()=>{
+ columnMode=false;$('matcher').hidden=true;$('matchList').replaceChildren();
+ $('mapOK').checked=false;$('match').hidden=false
+};
+function openMap(){
+ const s=sheets[mode],table=$('paste').value.replace(/\r\n?/g,'\n').split('\n').filter(x=>x.trim()).map(x=>x.split('\t'));
+ const fail=msg=>{$('pasteMsg').textContent=msg};
+ if(table.length<2||table[0].length<2)return fail('Paste a heading row and at least one item from your spreadsheet.');
+ const head=table[0];
+ if(head.length>24||table.length>101)return fail('Paste up to 24 columns and 100 items at a time.');
+ if(table.some(row=>row.length!==head.length))return fail('The rows have different column counts. Include empty cells and paste the same columns for every item.');
+ if(head.some(v=>!text(v)||v.length>100||/^[=+\-@\d]/.test(text(v))))return fail('Check the first row. Give each column a short text heading.');
+ const lookup=new Map(Object.entries(aliasesByMode[mode]));
+ s.order.forEach((h,i)=>lookup.set(h.toLowerCase(),s.keys[i]));
+ const mapped=head.map(v=>lookup.get(text(v).toLowerCase()));
+ $('matchList').replaceChildren();
+ for(const [i,title] of head.entries()){
+  const section=document.createElement('div'),control=document.createElement('select'),label=document.createElement('label'),example=document.createElement('span');
+  control.id='column'+i;label.htmlFor=control.id;label.textContent=(i+1)+'. '+text(title);
+  const ref=text(table[1][i]);example.textContent='First item • '+(ref.length>72?Array.from(ref).slice(0,65).join('')+'…':ref||'(empty)');
+  control.append(new Option('Choose a field',''));
+  for(const [j,k]of s.keys.entries())control.append(new Option(s.order[j],k));
+  control.append(new Option('Leave this column out','omit'));
+  if(mapped[i]&&mapped.filter(k=>k===mapped[i]).length===1)control.value=mapped[i];
+  control.onchange=()=>{$('mapOK').checked=false;$('pasteMsg').textContent=''};
+  section.append(label,example,control);$('matchList').append(section)
+ }
+ $('matchTip').textContent=(table.length-1)+' item'+(table.length===2?'':'s')+'. '+({ship:'Map anode quantities in pieces. Keep hardware separate.',pipe:'Map quantities in sets. Lead lengths need a separate column for m or ft.',tank:'Give each length and section its own unit column. Use one line per material.'})[mode];
+ columnMode=true;$('mapOK').checked=false;$('matcher').hidden=false;$('match').hidden=true;$('pasteMsg').textContent='';
+ $('matcher').scrollIntoView({block:'start'})
+}
+function afterMapping(source){
+ if(!columnMode)return source;
+ const s=sheets[mode],fields=[...$('matchList').querySelectorAll('select')].map(el=>el.value);
+ if(fields.includes(''))throw Error('Choose a field or leave the column out for each heading.');
+ const selected=fields.filter(k=>k!=='omit');
+ if(new Set(selected).size!==selected.length)throw Error('Use each field only once.');
+ const required=mode==='tank'?['material','length','unit']:['qty'];
+ for(const k of required)if(!selected.includes(k))throw Error('Choose the column for '+s.order[s.keys.indexOf(k)]+'.');
+ if(!$('mapOK').checked)throw Error('Confirm the headings and units before adding these rows.');
+ let skipped=false;
+ return source.replace(/\r\n?/g,'\n').split('\n').map(row=>{
+  if(!row.trim())return '';
+  if(!skipped){skipped=true;return ''}
+  const cells=row.split('\t');
+  if(cells.length!==fields.length)throw Error('The column count has changed. Match the headings again.');
+  const ordered=s.keys.map(k=>{let index=fields.indexOf(k);return index<0?'':cells[index]});
+  if(!ordered.some(x=>x.trim()))throw Error('An item has no values in the selected columns.');
+  return ordered.join('\t')
+ }).join('\n')
+}
+$('match').onclick=openMap;
+$('unmatch').onclick=()=>{clearMatch();$('pasteMsg').textContent=''};
+$('mapOK').onchange=()=>{$('pasteMsg').textContent=''};
+
+
+const transfer=(()=>{
+ const [key,part]=location.hash.slice(1).split('?');
+ if(!part || !Object.hasOwn(meta,key))return null;
+ const a=new URLSearchParams(part);
+ const number=k=>/^[1-9]\d{0,7}$/.test(a.get(k)||'')?a.get(k):null;
+ const brief={basis:'Budget estimate'};
+ const code=a.get('ref')||'',n=number('qty');
+ let lines;
+ if(key==='tank'){
+  const ribbon=number('ribbon'),bar=number('bar'),wide=a.get('width');
+  if(!ribbon||!bar||!['6.35','12.7'].includes(wide))return null;
+  lines=[{material:materials[0],length:ribbon,unit:'m',wide,thick:'0.635',sizeunit:'mm'},
+   {material:materials[1],length:bar,unit:'m',wide:'12.7',thick:'0.90',sizeunit:'mm'}]
+ }else if(key==='ship'){
+  if(!n||!knownCodes.ship.includes(code))return null;
+  lines=[{code,qty:n,metal:code.startsWith('Z')?'Zinc':'Aluminium'}]
+ }else{
+  const grade=a.get('grade');
+  if(!n||!knownCodes.pipe.includes(code)||!['M1C','AZ63B'].includes(grade))return null;
+  lines=[{code,qty:n,alloy:options.alloy[grade.toLowerCase()]}]
+ }
+ mode=key;lists[mode]={project:brief,lines};
+ try{history.replaceState(null,'','#'+mode)}catch{}
+ return {mode:key,checked:false}
+})();
+$('checked').onchange=()=>{if(transfer)transfer.checked=$('checked').checked;update()};
+$('empty').onclick=()=>{
+ if(!transfer||mode!==transfer.mode)return;
+ lists[mode]=blank(mode);transfer.mode=null;paint()
+};
+
+
+const anchorPairs={
+ ship:['impa-67-marine-hull-ballast-anode-selector','cathpro-impa67-marine-anode-selector.static.hf.space','001','003'],
+ pipe:['astm-b843-magnesium-anode-calculator','cathpro-astm-b843-magnesium-anode-calculator.static.hf.space','015','016'],
+ tank:['api-651-storage-tank-cp-calculator','cathpro-api651-storage-tank-cp-calculator.static.hf.space','002','004']
+};
+function channel(){
+ if(location.protocol!=='https:')return 'LOCAL';
+ if(location.hostname==='dongdongddd2.github.io'&&location.pathname.startsWith('/ship-ballast-tank-pspc-anode-calculator/'))return 'GH107';
+ if(location.hostname===anchorPairs.ship[1]&&location.pathname.startsWith('/ship-ballast-tank-pspc-anode-calculator/'))return 'HF108';
+ for(const [path,h,gh,hf] of Object.values(anchorPairs)){
+ if(location.hostname==='dongdongddd2.github.io'&&location.pathname.startsWith('/'+path+'/'))return 'GH'+gh;
+ if(location.hostname===h&&/^\/(index\.html|CathPro-RFQ\.html)?$/.test(location.pathname))return 'HF'+hf;
+ }
+ return 'WEB'
+}
+function url(path){
+ let u=new URL(path,site);
+ let src=channel();
+ if(/^(GH|HF)\d{3}$/.test(src)&&!demo){
+  u.searchParams.set('utm_source',src.startsWith('GH')?'github.io':'hf.space');
+  u.searchParams.set('utm_medium','referral');
+  u.searchParams.set('utm_campaign','materials_rfq');
+  u.searchParams.set('utm_content',src+'_'+mode)
+ }
+ return u.href
+}
+function productLinks(d){
+ const a=mode==='pipe'?[['Prepackaged magnesium','prepackaged-magnesium-anodes.html']]:mode==='tank'?[['MMO ribbon and conductor bar','mmo-titanium-ribbon-anode.html']]:[];
+ if(mode==='ship'){
+  if(d.lines.some(o=>o.metal==='Aluminium'))a.push(['Marine aluminium','aluminum-sacrificial-anodes.html']);
+  if(d.lines.some(o=>o.metal==='Zinc'))a.push(['Marine zinc','zinc-sacrificial-anodes.html']);
+  if(d.lines.some(o=>!o.metal||o.metal.startsWith('Other')))a.push(['Marine applications','applications/marine-offshore-cathodic-protection.html'])
+ }
+ $('resources').innerHTML=a.map(([label,path])=>'<a target="_blank" rel="noopener" href="'+esc(url(path))+'">'+label+' ↗</a>').join('');
+ for(const a of document.querySelectorAll('a[data-route]'))a.href=url(a.dataset.route)
+}
+const dec=(raw,n=4)=>{
+ let v=text(raw);if(v.startsWith('.'))v='0'+v;
+ if(!new RegExp('^[0-9]{1,8}(?:[.][0-9]{1,'+n+'})?$').test(v))return null;
+ const parts=v.split('.'),x=BigInt(parts[0]+(parts[1]||'').padEnd(n,'0'));return x>0n?x:null
+};
+const qty=raw=>/^[0-9]{1,8}$/.test(text(raw))&&BigInt(text(raw))>0n?BigInt(text(raw)):null;
+function metres(raw,u){
+ const x=dec(raw);return x===null?null:x*(u==='ft'?3048n:10000n)
+}
+function fmt(x,n=8){
+ if(n===0)return String(x);
+ const s=String(x).padStart(n+1,'0');return (s.slice(0,-n)+'.'+s.slice(-n)).replace(/0+$/,'').replace(/\.$/,'')
+}
+const measure=(x,u)=>text(x)+' '+u+(u==='ft'?' ('+fmt(metres(x,u))+' m)':'');
+let draftText='';
+function update(){
+ const d=data(), p=d.project,m=meta[mode];
+ productLinks(d);$('feedback').textContent='';
+ const seen=new Map();
+ const fromCalc=!demo&&transfer?.mode===mode;
+ const hold=fromCalc&&!transfer.checked;
+ $('hold').hidden=!fromCalc;
+ $('checked').checked=!!transfer?.checked;
+ $('limits').textContent=({ship:'Check the count, location, fixing and drawing. The model is a reference only.',pipe:'Verify the profile and grade. Enter the cable, lead length and backfill from your specification.',tank:'Review both estimated lengths and sections against the layout. List accessories and feeds separately.'})[mode];
+ const bad=[],notes=[],lines=[],sums=[0n,0n];let pieces=0n, missing=0,active=0,leadRows=0;const leads=new Map();
+ if(!refs[mode])refs[mode]=sessionKey();
+ const id=(demo?'EXAMPLE':channel())+'-'+mode.toUpperCase()+(!demo&&channel()!=='LOCAL'?'-'+refs[mode]:'');
+ const headline=m.subject;
+ const first=demo?'EXAMPLE ONLY • '+headline:'Please quote the following items for '+({ship:'vessel repairs',pipe:'a buried pipeline',tank:'a tank bottom grid'})[mode]+'.';
+ const intro=[first,'Reference '+id];
+ if(text(p.basis))intro.push(p.basis);
+ if(fromCalc)intro.push('Based on a preliminary calculator estimate. Please verify against the project specification.');
+ if(text(p.detail))intro.push('Project • '+text(p.detail));
+ if(text(p.delivery))intro.push('Delivery location • '+text(p.delivery));
+ function fail(i,k,msg){
+  bad.push('Line '+(i+1)+' — '+msg);
+  const el=$('l'+i+'-'+k);if(el){el.setAttribute('aria-invalid','true');el.setAttribute('aria-describedby',el.id+'Error');if($(el.id+'Error'))$(el.id+'Error').textContent=msg}
+ }
+ document.querySelectorAll('[aria-invalid]').forEach(el=>{el.removeAttribute('aria-invalid');el.removeAttribute('aria-describedby')});
+ document.querySelectorAll('.error').forEach(el=>el.textContent='');
+ if(!demo&&$('paste').value.trim())bad.push('There are rows waiting in the paste box. Add them to the list or clear the pasted text.');
+ for(const el of document.querySelectorAll('[data-limit]')){
+  const n=Array.from(el.value).length,limit=Number(el.dataset.limit);
+  if(n<=limit)continue;
+  const msg=n+' characters entered. Shorten this field to '+limit+' or fewer. Keep extra details in an attachment.';
+  const parent=el.closest('[data-ix]');
+  if(parent)fail(Number(parent.dataset.ix),el.dataset.k,msg);
+  else{
+   bad.push(el.labels[0].textContent+' — '+msg);
+   el.setAttribute('aria-invalid','true');el.setAttribute('aria-describedby',el.id+'Error');$(el.id+'Error').textContent=msg
+  }
+ }
+ for(const [i,o] of d.lines.entries()){
+  const result=$('result'+i);result.textContent='';result.classList.remove('bad');
+  const label='Line '+(i+1),li=[],pending=[],view=[];
+  const touched=Object.keys(o).some(k=>!['unit','cu','sizeunit','material','_auto'].includes(k)&&text(o[k]));
+  if(!touched){missing++;continue}
+  active++;
+  const values={...o};
+  if(text(o.length))values.unit=o.unit||'m';else delete values.unit;
+  if(text(o.coil))values.cu=o.cu||'m';else delete values.cu;
+  if(text(o.wide)||text(o.thick))values.sizeunit=o.sizeunit||'mm';else delete values.sizeunit;
+  const signature=JSON.stringify(Object.keys(values).sort().filter(k=>k!=='_auto'&&text(values[k])).map(k=>[k,text(values[k]).toLowerCase()]));
+  if(seen.has(signature))notes.push(label+' matches line '+seen.get(signature)+'. Both are included. Check for a duplicate.');
+  else seen.set(signature,i+1);
+  let old=bad.length;
+  if(mode==='ship'||mode==='pipe'){
+   const n=qty(o.qty);
+   if(!n)fail(i,'qty','Enter a positive whole quantity of up to 8 digits.');
+   else pieces+=n;
+   if(mode==='ship'){
+    let a=[text(o.zone),text(o.metal),text(o.code),text(o.fix)].filter(Boolean);
+    if(!a.length&&!text(o.spec))fail(i,'code','Add a location, material, reference or mounting detail.');
+    li.push((n||'—')+(n===1n?' pc':' pcs')+(a.length?' • '+a.join(' / '):''));
+    if(text(o.spec))li.push(text(o.spec));
+    if(!text(o.metal))pending.push('alloy');
+    if(!text(o.fix))pending.push('mounting');
+    if(!text(o.spec))pending.push('dimensions or drawing');
+    const ref=text(o.code).toUpperCase();
+    const known=knownCodes.ship.some(c=>c.toUpperCase()===ref);
+    const zn=known?ref.startsWith('Z'):/^(ZHS|ZHB|ZHC|ZN23|ZSS)-/.test(ref);
+    const al=known?!zn:/^(AL\d+|CP-AH|CP-AF|CP-AD)-/.test(ref);
+    if(zn&&o.metal==='Aluminium'||al&&o.metal==='Zinc'){
+      if(!text(p.notes)&&!text(o.spec))fail(i,'metal','Material and reference differ. Check the part or describe the change in the notes.');
+      else {notes.push(label+' • Check the material against the reference. State any alloy change in the notes.');pending.push('a possible material change')}
+    }
+    for(const key of ['metal','fix'])if(o[key]==='Other • see notes'&&!text(p.notes)&&!text(o.spec))fail(i,key,'Describe the alternative in the line details or other requirements.');
+    if(text(o.hardware)){
+      if(!qty(o.hardware))fail(i,'hardware','Use whole quantities, or leave blank.');
+      else {
+       li.push('Separate hardware • '+qty(o.hardware)+' '+(text(o.fitting)||'fasteners, type to confirm'));
+       if(!text(o.fitting))pending.push('hardware type and unit')
+      }
+    }else if(text(o.fitting)){li.push('Hardware • '+text(o.fitting));pending.push('hardware quantity')}
+   }else{
+    if(!text(o.alloy)&&!text(o.code)&&!text(o.details))fail(i,'code','Give a grade, model or drawing detail.');
+    if(gradeConflict(o))fail(i,'alloy','The grade and model conflict. Check the part number or the drawing.');
+    if(o.alloy==='Other • see notes'&&!text(p.notes)&&!text(o.details))fail(i,'alloy','Describe the grade in the line details or other requirements.');
+    const ref=[text(o.alloy),text(o.code)].filter(Boolean).join(' / ');
+    li.push((n||'—')+(n===1n?' packaged set':' packaged sets')+(ref?' • '+ref:''));
+    if(!text(o.alloy))pending.push('grade');
+    if(!text(o.code)&&!text(o.details))pending.push('casting size');
+    if(text(o.length)){
+     const x=metres(o.length,o.unit);
+     if(!x)fail(i,'length','Enter a positive length, up to 4 decimals. Use a point and no commas.');
+     else if(n){const subtotal=x*n;const basis=o.basis||'Length basis to confirm';leads.set(basis,(leads.get(basis)||0n)+subtotal);leadRows++;
+      li.push('Lead • '+measure(o.length,o.unit||'m')+' each'+(o.basis?' • '+o.basis:''));
+      view.push(basis+' • '+fmt(subtotal)+' m for '+n+(n===1n?' set':' sets'));
+      li.push('Line total '+fmt(subtotal)+' m of lead'+(o.basis?'':' (basis to confirm)'));
+      if(!text(o.basis))pending.push('total or exposed lead length')
+     }
+    }else {if(o.basis)li.push('Lead measurement • '+o.basis);pending.push('lead length')}
+    if(text(o.cable))li.push('Cable • '+text(o.cable));else pending.push('cable type');
+    if(text(o.mix))li.push('Backfill • '+text(o.mix));else pending.push('backfill');
+    if(o._auto&&Object.keys(o._auto).length)li.push('Please verify the suggested configuration against the project requirements.');
+    if(text(o.details))li.push(text(o.details))
+   }
+  }else{
+   const mat=o.material||materials[0],u=o.unit||'m',cu=o.cu||'m',sz=o.sizeunit||'mm';
+   const len=metres(o.length,u),coil=metres(o.coil,cu),rolls=qty(o.rolls);
+   const w=dec(o.wide,6),t=dec(o.thick,6);
+   if(!len)fail(i,'length','Enter a positive length, up to 4 decimals. Use a point and no commas.');
+   if(text(o.coil)&&!coil)fail(i,'coil','Check the coil length. Use up to 4 decimals.');
+   if(text(o.rolls)&&!rolls)fail(i,'rolls','Enter a positive whole number of coils.');
+   if(rolls&&!text(o.coil))fail(i,'coil','Give a full coil length to check this count.');
+   if(text(o.wide)||text(o.thick)){
+    if(!w)fail(i,'wide','Enter a positive width, up to 6 decimals.');
+    if(!t)fail(i,'thick','Enter a positive thickness, up to 6 decimals.');
+    if(w&&t&&w<t)fail(i,'wide','Check the order of width and thickness.')
+   }else pending.push('width and thickness');
+   li.push(mat+(text(o.grade)?' • '+text(o.grade):''));
+   if(len){li.push('Required • '+measure(o.length,u));sums[mat===materials[0]?0:1]+=len}
+   if(w&&t){
+    let size=text(o.wide)+' × '+text(o.thick)+' '+sz;
+    if(sz==='in'){let metric=fmt(w*254n,7)+' × '+fmt(t*254n,7)+' mm';size+=' ('+metric+')';view.push(metric)}
+    li.push('Width × thickness • '+size)
+   }
+   if(len&&coil){
+    let f=len/coil,rem=len%coil,all=f+(rem?1n:0n),extra=all*coil-len;
+    let per=measure(o.coil,cu);
+    let pack=(f?f+' × '+fmt(coil)+' m':'')+(rem?(f?' + ':'')+fmt(rem)+' m partial':'');
+    li.push('Full coil length • '+per);if(o.policy)li.push('Supply • '+text(o.policy));
+    if(rolls){
+     if(rolls!==all)fail(i,'rolls',rolls+' × '+fmt(coil)+' m gives '+fmt(rolls*coil)+' m at full length. For '+fmt(len)+' m the full-coils-first count is '+all+'. Check the list or specify separate cuts in the notes.');
+     else li.push('Listed coil count • '+rolls)
+    }
+    if(o.policy==='Full coils only'&&rem){
+     fail(i,'policy','Full coils would add '+fmt(extra)+' m. Confirm a revised length or allow a partial coil.');
+    }else{
+     view.push('By length • '+pack);li.push((rem?'Check partial supply • ':'Coils • ')+pack);
+     if(rem){
+      view.push('Full coils only • '+all+(all===1n?' coil would add ':' coils would add ')+fmt(extra)+' m.');
+      li.push('Keep the requested total. Confirm availability of a partial coil.')
+     }
+    }
+   }else if(o.policy)li.push('Supply • '+text(o.policy));
+   if(text(o.detail))li.push(text(o.detail))
+  }
+  if(old!==bad.length){result.textContent='Review line '+(i+1)+' before using this list.';result.classList.add('bad');continue}
+  if(pending.length){li.push('Please confirm '+pending.join(', ')+'.');notes.push(label+' • '+pending.join(', '))}
+  lines.push(label+'\n'+li.join('\n'));
+  result.textContent=view.join('  ·  ')
+ }
+ const valid=active>0&&!bad.length;
+ let total=mode==='ship'?pieces+(pieces===1n?' anode':' anodes'):mode==='pipe'?pieces+' packaged '+(pieces===1n?'set':'sets'):[sums[0]?fmt(sums[0])+' m MMO':'',sums[1]?fmt(sums[1])+' m bare Ti':''].filter(Boolean).join(' · ');
+ const summaryLabel=k=>k==='Outside the bag'?'Exposed lead across sets':k==='Total cable per set'?'Total cable across sets':'Combined lead length (basis to confirm)';
+ const leadText=[...leads].map(([k,v])=>summaryLabel(k)+' • '+fmt(v)+' m').join(' / ');
+ let sub=mode==='ship'?'Fasteners are listed separately.':mode==='tank'?'Based on specified lengths, with no extra material added.':leadRows?leadText+(leadRows===active?'':'. Length missing on '+(active-leadRows)+(active-leadRows===1?' line.':' lines.')):'Lead length to be confirmed.';
+ $('total').textContent=bad.length?'Check your entries':valid?total:'Start your list';
+ $('subtotal').textContent=valid?sub:bad.length?'The draft is paused until you correct the marked fields.':'The quantities and message will appear here as you type.';
+ $('state').textContent=demo?'Example only':valid?active+(active===1?' line':' lines')+' • Request for quotation':'Request for quotation';
+ let warnings=bad.length?bad:valid?[...(missing?[missing+(missing===1?' unused line is':' unused lines are')+' excluded from the draft.']:[]),...notes]:[];
+ $('alerts').innerHTML=warnings.length?'<strong>'+(bad.length?'Check before sending':'For review')+'</strong><ul>'+warnings.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>':'';
+ const end=['Total • '+total];if(mode==='pipe'&&leadRows>1)end.push(leadText+(leadRows===active?'':' • excludes sets without a stated length'));
+ if(text(p.notes))end.push('Other requirements • '+text(p.notes));
+ if(mode==='pipe')end.push('For deliveries to the US, quote only FOB Qingdao or EXW Jiaozuo. Applicable AD/CVD duties are for the importer’s account.');
+ end.push('Please confirm the specification, price and lead time.');
+ draftText=valid?[intro.join('\n'),...lines,end.join('\n')].join('\n\n'):'';
+ $('preview').textContent=draftText||(bad.length?'Correct the marked fields to refresh the message.':({ship:'Add a location, fitting or part reference and the number of anodes.',pipe:'Enter a grade or model and the number of packaged units.',tank:'Enter a length for each material you need. Leave unused lines empty.'})[mode]);
+ const subject='RFQ • '+headline+' ['+id+']';
+ const hrefs={wa:'https://wa.me/'+phone+'?text='+encodeURIComponent(draftText),mail:'mailto:'+email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(draftText.replace(/\n/g,'\r\n'))};
+ let blocked=0;
+ for(const k of ['mail','wa']){
+  const a=$(k),tooLong=hrefs[k].length>1900;
+  if(demo||!valid||hold||tooLong){a.removeAttribute('href');a.setAttribute('aria-disabled','true');if(tooLong)blocked++}
+  else{a.href=hrefs[k];a.removeAttribute('aria-disabled')}
+ }
+ $('copy').disabled=$('save').disabled=!valid||demo||hold;
+ $('why').textContent=demo?'Return to your own list to prepare a request.':hold?'Review the calculator estimate above to enable contact.':!valid?'Enter the required quantities to enable the draft.':blocked?'This list is long. Copy the complete message into your email or chat if a link is unavailable.':'Nothing is sent automatically. Add any drawings in the app you choose.';
+}
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(draftText);$('feedback').textContent='Message copied.'}
+ catch{const r=document.createRange();r.selectNodeContents($('preview'));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);$('feedback').textContent='Message selected. Use Copy on your device.'}
+};
+$('save').onclick=()=>{
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([draftText+'\n'],{type:'text/plain;charset=utf-8'}));a.download='CathPro-'+mode+'-RFQ.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+};
+paint();
+
+
+</script></body></html>

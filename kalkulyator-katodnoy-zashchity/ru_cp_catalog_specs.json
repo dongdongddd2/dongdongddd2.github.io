@@ -153,9 +153,9 @@
       "nominal_unit_capacity_kah": 622.0,
       "open_circuit_potential_v": "-1.05..-1.10 В vs Ag/AgCl (морская вода)",
       "driving_voltage_v": 0.25,
-      "utilization_factor": 0.90,
+      "utilization_factor": 0.9,
       "dwight_mode": "vertical",
-      "active_length_m": 2.30,
+      "active_length_m": 2.3,
       "equiv_diameter_m": 0.292,
       "official_url": "https://www.cathprocp.com/ru/aluminum-sacrificial-anodes.html"
     },
@@ -173,9 +173,9 @@
       "nominal_unit_capacity_kah": 365.2,
       "open_circuit_potential_v": "-1.05..-1.10 В vs Ag/AgCl (морская вода)",
       "driving_voltage_v": 0.25,
-      "utilization_factor": 0.90,
+      "utilization_factor": 0.9,
       "dwight_mode": "vertical",
-      "active_length_m": 1.60,
+      "active_length_m": 1.6,
       "equiv_diameter_m": 0.264,
       "official_url": "https://www.cathprocp.com/ru/aluminum-sacrificial-anodes.html"
     },
@@ -193,9 +193,9 @@
       "nominal_unit_capacity_kah": 254.0,
       "open_circuit_potential_v": "-1.05..-1.10 В vs Ag/AgCl (морская вода)",
       "driving_voltage_v": 0.25,
-      "utilization_factor": 0.90,
+      "utilization_factor": 0.9,
       "dwight_mode": "vertical",
-      "active_length_m": 1.50,
+      "active_length_m": 1.5,
       "equiv_diameter_m": 0.232,
       "official_url": "https://www.cathprocp.com/ru/aluminum-sacrificial-anodes.html"
     },
@@ -215,7 +215,7 @@
       "driving_voltage_v": 0.25,
       "utilization_factor": 0.85,
       "dwight_mode": "vertical",
-      "active_length_m": 0.80,
+      "active_length_m": 0.8,
       "equiv_diameter_m": 0.242,
       "official_url": "https://www.cathprocp.com/ru/aluminum-sacrificial-anodes.html"
     },
@@ -235,7 +235,7 @@
       "driving_voltage_v": 0.25,
       "utilization_factor": 0.85,
       "dwight_mode": "flush",
-      "active_length_m": 0.80,
+      "active_length_m": 0.8,
       "equiv_diameter_m": 0.14,
       "official_url": "https://www.cathprocp.com/ru/aluminum-sacrificial-anodes.html"
     },
@@ -255,7 +255,7 @@
       "driving_voltage_v": 0.25,
       "utilization_factor": 0.85,
       "dwight_mode": "flush",
-      "active_length_m": 0.50,
+      "active_length_m": 0.5,
       "equiv_diameter_m": 0.13,
       "official_url": "https://www.cathprocp.com/ru/aluminum-sacrificial-anodes.html"
     },
@@ -310,7 +310,6 @@
       "dimensions_mm": "Ромб 25,40 × 31,75 мм; бухта 30,5 м в фанерной экспортной таре без фумигации",
       "unit_ru": "бухт",
       "coil_length_m": 30.5,
-      "gross_mass_kg": 108.9,
       "nominal_unit_capacity_kah": 80.5,
       "open_circuit_potential_v": "-1.10 В vs Cu/CuSO4",
       "driving_voltage_v": 0.25,
@@ -318,7 +317,9 @@
       "dwight_mode": "horizontal",
       "active_length_m": 30.5,
       "equiv_diameter_m": 0.0285,
-      "official_url": "https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html"
+      "official_url": "https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html",
+      "coil_gross_mass_kg": 108.9,
+      "gross_mass_kg_per_m": 3.57
     },
     {
       "sku": "ZR-02",
@@ -331,7 +332,6 @@
       "dimensions_mm": "Ромб 15,88 × 22,22 мм; бухта 61,0 м в фанерной экспортной таре без фумигации",
       "unit_ru": "бухт",
       "coil_length_m": 61.0,
-      "gross_mass_kg": 108.9,
       "nominal_unit_capacity_kah": 80.5,
       "open_circuit_potential_v": "-1.10 В vs Cu/CuSO4",
       "driving_voltage_v": 0.25,
@@ -339,7 +339,9 @@
       "dwight_mode": "horizontal",
       "active_length_m": 61.0,
       "equiv_diameter_m": 0.019,
-      "official_url": "https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html"
+      "official_url": "https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html",
+      "coil_gross_mass_kg": 108.9,
+      "gross_mass_kg_per_m": 1.78
     },
     {
       "sku": "ZR-03",
@@ -352,7 +354,6 @@
       "dimensions_mm": "Ромб 12,70 × 14,28 мм; бухта 152,4 м в фанерной экспортной таре без фумигации",
       "unit_ru": "бухт",
       "coil_length_m": 152.4,
-      "gross_mass_kg": 136.1,
       "nominal_unit_capacity_kah": 100.6,
       "open_circuit_potential_v": "-1.10 В vs Cu/CuSO4",
       "driving_voltage_v": 0.25,
@@ -360,7 +361,9 @@
       "dwight_mode": "horizontal",
       "active_length_m": 152.4,
       "equiv_diameter_m": 0.0135,
-      "official_url": "https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html"
+      "official_url": "https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html",
+      "coil_gross_mass_kg": 136.1,
+      "gross_mass_kg_per_m": 0.89
     },
     {
       "sku": "CP-MMO-RIB-0635",

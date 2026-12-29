@@ -264,3 +264,9 @@
 - [GitHub Open Solver: Estuarine & Brackish Harbor Steel Pile Salinity-to-Resistivity & H.B. Dwight Anode Output Python Solver](https://gist.github.com/dongdongddd2/6519eeef25ced6bf9478352a85c1a9c0) (English / Global EPC · GitHub Gist (DA 99))
 - [GitHub Open Solver: AMPP SP0285 / STI-P3 Underground Fuel & Mounded LPG Bullet Storage Tank Magnesium Anode Sizing Python Solver](https://gist.github.com/dongdongddd2/c8b344ea96bfe5ad562bc0a3f953fcd7) (English / Global EPC · GitHub Gist (DA 99))
 - [GitHub Open Solver: AMPP SP0100 Large-Diameter Water Trunkline & PCCP Prestressed Wire Hydrogen-Embrittlement-Safe Zinc Ribbon Solver](https://gist.github.com/dongdongddd2/322dd06d2d2d6c58d0a988aa3fdf1531) (English / Global EPC · GitHub Gist (DA 99))
+
+## Direct Buyer Sourcing, MIL-DTL-18001L Drydock & 3D STEP/DXF CAD Hubs (2026-12-29)
+- MIL-DTL-18001L (ZHS-23, ZHS-42, ZHC-23, ZHC-42, ZSS-12, ZSS-24) & IMPA Ch.67 Drydock Sacrificial Anode Hub: https://dongdongddd2.github.io/mil-dtl-18001l-zhs23-zhs42-impa67-marine-anode-hub/
+- DNV TAS0000505 (HYAL Al-Zn-In Alloy Material) Offshore Anode & 12-Model Open 3D STEP/DXF CAD Library: https://dongdongddd2.github.io/dnv-tas0000505-hyal-offshore-aluminum-anode-3d-cad-hub/
+- Fast 3-Scenario Buyer RFQ Form (Ship Drydock / Buried Pipeline / Storage Tank Grid): https://dongdongddd2.github.io/CathPro-RFQ.html
+- 180-Reference Material List & BOM Paste RFQ Tool: https://dongdongddd2.github.io/Parts-list.html

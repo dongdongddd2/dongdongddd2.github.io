@@ -1,0 +1,17 @@
+# DNV TAS0000505 (HYAL Alloy Material) Offshore Anode & 12-Model Open 3D STEP/DXF CAD Library - CathPro
+Manufacturer: JIAOZUO HUAYU MAGNESIUM CO., LTD. (Export Brand: CathPro)
+Direct RFQ: sales@cathprocp.com | WhatsApp +86 159 7878 1890 | https://www.cathprocp.com
+DNV Certificate Scope: DNV Type Approval Certificate TAS0000505 (valid 2025-09-19 to 2030-09-18) certifies CathPro HYAL Al-Zn-In sacrificial-anode alloy material ONLY.
+Direct 3D STEP & 2D DXF Downloads:
+- CP-AS-311 (DNV-RP-B401 Offshore Stand-Off Aluminum Anode (CP-AS-311), 336.5 kg): https://dongdongddd2.github.io/dnv-tas0000505-hyal-offshore-aluminum-anode-3d-cad-hub/cad/CP-AS-311.step | .dxf
+- CP-AS-183 (DNV-RP-B401 Marine Jetty & Platform Stand-Off Aluminum Anode (CP-AS-183), 202.5 kg): https://dongdongddd2.github.io/dnv-tas0000505-hyal-offshore-aluminum-anode-3d-cad-hub/cad/CP-AS-183.step | .dxf
+- CP-AS-127 (DNV-RP-B401 Offshore Aluminum Stand-Off Anode (CP-AS-127), 142.2 kg): https://dongdongddd2.github.io/dnv-tas0000505-hyal-offshore-aluminum-anode-3d-cad-hub/cad/CP-AS-127.step | .dxf
+- CP-AF-21 (Flush-Mount Ballast Tank Aluminum Sacrificial Anode (CP-AF-21), 23.0 kg): https://dongdongddd2.github.io/dnv-tas0000505-hyal-offshore-aluminum-anode-3d-cad-hub/cad/CP-AF-21.step | .dxf
+- CP-AF-12 (Compact Ballast Tank Aluminum Sacrificial Anode (CP-AF-12), 13.2 kg): https://dongdongddd2.github.io/dnv-tas0000505-hyal-offshore-aluminum-anode-3d-cad-hub/cad/CP-AF-12.step | .dxf
+- CP-AH-15 (Weld-On Ship Hull Aluminum Sacrificial Anode (CP-AH-15), 17.0 kg): https://dongdongddd2.github.io/dnv-tas0000505-hyal-offshore-aluminum-anode-3d-cad-hub/cad/CP-AH-15.step | .dxf
+- CP-AB-88 (Subsea Pipeline Half-Shell Bracelet Aluminum Anode (CP-AB-88), 97.5 kg): https://dongdongddd2.github.io/dnv-tas0000505-hyal-offshore-aluminum-anode-3d-cad-hub/cad/CP-AB-88.step | .dxf
+- CP-AB-64 (Offshore Pipeline Tapered Bracelet Aluminum Anode (CP-AB-64), 72.5 kg): https://dongdongddd2.github.io/dnv-tas0000505-hyal-offshore-aluminum-anode-3d-cad-hub/cad/CP-AB-64.step | .dxf
+- ZHS-42 (MIL-DTL-18001L Marine Hull Zinc Sacrificial Anode (ZHS-42), 18.6 kg): https://dongdongddd2.github.io/dnv-tas0000505-hyal-offshore-aluminum-anode-3d-cad-hub/cad/ZHS-42.step | .dxf
+- ZHC-42 (MIL-DTL-18001L Bolt-On Core Marine Zinc Anode (ZHC-42), 17.7 kg): https://dongdongddd2.github.io/dnv-tas0000505-hyal-offshore-aluminum-anode-3d-cad-hub/cad/ZHC-42.step | .dxf
+- ZR-PLS-II (ASTM B418 Type II Steel-Core Zinc Ribbon Anode - Plus (ZR-PLS-II), 1.785 kg per metre): https://dongdongddd2.github.io/dnv-tas0000505-hyal-offshore-aluminum-anode-3d-cad-hub/cad/ZR-PLS-II.step | .dxf
+- ZR-STD-II (ASTM B418 Type II Steel-Core Zinc Ribbon Anode - Standard (ZR-STD-II), 0.893 kg per metre): https://dongdongddd2.github.io/dnv-tas0000505-hyal-offshore-aluminum-anode-3d-cad-hub/cad/ZR-STD-II.step | .dxf

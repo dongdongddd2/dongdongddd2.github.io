@@ -91,3 +91,8 @@ $$I_a = \frac{|E_a^\circ - E_c|}{R_v}$$
 **Direct Foundry & Engineering Quotation Desk (`Jiaozuo Huayu Magnesium Co., Ltd.`)**
 - **WhatsApp**: [`+86 159 7878 1890`](https://wa.me/8615978781890)
 - **Email**: [`sales@cathprocp.com`](mailto:sales@cathprocp.com)
+
+## Direct Sourcing & 3D CAD Hubs
+- **[MIL-DTL-18001L (ZHS-23 / ZHS-42 / ZHC-42) & IMPA 67 Drydock Anode Hub](https://dongdongddd2.github.io/mil-dtl-18001l-zhs23-zhs42-impa67-marine-anode-hub/)**
+- **[DNV TAS0000505 (HYAL Alloy Material) Offshore Anode & 12-Model 3D STEP/DXF CAD Library](https://dongdongddd2.github.io/dnv-tas0000505-hyal-offshore-aluminum-anode-3d-cad-hub/)**
+- **[Direct Buyer RFQ Form](https://dongdongddd2.github.io/CathPro-RFQ.html)** · **[180-Reference BOM List Builder](https://dongdongddd2.github.io/Parts-list.html)**
