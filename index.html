@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://dongdongddd2.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Open Cathodic Protection Engineering Portal: Alloy Matrix &amp; Faraday Anode Calculator">
-  <meta property="og:description" content="Electrolyte alloy decision engine (Al-Zn-In vs Mg M1C/AZ63B vs Zn Type I/II vs MMO ICCP), Faraday anode consumption rate &amp; sizing calculator, and verified gross-weight BOM exporter.">
+  <meta property="og:description" content="Electrolyte alloy decision engine (Al-Zn-In vs Mg M1C/AZ63B vs Zn Type I/II vs MMO ICCP), Faraday anode consumption rate &amp; sizing calculator, and preliminary BOM exporter.">
   <meta property="og:url" content="https://dongdongddd2.github.io/">
   <meta name="robots" content="index, follow">
   <script type="application/ld+json">
@@ -80,7 +80,7 @@
             "name": "What is the engineering difference between aluminum vs zinc anodes in marine and offshore service?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "In ambient seawater (<=30 deg C), Al-Zn-In provides 2,000 Ah/kg at 2,750 kg/m3 density compared with 780 Ah/kg at 7,140 kg/m3 for ASTM B418 cast zinc, reducing required anode mass by over 60% per kAh. Cast zinc (-1.03 V vs Ag/AgCl) offers slightly lower driving potential favoured on certain hydrogen-sensitive high-strength steels, but ASTM B418 zinc suffers intergranular passivation above approximately 50 deg C (DNV-RP-B401 maximum limit). For IMO Hong Kong Convention Inventory of Hazardous Materials (IHM) compliance, specify cadmium-free Al-Zn-In or ASTM B418 Type II cadmium-free zinc (UNS Z13000, Cd <= 0.002%)."
+              "text": "In ambient seawater (<=30 deg C), Al-Zn-In provides 2,000 Ah/kg at 2,750 kg/m3 density compared with 780 Ah/kg at 7,140 kg/m3 for ASTM B418 cast zinc, reducing required anode mass by over 60% per kAh. Cast zinc (-1.03 V vs Ag/AgCl) offers slightly lower driving potential favoured on certain hydrogen-sensitive high-strength steels, but ASTM B418 zinc suffers intergranular passivation above approximately 50 deg C (DNV-RP-B401 maximum limit). For an Inventory of Hazardous Materials (IHM) review, request a material declaration and check cadmium limits against the actual batch analysis."
             }
           },
           {
@@ -96,7 +96,7 @@
             "name": "How do DNV-RP-B401, ASTM B843, ASTM B418, EN 12496, ISO 15589, and API RP 651 map to different cathodic protection assets?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "DNV-RP-B401 and EN 12496 govern offshore platforms, marine piles, and seawater/saline-mud galvanic anodes using Ag/AgCl reference potentials. ISO 15589-2 covers subsea offshore pipelines (half-shell bracelets), whereas ISO 15589-1 covers onshore buried pipelines using Cu/CuSO4 reference potentials. ASTM B843 specifies M1C high-potential and AZ63B standard-potential magnesium alloys. ASTM B418 (and MIL-DTL-18001L) specifies Type I marine zinc and Type II high-purity cadmium-free zinc castings and AC-mitigation zinc ribbon (paired with ISO 18086). API RP 651 governs aboveground petroleum storage tank bottoms using under-tank MMO titanium ribbon grids or sacrificial systems."
+              "text": "DNV-RP-B401 and EN 12496 govern offshore platforms, marine piles, and seawater/saline-mud galvanic anodes using Ag/AgCl reference potentials. ISO 15589-2 covers subsea offshore pipelines (half-shell bracelets), whereas ISO 15589-1 covers onshore buried pipelines using Cu/CuSO4 reference potentials. ASTM B843 specifies M1C high-potential and AZ63B standard-potential magnesium alloys. ASTM B418 (and MIL-DTL-18001L) specifies Type I marine zinc and Type II high-purity zinc castings and AC-mitigation zinc ribbon (paired with ISO 18086). API RP 651 governs aboveground petroleum storage tank bottoms using under-tank MMO titanium ribbon grids or sacrificial systems."
             }
           },
           {
@@ -1250,7 +1250,7 @@
           <span class="eyebrow">Standards-Referenced Corrosion Engineering Workbench</span>
           <h1>Interactive Cathodic Protection Alloy Selection Matrix &amp; Faraday Sacrificial Anode Calculator</h1>
           <p class="hero-lead">
-            Compare <strong>Aluminum (HYAL Al-Zn-In) vs. Magnesium (ASTM B843 M1C / AZ63B) vs. Zinc (ASTM B418 Type I / Type II Cd-Free &amp; Ribbon) vs. MMO Titanium ICCP</strong> across electrolyte resistivity and temperature windows. Compute Faraday anode consumption rate, required charge capacity (kAh), and verified gross-weight Bill of Materials (BOM).
+            Compare <strong>Aluminum (HYAL Al-Zn-In) vs. Magnesium (ASTM B843 M1C / AZ63B) vs. Zinc (ASTM B418 Type I / Type II &amp; Ribbon) vs. MMO Titanium ICCP</strong> across electrolyte resistivity and temperature windows. Compute Faraday anode consumption rate, required charge capacity (kAh), and preliminary Bill of Materials (BOM).
           </p>
           <div class="std-pills" aria-label="Referenced international standards">
             <span class="std-pill">DNV-RP-B401</span>
@@ -1294,15 +1294,15 @@
   <p style="margin:0 0 12px;font-size:14px;color:#1e293b;">Already have an anode drawing or BOM schedule? Paste your material list directly, cross-reference MIL-DTL-18001L (<code>ZHS-23</code> / <code>ZHS-42</code> / <code>ZHC-42</code>) &amp; IMPA Ch.67 drydock hull anodes, or download 12 native 3D <code>.step</code> &amp; 2D <code>.dxf</code> offshore <code>HYAL</code> aluminum anode CAD models:</p>
   <div style="display:flex;flex-wrap:wrap;gap:10px;">
     <a href="./mil-dtl-18001l-zhs23-zhs42-impa67-marine-anode-hub/" style="padding:9px 14px;background:#0b5d56;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;font-size:13.5px;">MIL-DTL-18001L (ZHS-23/42) &amp; IMPA 67 Drydock Hub</a>
-    <a href="./dnv-tas0000505-hyal-offshore-aluminum-anode-3d-cad-hub/" style="padding:9px 14px;background:#0f172a;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;font-size:13.5px;">DNV TAS0000505 Offshore Anode + 12-Model 3D STEP/DXF CAD</a>
+    <a href="./dnv-tas0000505-hyal-offshore-aluminum-anode-3d-cad-hub/" style="padding:9px 14px;background:#0f172a;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;font-size:13.5px;">DNV TAS0000505 Alloy Scope + 12-Model 3D STEP/DXF CAD</a>
     <a href="./CathPro-RFQ.html" style="padding:9px 14px;background:#15803d;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;font-size:13.5px;">Fast 3-Scenario Buyer RFQ Form</a>
-    <a href="./Parts-list.html" style="padding:9px 14px;background:#fff;color:#0f172a;border:1px solid #94a3b8;border-radius:8px;text-decoration:none;font-weight:600;font-size:13.5px;">180-Reference Material List Builder</a>
+    <a href="https://dongdongddd2.github.io/cathodic-protection-standards-cross-reference-atlas/?via=GH006" style="padding:9px 14px;background:#fff;color:#0f172a;border:1px solid #94a3b8;border-radius:8px;text-decoration:none;font-weight:600;font-size:13.5px;">215-Reference Material List Builder</a>
   </div>
 </section>
 <main class="container">
     <div id="material-check" role="region" aria-label="Material takeoff tools" style="display:flex;align-items:center;justify-content:space-between;gap:4px 21px;flex-wrap:wrap;background:#eef8f6;color:#143946;border:1px solid #b4dcd6;border-left:4px solid #08756a;border-radius:7px;padding:13px 18px;margin:12px 0 21px;text-align:left;font-size:16px;line-height:1.5">
       <div style="flex:1 1 390px"><strong style="color:#0a4847">Have a drawing or spreadsheet?</strong> Check units, repeated parts and lengths. Save your material list as a CSV.</div>
-      <div style="display:flex;flex-wrap:wrap;gap:0 18px;align-items:center"><a href="https://dongdongddd2.github.io/cathodic-protection-standards-cross-reference-atlas/?via=GH006" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 0;color:#005d57;font-size:16px;font-weight:650;line-height:1.4;text-decoration:underline;text-underline-offset:3px">Look up 180 parts</a><a href="https://dongdongddd2.github.io/cathodic-protection-standards-cross-reference-atlas/takeoff.html?via=GH006#ship" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 0;color:#005d57;font-size:16px;font-weight:650;line-height:1.4;text-decoration:underline;text-underline-offset:3px">Drydock counts</a><a href="https://dongdongddd2.github.io/cathodic-protection-standards-cross-reference-atlas/takeoff.html?via=GH006#pipe" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 0;color:#005d57;font-size:16px;font-weight:650;line-height:1.4;text-decoration:underline;text-underline-offset:3px">Magnesium leads</a><a href="https://dongdongddd2.github.io/cathodic-protection-standards-cross-reference-atlas/takeoff.html?via=GH006#tank" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 0;color:#005d57;font-size:16px;font-weight:650;line-height:1.4;text-decoration:underline;text-underline-offset:3px">Tank grid coils</a></div>
+      <div style="display:flex;flex-wrap:wrap;gap:0 18px;align-items:center"><a href="https://dongdongddd2.github.io/cathodic-protection-standards-cross-reference-atlas/?via=GH006" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 0;color:#005d57;font-size:16px;font-weight:650;line-height:1.4;text-decoration:underline;text-underline-offset:3px">Look up 215 parts</a><a href="https://dongdongddd2.github.io/cathodic-protection-standards-cross-reference-atlas/takeoff.html?via=GH006#ship" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 0;color:#005d57;font-size:16px;font-weight:650;line-height:1.4;text-decoration:underline;text-underline-offset:3px">Drydock counts</a><a href="https://dongdongddd2.github.io/cathodic-protection-standards-cross-reference-atlas/takeoff.html?via=GH006#pipe" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 0;color:#005d57;font-size:16px;font-weight:650;line-height:1.4;text-decoration:underline;text-underline-offset:3px">Magnesium leads</a><a href="https://dongdongddd2.github.io/cathodic-protection-standards-cross-reference-atlas/takeoff.html?via=GH006#tank" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 0;color:#005d57;font-size:16px;font-weight:650;line-height:1.4;text-decoration:underline;text-underline-offset:3px">Tank grid coils</a></div>
     </div>
     <!-- FEATURE 1: ELECTROLYTE & ENVIRONMENT ALLOY DECISION ENGINE -->
     <section id="decision-engine" class="section-block" aria-labelledby="h2-decision">
@@ -1327,7 +1327,7 @@
                 <option value="buried_soil">Buried Soil / Onshore Pipeline</option>
                 <option value="hvac_corridor">High-Voltage AC Corridor Pipeline</option>
                 <option value="ast_tank_bottom">Aboveground Storage Tank Bottom (AST)</option>
-                <option value="ship_ballast_hull">Ship Ballast Tank / Hull (IMO IHM Cd-Free)</option>
+                <option value="ship_ballast_hull">Ship Ballast Tank / Hull (IHM review)</option>
                 <option value="potable_hot_water">Potable / Hot Water Storage Vessel</option>
               </select>
               <span class="field-hint">Sets governing code &amp; default resistivity/current density.</span>
@@ -1373,7 +1373,7 @@
             <span class="badge badge-mfg" id="rec-role-badge">Manufacturer · In-House Foundry</span>
             <span class="badge badge-std" id="rec-std-badge">DNV-RP-B401 / ISO 15589-2</span>
           </div>
-          <h3 class="rec-title" id="rec-alloy-title">HYAL Al-Zn-In Sacrificial Aluminum Alloy (Cadmium-Free)</h3>
+          <h3 class="rec-title" id="rec-alloy-title">HYAL Al-Zn-In Sacrificial Aluminum Alloy</h3>
           <p class="rec-rationale" id="rec-rationale-text">
             Optimal chloride-activated marine galvanic alloy for open seawater. Delivers 2,000 Ah/kg electrochemical capacity (over 2.5x cast zinc mass efficiency) at a self-regulating -1.05 to -1.10 V vs Ag/AgCl potential without risking hydrogen embrittlement on structural carbon steels.
           </p>
@@ -1429,11 +1429,16 @@
       <div class="section-head">
         <div>
           <span class="section-num">Module 02 · Faraday Sizing &amp; Gross-Weight BOM Workbench</span>
-          <h2 id="h2-workbench">Sacrificial Anode Size, Consumption Rate &amp; Verified SKU BOM Calculator</h2>
+          <h2 id="h2-workbench">Sacrificial Anode Size, Consumption Rate &amp; Preliminary BOM Calculator</h2>
         </div>
-        <span class="section-meta">Unit Gross Weight &amp; Nominal Capacity Basis · Zero Split Net/Core Mass</span>
+        <span class="section-meta">Confirm capacity, dimensions and shipping weight in the quotation.</span>
       </div>
 
+      <div id="rod-fit" class="alert-box alert-info is-hidden">
+        <strong>Magnesium water-heater rod enquiry · Supplier</strong>
+        Check the appliance drawing against the <a href="https://www.cathprocp.com/downloads/magnesium-water-heater-anode-rods-datasheet.pdf#page=2">rod specification table</a>. WH-NA-S084 is a straight 21.3 mm rod with a 3/4-14 NPT plug. Specify the length and overhead clearance.
+        <p><a href="https://dongdongddd2.github.io/cathodic-protection-standards-cross-reference-atlas/?via=GH006#part=WH-NA-S084">Prepare a WH-NA-S084 enquiry</a> · <a href="https://dongdongddd2.github.io/cathodic-protection-standards-cross-reference-atlas/?via=GH006#part=WH-OEM-CUST">Request another rod by drawing</a></p>
+      </div>
       <form id="bom-form" aria-labelledby="h2-workbench" action="#conversion-panel" method="get" novalidate>
         <fieldset>
           <legend>Step A · Sacrificial Alloy Family &amp; Geometry Input</legend>
@@ -1547,10 +1552,10 @@
         </div>
       </div>
 
-      <!-- Verified SKU Matcher & Gross-Weight BOM Table -->
+      <!-- Catalogue Matcher & Gross-Weight BOM Table -->
       <div class="table-region" tabindex="0" role="region" aria-labelledby="sku-table-caption">
         <table class="data-table" id="sku-bom-table">
-          <caption id="sku-table-caption">Verified CathPro Manufactured Anode Models · Unit Gross Weight, Nominal Capacity &amp; Project Shipment Gross Weight BOM</caption>
+          <caption id="sku-table-caption">CathPro references · Use the RFQ link for items requiring a drawing or project specification</caption>
           <thead>
             <tr>
               <th scope="col">Model SKU</th>
@@ -1559,7 +1564,7 @@
               <th scope="col">Unit Gross Weight (kg)</th>
               <th scope="col">Nominal Unit Capacity (kAh)</th>
               <th scope="col">Required Qty</th>
-              <th scope="col">Total Shipment Gross Weight (kg)</th>
+              <th scope="col">Estimated Product Gross Weight (kg)</th>
               <th scope="col">Quote Selection</th>
             </tr>
           </thead>
@@ -1572,7 +1577,7 @@
               <td data-label="Unit Gross Weight (kg)">202.50 kg</td>
               <td data-label="Nominal Unit Capacity (kAh)">365.20 kAh</td>
               <td data-label="Required Qty"><strong>8 pcs</strong></td>
-              <td data-label="Total Shipment Gross Weight (kg)"><strong>1,620.0 kg</strong></td>
+              <td data-label="Estimated Product Gross Weight (kg)"><strong>1,620.0 kg</strong></td>
               <td data-label="Quote Selection"><span class="badge badge-std">Active BOM</span></td>
             </tr>
           </tbody>
@@ -1582,8 +1587,8 @@
       <!-- HIGH-CONVERSION ACTION PANEL -->
       <div id="conversion-panel" class="conversion-panel" role="region" aria-labelledby="h3-conversion">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:0.5rem;">
-          <h3 id="h3-conversion" style="color:#ffffff; font-size:1.18rem; margin:0;">Direct Foundry Quotation &amp; Engineering BOM Dispatch</h3>
-          <span style="font-family:var(--font-mono); font-size:0.8rem; color:#7dd3fc;">ISPM-15 Export Plywood Crates (&lt;=1.5 t/crate) · EN 10204 3.1 Heat Traceability</span>
+          <h3 id="h3-conversion" style="color:#ffffff; font-size:1.18rem; margin:0;">Preliminary Material List &amp; Quotation Request</h3>
+          <span style="font-family:var(--font-mono); font-size:0.8rem; color:#7dd3fc;">Specify the packing and inspection documents you need, including EN 10204 3.1 if required.</span>
         </div>
 
         <div class="conv-summary-grid">
@@ -1600,7 +1605,7 @@
             <strong id="sum-qty">8 pcs</strong>
           </div>
           <div class="conv-item">
-            <span>Total Gross Weight</span>
+            <span>Estimated Product Gross Weight</span>
             <strong id="sum-gross">1,620.0 kg</strong>
           </div>
           <div class="conv-item">
@@ -1614,7 +1619,7 @@
         </div>
 
         <div class="cta-action-row">
-          <a id="wa-quote-cta" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello%20CathPro%20Engineering%2C%20please%20quote%20HYAL%20Al-Zn-In%20Model%20CP-AS-183%2C%20Qty%208%20pcs%2C%20Total%20Gross%20Weight%201620.0%20kg%20per%20DNV-RP-B401%20for%20Offshore%20Seawater." target="_blank" rel="noopener">
+          <a id="wa-quote-cta" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello%20CathPro%20Engineering%2C%20please%20quote%20HYAL%20Al-Zn-In%20Model%20CP-AS-183%2C%20Qty%208%20pcs%2C%20Estimated%20Product%20Gross%20Weight%201620.0%20kg%20per%20DNV-RP-B401%20for%20Offshore%20Seawater." target="_blank" rel="noopener">
             1-Click WhatsApp Direct Quote (+86 159 7878 1890)
           </a>
           <a id="official-product-cta" class="btn btn-primary" href="https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" target="_blank" rel="noopener">
@@ -1645,23 +1650,24 @@
           <div style="margin-bottom:0.45rem;"><span class="badge badge-mfg">Manufacturer · Direct Foundry &amp; Extrusion</span></div>
           <h3>In-House Manufactured Sacrificial Anode Lines</h3>
           <p style="font-size:0.88rem; color:var(--ink-secondary);">
-            Cast, alloyed, co-extruded, and spectrographically tested directly in our Wuzhi / Jiaozuo facility with heat-level traceability:
+            Our Wuzhi facility in Jiaozuo produces the following anodes. Specify the alloy, drawing revision and inspection documents in your enquiry.
           </p>
           <ul style="font-size:0.88rem; color:var(--ink-secondary); padding-left:1.15rem; margin-bottom:0;">
-            <li><strong>HYAL Al-Zn-In Marine &amp; Offshore Anodes:</strong> Platform stand-off, half-shell subsea bracelets (individually sized to exact pipe OD), harbour pile, hull, and Cd-free ballast tank anodes (HYAL alloy material certified under <code>DNV TAS0000505</code>).</li>
-            <li><strong>ASTM B843 Bare &amp; Prepackaged Magnesium Anodes:</strong> M1C High-Potential (-1.72 V CSE) and AZ63B Standard-Potential (-1.52 V CSE) castings, 75/20/5 gypsum-bentonite prepackaged bags, and extruded AZ31B potable water-heater rods.</li>
-            <li><strong>ASTM B418 / MIL-DTL-18001L / IMPA 67 Cast Zinc Anodes:</strong> Type I marine hull/ballast/condenser castings and Type II (UNS Z13000 Cd-free) castings.</li>
-            <li><strong>ASTM B418 Type II Steel-Core Diamond Zinc Ribbon:</strong> Co-extruded 99.995% SHG high-purity zinc ribbons (<code>ZR-01</code> to <code>ZR-04</code>) for HVAC pipeline AC mitigation and tank pads.</li>
+            <li><strong>HYAL Al-Zn-In Marine &amp; Offshore Anodes:</strong> Platform stand-off, half-shell subsea bracelets (individually sized to exact pipe OD), harbour pile, hull, and ballast tank anodes (HYAL alloy material certified under <code>DNV TAS0000505</code>).</li>
+            <li><strong>ASTM B843 Bare &amp; Prepackaged Magnesium Anodes:</strong> M1C high-potential and AZ63B standard-potential castings. For prepackaged sets, specify backfill, filled bag clearance and usable lead length.</li>
+            <li><strong>ASTM B418 / MIL-DTL-18001L / IMPA 67 Cast Zinc Anodes:</strong> Type I marine hull/ballast/condenser castings and Type II (UNS Z13000) castings.</li>
+            <li><strong>ASTM B418 Type II Steel-Core Diamond Zinc Ribbon:</strong> For pipeline AC mitigation and tank pads, compare <a href="https://www.cathprocp.com/downloads/zinc-ribbon-anode-datasheet.pdf#page=5">the four cross sections and coil lengths</a>. Specify the zinc grade, steel core diameter and total length.</li>
           </ul>
         </div>
 
         <div class="scope-card">
           <div style="margin-bottom:0.45rem;"><span class="badge badge-sup">Supplier · Documented Project Package</span></div>
-          <h3>Integrated ICCP &amp; Field Monitoring Hardware</h3>
+          <h3>Water-Heater Rods, ICCP &amp; Field Monitoring Hardware</h3>
           <p style="font-size:0.88rem; color:var(--ink-secondary);">
-            Supplied under CathPro's documented EPC project package quality inspection protocol to consolidate multi-item cathodic protection MTO shipments:
+            CathPro supplies these items. If the project requires a named maker or specific test records, include those requirements with the enquiry.
           </p>
           <ul style="font-size:0.88rem; color:var(--ink-secondary); padding-left:1.15rem; margin-bottom:0;">
+            <li><strong>Magnesium water-heater rods.</strong> Match the <a href="https://www.cathprocp.com/downloads/magnesium-water-heater-anode-rods-datasheet.pdf#page=2">tank connection and rod length</a> to the appliance drawing. For a straight 3/4-14 NPT rod, <a href="https://dongdongddd2.github.io/cathodic-protection-standards-cross-reference-atlas/?via=GH006#part=WH-NA-S084">review WH-NA-S084</a>.</li>
             <li><strong>IrO2-Ta2O5 MMO Coated Titanium ICCP Anodes:</strong> Tubular, pre-canistered coke-breeze, AST sand-pad ribbon (<code>ASTM B265 / API RP 651</code>), and flexible linear anodes (<code>ISO 19097-2</code>).</li>
             <li><strong>Reference Electrodes:</strong> Permanent and portable <code>Cu/CuSO4</code> soil cells (shipped dry-state for international air courier compliance) and marine sintered <code>Ag/AgCl</code> seawater cells.</li>
             <li><strong>Test Stations, Junction Boxes &amp; Polarization Coupons:</strong> Standard non-explosion-proof <code>SS316L</code> / carbon-steel / GRP test posts with terminal boards and calibrated shunts, custom-drawing copper-busbar junction boxes, and IR-free soil polarization coupons.</li>
@@ -1687,40 +1693,40 @@
               <th scope="row"><span class="sku-code">CP-MMO-T2510</span></th>
               <td data-label="Category">MMO Titanium Tubular Anode · <span class="badge badge-sup">Supplier</span></td>
               <td data-label="Standard">ASTM B338 / ISO 19097-2</td>
-              <td data-label="Specification">Ø25 × 1.0 × 1000 mm; Rated 7.85 A @ 100 A/m² in coke breeze</td>
-              <td data-label="Unit Gross Weight">3.50 kg</td>
+              <td data-label="Specification">Ø25 × 1.0 × 1000 mm. Specify electrolyte, design current, service life and cable.</td>
+              <td data-label="Unit Gross Weight">By quotation</td>
               <td data-label="Spec Page"><a href="https://www.cathprocp.com/mmo-titanium-anode-manufacturer-china.html" target="_blank" rel="noopener">MMO ICCP Specs</a></td>
             </tr>
             <tr>
-              <th scope="row"><span class="sku-code">CP-MMO-RIB-0635</span></th>
+              <th scope="row"><span class="sku-code">CP-MMO-RB06</span></th>
               <td data-label="Category">MMO Titanium Tank-Pad Ribbon · <span class="badge badge-sup">Supplier</span></td>
               <td data-label="Standard">ASTM B265 Gr.1 / API RP 651</td>
-              <td data-label="Specification">6.35 × 0.635 mm × 152 m (500 ft) coil; Rated 28 mA/m (50 yr)</td>
-              <td data-label="Unit Gross Weight">3.08 kg/coil</td>
+              <td data-label="Specification">6.35 × 0.635 mm ribbon. Specify coil length, design life and output per metre.</td>
+              <td data-label="Unit Gross Weight">By quotation</td>
               <td data-label="Spec Page"><a href="https://www.cathprocp.com/mmo-titanium-anode-manufacturer-china.html" target="_blank" rel="noopener">MMO ICCP Specs</a></td>
             </tr>
             <tr>
               <th scope="row"><span class="sku-code">CP-REF-CSE-PERM</span></th>
               <td data-label="Category">Permanent Cu/CuSO4 Soil Cell · <span class="badge badge-sup">Supplier</span></td>
               <td data-label="Standard">ISO 15589-1 / NACE SP0169</td>
-              <td data-label="Specification">30-yr soil reference electrode assembly with lead cable (dry-shipped)</td>
-              <td data-label="Unit Gross Weight">3.14 kg</td>
+              <td data-label="Specification">Specify the installation medium, temperature, cable length and termination.</td>
+              <td data-label="Unit Gross Weight">By quotation</td>
               <td data-label="Spec Page"><a href="https://www.cathprocp.com/cu-cuso4-reference-electrodes.html" target="_blank" rel="noopener">Reference Cells</a></td>
             </tr>
             <tr>
               <th scope="row"><span class="sku-code">CP-REF-AGAGCL-SW</span></th>
               <td data-label="Category">Permanent Seawater Ag/AgCl Cell · <span class="badge badge-sup">Supplier</span></td>
               <td data-label="Standard">DNV-RP-B401 / EN 12496</td>
-              <td data-label="Specification">Sintered Ag/AgCl element in perforated marine housing (±5 mV)</td>
-              <td data-label="Unit Gross Weight">2.13 kg</td>
+              <td data-label="Specification">Specify the installation depth, salinity, temperature, lead and required accuracy.</td>
+              <td data-label="Unit Gross Weight">By quotation</td>
               <td data-label="Spec Page"><a href="https://www.cathprocp.com/cu-cuso4-reference-electrodes.html" target="_blank" rel="noopener">Reference Cells</a></td>
             </tr>
             <tr>
               <th scope="row"><span class="sku-code">CP-TS-SS316L</span></th>
               <td data-label="Category">SS316L CP Test Station · <span class="badge badge-sup">Supplier</span></td>
               <td data-label="Standard">ISO 15589-1 / NACE SP0169</td>
-              <td data-label="Specification">4 to 12 terminal posts with removable copper links &amp; calibrated shunts</td>
-              <td data-label="Unit Gross Weight">7.28 kg</td>
+              <td data-label="Specification">Specify terminal count, wiring diagram, links and shunt ratings.</td>
+              <td data-label="Unit Gross Weight">By quotation</td>
               <td data-label="Spec Page"><a href="https://www.cathprocp.com/cathodic-protection-test-stations.html" target="_blank" rel="noopener">Test Stations</a></td>
             </tr>
           </tbody>
@@ -1851,9 +1857,9 @@
             <tr>
               <th scope="row"><span class="sku-code">ASTM B418 / MIL-DTL-18001L</span></th>
               <td data-label="Asset &amp; Electrolyte">Ship hulls, ballast tanks (IMPA 67), condensers &amp; AC-mitigation soil</td>
-              <td data-label="Alloy / System">Type I Marine Zn (UNS Z32120) &amp; Type II Cd-Free SHG Zn (UNS Z13000)</td>
+              <td data-label="Alloy / System">Type I Marine Zn (UNS Z32120) &amp; Type II SHG Zn (UNS Z13000)</td>
               <td data-label="Criterion">-1.03 V vs Ag/AgCl / -1.10 V vs CSE</td>
-              <td data-label="Thermal / Chem Limit">Fe &lt;= 0.0014% in Type II; Type II Cd &lt;= 0.002% satisfies IMO IHM Cd-free rule</td>
+              <td data-label="Thermal / Chem Limit">Compare the batch analysis with the applicable alloy limits and project requirements.</td>
             </tr>
             <tr>
               <th scope="row"><span class="sku-code">EN 12496</span></th>
@@ -1886,7 +1892,7 @@
       <div class="section-head">
         <div>
           <span class="section-num">Module 04 · Specialized Engineering Calculator Matrix &amp; Official Specifications</span>
-          <h2 id="h2-directory">Directory of Specialized Cathodic Protection Calculators &amp; Verified Manufacturer Pages</h2>
+          <h2 id="h2-directory">Directory of Specialized Cathodic Protection Calculators &amp; Verified Product Pages</h2>
         </div>
         <span class="section-meta">9 Domain Modules + 9 Verified Official CathPro Product Specifications</span>
       </div>
@@ -1920,7 +1926,7 @@
           <div>
             <span class="badge badge-std">ASTM B418 Type II / ISO 18086</span>
             <h3>3. AC Mitigation Diamond Zinc Ribbon Calculator</h3>
-            <p>Induced HVAC pipeline longitudinal grounding resistance, fault-current thermal screening, and ZR-01 to ZR-04 coil &amp; gross mass scheduling.</p>
+            <p>Induced HVAC pipeline longitudinal grounding resistance, fault-current thermal screening, and coil planning by ribbon size.</p>
           </div>
           <div class="calc-card-actions">
             <button type="button" class="btn btn-primary btn-sm preset-btn" data-preset="ac_ribbon">Load Preset Here</button>
@@ -1932,7 +1938,7 @@
           <div>
             <span class="badge badge-std">IMPA 67 / MIL-DTL-18001L / IMO IHM</span>
             <h3>4. Ship Drydock Hull &amp; Ballast Tank MTO</h3>
-            <p>Wetted hull area, rudder/thruster/sea-chest zone allocation, and IMO Hong Kong Convention Cd-free HYAL Al vs Type II Zn drydock MTO.</p>
+            <p>Wetted hull area, rudder/thruster/sea-chest zone allocation, and HYAL Al vs Type II Zn drydock material lists.</p>
           </div>
           <div class="calc-card-actions">
             <button type="button" class="btn btn-primary btn-sm preset-btn" data-preset="drydock">Load Preset Here</button>
@@ -2001,9 +2007,9 @@
         </article>
       </div>
 
-      <h3 style="margin-top: 1.5rem; margin-bottom: 0.35rem;">Verified Official CathPro Technical Specification &amp; Manufacturer Pages</h3>
+      <h3 style="margin-top: 1.5rem; margin-bottom: 0.35rem;">Verified Official CathPro Technical Specification &amp; Product Pages</h3>
       <p style="font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 0.75rem;">
-        Direct manufacturer technical datasheets, dimensional drawings, and export packing standards on <code>www.cathprocp.com</code>:
+        CathPro technical datasheets, dimensional drawings, and export packing standards on <code>www.cathprocp.com</code>:
       </p>
       <div class="official-links-grid">
         <a class="official-link-item" href="https://www.cathprocp.com/" target="_blank" rel="noopener">
@@ -2058,21 +2064,21 @@
         <summary>1. Aluminum vs. Magnesium Anode: How do resistivity and hydrogen embrittlement govern selection?</summary>
         <div class="faq-body">
           <p><strong>Aluminum (HYAL Al-Zn-In per DNV-RP-B401 &amp; ISO 15589-2)</strong> requires chloride ions to keep its oxide film active and operates at <code>-1.05 to -1.10 V vs Ag/AgCl/seawater</code> with a design capacity of <code>2,000 Ah/kg</code> in ambient seawater. It is the standard choice for offshore platforms, subsea pipelines, harbour piles, and ship hulls/ballast tanks below ~500 ohm·cm.</p>
-          <p style="margin-bottom:0;"><strong>Magnesium (ASTM B843 M1C at -1.72 V vs CSE or AZ63B at -1.52 V vs CSE)</strong> provides the 0.65 to 0.87 V driving voltage needed in higher-resistivity buried soils (<code>600 to 10,000 ohm·cm</code>) and potable hot-water tanks (<code>1,100 Ah/kg</code>). Installing magnesium in open seawater causes severe over-polarization, rapid 1-2 year depletion, coating disbondment, and hydrogen embrittlement in high-strength steels; burying aluminum in chloride-free soil causes passive film shutdown.</p>
+          <p style="margin-bottom:0;"><strong>Magnesium (ASTM B843 M1C at -1.72 V vs CSE or AZ63B at -1.52 V vs CSE)</strong> provides the 0.65 to 0.87 V driving voltage needed in higher-resistivity buried soils (<code>600 to 10,000 ohm·cm</code>). Installing magnesium in open seawater causes severe over-polarization, rapid 1-2 year depletion, coating disbondment, and hydrogen embrittlement in high-strength steels; burying aluminum in chloride-free soil causes passive film shutdown.</p>
         </div>
       </details>
 
       <details class="faq-item">
-        <summary>2. Aluminum vs. Zinc Anodes: Mass ratio, 50°C passivation threshold, and IMO IHM Cd-Free compliance</summary>
+        <summary>2. Aluminum vs. Zinc Anodes: Mass ratio, 50°C passivation threshold, and IHM review</summary>
         <div class="faq-body">
-          <p>Because HYAL Al-Zn-In delivers <code>2,000 Ah/kg</code> at <code>2,750 kg/m³</code> versus <code>780 Ah/kg</code> at <code>7,140 kg/m³</code> for ASTM B418 cast zinc, aluminum achieves the same ampere-hour charge at roughly <strong>39% of the alloy mass</strong>, lowering structural deadweight and drydock handling cost. Furthermore, ASTM B418 marine zinc suffers intergranular corrosion and passivation above <strong>~50°C</strong> (DNV-RP-B401 limit), and can undergo galvanic polarity reversal above ~60°C in hot bicarbonate freshwater. For vessels governed by the IMO Hong Kong Convention / EU SRR Inventory of Hazardous Materials (IHM), specify Cd-free HYAL Al-Zn-In or <strong>ASTM B418 Type II Cadmium-Free Zinc (UNS Z13000, Cd &lt;= 0.002%)</strong>.</p>
+          <p>Because HYAL Al-Zn-In delivers <code>2,000 Ah/kg</code> at <code>2,750 kg/m³</code> versus <code>780 Ah/kg</code> at <code>7,140 kg/m³</code> for ASTM B418 cast zinc, aluminum achieves the same ampere-hour charge at roughly <strong>39% of the alloy mass</strong>, lowering structural deadweight and drydock handling cost. Furthermore, ASTM B418 marine zinc suffers intergranular corrosion and passivation above <strong>~50°C</strong> (DNV-RP-B401 limit), and can undergo galvanic polarity reversal above ~60°C in hot bicarbonate freshwater. For an Inventory of Hazardous Materials (IHM) review, request a material declaration and check the batch analysis against the project limits.</p>
         </div>
       </details>
 
       <details class="faq-item">
         <summary>3. Anode Consumption Rate Calculation &amp; Faraday Sizing Formula</summary>
         <div class="faq-body">
-          <p style="margin-bottom:0;">Under <code>DNV-RP-B401</code> and <code>ISO 15589</code>, compute mean current demand <code>I_mean = (A_c × i_mean × f_c,mean) / 1000</code> [A], total charge <code>Q_total = (I_mean × t_f × 8766) / 1000</code> [kAh], annual consumption rate <code>m_dot = (I_mean × 8766) / epsilon(T)</code> [kg/yr], and minimum Faraday alloy mass <code>M_req = (I_mean × t_f × 8766) / (epsilon(T) × u)</code> [kg], where <code>u</code> is the geometry utilization factor (<code>0.90</code> slender stand-off, <code>0.85</code> flush/ingot/ribbon, <code>0.80</code> bracelet). Commercial BOM scheduling then matches verified unit capacities and reports complete <strong>Unit Gross Weight (kg)</strong> and <strong>Total Shipment Gross Weight (kg)</strong>.</p>
+          <p style="margin-bottom:0;">Under <code>DNV-RP-B401</code> and <code>ISO 15589</code>, compute mean current demand <code>I_mean = (A_c × i_mean × f_c,mean) / 1000</code> [A], total charge <code>Q_total = (I_mean × t_f × 8766) / 1000</code> [kAh], annual consumption rate <code>m_dot = (I_mean × 8766) / epsilon(T)</code> [kg/yr], and minimum Faraday alloy mass <code>M_req = (I_mean × t_f × 8766) / (epsilon(T) × u)</code> [kg], where <code>u</code> is the geometry utilization factor (<code>0.90</code> slender stand-off, <code>0.85</code> flush/ingot/ribbon, <code>0.80</code> bracelet). Commercial BOM scheduling then matches verified unit capacities and reports complete <strong>Unit Gross Weight (kg)</strong> and <strong>Estimated Product Gross Weight (kg)</strong>.</p>
         </div>
       </details>
 
@@ -2091,7 +2097,7 @@
       <div>
         <strong style="color:#ffffff; font-size:0.98rem;">CathPro · Jiaozuo Huayu Magnesium Co., Ltd. (Established 2001)</strong>
         <p style="margin-top:0.4rem;">
-          In-house sacrificial anode foundry &amp; extrusion manufacturer (HYAL Al-Zn-In aluminum, ASTM B843 bare &amp; prepackaged magnesium, ASTM B418 cast zinc &amp; Type II steel-core diamond zinc ribbon) and documented EPC project package supplier (MMO titanium ICCP anodes, reference electrodes, test stations, junction boxes).
+          In-house sacrificial anode foundry &amp; extrusion manufacturer (HYAL Al-Zn-In aluminum, ASTM B843 bare &amp; prepackaged magnesium, ASTM B418 cast zinc &amp; Type II steel-core diamond zinc ribbon) and supplier (magnesium water-heater rods, MMO titanium ICCP anodes, reference electrodes, test stations, junction boxes).
         </p>
         <p style="margin-bottom:0; font-size:0.8rem; color:#94a3b8;">
           Scope notice: DNV Type Approval Certificate TAS0000505 covers the HYAL Al-Zn-In sacrificial-anode alloy material only (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">verify on DNV Approval Finder</a>).
@@ -2115,7 +2121,7 @@
     (function () {
       'use strict';
 
-      // Verified CathPro Manufactured SKUs (Strictly Unit Gross Weight & Nominal Unit Capacity · Zero split Net/Core Mass)
+      // Product references. Missing capacity or gross weight routes to the RFQ builder.
       var SKUS = {
         hyal_al: [
           { sku: 'CP-AS-311', desc: 'Offshore Jacket Heavy Stand-Off', role: 'Manufacturer', dims: '2300 × (220+240) × 230', grossKg: 336.50, nomKah: 622.00, unit: 'pcs', std: 'DNV-RP-B401 / ISO 15589-2', url: 'https://www.cathprocp.com/aluminum-anode-manufacturer-china.html' },
@@ -2124,37 +2130,36 @@
           { sku: 'CP-AE-112', desc: 'Port Sheet-Pile & Jetty Stand-Off', role: 'Manufacturer', dims: '1200 × (200+280) × 150', grossKg: 120.00, nomKah: 224.00, unit: 'pcs', std: 'DNV-RP-B401 / EN 12496', url: 'https://www.cathprocp.com/aluminum-anode-manufacturer-china.html' },
           { sku: 'CP-AS-80', desc: 'Harbour Jetty & Pile Stand-Off', role: 'Manufacturer', dims: '850 × (180+220) × 180', grossKg: 84.50, nomKah: 160.00, unit: 'pcs', std: 'DNV-RP-B401 / EN 12496', url: 'https://www.cathprocp.com/aluminum-anode-manufacturer-china.html' },
           { sku: 'CP-AS-43', desc: 'Compact Jetty & Coastal Structure Stand-Off', role: 'Manufacturer', dims: '1000 × (115+135) × 130', grossKg: 45.00, nomKah: 85.20, unit: 'pcs', std: 'DNV-RP-B401 / EN 12496', url: 'https://www.cathprocp.com/aluminum-anode-manufacturer-china.html' },
-          { sku: 'CP-AB-190', desc: 'Subsea Pipeline Half-Shell Bracelet (OD 569)', role: 'Manufacturer', dims: 'OD 569 × W 500 × T 76 (Gap 80)', grossKg: 200.50, nomKah: 381.00, unit: 'pcs', std: 'DNV-RP-B401 / ISO 15589-2', url: 'https://www.cathprocp.com/aluminum-anode-manufacturer-china.html' },
-          { sku: 'AL33-011', desc: '8-Inch (219.1 mm Pipe OD) Subsea Bracelet', role: 'Manufacturer', dims: 'Two-half bracelet for 219.1 mm pipe OD', grossKg: 37.50, nomKah: 66.00, unit: 'pcs', std: 'DNV-RP-B401 / ISO 15589-2', url: 'https://www.cathprocp.com/aluminum-anode-manufacturer-china.html' },
-          { sku: 'CP-AF-21', desc: 'Ship Ballast Tank & Hull Flush (IMO IHM Cd-Free)', role: 'Manufacturer', dims: '500 × (115+135) × 130', grossKg: 23.00, nomKah: 41.00, unit: 'pcs', std: 'DNV-RP-B401 / ISO 9351', url: 'https://www.cathprocp.com/aluminum-anode-manufacturer-china.html' },
+          { sku: 'CP-AB-190', desc: 'Subsea Pipeline Half-Shell Bracelet (OD 569)', role: 'Manufacturer', dims: 'OD 569 × W 500 × T 76 (Gap 80)', grossKg: 200.50, nomKah: 381.00, unit: 'sets', std: 'DNV-RP-B401 / ISO 15589-2', url: 'https://www.cathprocp.com/aluminum-anode-manufacturer-china.html' },
+          { sku: 'AL33-011', desc: '8-Inch (219.1 mm Pipe OD) Subsea Bracelet', role: 'Manufacturer', dims: 'Two-half bracelet for 219.1 mm pipe OD', grossKg: null, nomKah: null, unit: 'sets', std: 'DNV-RP-B401 / ISO 15589-2', url: 'https://www.cathprocp.com/aluminum-anode-manufacturer-china.html' },
+          { sku: 'CP-AF-21', desc: 'Ship Ballast Tank & Hull Flush (IHM review)', role: 'Manufacturer', dims: '500 × (115+135) × 130', grossKg: 23.00, nomKah: 41.00, unit: 'pcs', std: 'DNV-RP-B401 / ISO 9351', url: 'https://www.cathprocp.com/aluminum-anode-manufacturer-china.html' },
           { sku: 'CP-AH-15', desc: 'Vessel Hull / Rudder / Sea Chest Weld-On', role: 'Manufacturer', dims: '800 × 140 × 60', grossKg: 17.00, nomKah: 30.80, unit: 'pcs', std: 'DNV-RP-B401 / ISO 9351', url: 'https://www.cathprocp.com/aluminum-anode-manufacturer-china.html' }
         ],
         mg_b843: [
-          { sku: 'PKG-HP-4x4x60', desc: 'Prepackaged Bagged M1C HP 60 lb (75/20/5 Backfill)', role: 'Manufacturer', dims: 'Ingot 102 × 102 × 1524; Bag 178 × 1626', grossKg: 56.00, nomKah: 29.92, unit: 'pcs', std: 'ASTM B843 M1C / ISO 15589-1', url: 'https://www.cathprocp.com/prepackaged-magnesium-anodes.html' },
-          { sku: 'PKG-HP-48D5', desc: 'Prepackaged Bagged M1C HP 48D5 (75/20/5 Backfill)', role: 'Manufacturer', dims: 'Ingot 140 × 146 × 787; Bag 203 × 965', grossKg: 45.00, nomKah: 23.98, unit: 'pcs', std: 'ASTM B843 M1C / ISO 15589-1', url: 'https://www.cathprocp.com/prepackaged-magnesium-anodes.html' },
-          { sku: 'PKG-HP-32D5', desc: 'Prepackaged Bagged M1C HP 32D5 (75/20/5 Backfill)', role: 'Manufacturer', dims: 'Ingot 140 × 127 × 521; Bag 203 × 711', grossKg: 33.60, nomKah: 15.95, unit: 'pcs', std: 'ASTM B843 M1C / ISO 15589-1', url: 'https://www.cathprocp.com/prepackaged-magnesium-anodes.html' },
-          { sku: 'PKG-HP-20D2', desc: 'Prepackaged Slender Borehole M1C HP 20D2', role: 'Manufacturer', dims: 'Ingot 70 × 76 × 1518; Bag 127 × 1676', grossKg: 23.50, nomKah: 10.01, unit: 'pcs', std: 'ASTM B843 M1C / ISO 15589-1', url: 'https://www.cathprocp.com/prepackaged-magnesium-anodes.html' },
-          { sku: 'PKG-HP-17D3', desc: 'Prepackaged Bagged M1C HP 17D3 (75/20/5 Backfill)', role: 'Manufacturer', dims: 'Ingot 89 × 95 × 654; Bag 191 × 864', grossKg: 20.40, nomKah: 8.47, unit: 'pcs', std: 'ASTM B843 M1C / ISO 15589-1', url: 'https://www.cathprocp.com/prepackaged-magnesium-anodes.html' },
-          { sku: 'PKG-HP-9D3', desc: 'Prepackaged Bagged M1C HP 9D3 (75/20/5 Backfill)', role: 'Manufacturer', dims: 'Ingot 89 × 95 × 356; Bag 152 × 432', grossKg: 12.20, nomKah: 4.51, unit: 'pcs', std: 'ASTM B843 M1C / ISO 15589-1', url: 'https://www.cathprocp.com/prepackaged-magnesium-anodes.html' },
-          { sku: 'MG-32D5', desc: 'Bare Cast D-Profile Mg (M1C HP or AZ63B Standard)', role: 'Manufacturer', dims: '140 × 146 × 495 (HP) / 470 (AZ63B)', grossKg: 14.50, nomKah: 15.95, unit: 'pcs', std: 'ASTM B843 / EN 12438', url: 'https://www.cathprocp.com/magnesium-anode-manufacturer-china.html' },
-          { sku: 'MG-17D3', desc: 'Bare Cast D-Profile Mg (M1C HP or AZ63B Standard)', role: 'Manufacturer', dims: '89 × 95 × 635 (HP) / 605 (AZ63B)', grossKg: 7.70, nomKah: 8.47, unit: 'pcs', std: 'ASTM B843 / EN 12438', url: 'https://www.cathprocp.com/magnesium-anode-manufacturer-china.html' },
-          { sku: 'WH-NA-S084S', desc: 'Extruded Potable Water-Heater Mg Rod (3/4-14 NPT)', role: 'Manufacturer', dims: 'Ø21.3 × 1118 (304SS core wire)', grossKg: 1.15, nomKah: 1.04, unit: 'pcs', std: 'ASTM B843 / EN 12438', url: 'https://www.cathprocp.com/magnesium-anode-manufacturer-china.html' }
+          { sku: 'PKG-HP-4x4x60', desc: 'Prepackaged Bagged M1C HP 60 lb (75/20/5 Backfill)', role: 'Manufacturer', dims: 'Filled bag Ø178 × 1626', grossKg: null, nomKah: null, unit: 'sets', std: 'ASTM B843 M1C / ISO 15589-1', url: 'https://www.cathprocp.com/prepackaged-magnesium-anodes.html' },
+          { sku: 'PKG-HP-48D5', desc: 'Prepackaged Bagged M1C HP 48D5 (75/20/5 Backfill)', role: 'Manufacturer', dims: 'Filled bag Ø203 × 965', grossKg: null, nomKah: null, unit: 'sets', std: 'ASTM B843 M1C / ISO 15589-1', url: 'https://www.cathprocp.com/prepackaged-magnesium-anodes.html' },
+          { sku: 'PKG-HP-32D5', desc: 'Prepackaged Bagged M1C HP 32D5 (75/20/5 Backfill)', role: 'Manufacturer', dims: 'Filled bag Ø203 × 711', grossKg: null, nomKah: null, unit: 'sets', std: 'ASTM B843 M1C / ISO 15589-1', url: 'https://www.cathprocp.com/prepackaged-magnesium-anodes.html' },
+          { sku: 'PKG-HP-20D2', desc: 'Prepackaged Slender Borehole M1C HP 20D2', role: 'Manufacturer', dims: 'Filled bag Ø127 × 1676', grossKg: null, nomKah: null, unit: 'sets', std: 'ASTM B843 M1C / ISO 15589-1', url: 'https://www.cathprocp.com/prepackaged-magnesium-anodes.html' },
+          { sku: 'PKG-HP-17D3', desc: 'Prepackaged Bagged M1C HP 17D3 (75/20/5 Backfill)', role: 'Manufacturer', dims: 'Filled bag Ø191 × 864', grossKg: null, nomKah: null, unit: 'sets', std: 'ASTM B843 M1C / ISO 15589-1', url: 'https://www.cathprocp.com/prepackaged-magnesium-anodes.html' },
+          { sku: 'PKG-HP-9D3', desc: 'Prepackaged Bagged M1C HP 9D3 (75/20/5 Backfill)', role: 'Manufacturer', dims: 'Filled bag Ø152 × 432', grossKg: null, nomKah: null, unit: 'sets', std: 'ASTM B843 M1C / ISO 15589-1', url: 'https://www.cathprocp.com/prepackaged-magnesium-anodes.html' },
+          { sku: 'MG-32D5', desc: 'Bare Cast D-Profile Mg (M1C HP or AZ63B Standard)', role: 'Manufacturer', dims: '140 × 146 × 495 (HP) / 470 (AZ63B)', grossKg: null, nomKah: null, unit: 'pcs', std: 'ASTM B843 / EN 12438', url: 'https://www.cathprocp.com/magnesium-anode-manufacturer-china.html' },
+          { sku: 'MG-17D3', desc: 'Bare Cast D-Profile Mg (M1C HP or AZ63B Standard)', role: 'Manufacturer', dims: '89 × 95, length by drawing', grossKg: null, nomKah: null, unit: 'pcs', std: 'ASTM B843 / EN 12438', url: 'https://www.cathprocp.com/magnesium-anode-manufacturer-china.html' },
         ],
         zn_cast: [
-          { sku: 'ZHS-42', desc: 'Weld-On / Drilled Strap Marine Hull & Pier Slab', role: 'Manufacturer', dims: '152 × 305 × 64', grossKg: 19.72, nomKah: 14.51, unit: 'pcs', std: 'ASTM B418 / MIL-DTL-18001L / IMPA 67', url: 'https://www.cathprocp.com/zinc-sacrificial-anodes.html' },
-          { sku: 'ZHC-42', desc: 'Bolt-On Core-Strap Hull & Sea-Chest Zinc Slab', role: 'Manufacturer', dims: '152 × 305 × 64', grossKg: 18.76, nomKah: 13.81, unit: 'pcs', std: 'ASTM B418 / MIL-DTL-18001L / IMPA 67', url: 'https://www.cathprocp.com/zinc-sacrificial-anodes.html' },
-          { sku: 'ZN23-001', desc: 'Streamlined Ballast Tank & Hull Zinc Anode', role: 'Manufacturer', dims: 'Streamlined block with galvanized strap', grossKg: 11.40, nomKah: 8.19, unit: 'pcs', std: 'ASTM B418 / DNV-RP-B401 / IMPA 67', url: 'https://www.cathprocp.com/zinc-sacrificial-anodes.html' },
-          { sku: 'ZSS-24', desc: 'Submarine & Vessel Hull Streamlined Slab', role: 'Manufacturer', dims: 'Submarine slab profile with steel strap', grossKg: 10.39, nomKah: 7.64, unit: 'pcs', std: 'ASTM B418 / MIL-DTL-18001L', url: 'https://www.cathprocp.com/zinc-sacrificial-anodes.html' },
-          { sku: 'ZHS-23', desc: 'Weld-On / Drilled Strap Hull & Ballast Slab', role: 'Manufacturer', dims: '152 × 305 × 32', grossKg: 10.28, nomKah: 7.57, unit: 'pcs', std: 'ASTM B418 / MIL-DTL-18001L / IMPA 67', url: 'https://www.cathprocp.com/zinc-sacrificial-anodes.html' },
-          { sku: 'ZHC-23', desc: 'Bolt-On Core-Strap Hull & Condenser Slab', role: 'Manufacturer', dims: '152 × 305 × 32', grossKg: 9.86, nomKah: 7.25, unit: 'pcs', std: 'ASTM B418 / MIL-DTL-18001L', url: 'https://www.cathprocp.com/zinc-sacrificial-anodes.html' },
-          { sku: 'ZEP Style B (Ø229)', desc: 'Circular Disc Heat-Exchanger & Waterbox Anode', role: 'Manufacturer', dims: 'Ø229 × 25', grossKg: 7.74, nomKah: 5.69, unit: 'pcs', std: 'ASTM B418 / MIL-DTL-18001L', url: 'https://www.cathprocp.com/zinc-sacrificial-anodes.html' },
-          { sku: 'ZSS-12', desc: 'Compact Rudder & Sea-Chest Zinc Slab', role: 'Manufacturer', dims: 'Compact submarine slab profile', grossKg: 5.30, nomKah: 3.90, unit: 'pcs', std: 'ASTM B418 / MIL-DTL-18001L', url: 'https://www.cathprocp.com/zinc-sacrificial-anodes.html' }
+          { sku: 'ZHS-42', desc: 'Weld-On / Drilled Strap Marine Hull & Pier Slab', role: 'Manufacturer', dims: '152 × 305 × 64', grossKg: null, nomKah: null, unit: 'pcs', std: 'ASTM B418 / MIL-DTL-18001L / IMPA 67', url: 'https://www.cathprocp.com/zinc-sacrificial-anodes.html' },
+          { sku: 'ZHC-42', desc: 'Bolt-On Core-Strap Hull & Sea-Chest Zinc Slab', role: 'Manufacturer', dims: '152 × 305 × 64', grossKg: null, nomKah: null, unit: 'pcs', std: 'ASTM B418 / MIL-DTL-18001L / IMPA 67', url: 'https://www.cathprocp.com/zinc-sacrificial-anodes.html' },
+          { sku: 'ZN23-001', desc: 'Streamlined Ballast Tank & Hull Zinc Anode', role: 'Manufacturer', dims: 'Specify the mounting drawing', grossKg: null, nomKah: null, unit: 'pcs', std: 'ASTM B418 / DNV-RP-B401 / IMPA 67', url: 'https://www.cathprocp.com/zinc-sacrificial-anodes.html' },
+          { sku: 'ZSS-24', desc: 'Submarine & Vessel Hull Streamlined Slab', role: 'Manufacturer', dims: 'Submarine slab profile with steel strap', grossKg: null, nomKah: null, unit: 'pcs', std: 'ASTM B418 / MIL-DTL-18001L', url: 'https://www.cathprocp.com/zinc-sacrificial-anodes.html' },
+          { sku: 'ZHS-23', desc: 'Weld-On / Drilled Strap Hull & Ballast Slab', role: 'Manufacturer', dims: '152 × 305 × 32', grossKg: null, nomKah: null, unit: 'pcs', std: 'ASTM B418 / MIL-DTL-18001L / IMPA 67', url: 'https://www.cathprocp.com/zinc-sacrificial-anodes.html' },
+          { sku: 'ZHC-23', desc: 'Bolt-On Core-Strap Hull & Condenser Slab', role: 'Manufacturer', dims: '152 × 305 × 32', grossKg: null, nomKah: null, unit: 'pcs', std: 'ASTM B418 / MIL-DTL-18001L', url: 'https://www.cathprocp.com/zinc-sacrificial-anodes.html' },
+          { sku: 'ZEP Style B (Ø229)', desc: 'Circular Disc Heat-Exchanger & Waterbox Anode', role: 'Manufacturer', dims: 'Ø229 × 25', grossKg: null, nomKah: null, unit: 'pcs', std: 'ASTM B418 / MIL-DTL-18001L', url: 'https://www.cathprocp.com/zinc-sacrificial-anodes.html' },
+          { sku: 'ZSS-12', desc: 'Compact Rudder & Sea-Chest Zinc Slab', role: 'Manufacturer', dims: 'Compact submarine slab profile', grossKg: null, nomKah: null, unit: 'pcs', std: 'ASTM B418 / MIL-DTL-18001L', url: 'https://www.cathprocp.com/zinc-sacrificial-anodes.html' }
         ],
         zn_ribbon: [
-          { sku: 'ZR-01', desc: 'Super Diamond Zinc Ribbon (per m · 30.5 m std coil)', role: 'Manufacturer', dims: '25.40 × 31.75 (1 × 1-1/4 in; 4.70 mm core)', grossKg: 3.57, nomKah: 2.64, unit: 'm', std: 'ASTM B418 Type II / ISO 18086', url: 'https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html' },
-          { sku: 'ZR-02', desc: 'Plus Diamond Zinc Ribbon (per m · 61.0 m std coil)', role: 'Manufacturer', dims: '15.88 × 22.22 (5/8 × 7/8 in; 3.43 mm core)', grossKg: 1.78, nomKah: 1.32, unit: 'm', std: 'ASTM B418 Type II / ISO 18086', url: 'https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html' },
-          { sku: 'ZR-03', desc: 'Standard Diamond Zinc Ribbon (per m · 152.4 m std coil)', role: 'Manufacturer', dims: '12.70 × 14.28 (1/2 × 9/16 in; 3.30 mm core)', grossKg: 0.89, nomKah: 0.66, unit: 'm', std: 'ASTM B418 Type II / ISO 18086', url: 'https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html' },
-          { sku: 'ZR-04', desc: 'Small Diamond Zinc Ribbon (per m · 304.8 m std coil)', role: 'Manufacturer', dims: '8.73 × 10.32 (11/32 × 13/32 in; 2.92 mm core)', grossKg: 0.37, nomKah: 0.28, unit: 'm', std: 'ASTM B418 Type II / ISO 18086', url: 'https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html' }
+          { sku: 'ZR-SUP-II', desc: 'Super diamond zinc ribbon · 3.570 kg/m · 100 ft coil', role: 'Manufacturer', dims: '25.40 × 31.75 (core Ø4.70)', grossKg: null, nomKah: null, unit: 'm', std: 'ASTM B418 Type II / ISO 18086', url: 'https://www.cathprocp.com/downloads/zinc-ribbon-anode-datasheet.pdf#page=5' },
+          { sku: 'ZR-PLS-II', desc: 'Plus diamond zinc ribbon · 1.785 kg/m · 200 ft coil', role: 'Manufacturer', dims: '15.88 × 22.23 (core Ø3.43)', grossKg: null, nomKah: null, unit: 'm', std: 'ASTM B418 Type II / ISO 18086', url: 'https://www.cathprocp.com/downloads/zinc-ribbon-anode-datasheet.pdf#page=5' },
+          { sku: 'ZR-STD-II', desc: 'Standard diamond zinc ribbon · 0.893 kg/m · 500 ft coil', role: 'Manufacturer', dims: '12.70 × 14.28 (core Ø3.30)', grossKg: null, nomKah: null, unit: 'm', std: 'ASTM B418 Type II / ISO 18086', url: 'https://www.cathprocp.com/downloads/zinc-ribbon-anode-datasheet.pdf#page=5' },
+          { sku: 'ZR-JNR-II', desc: 'Small diamond zinc ribbon · 0.372 kg/m · 1000 ft coil', role: 'Manufacturer', dims: '8.73 × 10.32 (core Ø2.92)', grossKg: null, nomKah: null, unit: 'm', std: 'ASTM B418 Type II / ISO 18086', url: 'https://www.cathprocp.com/downloads/zinc-ribbon-anode-datasheet.pdf#page=5' }
         ]
       };
 
@@ -2200,7 +2205,7 @@
         buried_soil:       { rho: 2500, temp: 20, life: 20, cd: 15, preset: '2.5', fc: 2.5,  u: 0.85, family: 'mg_b843', label: 'Buried Soil / Pipeline' },
         hvac_corridor:     { rho: 1800, temp: 20, life: 25, cd: 15, preset: '2.5', fc: 2.5,  u: 0.85, family: 'zn_ribbon', label: 'High-Voltage AC Corridor Pipeline' },
         ast_tank_bottom:   { rho: 3000, temp: 35, life: 30, cd: 12, preset: '100', fc: 100,  u: 0.85, family: 'zn_ribbon', label: 'Aboveground Storage Tank Bottom' },
-        ship_ballast_hull: { rho: 25, temp: 25, life: 5,  cd: 80, preset: '5.0',   fc: 5.0,  u: 0.85, family: 'hyal_al', label: 'Ship Ballast Tank / Hull (IMO IHM Cd-Free)' },
+        ship_ballast_hull: { rho: 25, temp: 25, life: 5,  cd: 80, preset: '5.0',   fc: 5.0,  u: 0.85, family: 'hyal_al', label: 'Ship Ballast Tank / Hull (IHM review)' },
         potable_hot_water: { rho: 4500, temp: 60, life: 5, cd: 30, preset: '5.0',  fc: 5.0,  u: 0.85, family: 'mg_b843', label: 'Potable / Hot Water Vessel' }
       };
 
@@ -2314,7 +2319,7 @@
           role: 'Manufacturer · In-House Foundry',
           isSupplier: false,
           std: 'DNV-RP-B401 / ISO 15589-2',
-          title: 'HYAL Al-Zn-In Sacrificial Aluminum Alloy (Cadmium-Free)',
+          title: 'HYAL Al-Zn-In Sacrificial Aluminum Alloy',
           rationale: '',
           ag: '-1.05 to -1.10 V',
           cse: '-1.10 to -1.15 V',
@@ -2355,14 +2360,14 @@
           if (rho <= 500 && temp <= 80) {
             var bCap = computeAlCapacity('offshore_seawater', temp);
             rec.std = 'EN 12496 / DNV-RP-B401';
-            rec.title = 'HYAL Al-Zn-In Aluminum (or ASTM B418 Type II Cd-Free Zinc <=50°C)';
+            rec.title = 'HYAL Al-Zn-In Aluminum (or ASTM B418 Type II Zinc <=50°C)';
             rec.cap = fmtNum(bCap, 0) + ' Ah/kg';
             rec.util = '0.85 to 0.90';
             rec.syncFamily = 'hyal_al';
-            rec.rationale = 'At ' + fmtNum(rho, 0) + ' ohm·cm brackish salinity, chloride activity sustains active HYAL Al-Zn-In dissolution (' + fmtNum(bCap, 0) + ' Ah/kg). Where tidal freshwater flushing periodically raises resistivity above 500 ohm·cm (and T <= 50°C), ASTM B418 Type II Cd-Free Zinc provides reliable depassivation.';
+            rec.rationale = 'At ' + fmtNum(rho, 0) + ' ohm·cm brackish salinity, chloride activity sustains active HYAL Al-Zn-In dissolution (' + fmtNum(bCap, 0) + ' Ah/kg). Where tidal freshwater flushing periodically raises resistivity above 500 ohm·cm (and T <= 50°C), ASTM B418 Type II Zinc provides reliable depassivation.';
           } else if (rho <= 1500 && temp <= 50) {
             rec.std = 'ASTM B418 Type II / EN 12496';
-            rec.title = 'ASTM B418 Type II Cadmium-Free Cast Marine Zinc (UNS Z13000)';
+            rec.title = 'ASTM B418 Type II Cast Marine Zinc (UNS Z13000)';
             rec.ag = '-1.03 V';
             rec.cse = '-1.10 V';
             rec.cap = '780 Ah/kg';
@@ -2435,7 +2440,7 @@
           rec.util = '0.85';
           rec.drive = '0.25 V (Self-Regulating)';
           rec.syncFamily = 'zn_ribbon';
-          rec.rationale = 'Continuous steel-core diamond zinc ribbon (99.995% SHG Zn, Fe <= 0.0014%) installed in gypsum-bentonite trench backfill and bonded via solid-state DC decouplers provides low-impedance AC fault/induced-voltage earthing per ISO 18086 without over-polarizing 3LPE pipeline coatings.';
+          rec.rationale = 'Continuous steel-core diamond zinc ribbon installed in gypsum-bentonite trench backfill and bonded via solid-state DC decouplers provides low-impedance AC fault/induced-voltage earthing per ISO 18086 without over-polarizing 3LPE pipeline coatings.';
           if (temp > 50) {
             rec.dangers.push('Thermal Passivation Alert (' + temp + '°C > 50°C): Zinc ribbon passivates above ~50°C; consider bare copper/galvanized grounding mat strictly isolated via DC decouplers for hot pipeline risers.');
           }
@@ -2472,27 +2477,22 @@
         } else if (env === 'ship_ballast_hull') {
           var shipAlCap = computeAlCapacity('offshore_seawater', temp);
           rec.std = 'DNV-RP-B401 / ISO 9351 / EN 12496 / IMO IHM (MEPC.379(80))';
-          rec.title = 'HYAL Cadmium-Free Al-Zn-In Flush Anode (or ASTM B418 Type II Cd-Free Zinc <=50°C)';
+          rec.title = 'HYAL Al-Zn-In Flush Anode (or ASTM B418 Type II Zinc <=50°C)';
           rec.cap = fmtNum(shipAlCap, 0) + ' Ah/kg';
           rec.util = '0.85 (Flush Ballast / Hull)';
           rec.syncFamily = 'hyal_al';
-          rec.rationale = 'CathPro HYAL Al-Zn-In is naturally cadmium-free and mercury-free, cutting ballast/hull anode weight by ~61% versus zinc while satisfying IMO Hong Kong Convention & EU SRR Inventory of Hazardous Materials (IHM). Where classification rules or ultra-high-strength hull steels specify zinc (<=50°C), select ASTM B418 Type II Cd-Free Zinc (UNS Z13000, Cd <= 0.002%). Note: DNV TAS0000505 covers the HYAL Al-Zn-In alloy material only.';
+          rec.rationale = 'Check the alloy, attachment method, existing drawings and class requirements. For zinc, specify the required grade and request batch chemistry.';
           rec.dangers.push('STRICT BAN · Magnesium in Tanker Ballast / Cargo-Adjacent Tanks: Classification societies prohibit magnesium anodes inside oil/chemical tanker ballast spaces due to incendive thermite impact sparking hazard if an anode drops onto rusted steel, plus rapid hydrogen evolution.');
-          rec.notes.push('IMO IHM Cadmium Compliance: Traditional ASTM B418 Type I / MIL-DTL-18001L zinc contains 0.025-0.07% Cd (exceeding the 0.01% IHM homogeneous threshold). Specify HYAL Al-Zn-In or ASTM B418 Type II Cd-Free Zinc for IHM Green Passport vessels.');
+          rec.notes.push('For IHM review, request a material declaration and check the batch analysis against the project limits.');
         } else if (env === 'potable_hot_water') {
-          rec.role = 'Manufacturer · In-House Extrusion';
-          rec.std = 'ASTM B843 (AZ31B / AZ63 / M1C) / EN 12438';
-          rec.title = 'Extruded AZ31B / M1C Magnesium Potable Water-Heater Anode Rod (304SS Core)';
-          rec.ag = '-1.50 to -1.65 V';
-          rec.cse = '-1.55 to -1.70 V';
-          rec.cap = '1,100 Ah/kg';
-          rec.dens = '1,770 kg/m³';
-          rec.util = '0.85';
-          rec.drive = '0.70 to 0.85 V';
+          rec.role = 'Supplier · Documented Project Package';
+          rec.isSupplier = true;
+          rec.std = 'OEM drawing and tank connection';
+          rec.title = 'Magnesium water-heater anode rods';
+          rec.ag = rec.cse = rec.cap = rec.dens = rec.util = rec.drive = 'By specification';
           rec.syncFamily = 'mg_b843';
-          rec.rationale = 'Extruded magnesium rods on 304 stainless steel core wires safely protect glass-lined potable hot-water tanks and commercial boilers across high-resistivity tap waters (' + fmtNum(rho, 0) + ' ohm·cm at ' + temp + '°C) with harmless Mg2+ dissolution products.';
-          rec.dangers.push('CRITICAL HAZARD · Zinc Polarity Reversal Above ~60°C: In hot freshwaters containing bicarbonate/nitrate ions above ~60°C, zinc corrosion films ennoble positive to carbon steel, reversing galvanic polarity so the zinc anode becomes the cathode and accelerates pitting perforation of the steel vessel!');
-          rec.dangers.push('Potable Water Hygiene Exclusion: Marine Indium-activated Al-Zn-In and Cadmium-bearing Type I zinc alloys are prohibited inside potable drinking-water tanks.');
+          rec.rationale = 'CathPro supplies replacement rods. Include the appliance model, plug thread, rod diameter and length, overhead clearance, quantity and destination. For potable service, specify the required approvals.';
+          rec.notes.push('Check the tank connection against the drawing. A 3/4-14 NPT plug is not interchangeable with G 3/4 or R 3/4.');
         }
 
         // Always enforce explicit US destination magnesium Incoterms notice without any docket number
@@ -2502,6 +2502,7 @@
         }
 
         state.recommendedFamily = rec.syncFamily;
+        document.getElementById('apply-to-bom-btn').textContent = env === 'potable_hot_water' ? 'Check rod fit and prepare an enquiry' : 'Sync Recommended Alloy to Faraday Sizing Calculator';
 
         els.recRole.textContent = rec.role;
         els.recRole.className = 'badge ' + (rec.isSupplier ? 'badge-sup' : 'badge-mfg');
@@ -2591,6 +2592,14 @@
         updateGeometryVisibility();
 
         var env = els.env.value;
+        var rods = env === 'potable_hot_water';
+        document.getElementById('rod-fit').classList.toggle('is-hidden', !rods);
+        document.querySelectorAll('#bom-form, #workbench .kpi-strip, #workbench .table-region, #conversion-panel').forEach(function(el){el.classList.toggle('is-hidden', rods);});
+        if (rods) {
+          state.activeBomRow = null;
+          els.skuTbody.replaceChildren();
+          return;
+        }
         var rho = Math.max(10, parseFloat(els.rho.value) || 25);
         var temp = parseFloat(els.temp.value);
         if (isNaN(temp)) temp = 15;
@@ -2626,6 +2635,7 @@
 
         var list = SKUS[family] || SKUS.hyal_al;
         var computedRows = list.map(function (item) {
+          if (item.grossKg === null || item.nomKah === null) return {item:item, qty:null, totalGrossKg:null};
           var usableUnitKah = item.nomKah * derateRatio * u;
           var qty = Math.max(1, Math.ceil(qTotalKah / Math.max(0.01, usableUnitKah)));
           var totalGrossKg = qty * item.grossKg;
@@ -2648,6 +2658,7 @@
           foundActive = computedRows[0];
           var bestScore = Infinity;
           computedRows.forEach(function (r) {
+            if (r.qty === null) return;
             var targetCount = (r.item.unit === 'm') ? 300 : 16;
             var score = Math.abs(Math.log(Math.max(1, r.qty) / targetCount));
             if (score < bestScore) {
@@ -2658,7 +2669,7 @@
           state.selectedSkuCode = foundActive.item.sku;
         }
 
-        state.activeBomRow = {
+        state.activeBomRow = foundActive.qty === null ? null : {
           familyLabel: fMeta.label,
           sku: foundActive.item.sku,
           desc: foundActive.item.desc,
@@ -2689,7 +2700,7 @@
         }
 
         computedRows.forEach(function (r) {
-          var isSel = (r.item.sku === state.selectedSkuCode);
+          var isSel = r.qty !== null && (r.item.sku === state.selectedSkuCode);
           var tr = document.createElement('tr');
           if (isSel) tr.className = 'is-selected';
 
@@ -2717,30 +2728,40 @@
 
           var tdUnitGross = document.createElement('td');
           tdUnitGross.setAttribute('data-label', 'Unit Gross Weight (kg)');
-          tdUnitGross.textContent = fmtNum(r.item.grossKg, 2) + (r.item.unit === 'm' ? ' kg/m' : ' kg');
+          tdUnitGross.textContent = r.qty === null ? "By quotation" : fmtNum(r.item.grossKg, 2) + (r.item.unit === 'm' ? ' kg/m' : ' kg');
           tr.appendChild(tdUnitGross);
 
           var tdCap = document.createElement('td');
           tdCap.setAttribute('data-label', 'Nominal Unit Capacity (kAh)');
-          tdCap.textContent = fmtNum(r.item.nomKah, 2) + (r.item.unit === 'm' ? ' kAh/m' : ' kAh');
+          tdCap.textContent = r.qty === null ? "By specification" : fmtNum(r.item.nomKah, 2) + (r.item.unit === 'm' ? ' kAh/m' : ' kAh');
           tr.appendChild(tdCap);
 
           var tdQty = document.createElement('td');
           tdQty.setAttribute('data-label', 'Required Qty');
           var qStrong = document.createElement('strong');
-          qStrong.textContent = fmtNum(r.qty, 0) + ' ' + r.item.unit;
+          qStrong.textContent = r.qty === null ? 'Specify ' + r.item.unit : fmtNum(r.qty, 0) + ' ' + r.item.unit;
           tdQty.appendChild(qStrong);
           tr.appendChild(tdQty);
 
           var tdTotGross = document.createElement('td');
-          tdTotGross.setAttribute('data-label', 'Total Shipment Gross Weight (kg)');
+          tdTotGross.setAttribute('data-label', 'Estimated Product Gross Weight (kg)');
           var gStrong = document.createElement('strong');
-          gStrong.textContent = fmtNum(r.totalGrossKg, 1) + ' kg';
+          gStrong.textContent = r.qty === null ? "By quotation" : fmtNum(r.totalGrossKg, 1) + ' kg';
           tdTotGross.appendChild(gStrong);
           tr.appendChild(tdTotGross);
 
           var tdAct = document.createElement('td');
           tdAct.setAttribute('data-label', 'Quote Selection');
+          if (r.qty === null) {
+            var link = document.createElement('a');
+            link.href = 'https://dongdongddd2.github.io/cathodic-protection-standards-cross-reference-atlas/?via=GH006#part=' + encodeURIComponent(r.item.sku);
+            link.textContent = 'Enter ' + r.item.unit + ' for RFQ';
+            link.className = 'btn btn-outline btn-sm';
+            tdAct.appendChild(link);
+            tr.appendChild(tdAct);
+            els.skuTbody.appendChild(tr);
+            return;
+          }
           var btn = document.createElement('button');
           btn.type = 'button';
           btn.className = isSel ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
@@ -2756,7 +2777,8 @@
           els.skuTbody.appendChild(tr);
         });
 
-        updateConversionPanel(state.activeBomRow, fMeta);
+        document.getElementById('conversion-panel').classList.toggle('is-hidden', !state.activeBomRow);
+        if (state.activeBomRow) updateConversionPanel(state.activeBomRow, fMeta);
         updateSvgScaleHighlight(family);
       }
 
@@ -2778,7 +2800,7 @@
         var waMsg = 'Hello CathPro Engineering, please quote: Alloy: ' + bom.familyLabel +
           ' | Model SKU: ' + bom.sku +
           ' | Qty: ' + qtyStr +
-          ' | Total Shipment Gross Weight: ' + grossStr +
+          ' | Estimated Product Gross Weight: ' + grossStr +
           ' | Standard: ' + bom.std +
           ' | Environment: ' + bom.envLabel + ' (' + fmtNum(bom.rho, 0) + ' ohm-cm, ' + bom.temp + ' C, ' + bom.life + ' yr)' + usNote + '.';
 
@@ -2793,7 +2815,7 @@
           '- Selected Model SKU: ' + bom.sku + ' (' + bom.dims + ')\n' +
           '- Required Quantity: ' + qtyStr + '\n' +
           '- Unit Gross Weight: ' + fmtNum(bom.unitGrossKg, 2) + ' kg\n' +
-          '- Total Shipment Gross Weight: ' + grossStr + '\n' +
+          '- Estimated Product Gross Weight: ' + grossStr + '\n' +
           '- Governing Standard: ' + bom.std + '\n' +
           '- Service Environment: ' + bom.envLabel + ' (' + fmtNum(bom.rho, 0) + ' ohm-cm, ' + bom.temp + ' deg C, ' + bom.life + ' years)\n' +
           '- Mean Current Demand: ' + fmtNum(bom.iMean, 2) + ' A (' + fmtNum(bom.qTotalKah, 1) + ' kAh total charge)\n\n' +
@@ -2822,11 +2844,11 @@
           ['Selected Alloy Family', b.familyLabel, b.role],
           ['Selected Model SKU', b.sku, b.std],
           ['Dimensions (mm)', b.dims, 'Nominal Envelope'],
-          ['Unit Gross Weight (kg)', b.unitGrossKg.toFixed(2), b.unitName === 'm' ? 'kg/m' : 'kg/pc'],
-          ['Nominal Unit Capacity (kAh)', b.nomUnitKah.toFixed(2), b.unitName === 'm' ? 'kAh/m' : 'kAh/pc'],
+          ['Unit Gross Weight (kg)', b.unitGrossKg.toFixed(2), b.unitName === 'sets' ? 'kg/set' : 'kg/pc'],
+          ['Nominal Unit Capacity (kAh)', b.nomUnitKah.toFixed(2), b.unitName === 'sets' ? 'kAh/set' : 'kAh/pc'],
           ['Required Quantity', String(b.qty), b.unitName],
-          ['Total Shipment Gross Weight (kg)', b.totalGrossKg.toFixed(2), 'kg'],
-          ['Official Product Page', b.url, 'Verified Specification'],
+          ['Estimated Product Gross Weight (kg)', b.totalGrossKg.toFixed(2), 'kg'],
+          ['Official Product Page', b.url, 'Product reference'],
           ['WhatsApp Direct Quote', '+86 159 7878 1890', 'https://wa.me/8615978781890'],
           ['Engineering RFQ Email', 'sales@cathprocp.com', 'Direct Foundry Desk']
         ];
