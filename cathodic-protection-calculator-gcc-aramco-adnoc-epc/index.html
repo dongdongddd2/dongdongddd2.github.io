@@ -722,7 +722,7 @@
                       <option value="PKG-HP-32D5" selected>PKG-HP-32D5 — Prepackaged HP Mg (33.6 kg gross · 15.95 kAh · Direct Foundry)</option>
                       <option value="PKG-HP-17D3">PKG-HP-17D3 — Prepackaged HP Mg (20.4 kg gross · 8.47 kAh · Direct Foundry)</option>
                       <option value="PKG-HP-48D5">PKG-HP-48D5 — Prepackaged HP Mg (45.0 kg gross · 23.98 kAh · Direct Foundry)</option>
-                      <option value="ZR-02">ZR-02 — 15.88×22.23 mm Zinc Ribbon (1.78 kg/m gross · 61 m coil · Direct Foundry)</option>
+                      <option value="ZR-PLS-II">ZR-PLS-II — 15.88×22.23 mm Zinc Ribbon (1.78 kg/m gross · 61 m coil · Direct Foundry)</option>
                       <option value="CP-HSCI-TUBULAR">CP-HSCI-TUBULAR — FeSiCr/HSCI ICCP Groundbed (49.28 kg gross · Supplier)</option>
                       <option value="CP-MMO-T2515">CP-MMO-T2515 — Ø25×1500 mm MMO Deep-Well (3.50 kg gross · Supplier)</option>
                     </select>
@@ -1274,7 +1274,7 @@
         { sku: "PKG-HP-17D3", role: "Manufacturer (Direct Foundry)", cat: "MFG", desc: "Prepackaged High-Potential Magnesium Anode (cotton bag assembly)", dims: "Bag 191 × 864 mm · 8.47 kAh nominal", gross_kg: 20.4, kah: 8.47, len_m: 0.86, rad_m: 0.095, dv: 0.70, uf: 0.85, unit: "pcs", url: "https://www.cathprocp.com/prepackaged-magnesium-anodes.html" },
         { sku: "PKG-HP-32D5", role: "Manufacturer (Direct Foundry)", cat: "MFG", desc: "Prepackaged High-Potential Magnesium Anode (cotton bag assembly)", dims: "Bag 203 × 711 mm · 15.95 kAh nominal", gross_kg: 33.6, kah: 15.95, len_m: 0.71, rad_m: 0.102, dv: 0.70, uf: 0.85, unit: "pcs", url: "https://www.cathprocp.com/prepackaged-magnesium-anodes.html" },
         { sku: "PKG-HP-48D5", role: "Manufacturer (Direct Foundry)", cat: "MFG", desc: "Prepackaged High-Potential Magnesium Anode (cotton bag assembly)", dims: "Bag 203 × 965 mm · 23.98 kAh nominal", gross_kg: 45.0, kah: 23.98, len_m: 0.96, rad_m: 0.102, dv: 0.70, uf: 0.85, unit: "pcs", url: "https://www.cathprocp.com/prepackaged-magnesium-anodes.html" },
-        { sku: "ZR-02", role: "Manufacturer (Direct Foundry)", cat: "MFG", desc: "ASTM B418 Diamond-Section Zinc Ribbon (61 m coil basis)", dims: "15.88 × 22.22 mm · 1.32 kAh/m nominal", gross_kg: 1.78, kah: 1.32, len_m: 61.0, rad_m: 0.011, dv: 0.25, uf: 0.85, unit: "m", url: "https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html" },
+        { sku: "ZR-PLS-II", role: "Manufacturer (Direct Foundry)", cat: "MFG", desc: "ASTM B418 Diamond-Section Zinc Ribbon (61 m coil basis)", dims: "15.88 × 22.23 mm · 1.32 kAh/m nominal", gross_kg: 1.78, kah: 1.32, len_m: 61.0, rad_m: 0.011, dv: 0.25, uf: 0.85, unit: "m", url: "https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html" },
         { sku: "CP-AF-21", role: "Manufacturer (Direct Foundry)", cat: "MFG", desc: "Flush-Mounted HYAL Al-Zn-In Anode (TAS0000505 covers HYAL alloy material only)", dims: "500 × (115+135) × 130 mm · 41.0 kAh @ 20 °C", gross_kg: 23.0, kah: 41.0, area_m2: 0.255, dv: 0.25, uf: 0.85, unit: "pcs", url: "https://www.cathprocp.com/aluminum-anode-specifications.html" },
         { sku: "CP-AF-12", role: "Manufacturer (Direct Foundry)", cat: "MFG", desc: "Compact Flush HYAL Al-Zn-In Anode (TAS0000505 covers HYAL alloy material only)", dims: "1000 × (58.5+78.5) × 68 mm · 24.0 kAh @ 20 °C", gross_kg: 13.2, kah: 24.0, area_m2: 0.215, dv: 0.25, uf: 0.85, unit: "pcs", url: "https://www.cathprocp.com/aluminum-anode-specifications.html" },
         { sku: "CP-AS-114", role: "Manufacturer (Direct Foundry)", cat: "MFG", desc: "Stand-Off HYAL Al-Zn-In Medium Anode (TAS0000505 covers HYAL alloy material only)", dims: "1500 × (148+178) × 170 mm · 228.0 kAh @ 20 °C", gross_kg: 121.0, kah: 228.0, area_m2: 1.05, dv: 0.25, uf: 0.90, unit: "pcs", url: "https://www.cathprocp.com/aluminum-anode-specifications.html" },
@@ -1500,7 +1500,7 @@
               <th scope="row"><a href="${item.url}" target="_blank" rel="noopener">${item.sku}</a></th>
               <td>${pill}<br><span style="font-size:0.79rem;color:#334155">${esc(item.desc)}</span></td>
               <td>${esc(item.dims)}</td>
-              <td class="num"><strong>${fmt(item.gross_kg, 2)} kg</strong>${item.sku === "ZR-02" ? "/m" : ""}</td>
+              <td class="num"><strong>${fmt(item.gross_kg, 2)} kg</strong>${item.sku === "ZR-PLS-II" ? "/m" : ""}</td>
               <td class="num">${hit ? `<strong>${fmt0(hit.qty)} ${item.unit}</strong><br>${fmt(hit.gross, 1)} kg gross` : "&mdash;"}</td>
             </tr>
           `;
@@ -1553,7 +1553,7 @@
           qty = Math.max(4, nCur);
           gov = "ICCP Rectifier Output";
           primaryGross = qty * m.gross_kg;
-        } else if (m.sku === "ZR-02") {
+        } else if (m.sku === "ZR-PLS-II") {
           const mMass = Math.ceil(qKah / (m.kah * m.uf));
           iOutDry = m.dv / Math.max(0.05, raDry);
           iOutWet = m.dv / Math.max(0.02, raWet);
@@ -1576,10 +1576,10 @@
 
         const totGross = primaryGross + mon.totalGross;
         const crates = Math.max(1, Math.ceil(totGross / 1500));
-        const spacing = (lenKm * 1000) / (m.sku === "ZR-02" ? Math.max(1, qty / 61) : Math.max(1, qty));
+        const spacing = (lenKm * 1000) / (m.sku === "ZR-PLS-II" ? Math.max(1, qty / 61) : Math.max(1, qty));
 
         document.getElementById("skQtyV").textContent = `${fmt0(qty)} ${m.unit}`;
-        document.getElementById("skQtyS").textContent = m.sku === "ZR-02" ? `${Math.round(qty / 61)} coils (61 m each)` : `~${fmt(spacing, 1)} m avg spacing`;
+        document.getElementById("skQtyS").textContent = m.sku === "ZR-PLS-II" ? `${Math.round(qty / 61)} coils (61 m each)` : `~${fmt(spacing, 1)} m avg spacing`;
         document.getElementById("skGrossV").textContent = `${fmt(totGross, 1)} kg`;
         document.getElementById("skGrossS").textContent = `${crates} crate(s) ≤1,500 kg · Unit ${m.gross_kg} kg`;
         document.getElementById("skGovV").textContent = gov;

@@ -490,14 +490,14 @@
       "official_url": "https://www.cathprocp.com/magnesium-anode-manufacturer-china.html"
     },
     {
-      "sku": "ZR-02",
+      "sku": "ZR-PLS-II",
       "scenario_group": "ac_ribbon",
       "name_ko": "Plus 다이아몬드 공압출 아연 리본 양극 (교류부식 저감 · 접지용, 표준 61.0 m 코일)",
       "supply_role": "Manufacturer",
       "supply_role_ko": "직접 압출 제조사 (Direct Foundry)",
       "alloy_or_material": "ASTM B418 Type II 고순도 무카드뮴 아연 (99.995% SHG Zn, Fe <= 0.0014%)",
       "governing_standard": "ASTM B418 Type II (UNS Z13000) / ISO 18086 / AMPP SP0177",
-      "dimensions_mm": "다이아몬드 단면 15.88 × 22.22 mm (중심 Ø3.43 mm 도금 강선 공압출, 표준 61.0 m 릴)",
+      "dimensions_mm": "다이아몬드 단면 15.88 × 22.23 mm (중심 Ø3.43 mm 도금 강선 공압출, 표준 61.0 m 릴)",
       "unit_ko": "m",
       "coil_length_m": 61.0,
       "gross_mass_kg": 1.78,
@@ -512,7 +512,7 @@
       "official_url": "https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html"
     },
     {
-      "sku": "ZR-03",
+      "sku": "ZR-STD-II",
       "scenario_group": "ac_ribbon",
       "name_ko": "Standard 다이아몬드 공압출 아연 리본 양극 (교류부식 저감용, 표준 152.4 m 코일)",
       "supply_role": "Manufacturer",
@@ -534,7 +534,7 @@
       "official_url": "https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html"
     },
     {
-      "sku": "ZR-01",
+      "sku": "ZR-SUP-II",
       "scenario_group": "ac_ribbon",
       "name_ko": "Super 다이아몬드 대용량 공압출 아연 리본 양극 (고밀도 교류배류용, 표준 30.5 m 코일)",
       "supply_role": "Manufacturer",

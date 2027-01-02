@@ -496,7 +496,7 @@
       "sku": "ZR-SUP-II",
       "family": "ASTM B418 Type II Diamond Zinc Ribbon",
       "supply_role": "Manufacturer",
-      "dimensions_mm": "CP-ZR-Super profile, nominal 25.40 × 31.75 mm, 3.570 kg/m. Typical coil length about 30.5 m. Specify the order length in one unit system.",
+      "dimensions_mm": "ZR-SUP-II profile, nominal 25.40 × 31.75 mm, 3.570 kg/m. Typical coil length about 30.5 m. Specify the order length in one unit system.",
       "unit_gross_weight_kg": null,
       "nominal_unit_capacity_kah": null,
       "standard": "ASTM B418 Type II / ISO 18086"
@@ -505,7 +505,7 @@
       "sku": "ZR-PLS-II",
       "family": "ASTM B418 Type II Diamond Zinc Ribbon",
       "supply_role": "Manufacturer",
-      "dimensions_mm": "CP-ZR-Plus profile, nominal 15.88 × 22.23 mm, 1.785 kg/m. Typical coil length about 61 m. Specify the order length in one unit system.",
+      "dimensions_mm": "ZR-PLS-II profile, nominal 15.88 × 22.23 mm, 1.785 kg/m. Typical coil length about 61 m. Specify the order length in one unit system.",
       "unit_gross_weight_kg": null,
       "nominal_unit_capacity_kah": null,
       "standard": "ASTM B418 Type II / ISO 18086"
@@ -514,7 +514,7 @@
       "sku": "ZR-STD-II",
       "family": "ASTM B418 Type II Diamond Zinc Ribbon",
       "supply_role": "Manufacturer",
-      "dimensions_mm": "CP-ZR-Standard profile, nominal 12.70 × 14.28 mm, 0.893 kg/m. Typical coil length about 152 m. Specify the order length in one unit system.",
+      "dimensions_mm": "ZR-STD-II profile, nominal 12.70 × 14.28 mm, 0.893 kg/m. Typical coil length about 152 m. Specify the order length in one unit system.",
       "unit_gross_weight_kg": null,
       "nominal_unit_capacity_kah": null,
       "standard": "ASTM B418 Type II / ISO 18086"
@@ -523,7 +523,7 @@
       "sku": "ZR-JNR-II",
       "family": "ASTM B418 Type II Diamond Zinc Ribbon",
       "supply_role": "Manufacturer",
-      "dimensions_mm": "CP-ZR-Small profile, nominal 8.73 × 10.32 mm, 0.372 kg/m. Typical coil length about 305 m. Specify the order length in one unit system.",
+      "dimensions_mm": "ZR-JNR-II profile, nominal 8.73 × 10.32 mm, 0.372 kg/m. Typical coil length about 305 m. Specify the order length in one unit system.",
       "unit_gross_weight_kg": null,
       "nominal_unit_capacity_kah": null,
       "standard": "ASTM B418 Type II / ISO 18086"
