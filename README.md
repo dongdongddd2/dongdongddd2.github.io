@@ -181,3 +181,23 @@ All four controlled **ASTM B418 Type II** continuous steel-core diamond zinc rib
   - [Español: Cinta de zinc extruida ASTM B418 Tipo II — 4 secciones, tuberías PCCP y tendido a -20 °C](https://www.cathprocp.com/es/cinta-de-zinc-astm-b418-tuberias-pccp-tendido-menos-20c.html)
   - [Português: Fabricante Direto de Fita de Zinco Extrudada ASTM B418 Tipo II — 4 Seções e -20 °C](https://www.cathprocp.com/pt/fabricante-fita-de-zinco-extrudada-astm-b418-quatro-secoes.html)
   - [العربية: مصنع شريط الزنك الأنودي المبثوق ASTM B418 النوع الثاني — المقاطع الأربعة والمد عند -20°C](https://www.cathprocp.com/ar/masna-sharit-alzinak-astm-b418-arbaat-maqati.html)
+
+### Equivalent Diameter Formula, Diameter-vs-Radius Trap & Four-Size Nominal Cross-Reference (2027-01-03)
+
+For a horizontal diamond zinc ribbon of length `L` (m) buried at depth `h` (m) in uniform soil of resistivity `ρ` (Ω·m), using perimeter-equivalent circular diameter `d = 2·sqrt(a² + b²)/π`:
+
+`R = ρ / (2πL) × [ ln( 4L² / (d·h) ) − 2 ]`
+
+*(If equivalent radius `r = d/2` is used instead, the log term is `2L² / (r·h)`. Substituting diameter `d` into the radius formula understates grounding resistance by `ρ/(2πL)·ln 2`.)*
+
+| Common Drawing Name | Section (in) | CathPro SKU | Extruded Section (mm) | Core Ø (mm) | Gross Mass (kg/m) | Gross Mass (lb/ft) | Equiv. Dia. `d` (mm) | Golden Benchmark `R` |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Super | 1 × 1-1/4 | `ZR-SUP-II` | 25.40 × 31.75 | core Ø4.70 mm | 3.57 | 2.4 | 25.9 | `ρ=30, L=61, h=1.2` → `0.867 Ω` |
+| Plus | 5/8 × 7/8 | `ZR-PLS-II` | 15.88 × 22.23 | core Ø3.43 mm | 1.785 | 1.2 | 17.4 | `ρ=50, L=100, h=1.5` → **`0.974 Ω`** |
+| Standard | 1/2 × 9/16 | `ZR-STD-II` | 12.70 × 14.28 | core Ø3.30 mm | 0.893 | 0.6 | 12.2 | `ρ=100, L=300, h=1.0` → `0.806 Ω` |
+| Small / Junior | 11/32 × 13/32 | `ZR-JNR-II` | 8.73 × 10.32 | core Ø2.92 mm | 0.372 | 0.25 | 8.6 | `ρ=200, L=500, h=0.8` → `1.069 Ω` |
+
+- [Four-Size Nominal Cross-Reference (Super / Plus / Standard / Small → CathPro SKUs)](https://www.cathprocp.com/cross-ref/zinc-ribbon-size-equivalents-super-plus-standard-small.html)
+- [HDD Directional Drilling & Cased Road/Rail Crossing Zinc Ribbon Installation Guide](https://www.cathprocp.com/guides/hdd-crossing-casing-zinc-ribbon-installation.html)
+- [CathPro ASTM B418 Type II Zinc Ribbon Anodes Flagship Specification & Calculator](https://www.cathprocp.com/zinc_ribbon_anodes/zinc.html)
+- Operating & installation temperature: Supports direct trench uncoiling down to -20 °C (-4 °F) with no preheating, tenting or auxiliary warming work. For pipes or electrolytes operating continuously above 50 °C (122 °F), send the operating temperature and medium and we will check the selection for that duty.
