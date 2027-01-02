@@ -156,7 +156,7 @@
         </button>
         <button type="button" class="preset-btn" data-preset="ac" aria-pressed="false">
           <strong>4. Yüksek Gerilim Koridoru AC Mitigasyon Çinko Şerit</strong>
-          <span>380 kV paralel hat · ASTM B418 Tip II ZR-PLS-15.9x22.2</span>
+          <span>380 kV paralel hat · ASTM B418 Tip II ZR-PLS-15.88x22.23</span>
         </button>
       </div>
     </section>
@@ -176,7 +176,7 @@
                 <option value="ZHS-42">ZHS-42 — ASTM B418 Deniz Tipi Çinko Blok (19,72 kg brüt · 14,51 kAh)</option>
                 <option value="CP-AS-114">CP-AS-114 — Liman Kazık Stand-Off HYAL (121,0 kg brüt · 228,0 kAh)</option>
                 <option value="PKG-HP-32D5">PKG-HP-32D5 — Ön Paketli Magnezyum 32 lb (33,6 kg brüt · 15,95 kAh)</option>
-                <option value="ZR-PLS-15.9x22.2">ZR-PLS-15.9x22.2 — Çinko Şerit Anot 152 m Kangal (231,0 kg brüt)</option>
+                <option value="ZR-PLS-15.88x22.23">ZR-PLS-15.88x22.23 — Çinko Şerit Anot 152 m Kangal (231,0 kg brüt)</option>
               </select>
             </div>
             <div class="field">
@@ -303,12 +303,12 @@
   </main>
 
   <script>
-    const MODELS = [{"sku": "AL16-003", "cat": "SHIP", "name": "Düşük Profilli Gemi Karinası & Balast Tankı HYAL Alüminyum Anot (IMPA 67)", "role": "Manufacturer (Doğrudan Dökümhane)", "dims": "800 × 140 × 65 mm (kaynak kulaklı)", "gross_kg": 17.8, "kah": 32.0, "L_m": 0.8, "r_m": 0.068, "dv": 0.25, "url": "https://www.cathprocp.com/models/al16-003-hull-flush-aluminum-anode.html"}, {"sku": "AL6-015", "cat": "SHIP", "name": "Kompakt Kaynaklı Gemi Karinası & Römorkör HYAL Alüminyum Anot", "role": "Manufacturer (Doğrudan Dökümhane)", "dims": "500 × 125 × 50 mm (600×40×6 lama)", "gross_kg": 7.0, "kah": 12.4, "L_m": 0.5, "r_m": 0.052, "dv": 0.25, "url": "https://www.cathprocp.com/models/al6-015-weld-on-hull-aluminum-anode.html"}, {"sku": "ZHS-42", "cat": "SHIP", "name": "ASTM B418 Tip I / MIL-DTL-18001L Deniz Tipi Çinko Gemi Anodu", "role": "Manufacturer (Doğrudan Dökümhane)", "dims": "305 × 152 × 64 mm", "gross_kg": 19.72, "kah": 14.51, "L_m": 0.305, "r_m": 0.062, "dv": 0.2, "url": "https://www.cathprocp.com/zinc-sacrificial-anodes.html"}, {"sku": "CP-AS-114", "cat": "PORT", "name": "Liman Çelik Kazık & İskele Stand-Off HYAL Alüminyum Anot (DNV-RP-B401)", "role": "Manufacturer (Doğrudan Dökümhane)", "dims": "1500 × (148+178) × 170 mm", "gross_kg": 121.0, "kah": 228.0, "L_m": 1.5, "r_m": 0.104, "dv": 0.25, "url": "https://www.cathprocp.com/aluminum-sacrificial-anodes.html"}, {"sku": "PKG-HP-32D5", "cat": "PIPE", "name": "Ön Paketli Yüksek Potansiyelli Magnezyum Anot 32 lb (75/20/5 Dolgulu ASTM B843 M1C)", "role": "Manufacturer (Doğrudan Dökümhane)", "dims": "750 × Ø210 mm pamuklu dolgu torbalı", "gross_kg": 33.6, "kah": 15.95, "L_m": 0.75, "r_m": 0.105, "dv": 0.9, "url": "https://www.cathprocp.com/prepackaged-magnesium-anodes.html"}, {"sku": "ZR-PLS-15.9x22.2", "cat": "AC", "name": "ASTM B418 Tip II Yüksek Saflıkta (%99,99) AC Mitigasyon Çinko Şerit Anot (152 m)", "role": "Manufacturer (Doğrudan Döküm & Ekstrüzyon)", "dims": "15,9 × 22,2 mm elmas kesit (152 m kangal)", "gross_kg": 231.0, "kah": 151.0, "L_m": 152.0, "r_m": 0.01, "dv": 0.2, "url": "https://www.cathprocp.com/zinc_ribbon_anodes/zinc.html"}];
+    const MODELS = [{"sku": "AL16-003", "cat": "SHIP", "name": "Düşük Profilli Gemi Karinası & Balast Tankı HYAL Alüminyum Anot (IMPA 67)", "role": "Manufacturer (Doğrudan Dökümhane)", "dims": "800 × 140 × 65 mm (kaynak kulaklı)", "gross_kg": 17.8, "kah": 32.0, "L_m": 0.8, "r_m": 0.068, "dv": 0.25, "url": "https://www.cathprocp.com/models/al16-003-hull-flush-aluminum-anode.html"}, {"sku": "AL6-015", "cat": "SHIP", "name": "Kompakt Kaynaklı Gemi Karinası & Römorkör HYAL Alüminyum Anot", "role": "Manufacturer (Doğrudan Dökümhane)", "dims": "500 × 125 × 50 mm (600×40×6 lama)", "gross_kg": 7.0, "kah": 12.4, "L_m": 0.5, "r_m": 0.052, "dv": 0.25, "url": "https://www.cathprocp.com/models/al6-015-weld-on-hull-aluminum-anode.html"}, {"sku": "ZHS-42", "cat": "SHIP", "name": "ASTM B418 Tip I / MIL-DTL-18001L Deniz Tipi Çinko Gemi Anodu", "role": "Manufacturer (Doğrudan Dökümhane)", "dims": "305 × 152 × 64 mm", "gross_kg": 19.72, "kah": 14.51, "L_m": 0.305, "r_m": 0.062, "dv": 0.2, "url": "https://www.cathprocp.com/zinc-sacrificial-anodes.html"}, {"sku": "CP-AS-114", "cat": "PORT", "name": "Liman Çelik Kazık & İskele Stand-Off HYAL Alüminyum Anot (DNV-RP-B401)", "role": "Manufacturer (Doğrudan Dökümhane)", "dims": "1500 × (148+178) × 170 mm", "gross_kg": 121.0, "kah": 228.0, "L_m": 1.5, "r_m": 0.104, "dv": 0.25, "url": "https://www.cathprocp.com/aluminum-sacrificial-anodes.html"}, {"sku": "PKG-HP-32D5", "cat": "PIPE", "name": "Ön Paketli Yüksek Potansiyelli Magnezyum Anot 32 lb (75/20/5 Dolgulu ASTM B843 M1C)", "role": "Manufacturer (Doğrudan Dökümhane)", "dims": "750 × Ø210 mm pamuklu dolgu torbalı", "gross_kg": 33.6, "kah": 15.95, "L_m": 0.75, "r_m": 0.105, "dv": 0.9, "url": "https://www.cathprocp.com/prepackaged-magnesium-anodes.html"}, {"sku": "ZR-PLS-15.88x22.23", "cat": "AC", "name": "ASTM B418 Tip II Yüksek Saflıkta (%99,99) AC Mitigasyon Çinko Şerit Anot (152 m)", "role": "Manufacturer (Doğrudan Döküm & Ekstrüzyon)", "dims": "15,9 × 22,2 mm elmas kesit (152 m kangal)", "gross_kg": 231.0, "kah": 151.0, "L_m": 152.0, "r_m": 0.01, "dv": 0.2, "url": "https://www.cathprocp.com/zinc_ribbon_anodes/zinc.html"}];
     const PRESETS = {
       drydock:  { sku: "AL16-003", area: 6400,  fc: 20,  j: 90, rho: 24,   life: 5 },
       port:     { sku: "CP-AS-114",area: 5200,  fc: 18,  j: 85, rho: 26,   life: 25 },
       pipeline: { sku: "PKG-HP-32D5", area: 14500, fc: 2.5, j: 15, rho: 2400, life: 20 },
-      ac:       { sku: "ZR-PLS-15.9x22.2", area: 4200, fc: 2.0, j: 18, rho: 1800, life: 25 }
+      ac:       { sku: "ZR-PLS-15.88x22.23", area: 4200, fc: 2.0, j: 18, rho: 1800, life: 25 }
     };
 
     let lastTr = null;

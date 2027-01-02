@@ -297,7 +297,7 @@
   </main>
 
   <script>
-    const ITEMS = [{"sku": "CP-TS-08-CS", "role": "Supplier (Non-Hazardous Industrial Post)", "name": "8-Terminal Pipeline CP Monitoring Test Station (Terminal Board, Removable Links & Calibrated Shunt)", "gross_kg": 14.2, "url": "https://www.cathprocp.com/cathodic-protection-test-stations.html"}, {"sku": "CP-COUP-100", "role": "Supplier (Dual-Lead Coupon Assembly)", "name": "100 cm² Dual-Lead Pipeline Steel Polarization Coupon (EN 13509 / AMPP TM0497 IR-Free Instant-Off)", "gross_kg": 1.8, "url": "https://www.cathprocp.com/polarization-coupons-probes.html"}, {"sku": "CP-REF-CSE-DRY", "role": "Supplier (Dry-Shipped Assembly)", "name": "Permanent Buried Cu/CuSO4 Reference Electrode w/ Soil Access Tube Lead (Dry-Shipped for Air/Sea Freight)", "gross_kg": 1.5, "url": "https://www.cathprocp.com/cu-cuso4-reference-electrodes.html"}, {"sku": "PKG-HP-32D5", "role": "Manufacturer (Direct Foundry)", "name": "32 lb Pre-Packaged High-Potential Magnesium Anode (75/20/5 Backfill ASTM B843 M1C — Hotspot & Crossing Boost)", "gross_kg": 33.6, "url": "https://www.cathprocp.com/prepackaged-magnesium-anodes.html"}, {"sku": "ZR-STD-12.7x14.2", "role": "Manufacturer (Direct Foundry)", "name": "ASTM B418 Type II Standard Diamond Zinc Ribbon (305 m Coil — Cased-Crossing Annulus / AC Grounding)", "gross_kg": 215.0, "url": "https://www.cathprocp.com/models/zinc-ribbon-12x14-standard-astm-b418.html"}];
+    const ITEMS = [{"sku": "CP-TS-08-CS", "role": "Supplier (Non-Hazardous Industrial Post)", "name": "8-Terminal Pipeline CP Monitoring Test Station (Terminal Board, Removable Links & Calibrated Shunt)", "gross_kg": 14.2, "url": "https://www.cathprocp.com/cathodic-protection-test-stations.html"}, {"sku": "CP-COUP-100", "role": "Supplier (Dual-Lead Coupon Assembly)", "name": "100 cm² Dual-Lead Pipeline Steel Polarization Coupon (EN 13509 / AMPP TM0497 IR-Free Instant-Off)", "gross_kg": 1.8, "url": "https://www.cathprocp.com/polarization-coupons-probes.html"}, {"sku": "CP-REF-CSE-DRY", "role": "Supplier (Dry-Shipped Assembly)", "name": "Permanent Buried Cu/CuSO4 Reference Electrode w/ Soil Access Tube Lead (Dry-Shipped for Air/Sea Freight)", "gross_kg": 1.5, "url": "https://www.cathprocp.com/cu-cuso4-reference-electrodes.html"}, {"sku": "PKG-HP-32D5", "role": "Manufacturer (Direct Foundry)", "name": "32 lb Pre-Packaged High-Potential Magnesium Anode (75/20/5 Backfill ASTM B843 M1C — Hotspot & Crossing Boost)", "gross_kg": 33.6, "url": "https://www.cathprocp.com/prepackaged-magnesium-anodes.html"}, {"sku": "ZR-STD-II", "role": "Manufacturer (Direct Foundry)", "name": "ASTM B418 Type II Standard Diamond Zinc Ribbon (305 m Coil — Cased-Crossing Annulus / AC Grounding)", "gross_kg": 272.4, "url": "https://www.cathprocp.com/models/zinc-ribbon-12x14-standard-astm-b418.html"}];
     const PRESETS = {
       new85km:       { eon: -1040, eoff: -935,  enat: -560, ecas: -585, shift: 8,   acV: 4.5,  km: 85, pitch: 1.0, cross: 12, ratio: 25 },
       metallicshort: { eon: -810,  eoff: -760,  enat: -550, ecas: -752, shift: 115, acV: 6.0,  km: 42, pitch: 1.0, cross: 8,  ratio: 40 },
@@ -347,7 +347,7 @@
       const nMg32 = cross * 2 + ((!okCp || !casOk) ? Math.max(6, Math.ceil(km * 0.25)) : 0);
       const nZnCoils = acV >= 15 ? Math.max(2, Math.ceil((km * 0.15 * 1000) / 305)) : 0;
 
-      const totGross = nTotTs * 14.2 + nCoupons * 1.8 + nDryCse * 1.5 + nMg32 * 33.6 + nZnCoils * 215.0;
+      const totGross = nTotTs * 14.2 + nCoupons * 1.8 + nDryCse * 1.5 + nMg32 * 33.6 + nZnCoils * 272.4;
       const crates = Math.max(1, Math.ceil(totGross / 1500));
 
       document.getElementById("sk1Box").className = okCp ? "kpi gov" : "kpi warn";
@@ -377,7 +377,7 @@
         </tr>
       `).join("");
 
-      const msg = `Hello CathPro, please quote consolidated pipeline CP monitoring & crossing MTO (${km} km route, ${cross} crossings): CP-TS-08-CS test stations (Supplier, non-hazardous standard post) x ${nTotTs} pcs + CP-COUP-100 dual-lead polarization coupons (Supplier) x ${nCoupons} pcs + CP-REF-CSE-DRY dry-shipped permanent Cu/CuSO4 electrodes (Supplier) x ${nDryCse} pcs + PKG-HP-32D5 32lb packaged magnesium anodes (Manufacturer) x ${nMg32} pcs${nZnCoils > 0 ? ' + ZR-STD-12.7x14.2 zinc ribbon x ' + nZnCoils + ' coils' : ''} (Total gross weight: ${totGross.toFixed(1)} kg in ${crates} fumigation-free plywood crates <=1,500 kg). Delivery: ${port}.`;
+      const msg = `Hello CathPro, please quote consolidated pipeline CP monitoring & crossing MTO (${km} km route, ${cross} crossings): CP-TS-08-CS test stations (Supplier, non-hazardous standard post) x ${nTotTs} pcs + CP-COUP-100 dual-lead polarization coupons (Supplier) x ${nCoupons} pcs + CP-REF-CSE-DRY dry-shipped permanent Cu/CuSO4 electrodes (Supplier) x ${nDryCse} pcs + PKG-HP-32D5 32lb packaged magnesium anodes (Manufacturer) x ${nMg32} pcs${nZnCoils > 0 ? ' + ZR-STD-II zinc ribbon x ' + nZnCoils + ' coils' : ''} (Total gross weight: ${totGross.toFixed(1)} kg in ${crates} fumigation-free plywood crates <=1,500 kg). Delivery: ${port}.`;
       document.getElementById("svCtaTxt").textContent = msg;
       const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
       document.getElementById("svWaBtn").href = wa;
@@ -419,7 +419,7 @@
         `PKG-HP-32D5,"32 lb Pre-Packaged High-Potential Magnesium Anode",Manufacturer,${lastSv.nMg32},pcs,33.6,"${lastSv.port}"`
       ];
       if (lastSv.nZnCoils > 0) {
-        rows.push(`ZR-STD-12.7x14.2,"ASTM B418 Type II Zinc Ribbon (305m Coil)",Manufacturer,${lastSv.nZnCoils},coils,215.0,"${lastSv.port}"`);
+        rows.push(`ZR-STD-II,"ASTM B418 Type II Zinc Ribbon (305m Coil)",Manufacturer,${lastSv.nZnCoils},coils,272.4,"${lastSv.port}"`);
       }
       const blob = new Blob(["\uFEFF" + rows.join("\n")], { type: "text/csv;charset=utf-8" });
       const a = document.createElement("a");

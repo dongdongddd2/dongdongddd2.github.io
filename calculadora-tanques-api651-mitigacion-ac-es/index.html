@@ -260,8 +260,8 @@
                 <label for="znProfile">Perfil Cinta de Zinc (Fundición Directa)</label>
                 <select id="znProfile">
                   <option value="ZR-STD-12.7x15.9">ZR-STD-12.7x15.9 — 1/2 × 5/8" (bobina 305 m · 274,5 kg bruto)</option>
-                  <option value="ZR-PLS-15.9x22.2" selected>ZR-PLS-15.9x22.2 — 5/8 × 7/8" (bobina 152 m · 231,0 kg bruto)</option>
-                  <option value="ZR-SUP-25.4x31.8">ZR-SUP-25.4x31.8 — 1 × 1-1/4" (bobina 76 m · 278,0 kg bruto)</option>
+                  <option value="ZR-PLS-15.88x22.23" selected>ZR-PLS-15.88x22.23 — 5/8 × 7/8" (bobina 152 m · 231,0 kg bruto)</option>
+                  <option value="ZR-SUP-25.40x31.75">ZR-SUP-25.40x31.75 — 1 × 1-1/4" (bobina 76 m · 278,0 kg bruto)</option>
                 </select>
               </div>
             </div>
@@ -492,10 +492,10 @@
 
         const mapZn = {
           "ZR-STD-12.7x15.9": { coilM: 305, uKg: 274.5, dEq: 0.0145 },
-          "ZR-PLS-15.9x22.2": { coilM: 152, uKg: 231.0, dEq: 0.0190 },
-          "ZR-SUP-25.4x31.8": { coilM: 76,  uKg: 278.0, dEq: 0.0285 }
+          "ZR-PLS-15.88x22.23": { coilM: 152, uKg: 231.0, dEq: 0.0190 },
+          "ZR-SUP-25.40x31.75": { coilM: 76,  uKg: 278.0, dEq: 0.0285 }
         };
-        const p = mapZn[sku] || mapZn["ZR-PLS-15.9x22.2"];
+        const p = mapZn[sku] || mapZn["ZR-PLS-15.88x22.23"];
         const totRibM = L * sides * 1.05;
         const coils = Math.ceil(totRibM / p.coilM);
         const rhoM = rho / 100;

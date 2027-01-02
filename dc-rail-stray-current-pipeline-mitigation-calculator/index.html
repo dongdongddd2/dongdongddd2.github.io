@@ -132,7 +132,7 @@
       <h1>EN 50162 &amp; ISO 21857 DC Rail / Metro Stray-Current Pipeline Corrosion &amp; Mitigation MTO Calculator</h1>
       <p>Quantifies dynamic DC traction stray-current pickup and anodic holiday wall perforation risk near traction substations (<code>9.13 kg Fe / A&middot;yr</code> Faraday dissolution), then sizes an integrated <code>EN 50162 / ISO 21857</code> mitigation bill of materials: sacrificial <code>ASTM B418 Type II</code> zinc ribbon discharge mats, potential-controlled <code>MMO</code> station anodes, and dynamic <code>IR-Free</code> coupon + dry-shipped <code>Cu/CuSO4</code> monitoring posts.</p>
       <div class="scope-banner">
-        <strong>Manufacturer vs Supplier Role &amp; Gross-Weight Basis:</strong> <code>ASTM B418 Type II</code> Diamond Zinc Ribbon coils (<code>ZR-STD-12.7x14.2</code>, <code>215.0 kg</code> gross/305 m coil) are manufactured directly at CathPro's foundry (<strong>Manufacturer</strong>). Tubular MMO anodes, standard non-hazardous test stations, dual-lead polarization coupons, and dry-shipped permanent <code>Cu/CuSO4</code> reference electrodes (zero loose copper-sulfate crystals or liquid chemicals) are supplied under <strong>Supplier</strong> role. All MTO weights state <strong>Complete Unit Assembly Gross Weight (kg)</strong> in fumigation-free plywood crates (&le; 1,500 kg gross/crate).
+        <strong>Manufacturer vs Supplier Role &amp; Gross-Weight Basis:</strong> <code>ASTM B418 Type II</code> Diamond Zinc Ribbon coils (<code>ZR-STD-II</code>, <code>272.4 kg</code> gross/305 m coil) are manufactured directly at CathPro's foundry (<strong>Manufacturer</strong>). Tubular MMO anodes, standard non-hazardous test stations, dual-lead polarization coupons, and dry-shipped permanent <code>Cu/CuSO4</code> reference electrodes (zero loose copper-sulfate crystals or liquid chemicals) are supplied under <strong>Supplier</strong> role. All MTO weights state <strong>Complete Unit Assembly Gross Weight (kg)</strong> in fumigation-free plywood crates (&le; 1,500 kg gross/crate).
       </div>
     </div>
   </header>
@@ -323,7 +323,7 @@
       const monPosts = Math.max(3, Math.ceil(corKm / 0.5) + 1); // Every 500 m along rail corridor
 
       const lines = [
-        { sku: "ZR-STD-12.7x14.2", role: "Manufacturer", desc: "ASTM B418 Type II Diamond Zinc Ribbon (12.7×14.2 mm × 305 m Coil) Sacrificial Stray-Current Discharge Mat", qty: zrCoils, unit: "coils", ug: 215.0, url: "https://www.cathprocp.com/models/zinc-ribbon-12x14-standard-astm-b418.html" },
+        { sku: "ZR-STD-II", role: "Manufacturer", desc: "ASTM B418 Type II Diamond Zinc Ribbon (12.70L.28 mm × 305 m Coil) Sacrificial Stray-Current Discharge Mat", qty: zrCoils, unit: "coils", ug: 272.4, url: "https://www.cathprocp.com/models/zinc-ribbon-12x14-standard-astm-b418.html" },
         { sku: "CP-MMO-25x1000",   role: "Supplier",     desc: "Tubular MMO Titanium Anode Ø25×1000 mm for Potential-Controlled Substation Groundbed", qty: mmoPcs, unit: "pcs", ug: 2.2, url: "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html" },
         { sku: "CP-TS-08-CS",      role: "Supplier",     desc: "Non-Hazardous 8-Terminal Stray-Current Monitoring Test Post (500 m Spacing)", qty: monPosts, unit: "pcs", ug: 11.5, url: "https://www.cathprocp.com/cathodic-protection-test-stations.html" },
         { sku: "CP-COUP-100",      role: "Supplier",     desc: "100 cm² Dual-Lead IR-Free Stray-Current Polarization Coupon (ISO 21857)", qty: monPosts, unit: "pcs", ug: 1.4, url: "https://www.cathprocp.com/polarization-coupons-probes.html" },
@@ -336,14 +336,14 @@
       document.getElementById("sck1V").textContent = perfYears < 2 ? `${(perfYears * 12).toFixed(1)} mos` : `${perfYears.toFixed(1)} yrs`;
       document.getElementById("sck1S").textContent = `${penMmYr.toFixed(2)} mm/yr @ ${holCm2} cm² holiday`;
       document.getElementById("sck2V").textContent = `${zrCoils} coils`;
-      document.getElementById("sck2S").textContent = `${Math.round(zrMeters).toLocaleString("en-US")} m ZR-STD-12.7x14.2`;
+      document.getElementById("sck2S").textContent = `${Math.round(zrMeters).toLocaleString("en-US")} m ZR-STD-II`;
       document.getElementById("sck3V").textContent = `${monPosts} stations`;
       document.getElementById("sck3S").textContent = `+ ${mmoPcs} × CP-MMO-25x1000`;
       document.getElementById("sck4V").textContent = `${totGross.toLocaleString("en-US", {maximumFractionDigits: 1})} kg`;
       document.getElementById("sck4S").textContent = `${crates} crate(s) (<=1,500 kg gross)`;
 
       document.getElementById("scAudit").innerHTML =
-        `<strong>EN 50162 / ISO 21857 Faraday Audit:</strong> A <strong>+${mv} mV</strong> anodic shift (${Math.round(duty*100)}% traction duty, &rho; = ${rho} &Omega;&middot;cm) drives <strong>${iHolPeakMa.toFixed(1)} mA</strong> peak discharge through a ${holCm2} cm&sup2; coating holiday &mdash; thinning a ${wtMm} mm steel wall at <strong>${penMmYr.toFixed(2)} mm/yr</strong>. Continuous bonding to <strong>${zrCoils} coils of ZR-STD-12.7x14.2</strong> (Manufacturer) + <strong>${mmoPcs} × CP-MMO-25x1000</strong> (Supplier) safely diverts earth return current off the pipe wall.`;
+        `<strong>EN 50162 / ISO 21857 Faraday Audit:</strong> A <strong>+${mv} mV</strong> anodic shift (${Math.round(duty*100)}% traction duty, &rho; = ${rho} &Omega;&middot;cm) drives <strong>${iHolPeakMa.toFixed(1)} mA</strong> peak discharge through a ${holCm2} cm&sup2; coating holiday &mdash; thinning a ${wtMm} mm steel wall at <strong>${penMmYr.toFixed(2)} mm/yr</strong>. Continuous bonding to <strong>${zrCoils} coils of ZR-STD-II</strong> (Manufacturer) + <strong>${mmoPcs} × CP-MMO-25x1000</strong> (Supplier) safely diverts earth return current off the pipe wall.`;
 
       document.getElementById("scBody").innerHTML = lines.map(x => `
         <tr>
@@ -355,7 +355,7 @@
         </tr>
       `).join("");
 
-      const msg = `Hello CathPro, please quote EN 50162 / ISO 21857 DC Rail Stray-Current Mitigation MTO (${corKm} km corridor, ${anodKm} km anodic zone, +${mv} mV shift): ZR-STD-12.7x14.2 Zinc Ribbon (Manufacturer) x ${zrCoils} coils + CP-MMO-25x1000 (Supplier) x ${mmoPcs} pcs + Monitoring Stations/Coupons/Dry-CSE (Supplier) x ${monPosts} sets (Total gross weight: ${totGross.toFixed(1)} kg in ${crates} fumigation-free plywood crates <=1,500 kg). Delivery: ${port}.`;
+      const msg = `Hello CathPro, please quote EN 50162 / ISO 21857 DC Rail Stray-Current Mitigation MTO (${corKm} km corridor, ${anodKm} km anodic zone, +${mv} mV shift): ZR-STD-II Zinc Ribbon (Manufacturer) x ${zrCoils} coils + CP-MMO-25x1000 (Supplier) x ${mmoPcs} pcs + Monitoring Stations/Coupons/Dry-CSE (Supplier) x ${monPosts} sets (Total gross weight: ${totGross.toFixed(1)} kg in ${crates} fumigation-free plywood crates <=1,500 kg). Delivery: ${port}.`;
       document.getElementById("scCtaTxt").textContent = msg;
       const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
       document.getElementById("scWaBtn").href = wa;

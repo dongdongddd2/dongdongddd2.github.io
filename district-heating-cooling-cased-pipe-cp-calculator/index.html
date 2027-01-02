@@ -661,11 +661,11 @@
         </button>
         <button type="button" class="preset-btn" data-preset="chilled_water" aria-pressed="false">
           <strong>2. District Cooling / Chilled-Water Casing Loop (12 &deg;C)</strong>
-          <span>2,400 m · OD 610 mm · 200 joints (12% f_s) · ZR-STD-12.7x14.2 Ribbon</span>
+          <span>2,400 m · OD 610 mm · 200 joints (12% f_s) · ZR-STD-II Ribbon</span>
         </button>
         <button type="button" class="preset-btn" data-preset="urban_crossing" aria-pressed="false">
           <strong>3. Urban Tramway / Road Cased Conduit (38 &deg;C, High Sleeve Wear)</strong>
-          <span>650 m · OD 406 mm · 25% sleeve wear · ZR-PLS-15.9x22.2 Plus Ribbon</span>
+          <span>650 m · OD 406 mm · 25% sleeve wear · ZR-PLS-15.88x22.23 Plus Ribbon</span>
         </button>
         <button type="button" class="preset-btn" data-preset="arid_steam" aria-pressed="false">
           <strong>4. High-Resistivity Soil Steam / High-Temp DH Line (65 &deg;C)</strong>
@@ -687,8 +687,8 @@
                 <option value="PKG-HP-32D5" selected>PKG-HP-32D5 · 32 lb High-Potential Mg (33.6 kg · 15.95 kAh)</option>
                 <option value="PKG-HP-17D3">PKG-HP-17D3 · 17 lb High-Potential Mg (20.4 kg · 8.47 kAh)</option>
                 <option value="AZ63B-32D5">AZ63B-32D5 · 32 lb Standard-Pot. Mg (33.6 kg · 15.95 kAh)</option>
-                <option value="ZR-STD-12.7x14.2">ZR-STD-12.7x14.2 · Std Zn Ribbon (136.1 kg / 152.4 m coil)</option>
-                <option value="ZR-PLS-15.9x22.2">ZR-PLS-15.9x22.2 · Plus Zn Ribbon (108.9 kg / 61.0 m coil)</option>
+                <option value="ZR-STD-II">ZR-STD-II · Std Zn Ribbon (136.1 kg / 152.4 m coil)</option>
+                <option value="ZR-PLS-15.88x22.23">ZR-PLS-15.88x22.23 · Plus Zn Ribbon (108.9 kg / 61.0 m coil)</option>
               </select>
             </div>
             <div class="field">
@@ -866,7 +866,7 @@
                 <rect x="84" y="216" width="60" height="58" rx="12" fill="url(#bfHatch)" stroke="#34d399" stroke-width="1.5" stroke-dasharray="4,3"/>
                 <polygon points="114,227 132,245 114,263 96,245" fill="#e2e8f0" stroke="#38bdf8" stroke-width="2.2"/>
                 <circle cx="114" cy="245" r="4" fill="#f59e0b" stroke="#0f172a" stroke-width="1.2"/>
-                <text id="svgZnLabel" x="114" y="294" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="bold" font-family="monospace">ZR-STD-12.7x14.2</text>
+                <text id="svgZnLabel" x="114" y="294" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="bold" font-family="monospace">ZR-STD-II</text>
                 <path d="M 114 227 L 114 128 L 430 128 L 430 84" fill="none" stroke="#22c55e" stroke-width="2.2"/>
               </g>
 
@@ -1038,7 +1038,7 @@
           url: 'https://www.cathprocp.com/models/az63b-32d5-standard-magnesium-anode.html'
         },
         {
-          sku: 'ZR-STD-12.7x14.2',
+          sku: 'ZR-STD-II',
           type: 'ZN_RIBBON',
           role: 'Manufacturer (Direct Foundry)',
           name: 'ASTM B418 Type II Standard Diamond Zinc Ribbon (152.4 m Export Coil, 0.893 kg/m Gross)',
@@ -1053,7 +1053,7 @@
           url: 'https://www.cathprocp.com/models/zinc-ribbon-12x14-standard-astm-b418.html'
         },
         {
-          sku: 'ZR-PLS-15.9x22.2',
+          sku: 'ZR-PLS-15.88x22.23',
           type: 'ZN_RIBBON',
           role: 'Manufacturer (Direct Foundry)',
           name: 'ASTM B418 Type II Plus Diamond Zinc Ribbon (61.0 m Export Coil, 1.785 kg/m Gross)',
@@ -1106,12 +1106,12 @@
           j0: 20, tsPitch: 250, depth: 1.2, incMon: true
         },
         chilled_water: {
-          sku: 'ZR-STD-12.7x14.2', len: 2400, od: 610, jointPitch: 12, life: 30,
+          sku: 'ZR-STD-II', len: 2400, od: 610, jointPitch: 12, life: 30,
           fcBarrel: 1.5, fsSleeve: 12, rhoAmb: 1600, tempAmb: 15, tempCas: 12,
           j0: 18, tsPitch: 250, depth: 1.2, incMon: true
         },
         urban_crossing: {
-          sku: 'ZR-PLS-15.9x22.2', len: 650, od: 406, jointPitch: 12, life: 25,
+          sku: 'ZR-PLS-15.88x22.23', len: 650, od: 406, jointPitch: 12, life: 25,
           fcBarrel: 3.0, fsSleeve: 25, rhoAmb: 2200, tempAmb: 14, tempCas: 38,
           j0: 22, tsPitch: 200, depth: 1.4, incMon: true
         },
