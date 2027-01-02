@@ -8,13 +8,13 @@ An open, standards-referenced corrosion engineering portal and open-data reposit
 
 ## 1. International Standards & Alloy Selection Cross-Walk
 
-| Alloy / CP System | Governing International Standards | Screening Potential (`Ag/AgCl` / `CSE`) | Design Capacity (`Ah/kg`) | Density (`kg/m³`) | Valid Service Electrolyte & Temperature Window | Critical Engineering Mismatch Hazards |
+| Alloy / CP System | Governing International Standards | Screening Potential (Seawater / Soil Scale) | Design Capacity (`Ah/kg`) | Density (`kg/m³`) | Valid Service Electrolyte & Temperature Window | Critical Engineering Mismatch Hazards |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **HYAL Al-Zn-In Aluminum** (`Manufacturer · In-House Foundry`) | `DNV-RP-B401`, `ISO 15589-2`, `EN 12496`, `ISO 9351` *(HYAL alloy material certified under `DNV TAS0000505`)* | `-1.05 to -1.10 V` vs `Ag/AgCl` (`-1.10 to -1.15 V` vs `CSE`) | `2,000` (seawater `<=30°C`) / `1,500` (seabed mud `<=30°C`) | `2,750` | Seawater, seabed mud, ship hulls & ballast tanks (`15-500 ohm·cm`, derate `>30°C`) | Passivates (`Al2O3` film) in onshore buried soil or chloride-poor freshwater; prohibited in potable water tanks. |
+| **HYAL Al-Zn-In Aluminum** (`Manufacturer · In-House Foundry`) | `DNV-RP-B401`, `ISO 15589-2`, `EN 12496`, `ISO 9351` *(HYAL alloy material certified under `DNV TAS0000505`)* | `-1.05 to -1.10 V` (seawater reference scale) (`-1.10 to -1.15 V` vs `CSE`) | `2,000` (seawater `<=30°C`) / `1,500` (seabed mud `<=30°C`) | `2,750` | Seawater, seabed mud, ship hulls & ballast tanks (`15-500 ohm·cm`, derate `>30°C`) | Passivates (`Al2O3` film) in onshore buried soil or chloride-poor freshwater; prohibited in potable water tanks. |
 | **ASTM B843 M1C High-Potential Mg** (`Manufacturer · In-House Foundry`) | `ASTM B843 M1C`, `ASTM G97`, `ISO 15589-1`, `NACE SP0169` | Request the M1C test report with measurement conditions | `1,100` (at 50% efficiency in 75/20/5 backfill) | `1,740` | Medium-to-high resistivity buried soil (`1,500-10,000 ohm·cm`), freshwater vessels | Hydrogen embrittlement, coating disbondment & rapid depletion in open seawater; incendive impact sparking hazard in hydrocarbon tanker ballast tanks. |
 | **ASTM B843 AZ63B (H1C) Standard Mg** (`Manufacturer · In-House Foundry`) | `ASTM B843 AZ63B`, `ASTM G97`, `EN 12438`, `ISO 15589-1` | Request the AZ63B test report with measurement conditions | `1,100` | `1,770` | Low-to-medium resistivity soil (`600-3,000 ohm·cm`) & freshwater structures | Over-protection in open seawater; prohibited in oil/chemical tanker cargo-adjacent ballast tanks. |
-| **ASTM B418 Cast Marine Zinc (Type I & Type II)** (`Manufacturer · In-House Foundry`) | `ASTM B418`, `MIL-DTL-18001L`, `DNV-RP-B401`, `EN 12496`, `ISO 9351`, `IMPA 67` | `-1.00 to -1.05 V` vs `Ag/AgCl` (`-1.10 V` vs `CSE`) | `780` (seawater) / `700` (marine sediment) | `7,140` | Seawater, brackish estuaries, ship hulls, condensers & ballast tanks (`<=50°C`) | Intergranular passivation above `~50°C`; galvanic polarity reversal above `~60°C` in hot bicarbonate freshwater; request a material declaration and batch chemistry for IHM review. |
-| **ASTM B418 Type II Steel-Core Diamond Zinc Ribbon** (`Manufacturer · In-House Extrusion`) | `ASTM B418 Type II (UNS Z13000)`, `ISO 18086`, `NACE SP0177`, `API RP 651` | `-1.05 V` vs `Ag/AgCl` (`-1.10 V` vs `CSE`) | `740` (soil / sand pad) | `7,140` | HVAC pipeline induced-AC mitigation corridors, low-resistivity soil, AST sand pads (`<=50°C`) | Passivates above `~50°C` or in dry carbonate-crusted high-resistivity soils (`>2,500 ohm·cm`). |
+| **ASTM B418 Cast Marine Zinc (Type I & Type II)** (`Manufacturer · In-House Foundry`) | `ASTM B418`, `MIL-DTL-18001L`, `DNV-RP-B401`, `EN 12496`, `ISO 9351`, `IMPA 67` | `-1.00 to -1.05 V` (seawater reference scale) (`-1.10 V` vs `CSE`) | `780` (seawater) / `700` (marine sediment) | `7,140` | Seawater, brackish estuaries, ship hulls, condensers & ballast tanks (`<=50°C`) | Intergranular passivation above `~50°C`; galvanic polarity reversal above `~60°C` in hot bicarbonate freshwater; request a material declaration and batch chemistry for IHM review. |
+| **ASTM B418 Type II Steel-Core Diamond Zinc Ribbon** (`Manufacturer · In-House Extrusion`) | `ASTM B418 Type II (UNS Z13000)`, `ISO 18086`, `NACE SP0177`, `API RP 651` | `-1.05 V` (seawater reference scale) (`-1.10 V` vs `CSE`) | `740` (soil / sand pad) | `7,140` | HVAC pipeline induced-AC mitigation corridors, low-resistivity soil, AST sand pads (`<=50°C`) | Passivates above `~50°C` or in dry carbonate-crusted high-resistivity soils (`>2,500 ohm·cm`). |
 | **IrO2-Ta2O5 MMO Coated Titanium ICCP** (`Supplier · Documented Project Package`) | `ASTM B338`, `ASTM B265`, `ISO 19097-2`, `ISO 15589-1`, `API RP 651`, `NACE SP0572` | External DC Rectifier Driven | Specify medium, output and design life | `4,510` (Ti Gr.1/2 substrate) | High-resistivity soil (`>10,000 ohm·cm`), AST tank bottom sand pads, trunk pipelines, jetties | Requires external DC power, interference testing, and Ti substrate breakdown voltage margin control. |
 
 ---
@@ -33,7 +33,7 @@ where:
 - $f_{c,\text{mean}}$ = mean coating breakdown factor over design life ($0 \le f_{c,\text{mean}} \le 1.0$)
 - $t_f$ = design service life ($\text{years}$, using $8766\ \text{h/yr}$)
 
-### 2.2 Theoretical Consumption Rate & Minimum Sacrificial Alloy Mass (Faraday's Law)
+### 2.2 Theoretical Consumption Rate & Minimum Faraday Sizing Mass (Faraday's Law)
 
 $$\dot{m}_{\text{annual}} = \frac{I_{\text{mean}} \cdot 8766}{\varepsilon(T)} \quad [\text{kg/yr}]$$
 
@@ -98,3 +98,12 @@ Use the [parts list](https://dongdongddd2.github.io/cathodic-protection-standard
 - **[MIL-DTL-18001L (ZHS-23 / ZHS-42 / ZHC-42) & IMPA 67 Drydock Anode Hub](https://dongdongddd2.github.io/mil-dtl-18001l-zhs23-zhs42-impa67-marine-anode-hub/)**
 - **[DNV TAS0000505 (HYAL Alloy Material) Offshore Anode & 12-Model 3D STEP/DXF CAD Library](https://dongdongddd2.github.io/dnv-tas0000505-hyal-offshore-aluminum-anode-3d-cad-hub/)**
 - **[Direct Buyer RFQ Form](https://dongdongddd2.github.io/CathPro-RFQ.html)** · **[215-Reference BOM List Builder](https://dongdongddd2.github.io/cathodic-protection-standards-cross-reference-atlas/?via=GH006)**
+
+
+## CathPro V3 Top-5 Master Engineering Guides (2027-01-02)
+- [Al-Zn-In Foundry Audit & Batch Acceptance Checklist](https://www.cathprocp.com/guides/aluminum-anode-foundry-audit-and-acceptance-checklist.html)
+- [Offshore Wind Monopile Stand-Off Anodes (<0.25 t) DNV-RP-B401 Check](https://www.cathprocp.com/guides/offshore-wind-monopile-standoff-aluminum-anode-dnv-rp-b401.html)
+- [300 mm Steel Sheet Pile Pan Weld-On Aluminum Anode Fit & Sizing](https://www.cathprocp.com/guides/steel-sheet-pile-pan-weld-on-aluminum-anode-fit-sizing.html)
+- [SWRO Intake Screen & Heat Exchanger Water Box Anodes (≤35 °C)](https://www.cathprocp.com/guides/swro-intake-screen-and-heat-exchanger-waterbox-anode-selection.html)
+- [Desalination Shutdown Direct-Foundry Anode Qualification](https://www.cathprocp.com/guides/desalination-outage-waterbox-anode-foundry-procurement.html)
+- [Pipeline CP Test Station In-House Fabrication Checklist (Manufacturer: CathPro, MEE Registered)](https://www.cathprocp.com/guides/cathodic-protection-test-station-fabrication-and-buyer-checklist.html)

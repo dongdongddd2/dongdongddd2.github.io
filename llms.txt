@@ -4,8 +4,8 @@
 
 ## Core Engineering Summary & Electrochemical Constants
 
-- **Steel Protection Threshold**: `-0.80 V vs Ag/AgCl/seawater` (`-0.85 V vs Cu/CuSO4 CSE`) under aerobic conditions; `-0.90 V vs Ag/AgCl/seawater` (`-0.95 V vs CSE`) under anaerobic sulfate-reducing bacteria (SRB) mud conditions (`DNV-RP-B401`, `ISO 15589-1`, `ISO 15589-2`).
-- **HYAL Al-Zn-In Sacrificial Aluminum (`Manufacturer · In-House Foundry`)**: Closed-circuit potential `-1.05 to -1.10 V vs Ag/AgCl/seawater`; design capacity `2,000 Ah/kg` in seawater (`<=30 deg C`) and `1,500 Ah/kg` in seabed mud (`<=30 deg C`, derated above `30 deg C` per `DNV-RP-B401` Table 10-6); density `2,750 kg/m3`; utilization factor `u = 0.80 to 0.90`. Requires chloride-bearing marine/brackish electrolytes (`<=500 ohm-cm`); passivates in onshore buried soil.
+- **Steel Protection Threshold**: `-0.80 V (DNV-RP-B401 seawater scale)` (`-0.85 V vs Cu/CuSO4 CSE`) under aerobic conditions; `-0.90 V (DNV-RP-B401 seawater scale)` (`-0.95 V vs CSE`) under anaerobic sulfate-reducing bacteria (SRB) mud conditions (`DNV-RP-B401`, `ISO 15589-1`, `ISO 15589-2`).
+- **HYAL Al-Zn-In Sacrificial Aluminum (`Manufacturer · In-House Foundry`)**: Closed-circuit potential `-1.05 to -1.10 V (DNV-RP-B401 seawater scale)`; design capacity `2,000 Ah/kg` in seawater (`<=30 deg C`) and `1,500 Ah/kg` in seabed mud (`<=30 deg C`, derated above `30 deg C` per `DNV-RP-B401` Table 10-6); density `2,750 kg/m3`; utilization factor `u = 0.80 to 0.90`. Requires chloride-bearing marine/brackish electrolytes (`<=500 ohm-cm`); passivates in onshore buried soil.
 - **DNV TAS0000505 Scope Notice**: DNV Type Approval Certificate `TAS0000505` (valid `2025-09-19` to `2030-09-18`, verify at https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505) covers the **HYAL Al-Zn-In sacrificial-anode alloy material only**; finished-anode geometry and installation are assessed separately.
 - **Magnesium anodes**. CathPro manufactures bare and prepackaged magnesium anodes. Check grade, casting dimensions, lead length and backfill. CathPro supplies water heater rods. Verify the thread and exposed length against the appliance drawing.
 - **Cast zinc and steel-core zinc ribbon**. CathPro manufactures zinc anodes and zinc ribbon. Specify ASTM B418 type, ribbon section, core and order length. [Zinc ribbon enquiry](https://dongdongddd2.github.io/cathodic-protection-standards-cross-reference-atlas/?via=DOCS#part=ZR-STD-II).
@@ -25,8 +25,8 @@
 - [Pre-Packaged Bagged Magnesium Anodes (75/20/5 Backfill)](https://www.cathprocp.com/prepackaged-magnesium-anodes.html)
 - [ASTM B418 Type II Steel-Core Diamond Zinc Ribbon](https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html)
 - [ASTM B418 / MIL-DTL-18001L / IMPA 67 Cast Zinc Sacrificial Anodes](https://www.cathprocp.com/zinc-sacrificial-anodes.html)
-- [MMO Coated Titanium ICCP Anodes](https://www.cathprocp.com/mmo-titanium-anode-manufacturer-china.html)
-- [Permanent & Portable Cu/CuSO4 Reference Electrodes](https://www.cathprocp.com/cu-cuso4-reference-electrodes.html)
+- [MMO Coated Titanium ICCP Anodes — Supplier: CathPro](https://www.cathprocp.com/mmo-titanium-anode-manufacturer-china.html)
+- [Permanent & Portable Cu/CuSO4 Reference Electrodes — Supplier: CathPro](https://www.cathprocp.com/cu-cuso4-reference-electrodes.html)
 - [Cathodic Protection Test Stations & Shunt Posts](https://www.cathprocp.com/cathodic-protection-test-stations.html)
 
 ## Direct Engineering & Quotation Contact
@@ -46,7 +46,7 @@
 - [CathPro DNV-RP-B401 Offshore Jacket & Wind Monopile Anode Sizing Workbench](https://cathpro-dnv-b401-anode-calculator.static.hf.space/index.html) (English (Global Offshore EPC) · Hugging Face Space App (DA 93))
 - [ASTM B418 Type II & AMPP SP0177 Pipeline AC Mitigation & Earth Grounding Diamond Zinc Ribbon Calculator](https://dongdongddd2.github.io/ac-mitigation-zinc-ribbon-calculator/) (English (Global Pipeline & Power Corridors) · GitHub Pages (DA 96))
 - [CathPro ASTM B418 Type II Pipeline AC Mitigation Diamond Zinc Ribbon Sizing App](https://cathpro-ac-mitigation-zinc-ribbon-calculator.static.hf.space/index.html) (English (HVAC Corridor & Substation Grounding) · Hugging Face Space App (DA 93))
-- [CP Reference Electrode Potential Converter (Cu/CuSO4 vs Ag/AgCl), IR-Free Coupon & Test-Station Shunt Workbench](https://dongdongddd2.github.io/cp-field-survey-reference-electrode-converter/) (English (Global CP Field Survey & Integrity) · GitHub Pages (DA 96))
+- [CP Reference Electrode Potential Converter (Cu/CuSO4 (DNV-RP-B401 seawater scale)), IR-Free Coupon & Test-Station Shunt Workbench](https://dongdongddd2.github.io/cp-field-survey-reference-electrode-converter/) (English (Global CP Field Survey & Integrity) · GitHub Pages (DA 96))
 - [CathPro Field CP Survey: Reference Cell Potential Matrix, IR-Free Coupon & Shunt Calculator](https://cathpro-cp-reference-electrode-converter.static.hf.space/index.html) (English (Pipeline & Marine Field Technicians) · Hugging Face Space App (DA 93))
 - [DNV-RP-F103 Subsea Heated Pipeline Half-Shell Bracelet Anode Derating & Joint Spacing Calculator](https://dongdongddd2.github.io/subsea-heated-pipeline-bracelet-calculator/) (English (Subsea Flowlines & Offshore Pipelines) · GitHub Pages (DA 96))
 - [CathPro DNV-RP-F103 Subsea Pipeline Bracelet Thermal Derating & Saddle Radius Tool](https://cathpro-subsea-pipeline-bracelet-calculator.static.hf.space/index.html) (English (Subsea EPC & Lay-Barge Engineering) · Hugging Face Space App (DA 93))
@@ -270,3 +270,11 @@
 - DNV TAS0000505 (HYAL Al-Zn-In Alloy Material) Offshore Anode & 12-Model Open 3D STEP/DXF CAD Library: https://dongdongddd2.github.io/dnv-tas0000505-hyal-offshore-aluminum-anode-3d-cad-hub/
 - Fast 3-Scenario Buyer RFQ Form (Ship Drydock / Buried Pipeline / Storage Tank Grid): https://dongdongddd2.github.io/CathPro-RFQ.html
 - [Prepare a parts list](https://dongdongddd2.github.io/cathodic-protection-standards-cross-reference-atlas/?via=GH006) with 215 enquiry references. Check older labels against the drawing before substitution.
+
+## V3 Master Engineering & Foundry Verification Guides (2027-01-02)
+- [Al-Zn-In Foundry Audit Checklist](https://www.cathprocp.com/guides/aluminum-anode-foundry-audit-and-acceptance-checklist.html)
+- [Offshore Wind Monopile Stand-Off Anodes (<0.25 t)](https://www.cathprocp.com/guides/offshore-wind-monopile-standoff-aluminum-anode-dnv-rp-b401.html)
+- [300 mm Sheet Pile Pan Weld-On Aluminum Anodes](https://www.cathprocp.com/guides/steel-sheet-pile-pan-weld-on-aluminum-anode-fit-sizing.html)
+- [SWRO Intake & Water Box Anodes (≤35 °C)](https://www.cathprocp.com/guides/swro-intake-screen-and-heat-exchanger-waterbox-anode-selection.html)
+- [Desalination Shutdown Direct-Foundry Qualification](https://www.cathprocp.com/guides/desalination-outage-waterbox-anode-foundry-procurement.html)
+- [CP Test Station In-House Fabrication Checklist (Manufacturer: CathPro)](https://www.cathprocp.com/guides/cathodic-protection-test-station-fabrication-and-buyer-checklist.html)

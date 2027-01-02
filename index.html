@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Sacrificial Anode Calculator &amp; Alloy Selection Matrix (Al vs Mg vs Zn vs MMO) | Open CP Engineering Portal</title>
+  <title>CathPro Sacrificial Anode Calculator &amp; Alloy Selection Matrix | DNV-RP-B401 &amp; ASTM Workbench</title>
   <meta name="description" content="Interactive cathodic protection engineering workbench: compare aluminum vs magnesium vs zinc sacrificial anodes and MMO ICCP per DNV-RP-B401, ASTM B843, ASTM B418, EN 12496, ISO 15589, and API RP 651. Calculate anode consumption rate, Faraday mass, and gross-weight SKU BOM.">
   <link rel="canonical" href="https://dongdongddd2.github.io/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Open Cathodic Protection Engineering Portal: Alloy Matrix &amp; Faraday Anode Calculator">
+  <meta property="og:title" content="CathPro Sacrificial Anode Calculator &amp; Alloy Selection Matrix">
   <meta property="og:description" content="Electrolyte alloy decision engine (Al-Zn-In vs Mg M1C/AZ63B vs Zn Type I/II vs MMO ICCP), Faraday anode consumption rate &amp; sizing calculator, and preliminary BOM exporter.">
   <meta property="og:url" content="https://dongdongddd2.github.io/">
   <meta name="robots" content="index, follow">
@@ -55,7 +55,7 @@
         },
         "featureList": [
           "Electrolyte and Environment Alloy Decision Engine (DNV-RP-B401, ASTM B843, ASTM B418, ISO 15589, EN 12496, API RP 651)",
-          "Anode Consumption Rate and Faraday Alloy Mass Sizing Calculator",
+          "Anode Consumption Rate and Faraday Faraday sizing mass Sizing Calculator",
           "Electrochemical Potential Scale vs Ag/AgCl and Cu/CuSO4 Reference Electrodes",
           "Gross-Weight Sacrificial Anode SKU Matcher and CSV Bill of Materials Exporter"
         ],
@@ -88,7 +88,7 @@
             "name": "How do you perform anode consumption rate calculation and sacrificial anode mass sizing?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "By Faraday's law per DNV-RP-B401 and ISO 15589, mean current demand is I_mean = (A_c * i_mean * f_c_mean) / 1000 in amperes. Total charge demand over design life t_f (years) is Q_total = (I_mean * t_f * 8766) / 1000 in kAh. Annual theoretical alloy consumption rate is m_dot = (I_mean * 8766) / epsilon(T) in kg/year, and minimum required electrochemical alloy mass is M_req = (I_mean * t_f * 8766) / (epsilon(T) * u) in kg, where epsilon(T) is temperature-derated electrochemical capacity (Ah/kg) and u is the anode geometry utilization factor (0.80 to 0.90)."
+              "text": "By Faraday's law per DNV-RP-B401 and ISO 15589, mean current demand is I_mean = (A_c * i_mean * f_c_mean) / 1000 in amperes. Total charge demand over design life t_f (years) is Q_total = (I_mean * t_f * 8766) / 1000 in kAh. Annual theoretical alloy consumption rate is m_dot = (I_mean * 8766) / epsilon(T) in kg/year, and minimum required electrochemical Faraday sizing mass is M_req = (I_mean * t_f * 8766) / (epsilon(T) * u) in kg, where epsilon(T) is temperature-derated electrochemical capacity (Ah/kg) and u is the anode geometry utilization factor (0.80 to 0.90)."
             }
           },
           {
@@ -1249,7 +1249,7 @@
         <div>
           <span class="eyebrow">Standards-Referenced Corrosion Engineering Workbench</span>
           <h1>Interactive Cathodic Protection Alloy Selection Matrix &amp; Faraday Sacrificial Anode Calculator</h1>
-          <p class="hero-lead">
+          <p class="hero-lead">Published by <strong>CathPro</strong> (<strong>Jiaozuo Huayu Magnesium Co., Ltd.</strong>, established in 2001 in Wuzhi County, Jiaozuo, Henan, China): in-house foundry &amp; manufacturer of HYAL Al-Zn-In aluminum, ASTM B843 magnesium, extruded zinc ribbon, cast zinc sacrificial anodes and MEE-permit-registered non-hazardous CP test stations, and consolidated supplier (<code>Supplier: CathPro</code>) of MMO/HSCI impressed-current and monitoring hardware. 
             Compare <strong>Aluminum (HYAL Al-Zn-In) vs. Magnesium (ASTM B843 M1C / AZ63B) vs. Zinc (ASTM B418 Type I / Type II &amp; Ribbon) vs. MMO Titanium ICCP</strong> across electrolyte resistivity and temperature windows. Compute Faraday anode consumption rate, required charge capacity (kAh), and preliminary Bill of Materials (BOM).
           </p>
           <div class="std-pills" aria-label="Referenced international standards">
@@ -1546,7 +1546,7 @@
           <span class="kpi-sub" id="kpi-cap-note">At 2,000 Ah/kg design cap</span>
         </div>
         <div class="kpi-card">
-          <span class="kpi-lbl">Min. Faraday Alloy Mass</span>
+          <span class="kpi-lbl">Min. Faraday Faraday sizing mass</span>
           <span class="kpi-val" id="kpi-mass">1,380.6 kg</span>
           <span class="kpi-sub" id="kpi-util-note">Incl. utilization u = 0.90</span>
         </div>
@@ -2071,25 +2071,39 @@
       <details class="faq-item">
         <summary>2. Aluminum vs. Zinc Anodes: Mass ratio, 50°C passivation threshold, and IHM review</summary>
         <div class="faq-body">
-          <p>Because HYAL Al-Zn-In delivers <code>2,000 Ah/kg</code> at <code>2,750 kg/m³</code> versus <code>780 Ah/kg</code> at <code>7,140 kg/m³</code> for ASTM B418 cast zinc, aluminum achieves the same ampere-hour charge at roughly <strong>39% of the alloy mass</strong>, lowering structural deadweight and drydock handling cost. Furthermore, ASTM B418 marine zinc suffers intergranular corrosion and passivation above <strong>~50°C</strong> (DNV-RP-B401 limit), and can undergo galvanic polarity reversal above ~60°C in hot bicarbonate freshwater. For an Inventory of Hazardous Materials (IHM) review, request a material declaration and check the batch analysis against the project limits.</p>
+          <p>Because HYAL Al-Zn-In delivers <code>2,000 Ah/kg</code> at <code>2,750 kg/m³</code> versus <code>780 Ah/kg</code> at <code>7,140 kg/m³</code> for ASTM B418 cast zinc, aluminum achieves the same ampere-hour charge at roughly <strong>39% of the Faraday sizing mass</strong>, lowering structural deadweight and drydock handling cost. Furthermore, ASTM B418 marine zinc suffers intergranular corrosion and passivation above <strong>~50°C</strong> (DNV-RP-B401 limit), and can undergo galvanic polarity reversal above ~60°C in hot bicarbonate freshwater. For an Inventory of Hazardous Materials (IHM) review, request a material declaration and check the batch analysis against the project limits.</p>
         </div>
       </details>
 
       <details class="faq-item">
         <summary>3. Anode Consumption Rate Calculation &amp; Faraday Sizing Formula</summary>
         <div class="faq-body">
-          <p style="margin-bottom:0;">Under <code>DNV-RP-B401</code> and <code>ISO 15589</code>, compute mean current demand <code>I_mean = (A_c × i_mean × f_c,mean) / 1000</code> [A], total charge <code>Q_total = (I_mean × t_f × 8766) / 1000</code> [kAh], annual consumption rate <code>m_dot = (I_mean × 8766) / epsilon(T)</code> [kg/yr], and minimum Faraday alloy mass <code>M_req = (I_mean × t_f × 8766) / (epsilon(T) × u)</code> [kg], where <code>u</code> is the geometry utilization factor (<code>0.90</code> slender stand-off, <code>0.85</code> flush/ingot/ribbon, <code>0.80</code> bracelet). Commercial BOM scheduling then matches verified unit capacities and reports complete <strong>Unit Gross Weight (kg)</strong> and <strong>Estimated Product Gross Weight (kg)</strong>.</p>
+          <p style="margin-bottom:0;">Under <code>DNV-RP-B401</code> and <code>ISO 15589</code>, compute mean current demand <code>I_mean = (A_c × i_mean × f_c,mean) / 1000</code> [A], total charge <code>Q_total = (I_mean × t_f × 8766) / 1000</code> [kAh], annual consumption rate <code>m_dot = (I_mean × 8766) / epsilon(T)</code> [kg/yr], and minimum Faraday Faraday sizing mass <code>M_req = (I_mean × t_f × 8766) / (epsilon(T) × u)</code> [kg], where <code>u</code> is the geometry utilization factor (<code>0.90</code> slender stand-off, <code>0.85</code> flush/ingot/ribbon, <code>0.80</code> bracelet). Commercial BOM scheduling then matches verified unit capacities and reports complete <strong>Unit Gross Weight (kg)</strong> and <strong>Estimated Product Gross Weight (kg)</strong>.</p>
         </div>
       </details>
 
       <details class="faq-item">
-        <summary>4. DNV TAS0000505 Scope Qualification &amp; US-Destination Magnesium Export Terms</summary>
+        <summary>4. Alloy Certification Boundaries &amp; US Export Terms</summary>
         <div class="faq-body">
           <p><strong>DNV TAS0000505 Scope:</strong> DNV Type Approval Certificate <code>TAS0000505</code> (valid 2025-09-19 to 2030-09-18) covers the <strong>CathPro HYAL Al-Zn-In sacrificial-anode alloy material only</strong>; finished-anode geometry and installation are assessed separately.</p>
           <p style="margin-bottom:0;"><strong>US Magnesium Incoterms Rule:</strong> Magnesium anodes destined for the United States are supplied strictly under <code>FOB Qingdao / EXW Jiaozuo only - US AD/CVD duties for importer's account</code>. Aluminum, cast zinc, zinc ribbon, and MMO titanium packages support standard <code>EXW / FOB / CFR / CIF</code> terms globally.</p>
         </div>
       </details>
     </section>
+  
+    <section class="container" id="v3-foundry-guides" style="margin:2rem auto;padding:1.5rem;background:#ffffff;border:1px solid #d8e0e8;border-radius:14px;">
+      <h2 style="margin-top:0;font-size:1.25rem;">CathPro V3 Verified Foundry Checklists &amp; Application Sizing Guides (2027-01-02)</h2>
+      <p style="margin-bottom:0.9rem;">Cross-verify in-house casting and non-hazardous test station fabrication via <a href="https://permit.mee.gov.cn/perxxgkinfo/xkgkAction!xkgk.action?xkgk=getxxgkContent&amp;dataid=be4a5dae97844377b1b11cd1e39c1cc8" target="_blank" rel="noopener">China MEE Pollutant Discharge Permit Registry</a> and HYAL Al-Zn-In alloy material approval via <a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">DNV Certificate TAS0000505</a> (covers HYAL alloy material only, 2025-09-19 to 2030-09-18):</p>
+      <ul style="line-height:1.75;margin:0;padding-left:1.2rem;">
+        <li><a href="https://www.cathprocp.com/guides/aluminum-anode-foundry-audit-and-acceptance-checklist.html">Al-Zn-In Aluminum Anode Foundry Audit &amp; Batch Acceptance Checklist (1/2, 1/3, 1/4 Sectioning &amp; OES)</a></li>
+        <li><a href="https://www.cathprocp.com/guides/offshore-wind-monopile-standoff-aluminum-anode-dnv-rp-b401.html">Offshore Wind Monopile Stand-Off Anodes (&lt;0.25 t: CP-AS-183 at 202.5 kg &amp; CP-AS-127 at 142.2 kg)</a></li>
+        <li><a href="https://www.cathprocp.com/guides/steel-sheet-pile-pan-weld-on-aluminum-anode-fit-sizing.html">Harbor 300 mm Steel Sheet Pile Pan Weld-On Aluminum Anodes (CP-AS-76 at 80.0 kg &amp; CP-AS-80 at 84.5 kg)</a></li>
+        <li><a href="https://www.cathprocp.com/guides/swro-intake-screen-and-heat-exchanger-waterbox-anode-selection.html">SWRO Seawater Intake Screen &amp; Carbon-Steel Water Box Anodes (&le;35 &deg;C)</a></li>
+        <li><a href="https://www.cathprocp.com/guides/desalination-outage-waterbox-anode-foundry-procurement.html">Desalination Plant Turnaround Direct-Foundry Anode Qualification</a></li>
+        <li><a href="https://www.cathprocp.com/guides/cathodic-protection-test-station-fabrication-and-buyer-checklist.html">Pipeline CP Test Station In-House Fabrication Checklist (CP-TS-SS6 11.5 kg, CP-TS-SS8 13.8 kg, CP-TS-FL6 16.5 kg)</a></li>
+      </ul>
+    </section>
+
   </main>
 
   <footer class="site-footer">
@@ -2097,7 +2111,7 @@
       <div>
         <strong style="color:#ffffff; font-size:0.98rem;">CathPro · Jiaozuo Huayu Magnesium Co., Ltd. (Established 2001)</strong>
         <p style="margin-top:0.4rem;">
-          In-house sacrificial anode foundry &amp; extrusion manufacturer (HYAL Al-Zn-In aluminum, ASTM B843 bare &amp; prepackaged magnesium, ASTM B418 cast zinc &amp; Type II steel-core diamond zinc ribbon) and supplier (magnesium water-heater rods, MMO titanium ICCP anodes, reference electrodes, test stations, junction boxes).
+          In-house sacrificial anode foundry &amp; extrusion manufacturer (HYAL Al-Zn-In aluminum, ASTM B843 bare &amp; prepackaged magnesium, ASTM B418 cast zinc, Type II steel-core diamond zinc ribbon &amp; MEE-registered non-hazardous CP test stations CP-TS-SS6/SS8/CS5/AL5/FL6) and supplier (Supplier: CathPro — magnesium water-heater rods, MMO titanium ICCP anodes, reference electrodes, test stations, junction boxes).
         </p>
         <p style="margin-bottom:0; font-size:0.8rem; color:#94a3b8;">
           Scope notice: DNV Type Approval Certificate TAS0000505 covers the HYAL Al-Zn-In sacrificial-anode alloy material only (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">verify on DNV Approval Finder</a>).
@@ -2840,7 +2854,7 @@
           ['Total Charge Demand', b.qTotalKah.toFixed(2), 'kAh'],
           ['Design Capacity (Temp-Adjusted)', b.effCap.toFixed(0), 'Ah/kg'],
           ['Utilization Factor u', b.u.toFixed(2), 'dimensionless'],
-          ['Minimum Faraday Alloy Mass', b.reqAlloyMassKg.toFixed(2), 'kg'],
+          ['Minimum Faraday Faraday sizing mass', b.reqAlloyMassKg.toFixed(2), 'kg'],
           ['Selected Alloy Family', b.familyLabel, b.role],
           ['Selected Model SKU', b.sku, b.std],
           ['Dimensions (mm)', b.dims, 'Nominal Envelope'],
